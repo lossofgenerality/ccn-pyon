@@ -122,4 +122,16 @@ Each entry gives the pattern, its rule, where it came from, and where it is used
    3.3. **So:** small nets are fast and often right on tiny expressions, but not always, which is exactly why the exact checker of this pattern is needed. Pyon's phrases are shorter still.
 4. **Privacy:** with the AI-model, a child's words go to an outside service; with our own nets they stay in the Wolfram Cloud (regulatory document, section 3).
 
+## P17. A monoid makes the grammar small
+
+1. **Pattern:** when the expressions of a little language form a monoid, with numbers acting on them (P3, P6), its grammar shrinks to almost nothing: no nesting, no precedence, no brackets, and nothing to open or close.
+2. **Rule:** such a language needs only three things:
+   2.1. **an alphabet:** a table of symbols, each with its code point, stand-in and loose words (P7, P15);
+   2.2. **a line:** a word over that alphabet, read left to right, ending with its semicolon;
+   2.3. **an action:** the numbers in a line multiply one another and act on the whole line, *c* · *x* rewritten as *x* repeated *c* times, 0 as the empty line.
+   Reading a line is then one loop over its characters (a number, a symbol or a word), and no parse tree is built.
+3. **From:** the owner, 28 November 2026, 03:59: "so much smaller grammars, given the assumptions we spoke and the monoid structure of expressions can reduce the design and labour."
+4. **Shown in:** PyonKernel (`kernel/ff_pyonkernel.nb`, design section 18.3), deployed that night: its whole grammar is one table of twelve keys and one reading loop, written, tested and deployed in under an hour; its only faults in testing were in the alphabet ("2回") and in a pattern's characters (`*)`), never in the structure.
+5. **For the free-form language:** many of its grammars could be one engine with one alphabet table each, in its own Cloud object (P11), with the operators each account may use switched in the Cloud (P9); the upgrade planned before the end of 2026 could start from this.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
