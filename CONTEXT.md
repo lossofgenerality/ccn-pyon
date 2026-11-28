@@ -17,7 +17,7 @@
 ## 3. Decided so far
 
 1. **For a 6-year-old:** no reading or typing; one screen: the stage, a story strip of up to six tiles, and a keypad.
-2. **The keypad:** one grid of twelve big kawaii keys, all visible, no tabs, in three rows: blue moves (jump, run, flip, nap), pink sounds and bubbles (にゃ, ♪, ❤, !), orange (wait, ×2, ×3, stop). Mockups in `docs/mockups/`. Four keys a row (about 1.4 cm) or three (about 1.8 cm): **still to choose.**
+2. **The keypad:** one grid of twelve big kawaii keys, all visible, no tabs, in three rows: blue moves (jump, run, flip, nap), pink sounds and bubbles (にゃ, ♪, ❤, !), orange (wait, ×2, ×3, stop). Mockups in `docs/mockups/`. **Four keys a row, in three rows** (about 1.4 cm a key), decided by the owner on 28 November 2026, 03:54: three a row "is too large on my phone screens and requires a bit of scrolling".
 3. **The display is the important part:** every key pressed shows its effect at once; the creature acts on the stage and the tile appears in the strip. Model: the Fugue Composer's subject editor.
 4. **Symbols:** our own glyphs on Unicode Private Use code points (Pyon's block U+E100 to U+E1FF), drawn by the editor, sent as plain text (design, section 15).
 5. **No if, no brackets:** a program is lines; a number in front says how many times a line happens: 0 throws it out (the if), *n* repeats it (the loop); a lit lamp 💡 is 1 or 0, the dark lamp 🌑 is 1 − *c*, the dice 🎲 is chance. **Monoidal** (the owner's word): an ordered monoid of lines, the numbers acting as powers (design, section 16; patterns P1 to P6, P13).

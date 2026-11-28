@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3hVOtmzx/JHrfCgcfMK2XIwp3OS4u7ti/fLW54YEyak='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+mN2xTsV9lOP4PEXGAESZZbB0Bj8CQuMB0Cnal7Zpos='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>Pyon · ぴょん</title>
@@ -144,7 +144,7 @@
     <div class="row">
       <span>Keys a row:</span>
       <label><input type="radio" name="cols" value="4" checked> four (about 1.4 cm on a phone)</label>
-      <label><input type="radio" name="cols" value="3"> three (about 1.8 cm)</label>
+      <label><input type="radio" name="cols" value="3"> three (about 1.8 cm; may need scrolling)</label>
     </div>
     <h3>The strip, in Pyon text</h3>
     <code id="pyon-text"></code>
@@ -169,7 +169,7 @@
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const APP_BUILD = '2026.11.28-0247';
+const APP_BUILD = '2026.11.28-0354';
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

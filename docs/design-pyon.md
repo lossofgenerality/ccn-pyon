@@ -265,7 +265,7 @@ Decisions and points from the owner's talks with Hikari Noor Hoshino, from 00:03
    2.2. **Mochi stars in the four move keys:** jumping with a happy face, running with speed lines, flipping with dizzy eyes, napping under a moon.
    2.3. **Pink:** a cat-eared speech bubble with a paw (にゃ), two smiling musical notes (♪), a blushing heart (❤), and a burst of surprise (!).
    2.4. **Orange:** an hourglass with a little face (wait), two and three paw prints (×2, ×3), and **Onigiri with a tiny stop sign** (stop).
-3. **Size:** four keys a row on a phone come to about 86 points, about 1.4 cm on an iPhone, double the 44 points Apple advises as the least for adults. Three a row, in four rows, would give about 115 points, about 1.8 cm. **Still to choose.**
+3. **Size:** four keys a row on a phone come to about 86 points, about 1.4 cm on an iPhone, double the 44 points Apple advises as the least for adults. Three a row, in four rows, would give about 115 points, about 1.8 cm. **Decided: four a row, in three rows** (owner, 28 November 2026, 03:54, after trying both on his phones: three a row "is too large on my phone screens and requires a bit of scrolling").
 4. **Original drawings,** in the style of Mochi and Onigiri; no known character.
 
 ### 14.4 The display, the important part (owner, 00:15)
