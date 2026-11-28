@@ -22,6 +22,7 @@
 | Path | What it is |
 |---|---|
 | `index.html` | **the keypad page, a first trial:** the stage with Mochi and Onigiri, the story strip and the twelve keys, to explore the language on the keypad and its display (design, section 18); built from `src/pyon.html` by `tools/build.py` |
+| `kernel/ff_pyonkernel.nb` | **PyonKernel,** Pyon's grammar in the Wolfram Cloud: reads a Pyon text and returns its lines and steps as JSON (design, section 18.3); goes live when the owner evaluates it |
 | `CONTEXT.md` | **for every session:** what to read first, what Pyon is, what is decided and open, and the rules |
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
 | `docs/ideology.md` and `.pdf` | **the ideology:** why we build Pyon as we do, above all to teach children to make their own neural nets |

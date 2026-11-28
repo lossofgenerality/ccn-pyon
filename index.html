@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AnfbDmKzvRICOSWLTingwIWBqgffiJkg1VAJHwd+5Uk='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-af6yNqBJ2CtGIgAgG//KYaOM5YGjv11m22V4IZofu28='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>Pyon · ぴょん</title>
@@ -153,6 +153,11 @@
     <h3>Try phrases, one a line, each ending with ;</h3>
     <textarea id="phrases" spellcheck="false"></textarea>
     <div class="row">
+      <span>Read by:</span>
+      <label><input type="radio" name="reader" value="cloud" checked> the Wolfram Cloud (PyonKernel)</label>
+      <label><input type="radio" name="reader" value="page"> this page</label>
+    </div>
+    <div class="row">
       <button class="btn" id="run-phrases" type="button">▶ Try them</button>
       <button class="btn plain" id="close" type="button">Close</button>
     </div>
@@ -164,7 +169,7 @@
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const APP_BUILD = '2026.11.28-0155';
+const APP_BUILD = '2026.11.28-0211';
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -440,8 +445,8 @@ const APP_BUILD = '2026.11.28-0155';
   document.querySelectorAll("input[name=cols]").forEach((r) => r.addEventListener("change", () => pad.classList.toggle("three", r.value === "3" && r.checked)));
   $("#phrases").value = "⤴;\n×2 ⤴ 💬;\n🎲 ↻;\n0 💤;\njump jump nya;\n3 hop ♪;";
 
-  // 11. Phrases, typed by a grown-up: a small stand-in reader for this first trial only.
-  //     In Pyon proper the text goes to the Wolfram Cloud and its grammar reads it (design, section 15.1).
+  // 11. Phrases, typed by a grown-up: the page's own small reader, the same rules as PyonKernel's,
+  //     used only when "this page" is chosen (design, section 15.1: in Pyon proper the Cloud reads).
   const WORDS = new Map();
   KEYS.forEach((k) => { [k.sa, String.fromCodePoint(k.cp), k.id, ...k.words].forEach((w) => WORDS.set(w.toLowerCase(), k)); });
   const NUMBER_WORDS = { one: 1, two: 2, three: 3, once: 1, "×": null };
@@ -452,7 +457,7 @@ const APP_BUILD = '2026.11.28-0155';
     let s = text.trim();
     while (s.length) {
       const ws = s.match(/^\s+/); if (ws) { s = s.slice(ws[0].length); continue; }
-      const num = s.match(/^[×x*]?\s*(\d+)/i);
+      const num = s.match(/^(?:[×x*]\s*)?(\d+)(?:\s*[×x](?![a-z]))?(?![\d回])/i);   // none is once; 2, ×2 and 2x are twice
       if (num) { out.nums.push(+num[1]); s = s.slice(num[0].length); continue; }
       const low = s.toLowerCase();
       const hit = tokens.find((t) => low.startsWith(t) && (!/^[a-z]/.test(t) || !/^[a-z]/i.test(s.slice(t.length))));
@@ -468,29 +473,56 @@ const APP_BUILD = '2026.11.28-0155';
     }
     return out;
   }
-  $("#run-phrases").addEventListener("click", () => {
+  // 12. Reading the phrases: by Pyon's grammar in the Wolfram Cloud (PyonKernel), or, by choice, in the page.
+  //     The Cloud draws 🎲 and multiplies each line itself; the page plays the lines it sends back.
+  const KERNEL = "https://www.wolframcloud.com/obj/ccn2/PyonKernel";
+  const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+  async function readInCloud(text) {
+    const r = await fetch(KERNEL, { method: "POST", body: new URLSearchParams({ mode: "read", text_b64: b64(text) }) });
+    const j = await r.json();
+    if (!r.ok || !Array.isArray(j.lines)) throw new Error((j && (j.Message || j.message)) || "status " + r.status);
+    return { by: j.kernel, notes: j.notes || [],
+             lines: j.lines.map((l) => ({ n: l.times, acts: (l.moves || []).filter((m) => ACT[m]), dice: (l.dice || []).length })) };
+  }
+  function readInPage(text) {
+    const notes = [];
+    const lines = text.split(";").map((t) => t.trim()).filter(Boolean).slice(0, 12).map(readLine).map((r, i) => {
+      if (r.unknown.length) notes.push(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
+      if (!r.acts.length) notes.push(`Line ${i + 1}: no move to do.`);
+      if (times(r.nums) > MAX_TIMES) notes.push(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
+      // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns P1, P4).
+      const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
+      return { n: Math.min(MAX_TIMES, times(r.nums) * times(dice)), acts: r.acts, dice: r.dice };
+    });
+    return { by: "this page", notes, lines };
+  }
+  $("#run-phrases").addEventListener("click", async () => {
     wake();
     const notes = $("#notes"); notes.replaceChildren();
     const note = (t) => { const li = document.createElement("li"); li.textContent = t; notes.append(li); };
-    const lines = $("#phrases").value.split(";").map((t) => t.trim()).filter(Boolean).slice(0, 8);
-    const read = lines.map(readLine);
-    read.forEach((r, i) => {
-      if (r.unknown.length) note(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
-      if (!r.acts.length) note(`Line ${i + 1}: no move to do.`);
-      if (times(r.nums) > MAX_TIMES) note(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
-    });
-    if (!read.some((r) => r.acts.length)) return;
+    const text = $("#phrases").value;
+    const inCloud = document.querySelector("input[name=reader]:checked").value === "cloud";
+    let read;
+    try {
+      if (inCloud) note("Asking the Wolfram Cloud …");
+      read = inCloud ? await readInCloud(text) : readInPage(text);
+    } catch (e) {
+      notes.replaceChildren();
+      note(`The Wolfram Cloud did not answer (${e.message}). Nothing was played; choose “this page” to read the phrases here.`);
+      return;
+    }
+    notes.replaceChildren();
+    note(`Read by ${read.by}.`);
+    read.notes.forEach(note);
+    if (!read.lines.some((l) => l.acts.length)) return;
     corner.close(); stopAll(); setPlaying(true);
     then(async (tok) => {
-      for (const r of read) {
+      for (const l of read.lines) {
         if (tok !== token) break;
-        // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns P1, P4).
-        const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
-        const n = Math.min(MAX_TIMES, times(r.nums) * times(dice));
-        const view = { nums: n > 1 ? [n] : [], acts: r.acts.slice(0, MAX_TILES) };
-        drawPhrase(view, n, r.dice);
-        if (n === 0) { say(mochi, "…"); await sleep(900); rest(mochi); continue; }
-        await playLine({ nums: [n], acts: view.acts }, tok);
+        const view = { nums: l.n > 1 ? [l.n] : [], acts: l.acts.slice(0, MAX_TILES) };
+        drawPhrase(view, l.n, l.dice);
+        if (l.n === 0 || !l.acts.length) { say(mochi, "…"); await sleep(900); rest(mochi); continue; }
+        await playLine({ nums: [l.n], acts: view.acts }, tok);
         await sleep(250);
       }
       await cheer(tok);
@@ -507,7 +539,7 @@ const APP_BUILD = '2026.11.28-0155';
 
   draw();
   $("#stamp").textContent = `Pyon · ぴょん · built ${APP_BUILD} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`;
-  $("#foot").textContent = `Built ${APP_BUILD} UTC. The phrases are read in the page for this first trial; in Pyon proper they go to the Wolfram Cloud. © Computational Classnotes · CC BY-NC-SA 4.0`;
+  $("#foot").textContent = `Built ${APP_BUILD} UTC. Phrases are read by PyonKernel in the Wolfram Cloud, or by this page when chosen. © Computational Classnotes · CC BY-NC-SA 4.0`;
 })();
 </script>
 </body>

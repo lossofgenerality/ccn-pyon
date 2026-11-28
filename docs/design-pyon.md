@@ -444,12 +444,19 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 3. **×2 and ×3 multiply the whole line** (patterns P3, P5): their tiles stand in front of the moves, and Mochi counts aloud, いち、に、さん. At most nine times a line, and six tiles a strip.
 4. **The stop key** halts everything at once and adds no tile.
 5. **The grown-ups' corner,** opened by holding ⚙: English or Japanese, sounds, four or three keys a row (to compare the two sizes of section 14.5 on a real phone), the strip as Pyon text and as the code points that would be sent, and a box for typing phrases.
-6. **Phrases,** one a line ending with a semicolon, in stand-ins, code points or words: `⤴;`, `×2 ⤴ 💬;`, `🎲 ↻;`, `0 💤;`, `jump jump nya;`. A number anywhere in a line multiplies the whole line; 0 makes it vanish; 🎲 is drawn as 1 or 0 when the line runs; unknown words are named kindly and left out.
+6. **Phrases,** one a line ending with a semicolon, in stand-ins, code points or words: `⤴;`, `×2 ⤴ 💬;`, `🎲 ↻;`, `0 💤;`, `jump jump nya;`. A number anywhere in a line multiplies the whole line: none, or 1 (also written 1x), is once; 2, ×2 or 2x twice (owner, 02:10: "Default is nothing or 1x"); 0 makes it vanish; 🎲 is drawn as 1 or 0 when the line runs; unknown words are named kindly and left out.
 
 ### 18.2 What this trial is not
 
-1. **The phrases are read in the page, for this trial only.** In Pyon proper the text goes to the Wolfram Cloud, where Pyon's grammar reads it (section 15.1; patterns P10, P11); nothing is sent yet, and nothing is written to the Cloud.
+1. **The phrases are read by PyonKernel,** Pyon's grammar in the Wolfram Cloud (section 18.3), once the owner has deployed it; the page's own reader, with the same rules, is used only when "this page" is chosen in the grown-ups' corner, and the page never falls back to it silently.
 2. **Nothing is kept:** no account, no saving, no storage on the device.
 3. **Not yet:** the lamps 💡 and 🌑, the tap trigger, Onigiri as the one who acts, more than one line in the strip, and the drag to the bin.
+
+### 18.3 PyonKernel, the grammar in the Wolfram Cloud
+
+1. **Where:** `kernel/ff_pyonkernel.nb`, one cell, which deploys `https://www.wolframcloud.com/obj/ccn2/PyonKernel` when the owner evaluates it, as the build rules require; one grammar of the free-form language in one Cloud object (pattern P11).
+2. **What it does:** `mode=read` with `text` (or `text_b64`) returns JSON: each line with its numbers, its dice as drawn, how many times it happens, its moves, its unknown words and its Pyon text; the steps, each line *c* · *x* rewritten into the moves of *x* repeated *c* times (section 16.5.4); and kind notes. `mode=ping` says which deployment is live.
+3. **Public, and safe so:** no key, nothing stored, only the text sent is read; browsers may call it only from `https://lossofgenerality.github.io`; at most 2,000 characters, 12 lines, 9 times a line, 12 moves a line and 80 steps.
+4. **Tested** on a Wolfram kernel with every Cloud write blocked, before release: ping; `×2 ⤴ 💬; 0 💤;`; loose words with "dance" unknown; 2 · 3 and 2 · 3 · 3 capped at 9; Pyon's own code points; ぴょん, にゃ and 2回.
 
 © Computational Classnotes · CC BY-NC-SA 4.0
