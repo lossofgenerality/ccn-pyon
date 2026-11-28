@@ -24,6 +24,7 @@
 | Path | What it is |
 |---|---|
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
+| `docs/patterns.md` and `.pdf` | **captured patterns:** the rules found while designing Pyon (the vanishing zero, otherwise as 1 − *c*, repeating as multiplying, flat lines, nesting for experts, code points under pictures, policy in the Cloud …), for the free-form language and CCN's other little languages |
 | `docs/regulatory.md` and `.pdf` | **the regulatory document:** what Pyon must disclose or abide by with young people: children's data in the Wolfram Cloud, AI-model helpers (Article 50), operators switched off per account, teaching keys, and what must be settled before children use it |
 | `docs/mockups/` | pictures only, not code: the twelve kawaii keys, and the keys on a phone (28 November 2026) |
 | `sounds/pyon-japanese.mp3` | ぴょん, said in Japanese (Open JTalk): normal, slow, and "ぴょん、ぴょん！" |

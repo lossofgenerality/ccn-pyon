@@ -374,7 +374,8 @@ The trick "when I tap Mochi, jump twice and say にゃ", in the free-form shape 
 
 1. **The lines form a monoid** under joining: joining is associative, and the empty line is its identity. Section 16.1's numbers act on it: 0 · *x* is the empty line, 1 · *x* = *x*, (*m* + *n*) · *x* = *m* · *x* + *n* · *x*, and *m* · (*n* · *x*) = (*m* · *n*) · *x*.
 2. **Conditions are 0 or 1** (in the Wolfram Language, `Boole`), so a condition times a line is the line or nothing; "otherwise" is 1 − *c*; two conditions together, "near and night", are their product.
-3. **In the Wolfram Cloud,** the parser can rewrite each line *c* · *x* into the moves of *x* repeated *c* times, with *c* worked out at the moment it runs, which is the string and term rewriting of the free-form language.
+3. **Monoidal** (the owner's word, 01:13): the lines form a monoid that keeps order, and the numbers act on it as powers. For conditions, which are 0 or 1, *c* · (*x* + *y*) = *c* · *x* + *c* · *y*, which gives nested ifs for experts; for repeats it does not hold, since 2 · (*x* + *y*) is the whole group twice. See `docs/patterns.md`, P6.
+4. **In the Wolfram Cloud,** the parser can rewrite each line *c* · *x* into the moves of *x* repeated *c* times, with *c* worked out at the moment it runs, which is the string and term rewriting of the free-form language.
 
 ### 16.6 A first trial (28 November 2026, 01:10)
 
