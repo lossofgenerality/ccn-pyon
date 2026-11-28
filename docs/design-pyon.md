@@ -274,4 +274,52 @@ Decisions and points from the owner's talks with Hikari Noor Hoshino, from 00:03
 2. **The nearest model** is the CCN Fugue Composer's subject editor (GitHub ccn-fugue-composer, `ui/fugue-composer-ui_v004.html`, section 1), itself made from the CCN Keypad: keys for note lengths and ornaments and an on-screen piano; each key puts its note at once on a staff and in a line of text, the three kept in step; a drag across the keys plays a run. For Pyon, that is keypad, stage and Pyon text.
 3. **The Fugue Composer is read only:** "do not modify fugue composer" (owner, 00:18). Its ideas are borrowed; its code is never changed.
 
+## 15. The symbols list
+
+*The owner, 28 November 2026, 01:00 to 01:03, by voice: Pyon is part of the free-form language; its symbols are a glyph alphabet of our own, not emojis, which "when you blow them up … look very ugly"; each symbol is "a Unicode key that is mapped to a graphical object on your editor, but what you're sending to Wolfram is … the Unicode"; "put it under the symbols list".*
+
+### 15.1 How it works
+
+1. **Pyon is one grammar of the free-form language.** The free-form language has a hundred or more grammars, each in its own Wolfram Cloud object with its own memory. Pyon is one more of them.
+2. **A statement runs up to its semicolon.** The Cloud reads each line, recognises which grammar it belongs to, parses it, and turns it into Wolfram calls; the result comes back as JSON for the display.
+3. **Each symbol is a Unicode code point,** and nothing more, in what is sent: the page sends plain text to the Wolfram Cloud, as the free-form language already does with 🔐, 🔑, 🗝 and ⭔.
+4. **The editor draws each code point as a picture of our own:** a glyph, or even a large image, crisp at any size, in the kawaii style of the mockups. The child sees the picture; Wolfram receives the code point.
+5. **Our own code points** come from Unicode's Private Use Area (U+E000 to U+F8FF), which Unicode leaves free for exactly this. Pyon takes the block **U+E100 to U+E1FF**; other little languages take blocks of their own.
+6. **A fallback for reading and testing:** each symbol also has a stand-in, an ordinary emoji or word, used in documents, on pages without the pictures, and in tests.
+7. **Each little language needs only a small set** of symbols, so the shapes can vary freely; the owner will say which shapes he has in mind (to come).
+
+### 15.2 The list (a first proposal; the code points and shapes to be confirmed)
+
+| Code point | Symbol | Stand-in | Colour | Meaning |
+|---|---|---|---|---|
+| U+E100 | tap | 👆 | yellow | **when** I tap … (starts a story) |
+| U+E101 | start | ⚑ | yellow | **when** ▶ is pressed |
+| U+E110 | jump | ⤴ | blue | jump |
+| U+E111 | run | 🏃 | blue | run |
+| U+E112 | flip | ↻ | blue | flip |
+| U+E113 | nap | 💤 | blue | nap |
+| U+E120 | nya | 💬 | pink | say にゃ |
+| U+E121 | note | ♪ | pink | a little tune |
+| U+E122 | heart | ❤ | pink | a heart bubble |
+| U+E123 | surprise | ❗ | pink | a surprised bubble |
+| U+E130 | wait | ⏳ | orange | wait |
+| U+E131 | twice | ×2 | orange | repeat twice |
+| U+E132 | three times | ×3 | orange | repeat three times |
+| U+E133 | stop | 🛑 | orange | stop |
+| U+E140 | Mochi | Mochi | | who: Mochi |
+| U+E141 | Onigiri | Onigiri | | who: Onigiri |
+| U+E142 | both | both | | who: both |
+
+1. **The pictures** for the twelve keys are those of the mockup, `docs/mockups/keypad-twelve-keys.png`; the tap, start, and the three "who" symbols are still to be drawn.
+2. **Numbers** stay ordinary digits (U+0030 to U+0039), drawn on the keys as dots for the youngest (section 14.2).
+
+### 15.3 A trick, as it travels
+
+The trick "when I tap Mochi, jump twice and say にゃ", in the free-form shape of one statement a line:
+
+1. **What the child sees:** the tap picture, Mochi's face, the jump picture with two dots, the にゃ bubble.
+2. **What the page sends** (here with the stand-ins in place of the code points): `👆 Mochi; ⤴ 2; 💬;`
+3. **What is really sent:** the same line with U+E100, U+E140, U+E110, the digit 2 and U+E120, each statement ending with its semicolon.
+4. **What comes back:** JSON, which the page turns into Mochi's moves on the stage.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
