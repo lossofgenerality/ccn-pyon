@@ -322,4 +322,78 @@ The trick "when I tap Mochi, jump twice and say にゃ", in the free-form shape 
 3. **What is really sent:** the same line with U+E100, U+E140, U+E110, the digit 2 and U+E120, each statement ending with its semicolon.
 4. **What comes back:** JSON, which the page turns into Mochi's moves on the stage.
 
+## 16. No if, and no brackets: lines with numbers in front
+
+*The owner, 28 November 2026, 01:04 to 01:07, by voice: most people drop out of programming because of if-else constructions, and because of brackets ("parentheses, square brackets and curly brackets … are ghastly, deadly"); "if you have a string, you multiply by zero, you get zero"; "you won't need any bracketing"; "let's just try that".*
+
+### 16.1 The idea
+
+1. **A program is a sum of lines.** Adding two lines means "do this, then that": the lines are joined, one after the other.
+2. **A number in front of a line says how many times it happens:**
+   2.1. **times 1:** the line stays as it is;
+   2.2. **times 2, times 3:** the line happens twice or three times, because 2 · line = line + line. **The ×2 and ×3 keys are this multiplication,** not a separate "repeat";
+   2.3. **times 0:** the line vanishes. Zero times anything is nothing, the empty line, which does nothing at all.
+3. **A condition is a number, 1 or 0:** "Mochi is near" is 1 when she is near and 0 when she is not. Put in front of a line, it keeps the line or makes it vanish. **No if is needed.**
+4. **"Otherwise" is one minus the condition:** if *c* is 1 or 0, then (1 − *c*) is the other. So "pounce when near, otherwise nap" is *c* · pounce + (1 − *c*) · nap: exactly one of the two survives.
+5. **Chance is a number too:** "sometimes" is 1 half of the time and 0 the other half, "rarely" 1 one time in five. So `sometimes` is no longer a block with things inside it; it is a number in front of a line.
+6. **So if, else, repeat and chance all become numbers in front of lines,** and a program is only lines, added up.
+
+### 16.2 Why no brackets are needed
+
+1. **One line is one story strip,** read left to right: the numbers in front, then the moves, ending with a semicolon. A number in front applies to the whole line, and only to it.
+2. **What other languages put inside brackets goes on a line of its own.** Section 3's example, with "flip" inside "sometimes", becomes two lines:
+   ```
+   👆 Mochi ⤴ ⤴ 💬;
+   🎲 ↻;
+   ```
+   (in stand-ins: when I tap Mochi, jump, jump, にゃ; sometimes, flip).
+3. **Numbers in front multiply one another,** left to right: `💡 ×2 ⤴;` means "when the lamp is lit, jump twice". There is never anything to open or close.
+
+### 16.3 What a child sees
+
+1. **A lamp tile** 💡 is a condition: **lit** (1) or **dark** (0). A child chooses what lights it: Mochi near, Onigiri sleepy, it is night, the finger is down.
+2. **Its twin, the dark lamp** 🌑, is "otherwise": lit exactly when the first is dark.
+3. **The dice tile** 🎲 is "sometimes"; **×2 and ×3** are as on the keypad.
+4. **On the stage, only lit lines play:** a line whose number is 0 is shown faded, with its lamp dark, so the child sees why it did not happen.
+5. **Each line is a strip of tiles;** a program is strips one under another. Nothing is ever put inside anything.
+
+### 16.4 Worked examples (stand-ins)
+
+| Lines | When | What happens |
+|---|---|---|
+| `⤴;` | always | jump once |
+| `×2 ⤴;` | always | jump twice: 2 · jump = jump + jump |
+| `💡near 🐾pounce;` `🌑near 💤;` | Mochi near (1) | pounce: 1 · pounce + 0 · nap |
+| the same | Mochi far (0) | nap: 0 · pounce + 1 · nap |
+| `🎲 ↻;` | dice 1 | flip |
+| the same | dice 0 | nothing: 0 · flip is the empty line |
+| `💡night ×3 💤;` | night (1) | nap three times |
+| `0 💬;` | never | nothing, ever: a line switched off |
+
+### 16.5 In the mathematics
+
+1. **The lines form a monoid** under joining: joining is associative, and the empty line is its identity. Section 16.1's numbers act on it: 0 · *x* is the empty line, 1 · *x* = *x*, (*m* + *n*) · *x* = *m* · *x* + *n* · *x*, and *m* · (*n* · *x*) = (*m* · *n*) · *x*.
+2. **Conditions are 0 or 1** (in the Wolfram Language, `Boole`), so a condition times a line is the line or nothing; "otherwise" is 1 − *c*; two conditions together, "near and night", are their product.
+3. **In the Wolfram Cloud,** the parser can rewrite each line *c* · *x* into the moves of *x* repeated *c* times, with *c* worked out at the moment it runs, which is the string and term rewriting of the free-form language.
+
+### 16.6 A first trial (28 November 2026, 01:10)
+
+A scratch trial, outside any repository, read the program `💡near pounce; 🌑near ×2 nap; 🎲 flip;` by multiplying each line by its numbers:
+
+| Mochi near? | Dice | What happens |
+|---|---|---|
+| yes | 1 | pounce, flip |
+| yes | 0 | pounce |
+| no | 1 | nap, nap, flip |
+| no | 0 | nap, nap |
+
+No if and no bracket anywhere: only lines, and the numbers in front of them.
+
+### 16.7 Still to settle
+
+1. **What lights a lamp:** which conditions a child can choose, and how they are shown.
+2. **When conditions are read:** once when ▶ is pressed, or again before each line.
+3. **Whether numbers other than 0 to 3** may be written, and by whom (older children).
+4. **The symbols** for lit lamp, dark lamp and dice, in the list of section 15.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
