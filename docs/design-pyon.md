@@ -489,6 +489,6 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 
 1. **PyonKernel learns the arrows and who acts:** `read` takes `grid`, `mochi_at` and `onigiri_at` as well, and each step returns who acts, where both creatures stand after it, and any bump; the page only draws (patterns, P10).
 2. **Where a creature ends is the sum of its steps,** which does not depend on their order; the path it draws does: both kinds of monoid at once (patterns, P6).
-3. **Tested** on a Wolfram kernel with every Cloud write blocked: the square returns Mochi to (1, 1); Onigiri bumps at the right wall; "both" moves the two; a line without who acts keeps the one before; Pyon's code points read as words do. The notebook was saved by the front end itself (one Input cell; nine comment openers, nine closers; SyntaxQ true). Live once the owner evaluates it.
+3. **Tested** on a Wolfram kernel with every Cloud write blocked: the square returns Mochi to (1, 1); Onigiri bumps at the right wall; "both" moves the two; a line without who acts keeps the one before; Pyon's code points read as words do. The notebook was saved by the front end itself (one Input cell; nine comment openers, nine closers; SyntaxQ true). Deployed by the owner at 04:33 and checked live: `PyonKernel 2026-11-28 04:17`; the square sent as code points brings Mochi back to (1, 1); Onigiri bumps at (5, 1); "both" jumps together.
 
 © Computational Classnotes · CC BY-NC-SA 4.0
