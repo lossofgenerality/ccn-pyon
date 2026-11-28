@@ -35,12 +35,12 @@
 ## 5. Rules
 
 1. **Programming may now begin, with the keypad** (owner, 28 November 2026, 01:44): "prepare a keypad as such and we start programming some simple phrases in Pyon and see how it goes".
-2. **Pushing:** you may read and push to ccn-pyon (owner, 00:23). Commits as **Noor Hoshino <noor@compclassnotes.com>**, with no other author or attribution lines.
+2. **Pushing:** you may read and push to ccn-pyon (owner, 00:23), and do your own pushes without waiting for the word (owner, 01:49: "authorize to do your own pushes"). Commits as **Noor Hoshino <noor@compclassnotes.com>**, with no other author or attribution lines.
 3. **GitHub ccn-fugue-composer is read only;** never change it. Agents may read GitHub ccn-keypad.
 4. **"CCN nets"** is GitHub ccn-nets and **"monoid nets"** GitHub monoid-algebra-nets: our small neural nets.
 5. **Children's data and AI-model helpers:** follow `docs/regulatory.md`; nothing for children goes live before the solicitor and the owner have settled its section 7.
 6. **Every reply indexed 1, 1.1, with no bullets;** formal British English; the copyright line on every piece of work; "conversational-construct", not "LLM"; "AI-model", not vendor names, in write-ups.
 7. **Records:** in GitHub ccn-hoshino-and-colleagues, `records/ccn-pyon/`, R/A indexed; nothing written into ccn-pyon about the sessions themselves beyond this file.
-8. **The owner's drive:** after each push, copy the changed files to `/Volumes/Seagate Portable Drive/noor/ccn-pyon/` and check them by checksum.
+8. **The owner's drive:** after each push, copy the changed files to `/Volumes/Seagate Portable Drive/noor/Pyon/` and check them by checksum (owner, 01:49: "You are authorized to access Seagate Drive /noor/Pyon").
 
 © Computational Classnotes · CC BY-NC-SA 4.0
