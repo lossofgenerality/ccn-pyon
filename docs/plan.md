@@ -10,8 +10,9 @@
 
 | Step | What | Needs from the owner first | Size |
 |---|---|---|---|
-| 1 | Who acts: Mochi, Onigiri or both | nothing | one session |
-| 2 | More than one line: a story of strips | nothing | one session |
+| 1 | Who acts: Mochi, Onigiri or both | nothing | **done, 04:20** (design, section 19) |
+| 2 | More than one line: a story of strips | nothing | **done, 04:20** (design, section 19) |
+| 2a | The square: a geometrical space, with a second keypad | nothing | **done, 04:20** (owner, 04:07; design, section 19) |
 | 3 | The lamps 💡 and 🌑 | what lights a lamp, and when it is read | one session, after the decision |
 | 4 | The glyphs still to draw | the owner's shapes, or leave to draw | one session |
 | 5 | Our own tiny net for loose words | the labels and the size of the first net | two or three sessions |
@@ -44,6 +45,6 @@
 
 ## 4. Proposed for the next session
 
-Steps 1 and 2 together, since neither waits for a decision: who acts, and a story of strips, in the page and in PyonKernel, tested as tonight and deployed by the owner.
+Steps 1, 2 and the square were done on the night itself (design, section 19). Next: the lamps, once the owner has decided what lights them, since on the square "Mochi near Onigiri" and "at the wall" become natural lamps.
 
 © Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- © Computational Classnotes · CC BY-NC-SA 4.0
-     Pyon · ぴょん: the twelve-key keypad, the story strip and the stage (design, sections 14 to 16).
+     Pyon · ぴょん: two keypads, the story strip and the stage, with its square grid (design, sections 14 to 16 and 18).
      By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
      This is the source: tools/build.py puts the key pictures in place of KEY-ART, stamps the
      build time and adds the security policy, and writes index.html. Edit this file, not that one. -->
@@ -21,12 +21,21 @@
          padding-bottom: env(safe-area-inset-bottom); }
   .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-  /* 1. The stage */
+  /* 1. The stage, and its square grid */
   #stage { position: relative; flex: 1 1 auto; min-height: 170px; overflow: hidden;
            background: linear-gradient(#fbf6ff, #f3ecff 78%, #ece2fb 78%, #e9def8); }
-  .actor { position: absolute; bottom: 16%; width: 92px; margin-left: -46px; }
+  #stage.space { background: #f7f2ff; }
+  #grid { position: absolute; display: none; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(90,60,140,.15); }
+  #stage.space #grid { display: grid; }
+  .cell { border: 1px solid #e6dcf7; }
+  .cell.dark { background: #faf6ff; }
+  .paw { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; opacity: .75; pointer-events: none; }
+  .paw.mochi { background: radial-gradient(circle, #ff9ab8 0 45%, transparent 47%); }
+  .paw.onigiri { background: radial-gradient(circle, #6fcf97 0 45%, transparent 47%); }
+  .actor { position: absolute; bottom: 16%; width: 92px; margin-left: -46px; z-index: 2; }
+  .actor.ingrid { bottom: auto; margin-left: 0; }
   .actor .body { transform-origin: 50% 80%; }
-  .actor svg { display: block; width: 92px; height: auto; overflow: visible; filter: drop-shadow(0 4px 3px rgba(60,30,80,.22)); }
+  .actor svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 3px rgba(60,30,80,.22)); }
   .actor .eyes.shut, .actor .eyes.dizzy { display: none; }
   .actor.sleep .eyes.open, .actor.dizzy .eyes.open { display: none; }
   .actor.sleep .eyes.shut { display: inline; }
@@ -35,26 +44,32 @@
   @keyframes feet { 50% { transform: translateY(-7px); } }
   .bubble { position: absolute; left: 50%; bottom: 100%; transform: translate(-30%, -4px); white-space: nowrap;
             font-weight: 800; font-size: 20px; color: #e8710a; background: #fff; border: 3px solid #ffb25c; border-radius: 16px;
-            padding: 2px 10px; opacity: 0; transition: opacity .12s; pointer-events: none; }
+            padding: 2px 10px; opacity: 0; transition: opacity .12s; pointer-events: none; z-index: 3; }
+  .ingrid .bubble { font-size: 15px; padding: 1px 7px; border-width: 2px; }
   .bubble.on { opacity: 1; }
   .bubble.pink { color: #e0457b; border-color: #ff9ec2; }
-  #gear { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0;
+  #gear { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; z-index: 4;
           background: rgba(255,255,255,.55); color: #9a8aa8; font-size: 18px; padding: 0; }
   #gear.hold { background: #ffe3b8; }
 
-  /* 2. The story strip */
-  #strip { display: flex; align-items: center; gap: 6px; padding: 10px 10px; background: var(--strip);
+  /* 2. The story strip: one strip a line, up to four lines (patterns, P5) */
+  #strip { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--strip);
            border-top: 3px dashed var(--dash); border-bottom: 1px solid #f1dfc4; }
-  .tiles { flex: 1 1 auto; display: flex; gap: 5px; min-width: 0; }
-  .tile { flex: 1 1 0; max-width: 58px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; position: relative; }
+  #lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .line { display: flex; gap: 4px; padding: 2px; border-radius: 12px; border: 2px solid transparent; }
+  .line.cur { border-color: #ffd28a; background: #fffaf0; }
+  .line.faded .tile:not(.start) { opacity: .3; filter: grayscale(.7); }
+  .tile { flex: 1 1 0; max-width: 52px; aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; position: relative; }
+  #lines.many .tile { max-width: 40px; }
   .tile svg { width: 100%; height: 100%; }
   .tile.empty { border: 3px dashed var(--dash); }
-  .tile.start { background: var(--green); color: #fff; font-size: 26px; font-weight: 900; box-shadow: 0 3px 0 var(--green-d); }
+  #lines.many .tile.empty { border-width: 2px; }
+  .tile.start { background: var(--green); color: #fff; font-size: 22px; font-weight: 900; box-shadow: 0 3px 0 var(--green-d); }
+  .tile.indent { background: none; box-shadow: none; }
   .tile.glow { animation: glow .45s ease-in-out infinite alternate; }
   @keyframes glow { to { transform: translateY(-4px) scale(1.08); filter: drop-shadow(0 0 7px #ffd23f) brightness(1.08); } }
   .tile.pop { animation: pop .28s ease-out; }
   @keyframes pop { from { transform: scale(.4); } 70% { transform: scale(1.12); } }
-  .tile.faded { opacity: .3; filter: grayscale(.7); }
   #strip.full { animation: shake .3s; }
   @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   .round { flex: none; border: 0; border-radius: 50%; display: grid; place-items: center; padding: 0; }
@@ -65,8 +80,12 @@
   #play.playing svg { margin-left: 0; }
   .round:active { transform: translateY(3px); box-shadow: none; }
 
-  /* 3. The keypad: twelve keys, all visible, no tabs (design, section 14.3) */
-  #pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 12px 6px; }
+  /* 3. Two keypads of twelve keys, swapped by two picture tabs, as in the CCN Keypad */
+  #tabs { display: flex; gap: 8px; padding: 8px 12px 0; }
+  .tab { border: 0; padding: 4px 14px; height: 44px; border-radius: 14px 14px 6px 6px; background: #efe6da; opacity: .7; }
+  .tab svg { width: 34px; height: 34px; display: block; }
+  .tab.on { background: #fff; opacity: 1; box-shadow: 0 -2px 0 #ffd28a inset; }
+  #pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 12px 6px; }
   #pad.three { grid-template-columns: repeat(3, 1fr); }
   .key { border: 0; padding: 0; background: none; aspect-ratio: 200 / 204; cursor: pointer; transition: transform .08s; }
   .key svg { width: 100%; height: 100%; display: block; }
@@ -80,8 +99,8 @@
   .corner { padding: 14px 16px 10px; user-select: text; -webkit-user-select: text; }
   .corner h2 { margin: 0 0 8px; font-size: 18px; }
   .corner h3 { margin: 14px 0 6px; font-size: 14px; color: #8a6b4e; }
-  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
-  .corner code { display: block; font: 15px/1.5 ui-monospace, Menlo, monospace; background: #fbf5ec; border-radius: 8px; padding: 6px 8px; word-break: break-all; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; margin: 4px 0; }
+  .corner code { display: block; font: 15px/1.5 ui-monospace, Menlo, monospace; background: #fbf5ec; border-radius: 8px; padding: 6px 8px; word-break: break-all; white-space: pre-wrap; }
   .corner code.small { font-size: 12px; color: #7c6a58; }
   textarea { width: 100%; min-height: 128px; font: 16px/1.5 ui-monospace, Menlo, monospace; border: 2px solid #f1dfc4; border-radius: 10px; padding: 8px; }
   .btn { font: 700 15px system-ui; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--green); color: #fff; }
@@ -96,17 +115,22 @@
 <!--KEY-ART-->
 <div class="app">
   <section id="stage" aria-label="the stage">
+    <div id="grid"></div>
     <div class="actor" id="mochi"><div class="body"></div><span class="bubble"></span></div>
     <div class="actor" id="onigiri"><div class="body"></div><span class="bubble"></span></div>
     <button id="gear" type="button" aria-label="Grown-ups' corner: hold">⚙</button>
   </section>
   <section id="strip" aria-label="the story strip">
-    <div class="tiles" id="tiles"></div>
+    <div id="lines"></div>
     <button class="round" id="undo" type="button" aria-label="undo">↺</button>
     <button class="round" id="play" type="button" aria-label="play">
       <svg viewBox="0 0 24 24" id="play-icon"><path d="M5 3 L21 12 L5 21 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
   </section>
+  <nav id="tabs" aria-label="keypads">
+    <button class="tab on" type="button" data-pad="tricks" aria-label="tricks"><svg viewBox="0 0 200 190"><use href="#tab-tricks"/></svg></button>
+    <button class="tab" type="button" data-pad="space" aria-label="the square"><svg viewBox="0 0 200 200"><use href="#tab-space"/></svg></button>
+  </nav>
   <section id="pad" aria-label="the keypad"></section>
   <div class="stamp" id="stamp"></div>
 </div>
@@ -124,9 +148,14 @@
       <label><input type="radio" name="cols" value="4" checked> four (about 1.4 cm on a phone)</label>
       <label><input type="radio" name="cols" value="3"> three (about 1.8 cm; may need scrolling)</label>
     </div>
+    <div class="row">
+      <span>The square:</span>
+      <label><input type="radio" name="grid" value="6" checked> 6 × 6</label>
+      <label><input type="radio" name="grid" value="8"> 8 × 8</label>
+    </div>
     <h3>The strip, in Pyon text</h3>
     <code id="pyon-text"></code>
-    <h3>What would be sent to the Wolfram Cloud</h3>
+    <h3>What is sent to the Wolfram Cloud</h3>
     <code class="small" id="sent"></code>
     <h3>Try phrases, one a line, each ending with ;</h3>
     <textarea id="phrases" spellcheck="false"></textarea>
@@ -143,7 +172,6 @@
   </div>
   <div class="foot" id="foot"></div>
 </dialog>
-
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
@@ -154,12 +182,16 @@ const APP_BUILD = 'unbuilt';
   const AMP = still ? 0.25 : 1;
 
   // 1. The keys. Code points from Pyon's own block of the Private Use Area (design, section 15.2);
-  //    the stand-in is what documents and tests show; the words are what the reader accepts.
+  //    the stand-in is what documents and tests show; the words are what the readers accept.
   const KEYS = [
     { id: "jump",     cp: 0xE110, sa: "⤴",  en: "jump",     ja: "ジャンプ", words: ["jump", "hop", "leap", "bounce", "ジャンプ", "とぶ", "ぴょん"] },
     { id: "run",      cp: 0xE111, sa: "🏃", en: "run",      ja: "はしる",   words: ["run", "dash", "はしる"] },
     { id: "flip",     cp: 0xE112, sa: "↻",  en: "flip",     ja: "くるん",   words: ["flip", "spin", "くるん", "くるり"] },
     { id: "nap",      cp: 0xE113, sa: "💤", en: "nap",      ja: "おひるね", words: ["nap", "sleep", "snooze", "rest", "ねる", "おひるね"] },
+    { id: "up",       cp: 0xE114, sa: "↑",  en: "up",       ja: "うえ",     words: ["up", "うえ"], arrow: [0, 1] },
+    { id: "down",     cp: 0xE115, sa: "↓",  en: "down",     ja: "した",     words: ["down", "した"], arrow: [0, -1] },
+    { id: "left",     cp: 0xE116, sa: "←",  en: "left",     ja: "ひだり",   words: ["left", "ひだり"], arrow: [-1, 0] },
+    { id: "right",    cp: 0xE117, sa: "→",  en: "right",    ja: "みぎ",     words: ["right", "みぎ"], arrow: [1, 0] },
     { id: "nya",      cp: 0xE120, sa: "💬", en: "nya",      ja: "にゃ",     words: ["nya", "meow", "miaow", "にゃ", "にゃー"] },
     { id: "note",     cp: 0xE121, sa: "♪",  en: "sing",     ja: "うた",     words: ["sing", "song", "tune", "note", "うた", "♫", "🎵"] },
     { id: "heart",    cp: 0xE122, sa: "❤",  en: "heart",    ja: "ハート",   words: ["heart", "love", "ハート", "❤️", "♥"] },
@@ -168,10 +200,18 @@ const APP_BUILD = 'unbuilt';
     { id: "twice",    cp: 0xE131, sa: "×2", en: "two times",   ja: "にかい",   n: 2, words: ["twice", "x2", "*2", "２回", "2回"] },
     { id: "thrice",   cp: 0xE132, sa: "×3", en: "three times", ja: "さんかい", n: 3, words: ["thrice", "x3", "*3", "３回", "3回"] },
     { id: "stop",     cp: 0xE133, sa: "🛑", en: "stop",     ja: "ストップ", words: ["stop"] },
+    { id: "mochi",    cp: 0xE140, sa: "Mochi",   en: "Mochi",   ja: "もち",     who: true, words: ["mochi", "もち", "モチ"] },
+    { id: "onigiri",  cp: 0xE141, sa: "Onigiri", en: "Onigiri", ja: "おにぎり", who: true, words: ["onigiri", "おにぎり"] },
+    { id: "both",     cp: 0xE142, sa: "both",    en: "both",    ja: "ふたり",   who: true, words: ["both", "ふたり"] },
+    { id: "newline",  cp: 0x3B,   sa: ";",  en: "new line", ja: "つぎ",     words: [] },
   ];
   const BY = Object.fromEntries(KEYS.map((k) => [k.id, k]));
+  const PADS = {   // two keypads of twelve, all keys visible; the tabs swap them (design, section 14.3)
+    tricks: ["jump", "run", "flip", "nap", "nya", "note", "heart", "surprise", "wait", "twice", "thrice", "stop"],
+    space:  ["up", "down", "left", "right", "mochi", "onigiri", "both", "newline", "wait", "twice", "thrice", "stop"],
+  };
   const START = { cp: 0xE101, sa: "⚑" };
-  const MAX_TILES = 6, MAX_TIMES = 9;
+  const MAX_TILES = 6, MAX_LINES = 4, MAX_TIMES = 9;
 
   // 2. Mochi and Onigiri, as drawn in GitHub ccn-voices, web/creatures.js (27 November 2026).
   const LOOKS = {
@@ -197,13 +237,14 @@ const APP_BUILD = 'unbuilt';
       <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
       <g class="feet"><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g></svg>`,
   };
-  const actor = (id, x, dir, pitch) => {
+  const actor = (id, dir, pitch) => {
     const el = $("#" + id);
-    el.querySelector(".body").innerHTML = LOOKS[id];
-    el.style.left = x + "%";
-    return { el, body: el.querySelector(".body"), bubble: el.querySelector(".bubble"), dir, pitch };
+    el.querySelector(".body").innerHTML = LOOKS[id].replace("<svg ", '<svg width="100%" ');
+    return { id, el, body: el.querySelector(".body"), bubble: el.querySelector(".bubble"), dir, pitch };
   };
-  const mochi = actor("mochi", 24, 1, 1.15), onigiri = actor("onigiri", 76, -1, 0.85);
+  const mochi = actor("mochi", 1, 1.15), onigiri = actor("onigiri", -1, 0.85);
+  const PALS = { mochi, onigiri };
+  const movers = (who) => (who === "both" ? [mochi, onigiri] : [PALS[who] || mochi]);
 
   // 3. Their little voices, made on the device (Web Audio), as in creatures.js; soft, and only when Sounds is on.
   let actx = null;
@@ -247,7 +288,8 @@ const APP_BUILD = 'unbuilt';
     live.add(a);
     return a.finished.catch(() => {}).finally(() => live.delete(a));
   }
-  const ty = (px) => `translateY(${px * AMP}px)`;
+  const scale = () => (space ? Math.max(0.35, cell / 92) : 1);   // smaller hops on the grid
+  const ty = (px) => `translateY(${px * AMP * scale()}px)`;
   function say(c, text, pink = false) {
     c.bubble.textContent = text;
     c.bubble.classList.toggle("pink", pink);
@@ -258,7 +300,7 @@ const APP_BUILD = 'unbuilt';
       await anim(c.el, [{ transform: ty(0) }, { transform: ty(-95), offset: 0.45, easing: "ease-out" }, { transform: ty(0), easing: "ease-in" }], 720);
       await anim(c.body, [{ transform: "scale(1.12, .86)" }, { transform: "scale(1)" }], 160); },
     async run(c) {
-      const d = Math.min(140, $("#stage").clientWidth * 0.3) * c.dir * AMP;
+      const d = (space ? cell * 0.8 : Math.min(140, $("#stage").clientWidth * 0.3)) * c.dir * AMP;
       c.el.classList.add("run"); say(c, "たたた");
       await Promise.all([
         anim(c.el, [{ transform: "translateX(0)" }, { transform: `translateX(${d}px)`, offset: 0.5 }, { transform: "translateX(0)" }], 1100),
@@ -289,49 +331,207 @@ const APP_BUILD = 'unbuilt';
   const COUNT = { en: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], ja: ["いち", "に", "さん", "し", "ご", "ろく", "なな", "はち", "きゅう"] };
   function rest(c) { say(c, ""); c.el.classList.remove("run", "sleep", "dizzy"); }
 
-  // 5. The line in the strip: numbers in front, then the moves (design, section 16).
-  //    A number multiplies the whole line, wherever its tile stands (patterns P3, P5).
-  const line = { nums: [], acts: [], history: [] };
+  // 5. The square: a grid of g × g squares, (0, 0) at the bottom left. Each creature stands on a square;
+  //    an arrow moves it one square and leaves a paw print; at a wall it bumps and stays (design, section 19).
+  let space = false, g = 6, cell = 40, gx = 0, gy = 0;
+  const home = () => ({ mochi: [1, 1], onigiri: [Math.min(4, g - 1), 1] });
+  let at = home();
+  const gridEl = $("#grid"), stage = $("#stage");
+  function layout() {
+    const W = stage.clientWidth, H = stage.clientHeight, side = Math.max(120, Math.min(W - 24, H - 24));
+    cell = side / g; gx = (W - side) / 2; gy = (H - side) / 2;
+    Object.assign(gridEl.style, { left: gx + "px", top: gy + "px", width: side + "px", height: side + "px",
+      gridTemplateColumns: `repeat(${g}, 1fr)`, gridTemplateRows: `repeat(${g}, 1fr)` });
+    if (gridEl.children.length !== g * g) {
+      gridEl.replaceChildren(...Array.from({ length: g * g }, (_, i) => {
+        const d = document.createElement("div"); d.className = "cell" + (((i % g) + Math.floor(i / g)) % 2 ? " dark" : ""); return d; }));
+    }
+    for (const c of [mochi, onigiri]) {
+      c.el.classList.toggle("ingrid", space);
+      if (space) { c.el.style.width = cell * 0.92 + "px"; place(c, at[c.id]); }
+      else { c.el.style.width = ""; c.el.style.top = ""; c.el.style.left = c === mochi ? "24%" : "76%"; }
+    }
+  }
+  const centre = ([x, y]) => [gx + (x + 0.5) * cell, gy + (g - y - 0.5) * cell];
+  function place(c, sq) {
+    const [cx, cy] = centre(sq), w = cell * 0.92;
+    c.el.style.left = cx - w / 2 + "px"; c.el.style.top = cy - w * 0.62 + "px";
+  }
+  function paw(c, sq) {
+    const p = document.createElement("div"), [cx, cy] = centre(sq);
+    p.className = "paw " + c.id; p.style.left = cx + (c === mochi ? -5 : 5) + "px"; p.style.top = cy + cell * 0.25 + "px";
+    stage.insertBefore(p, mochi.el);
+  }
+  const clearPaws = () => stage.querySelectorAll(".paw").forEach((p) => p.remove());
+  async function walk(c, to, bumped) {
+    if (bumped) {   // the wall: a squish where it stands
+      VOICE.pop(c.pitch); say(c, "ぷに!");
+      await anim(c.body, [{ transform: "scale(1)" }, { transform: "scale(1.15, .8)" }, { transform: "scale(1)" }], 380);
+      return;
+    }
+    const from = [parseFloat(c.el.style.left), parseFloat(c.el.style.top)];
+    place(c, to);
+    const dest = [parseFloat(c.el.style.left), parseFloat(c.el.style.top)];
+    c.el.classList.add("run");
+    await anim(c.el, [{ left: from[0] + "px", top: from[1] + "px" }, { left: dest[0] + "px", top: dest[1] + "px" }], 380);
+    c.el.classList.remove("run");
+    at[c.id] = to; paw(c, to);
+  }
+  function setSpace(on) {
+    if (space === on) return;
+    space = on; stage.classList.toggle("space", on); layout();
+  }
+  async function goHome() {   // ▶ starts every story from the same squares, with no paw prints
+    clearPaws();
+    const h = home(), moves = [];
+    for (const c of [mochi, onigiri]) if (at[c.id][0] !== h[c.id][0] || at[c.id][1] !== h[c.id][1]) moves.push(walk(c, h[c.id], false));
+    await Promise.all(moves); clearPaws(); at = home();
+  }
+
+  // 6. The story: lines one under another, each a strip; a line may begin with who acts, then its numbers,
+  //    then its moves. A number multiplies its whole line, wherever its tile stands (patterns, P3, P5).
+  let lines = [{ who: null, nums: [], acts: [] }], cur = 0;
+  const history = [];
   const times = (nums) => nums.reduce((a, n) => a * n, 1);
-  const tileCount = () => line.nums.length + line.acts.length;
+  const tileCount = (l) => l.nums.length + l.acts.length;
+  const whoOf = (i, ls = lines) => { for (let k = i; k >= 0; k--) if (ls[k].who) return ls[k].who; return "mochi"; };
+  const hasArrows = (ls) => ls.some((l) => l.acts.some((a) => BY[a].arrow));
   function tile(id, cls = "") {
     const d = document.createElement("div");
     d.className = "tile " + cls;
     d.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg>`;
     return d;
   }
-  function draw(view = line, faded = false) {
-    const box = $("#tiles");
+  function draw(view = lines, mark = cur, faded = []) {
+    const box = $("#lines");
     box.replaceChildren();
-    const s = document.createElement("div"); s.className = "tile start"; s.textContent = "⚑"; box.append(s);
-    view.nums.forEach((n) => box.append(tile(n === 2 ? "twice" : "thrice", faded ? "faded" : "")));
-    view.acts.forEach((id, i) => { const t = tile(id, faded ? "faded" : ""); t.dataset.i = i; box.append(t); });
-    for (let i = view.nums.length + view.acts.length; i < MAX_TILES; i++) { const e = document.createElement("div"); e.className = "tile empty"; box.append(e); }
-    if (view === line) showText();
+    box.classList.toggle("many", view.length > 1);
+    view.forEach((l, li) => {
+      const row = document.createElement("div");
+      row.className = "line" + (li === mark && view.length > 1 ? " cur" : "") + (faded.includes(li) ? " faded" : "");
+      row.dataset.line = li;
+      if (li === 0) { const s = document.createElement("div"); s.className = "tile start"; s.textContent = "⚑"; row.append(s); }
+      else { const s = document.createElement("div"); s.className = "tile start indent"; row.append(s); }
+      if (l.who) row.append(tile(l.who));
+      if (l.label !== undefined && l.label !== 1) { const t = document.createElement("div"); t.className = "tile start"; t.textContent = "×" + l.label; row.append(t); }
+      l.nums.forEach((n) => row.append(tile(n === 2 ? "twice" : "thrice")));
+      l.acts.forEach((id, i) => { const t = tile(id); t.dataset.i = i; row.append(t); });
+      for (let i = tileCount(l) + (l.who ? 1 : 0); i < MAX_TILES; i++) { const e = document.createElement("div"); e.className = "tile empty"; row.append(e); }
+      box.append(row);
+    });
+    if (view === lines) showText();
   }
-  const actTile = (i) => $(`#tiles .tile[data-i="${i}"]`);
-  const stripCodes = () => [START.cp, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).cp), ...line.acts.map((id) => BY[id].cp)];
-  const stripText = () => stripCodes().map((c) => String.fromCodePoint(c)).join(" ") + ";";   // what goes to the Cloud: Pyon's code points
+  const actTile = (li, i) => $(`#lines .line[data-line="${li}"] .tile[data-i="${i}"]`);
+  const lineCodes = (l, li) => [...(li === 0 ? [START.cp] : []), ...(l.who ? [BY[l.who].cp] : []),
+    ...l.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).cp), ...l.acts.map((id) => BY[id].cp)];
+  const storyText = () => lines.filter((l, li) => li === 0 || tileCount(l) || l.who)
+    .map((l, li) => lineCodes(l, li).map((c) => String.fromCodePoint(c)).join(" ") + ";").join("\n");
   function showText() {
-    const sa = [START.sa, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).sa), ...line.acts.map((id) => BY[id].sa)].join(" ") + ";";
-    $("#pyon-text").textContent = sa;
-    $("#sent").textContent = stripText() + "   " + stripCodes().map((c) => "U+" + c.toString(16).toUpperCase()).join(" ") + " ;";
+    $("#pyon-text").textContent = lines.map((l, li) => [...(li === 0 ? [START.sa] : []), ...(l.who ? [BY[l.who].sa] : []),
+      ...l.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).sa), ...l.acts.map((id) => BY[id].sa)].join(" ") + ";").join("\n");
+    $("#sent").textContent = storyText() + "\n" + lines.map((l, li) => lineCodes(l, li).map((c) => "U+" + c.toString(16).toUpperCase()).join(" ") + " ;").join("\n")
+      + `\ngrid ${g}, Mochi at ${home().mochi}, Onigiri at ${home().onigiri}`;
   }
   function full() { const s = $("#strip"); s.classList.remove("full"); void s.offsetWidth; s.classList.add("full"); }
 
-  // 6. Playing: each line n times, counting aloud, with a glow on the tile being done.
-  async function playLine(view, tok, withTiles = true) {
-    const n = times(view.nums);
-    for (let k = 0; k < n && tok === token; k++) {
-      if (n > 1) { const w = COUNT[lang()][k]; say(mochi, w); speak(w); await sleep(520); }
-      for (let i = 0; i < view.acts.length && tok === token; i++) {
-        const t = withTiles ? actTile(i) : null;
-        t && t.classList.add("glow");
-        await ACT[view.acts[i]](mochi);
-        t && t.classList.remove("glow");
+  // 7. Reading a story: by PyonKernel in the Wolfram Cloud, or, by choice, in the page; both give
+  //    the same lines and steps, each step saying where both creatures stand (design, section 18.3).
+  const KERNEL = "https://www.wolframcloud.com/obj/ccn2/PyonKernel";
+  let lastCloudFault = "";
+  const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+  const inCloud = () => document.querySelector("input[name=reader]:checked").value === "cloud";
+  async function readInCloud(text) {
+    const h = home();
+    const r = await fetch(KERNEL, { method: "POST", body: new URLSearchParams({ mode: "read", text_b64: b64(text), grid: String(g),
+      mochi_at: h.mochi.join(","), onigiri_at: h.onigiri.join(",") }) });
+    const j = await r.json();
+    if (!r.ok || !Array.isArray(j.lines)) throw new Error((j && (j.Message || j.message)) || "status " + r.status);
+    return { by: j.kernel, notes: j.notes || [], steps: j.steps || [],
+             lines: j.lines.map((l) => ({ who: l.who || "mochi", n: l.times, acts: (l.moves || []).filter((m) => BY[m]), dice: (l.dice || []).length })) };
+  }
+  // the page's own small reader, the same rules as PyonKernel's, used only when "this page" is chosen
+  const WORDS = new Map();
+  KEYS.forEach((k) => { if (k.id !== "newline") [k.sa, String.fromCodePoint(k.cp), k.id, ...k.words].forEach((w) => WORDS.set(w.toLowerCase(), k)); });
+  const NUMBER_WORDS = { one: 1, two: 2, three: 3, once: 1 };
+  const FILLER = new Set(["please", "and", "then", "times", "time", "do", "the", "a", "um", "⚑", "👆", String.fromCodePoint(START.cp)]);
+  const DICE = ["🎲", "dice", "sometimes", "ときどき"];
+  const tokens = [...WORDS.keys(), ...DICE].sort((a, b) => b.length - a.length);
+  function readLine(text) {
+    const out = { who: null, nums: [], acts: [], dice: 0, unknown: [] };
+    let s = text.trim();
+    while (s.length) {
+      const ws = s.match(/^\s+/); if (ws) { s = s.slice(ws[0].length); continue; }
+      const num = s.match(/^(?:[×x*][ \t]{0,9})?(\d+)(?:[ \t]{0,9}[×x](?![a-z]))?(?![\d回])/i);   // none is once; 2, ×2 and 2x are twice
+      if (num) { out.nums.push(+num[1]); s = s.slice(num[0].length); continue; }
+      const low = s.toLowerCase();
+      const hit = tokens.find((t) => low.startsWith(t) && (!/^[a-z]/.test(t) || !/^[a-z]/i.test(s.slice(t.length))));
+      if (hit) {
+        if (DICE.includes(hit)) out.dice++;
+        else { const k = WORDS.get(hit); if (k.n) out.nums.push(k.n); else if (k.who) out.who = k.id; else if (k.id !== "stop") out.acts.push(k.id); }
+        s = s.slice(hit.length); continue;
       }
+      const word = s.match(/^\S+/)[0]; s = s.slice(word.length);
+      const w = word.toLowerCase().replace(/[.,!?]+$/, "");
+      if (NUMBER_WORDS[w]) out.nums.push(NUMBER_WORDS[w]);
+      else if (!FILLER.has(w) && w) out.unknown.push(word);
     }
-    rest(mochi);
+    return out;
+  }
+  function readInPage(text) {
+    const notes = [], steps = [], pos = home();
+    let actor = "mochi";
+    const lines = text.split(";").map((t) => t.trim()).filter(Boolean).slice(0, 12).map(readLine).map((r, i) => {
+      if (r.who) actor = r.who;
+      if (r.unknown.length) notes.push(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
+      if (!r.acts.length) notes.push(`Line ${i + 1}: no move to do.`);
+      // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns, P1, P4).
+      const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
+      if (times(r.nums) * times(dice) > MAX_TIMES) notes.push(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
+      const n = Math.min(MAX_TIMES, times(r.nums) * times(dice)), acts = r.acts.slice(0, 12);
+      const ids = actor === "both" ? ["mochi", "onigiri"] : [actor];
+      for (let k = 1; k <= n; k++) acts.forEach((m, j) => {
+        if (steps.length >= 80) return;
+        const bump = [];
+        if (BY[m].arrow) ids.forEach((id) => {
+          const nx = [Math.max(0, Math.min(g - 1, pos[id][0] + BY[m].arrow[0])), Math.max(0, Math.min(g - 1, pos[id][1] + BY[m].arrow[1]))];
+          if (nx[0] === pos[id][0] && nx[1] === pos[id][1]) bump.push(id);
+          pos[id] = nx;
+        });
+        steps.push({ line: i + 1, round: k, tile: j + 1, move: m, who: actor, at: { mochi: [...pos.mochi], onigiri: [...pos.onigiri] }, bump });
+      });
+      return { who: actor, n, acts, dice: r.dice };
+    });
+    return { by: "this page", notes, lines, steps };
+  }
+  async function read(text, tok) {
+    if (!inCloud()) return readInPage(text);
+    say(mochi, "☁ …");
+    try { const r = await readInCloud(text); if (tok === token) rest(mochi); return r; }
+    catch (e) {
+      if (tok === token) { say(mochi, "☁ ?"); lastCloudFault = e.message; await sleep(1400); rest(mochi); }
+      return null;
+    }
+  }
+
+  // 8. Playing: every step in order, counting aloud, with a glow on the tile being done.
+  async function playResult(res, view, tok) {
+    if (space || hasArrows(view)) { setSpace(true); await goHome(); }
+    draw(view, -1, res.lines.map((l, i) => (l.n === 0 ? i : -1)).filter((i) => i >= 0));
+    let round = "";
+    for (const s of res.steps) {
+      if (tok !== token) break;
+      const li = s.line - 1, l = res.lines[li], cs = movers(s.who);
+      if (l && l.n > 1 && s.tile === 1 && round !== li + ":" + s.round) {
+        const w = COUNT[lang()][s.round - 1]; say(cs[0], w); speak(w); await sleep(480);
+      }
+      round = li + ":" + s.round;
+      const t = actTile(li, s.tile - 1);
+      t && t.classList.add("glow");
+      if (BY[s.move] && BY[s.move].arrow) await Promise.all(cs.map((c) => walk(c, s.at[c.id], (s.bump || []).includes(c.id))));
+      else if (ACT[s.move]) await Promise.all(cs.map((c) => ACT[s.move](c)));
+      t && t.classList.remove("glow");
+      cs.forEach(rest);
+    }
   }
   async function cheer(tok) {
     if (tok !== token) return;
@@ -351,6 +551,7 @@ const APP_BUILD = 'unbuilt';
     live.forEach((a) => a.cancel()); live.clear();
     document.querySelectorAll(".tile.glow").forEach((t) => t.classList.remove("glow"));
     rest(mochi); rest(onigiri); setPlaying(false);
+    if (space) layout();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
   }
   function setPlaying(on) {
@@ -358,28 +559,54 @@ const APP_BUILD = 'unbuilt';
     $("#play-icon").innerHTML = on ? '<rect x="5" y="5" width="14" height="14" rx="2" fill="#fff"/>' : '<path d="M5 3 L21 12 L5 21 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
   }
 
-  // 7. A tap on a key: the creature does it at once, and its tile goes into the strip (design, section 14.4).
+  // 9. A tap on a key: the creature does it at once, and its tile goes into the current line (design, section 14.4).
   function press(k) {
     wake();
+    const l = lines[cur];
     if (k.id === "stop") { stopAll(); say(mochi, BY.stop[lang()]); setTimeout(() => rest(mochi), 700); return; }
-    if (k.n) {
-      if (tileCount() >= MAX_TILES || times(line.nums) * k.n > MAX_TIMES) { full(); return; }
-      line.nums.push(k.n); line.history.push("num"); draw();
-      $("#tiles").children[line.nums.length].classList.add("pop");
-      if (line.acts.length) then((tok) => playLine(line, tok));
-      else { const w = COUNT[lang()].slice(0, times(line.nums)).join("、"); say(mochi, w); setTimeout(() => rest(mochi), 900); }
+    if (k.id === "newline") {
+      if ((!tileCount(l) && !l.who) || lines.length >= MAX_LINES) { full(); return; }
+      lines.push({ who: null, nums: [], acts: [] }); cur = lines.length - 1; history.push({ li: cur, type: "line" }); draw(); return;
+    }
+    if (k.who) {
+      history.push({ li: cur, type: "who", prev: l.who }); l.who = k.id; draw();
+      then(async () => { const cs = movers(k.id); cs.forEach((c) => { VOICE.squeak(c.pitch); say(c, "!"); });
+        await Promise.all(cs.map((c) => anim(c.el, [{ transform: ty(0) }, { transform: ty(-30), offset: 0.4 }, { transform: ty(0) }], 420))); cs.forEach(rest); });
       return;
     }
-    if (tileCount() < MAX_TILES) {
-      line.acts.push(k.id); line.history.push("act"); draw();
-      actTile(line.acts.length - 1).classList.add("pop");
+    if (k.n) {
+      if (tileCount(l) >= MAX_TILES || times(l.nums) * k.n > MAX_TIMES) { full(); return; }
+      l.nums.push(k.n); history.push({ li: cur, type: "num" }); draw();
+      const c = movers(whoOf(cur))[0]; say(c, COUNT[lang()].slice(0, times(l.nums)).join("、")); setTimeout(() => rest(c), 900);
+      return;
+    }
+    if (tileCount(l) < MAX_TILES) {
+      l.acts.push(k.id); history.push({ li: cur, type: "act" }); draw();
+      const t = actTile(cur, l.acts.length - 1); t && t.classList.add("pop");
     } else full();
-    then(() => ACT[k.id](mochi).then(() => rest(mochi)));
+    const cs = movers(whoOf(cur));
+    if (k.arrow) {
+      setSpace(true);
+      then(async () => {
+        await Promise.all(cs.map((c) => {
+          const to = [Math.max(0, Math.min(g - 1, at[c.id][0] + k.arrow[0])), Math.max(0, Math.min(g - 1, at[c.id][1] + k.arrow[1]))];
+          return walk(c, to, to[0] === at[c.id][0] && to[1] === at[c.id][1]);
+        }));
+        cs.forEach(rest);
+      });
+    } else then(async () => { await Promise.all(cs.map((c) => ACT[k.id](c))); cs.forEach(rest); });
   }
 
-  // 8. The keypad: twelve keys; a tap does the key, holding it says its name aloud (design, section 14.2).
+  // 10. The keypads: twelve keys each, swapped by the two tabs; holding a key says its name aloud.
   const pad = $("#pad");
-  KEYS.forEach((k) => {
+  let padName = "tricks";
+  function showPad(name) {
+    padName = name;
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.pad === name));
+    pad.replaceChildren(...PADS[name].map((id) => keyButton(BY[id])));
+    setSpace(name === "space" || hasArrows(lines));
+  }
+  function keyButton(k) {
     const b = document.createElement("button");
     b.className = "key"; b.type = "button"; b.setAttribute("aria-label", k.en);
     b.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-${k.id}"/></svg>`;
@@ -394,46 +621,52 @@ const APP_BUILD = 'unbuilt';
     b.addEventListener("pointercancel", () => up(false));
     b.addEventListener("contextmenu", (e) => e.preventDefault());
     b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(k); } });
-    pad.append(b);
-  });
+    return b;
+  }
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { wake(); showPad(t.dataset.pad); }));
 
-  // 9. ▶ plays the strip (■ while playing); ↺ takes back the last tile; a tile tapped does its move once.
+  // 11. ▶ sends the story to PyonKernel as Pyon's code points and plays what comes back (■ while playing);
+  //     ↺ takes back the last thing done; a line tapped becomes the current one; a tile tapped does its move once.
+  const sentLines = () => lines.filter((l, li) => li === 0 || tileCount(l) || l.who);
   $("#play").addEventListener("click", () => {
     wake();
     if ($("#play").classList.contains("playing")) { stopAll(); return; }
-    if (!line.acts.length) { full(); return; }
+    if (!lines.some((l) => l.acts.length)) { full(); return; }
     stopAll(); setPlaying(true);
-    // The strip goes to PyonKernel as Pyon's code points; Mochi plays the line it sends back.
-    // With "this page" chosen in the grown-ups' corner, the page reads it instead; never silently.
+    const view = sentLines(), text = storyText();
     then(async (tok) => {
-      let l;
-      if (document.querySelector("input[name=reader]:checked").value === "cloud") {
-        say(mochi, "☁ …");
-        try { l = (await readInCloud(stripText())).lines[0]; }
-        catch (e) {
-          if (tok === token) { say(mochi, "☁ ?"); lastCloudFault = e.message; await sleep(1400); rest(mochi); setPlaying(false); }
-          return;
-        }
-        if (tok !== token) return;
-        rest(mochi);
-      } else l = readInPage(stripText()).lines[0];
-      if (!l || !l.acts.length) { setPlaying(false); return; }
-      await playLine({ nums: [l.n], acts: l.acts }, tok);
+      const res = await read(text, tok);
+      if (!res) { if (tok === token) setPlaying(false); return; }
+      await playResult(res, view, tok);
       await cheer(tok);
-      if (tok === token) setPlaying(false);
+      if (tok === token) { setPlaying(false); draw(); }
     });
   });
   $("#undo").addEventListener("click", () => {
-    const last = line.history.pop();
-    if (last === "num") line.nums.pop(); else if (last === "act") line.acts.pop(); else { full(); return; }
+    const h = history.pop();
+    if (!h) { full(); return; }
+    const l = lines[h.li];
+    if (h.type === "act") l.acts.pop();
+    else if (h.type === "num") l.nums.pop();
+    else if (h.type === "who") l.who = h.prev;
+    else if (h.type === "line") lines.splice(h.li, 1);
+    cur = Math.min(h.type === "line" ? h.li - 1 : h.li, lines.length - 1);
     stopAll(); draw();
+    if (padName !== "space") setSpace(hasArrows(lines));
   });
-  $("#tiles").addEventListener("click", (e) => {
-    const t = e.target.closest(".tile[data-i]");
-    if (t) { wake(); then(() => ACT[line.acts[+t.dataset.i]](mochi).then(() => rest(mochi))); }
+  $("#lines").addEventListener("click", (e) => {
+    const t = e.target.closest(".tile[data-i]"), row = e.target.closest(".line");
+    if (!row) return;
+    const li = +row.dataset.line;
+    if (li !== cur && li < lines.length) { cur = li; draw(); return; }
+    if (t) {
+      const id = lines[li].acts[+t.dataset.i], cs = movers(whoOf(li));
+      wake();
+      if (ACT[id]) then(async () => { await Promise.all(cs.map((c) => ACT[id](c))); cs.forEach(rest); });
+    }
   });
 
-  // 10. The grown-ups' corner: held for a moment, so that a child does not open it by chance.
+  // 12. The grown-ups' corner: held for a moment, so that a child does not open it by chance.
   const gear = $("#gear"), corner = $("#corner");
   let gearTimer = 0;
   gear.addEventListener("pointerdown", () => { gear.classList.add("hold"); gearTimer = setTimeout(() => {
@@ -443,104 +676,36 @@ const APP_BUILD = 'unbuilt';
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => gear.addEventListener(ev, () => { clearTimeout(gearTimer); gear.classList.remove("hold"); }));
   $("#close").addEventListener("click", () => corner.close());
   document.querySelectorAll("input[name=cols]").forEach((r) => r.addEventListener("change", () => pad.classList.toggle("three", r.value === "3" && r.checked)));
-  $("#phrases").value = "⤴;\n×2 ⤴ 💬;\n🎲 ↻;\n0 💤;\njump jump nya;\n3 hop ♪;";
-
-  // 11. Phrases, typed by a grown-up: the page's own small reader, the same rules as PyonKernel's,
-  //     used only when "this page" is chosen (design, section 15.1: in Pyon proper the Cloud reads).
-  const WORDS = new Map();
-  KEYS.forEach((k) => { [k.sa, String.fromCodePoint(k.cp), k.id, ...k.words].forEach((w) => WORDS.set(w.toLowerCase(), k)); });
-  const NUMBER_WORDS = { one: 1, two: 2, three: 3, once: 1, "×": null };
-  const FILLER = new Set(["please", "and", "then", "times", "time", "do", "mochi", "the", "a", "um", "⚑", "👆", String.fromCodePoint(START.cp)]);
-  const tokens = [...WORDS.keys(), "🎲", "dice", "sometimes", "ときどき"].sort((a, b) => b.length - a.length);
-  function readLine(text) {
-    const out = { nums: [], acts: [], dice: 0, unknown: [] };
-    let s = text.trim();
-    while (s.length) {
-      const ws = s.match(/^\s+/); if (ws) { s = s.slice(ws[0].length); continue; }
-      const num = s.match(/^(?:[×x*]\s*)?(\d+)(?:\s*[×x](?![a-z]))?(?![\d回])/i);   // none is once; 2, ×2 and 2x are twice
-      if (num) { out.nums.push(+num[1]); s = s.slice(num[0].length); continue; }
-      const low = s.toLowerCase();
-      const hit = tokens.find((t) => low.startsWith(t) && (!/^[a-z]/.test(t) || !/^[a-z]/i.test(s.slice(t.length))));
-      if (hit) {
-        if (["🎲", "dice", "sometimes", "ときどき"].includes(hit)) out.dice++;
-        else { const k = WORDS.get(hit); if (k.n) out.nums.push(k.n); else if (k.id !== "stop") out.acts.push(k.id); }
-        s = s.slice(hit.length); continue;
-      }
-      const word = s.match(/^\S+/)[0]; s = s.slice(word.length);
-      const w = word.toLowerCase().replace(/[.,!?]+$/, "");
-      if (w in NUMBER_WORDS && NUMBER_WORDS[w]) out.nums.push(NUMBER_WORDS[w]);
-      else if (!FILLER.has(w) && w) out.unknown.push(word);
-    }
-    return out;
-  }
-  // 12. Reading the phrases: by Pyon's grammar in the Wolfram Cloud (PyonKernel), or, by choice, in the page.
-  //     The Cloud draws 🎲 and multiplies each line itself; the page plays the lines it sends back.
-  const KERNEL = "https://www.wolframcloud.com/obj/ccn2/PyonKernel";
-  let lastCloudFault = "";
-  const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
-  async function readInCloud(text) {
-    const r = await fetch(KERNEL, { method: "POST", body: new URLSearchParams({ mode: "read", text_b64: b64(text) }) });
-    const j = await r.json();
-    if (!r.ok || !Array.isArray(j.lines)) throw new Error((j && (j.Message || j.message)) || "status " + r.status);
-    return { by: j.kernel, notes: j.notes || [],
-             lines: j.lines.map((l) => ({ n: l.times, acts: (l.moves || []).filter((m) => ACT[m]), dice: (l.dice || []).length })) };
-  }
-  function readInPage(text) {
-    const notes = [];
-    const lines = text.split(";").map((t) => t.trim()).filter(Boolean).slice(0, 12).map(readLine).map((r, i) => {
-      if (r.unknown.length) notes.push(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
-      if (!r.acts.length) notes.push(`Line ${i + 1}: no move to do.`);
-      if (times(r.nums) > MAX_TIMES) notes.push(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
-      // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns P1, P4).
-      const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
-      return { n: Math.min(MAX_TIMES, times(r.nums) * times(dice)), acts: r.acts, dice: r.dice };
-    });
-    return { by: "this page", notes, lines };
-  }
+  document.querySelectorAll("input[name=grid]").forEach((r) => r.addEventListener("change", () => {
+    if (!r.checked) return;
+    g = +r.value; at = home(); clearPaws(); gridEl.replaceChildren(); layout(); showText();
+  }));
+  $("#phrases").value = "Mochi ×3 →;\n×3 ↑;\n×3 ←;\n×3 ↓;\nboth jump nya;";
   $("#run-phrases").addEventListener("click", async () => {
     wake();
     const notes = $("#notes"); notes.replaceChildren();
     const note = (t) => { const li = document.createElement("li"); li.textContent = t; notes.append(li); };
-    const text = $("#phrases").value;
-    const inCloud = document.querySelector("input[name=reader]:checked").value === "cloud";
-    let read;
-    try {
-      if (inCloud) note("Asking the Wolfram Cloud …");
-      read = inCloud ? await readInCloud(text) : readInPage(text);
-    } catch (e) {
-      notes.replaceChildren();
-      note(`The Wolfram Cloud did not answer (${e.message}). Nothing was played; choose “this page” to read the phrases here.`);
-      return;
-    }
+    const tok0 = token;
+    if (inCloud()) note("Asking the Wolfram Cloud …");
+    const res = inCloud() ? await readInCloud($("#phrases").value).catch((e) => ({ fault: e.message })) : readInPage($("#phrases").value);
     notes.replaceChildren();
-    note(`Read by ${read.by}.`);
-    read.notes.forEach(note);
-    if (!read.lines.some((l) => l.acts.length)) return;
+    if (res.fault) { note(`The Wolfram Cloud did not answer (${res.fault}). Nothing was played; choose “this page” to read the phrases here.`); return; }
+    note(`Read by ${res.by}.`);
+    res.notes.forEach(note);
+    if (!res.lines.some((l) => l.acts.length) || tok0 !== token) return;
     corner.close(); stopAll(); setPlaying(true);
+    const view = res.lines.map((l, i) => ({ who: i === 0 || l.who !== res.lines[i - 1].who ? l.who : null, nums: [], acts: l.acts.slice(0, MAX_TILES), label: l.n }));
     then(async (tok) => {
-      for (const l of read.lines) {
-        if (tok !== token) break;
-        const view = { nums: l.n > 1 ? [l.n] : [], acts: l.acts.slice(0, MAX_TILES) };
-        drawPhrase(view, l.n, l.dice);
-        if (l.n === 0 || !l.acts.length) { say(mochi, "…"); await sleep(900); rest(mochi); continue; }
-        await playLine({ nums: [l.n], acts: view.acts }, tok);
-        await sleep(250);
-      }
+      await playResult(res, view, tok);
       await cheer(tok);
       if (tok === token) { setPlaying(false); draw(); }
     });
   });
-  function drawPhrase(view, n, dice) {
-    const box = $("#tiles");
-    box.replaceChildren();
-    const s = document.createElement("div"); s.className = "tile start"; s.textContent = dice ? "🎲" : "⚑"; box.append(s);
-    if (n !== 1) { const t = document.createElement("div"); t.className = "tile start"; t.textContent = "×" + n; box.append(t); }
-    view.acts.forEach((id, i) => { const t = tile(id, n === 0 ? "faded" : ""); t.dataset.i = i; box.append(t); });
-  }
 
-  draw();
+  addEventListener("resize", () => { if (space) layout(); });
+  showPad("tricks"); layout(); draw();
   $("#stamp").textContent = `Pyon · ぴょん · built ${APP_BUILD} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`;
-  $("#foot").textContent = `Built ${APP_BUILD} UTC. Phrases are read by PyonKernel in the Wolfram Cloud, or by this page when chosen. © Computational Classnotes · CC BY-NC-SA 4.0`;
+  $("#foot").textContent = `Built ${APP_BUILD} UTC. Stories are read by PyonKernel in the Wolfram Cloud, or by this page when chosen. © Computational Classnotes · CC BY-NC-SA 4.0`;
 })();
 </script>
 </body>

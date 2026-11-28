@@ -461,4 +461,34 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 5. **Live** (deployed by the owner, 28 November 2026, 02:41): `ping` answers `PyonKernel 2026-11-28 02:17`; the test phrases read as above; a call from `https://lossofgenerality.github.io` is answered, with `access-control-allow-origin: *`, and one from any other origin is refused.
 6. **The strip through the Cloud** (owner, 02:46, "2.1 agreed"): ▶ sends the strip to PyonKernel as Pyon's code points, such as U+E101 U+E131 U+E110 U+E120 `;`, and Mochi plays the line that comes back, with a glow on each tile. Each key still answers at once on the stage, in the page. While the Cloud is asked, Mochi shows "☁ …"; if it does not answer, Mochi shows "☁ ?", nothing is played, and the grown-ups' corner says why. The page reads the strip itself only when "this page" is chosen there.
 
+## 19. The square: a geometrical space for the creatures (28 November 2026)
+
+*The owner, 04:07: "give these guys a geometrical space so their code move them around a square screen"; 04:09: "add a keyboard swap when u are out of space, look at your older keypads e.g. math vs. persons".*
+
+### 19.1 Two keypads, swapped by two tabs
+
+1. **As in the CCN Keypad's tabs:** two picture tabs above the keys, Mochi for the tricks and a little grid for the square; each keypad keeps twelve keys, all visible, four a row.
+2. **The tricks keypad** is the twelve keys of section 14.3, unchanged.
+3. **The square keypad:** a blue row of arrows (↑ ↓ ← →, U+E114 to U+E117); a mint row for who acts (Mochi, Onigiri, both, U+E140 to U+E142) and a new line (the semicolon); and the orange row (wait, ×2, ×3, stop). Original drawings, in `art/space-keys.svg`.
+
+### 19.2 The square
+
+1. **A grid of 6 × 6 squares** for the youngest (8 × 8 in the grown-ups' corner), (0, 0) at the bottom left; Mochi starts at (1, 1) and Onigiri at (4, 1).
+2. **An arrow moves a creature one square** and leaves a paw print, pink for Mochi and green for Onigiri; at a wall it squishes, "ぷに!", and stays where it is.
+3. **The tricks still work on the square,** done where the creature stands.
+4. **▶ starts every story from the same squares,** with the paw prints cleared, so that what is drawn is the program's drawing.
+
+### 19.3 A story of strips, and who acts
+
+1. **Up to four lines,** one strip each, one under another; the new-line key starts the next; the current line is outlined, and a tap on a line makes it current; ↺ takes back the last thing done, a line included.
+2. **Who acts** stands at the head of a line; a line without one keeps the one before, Mochi at first; "both" moves the two together.
+3. **The square in four lines:** `×3 →; ×3 ↑; ×3 ←; ×3 ↓;`; a staircase in one: `×4 → ↑;` (at most nine times a line).
+4. **Still no brackets and no if:** one line, one strip; the numbers in front act on the whole line (patterns, P5, P17).
+
+### 19.4 In the Wolfram Cloud
+
+1. **PyonKernel learns the arrows and who acts:** `read` takes `grid`, `mochi_at` and `onigiri_at` as well, and each step returns who acts, where both creatures stand after it, and any bump; the page only draws (patterns, P10).
+2. **Where a creature ends is the sum of its steps,** which does not depend on their order; the path it draws does: both kinds of monoid at once (patterns, P6).
+3. **Tested** on a Wolfram kernel with every Cloud write blocked: the square returns Mochi to (1, 1); Onigiri bumps at the right wall; "both" moves the two; a line without who acts keeps the one before; Pyon's code points read as words do. The notebook was saved by the front end itself (one Input cell; nine comment openers, nine closers; SyntaxQ true). Live once the owner evaluates it.
+
 © Computational Classnotes · CC BY-NC-SA 4.0

@@ -6,7 +6,8 @@
 
 1. The twelve key pictures are taken from the mockup, docs/mockups/keypad-twelve-keys.svg,
    and put into the page as one hidden SVG of <symbol>s (k-jump, k-run, ...), so that the
-   keys on the page are exactly the drawings of the mockup.
+   keys on the page are exactly the drawings of the mockup; the space keypad's pictures and
+   the two tabs come from art/space-keys.svg (k-up, k-mochi, k-newline, tab-space, ...).
 2. The page is stamped with its build time (UTC), shown in its footer.
 3. A hash-based Content-Security-Policy is added, as in GitHub ccn-keypad's tools/build_csp.py:
    the page may run its own one script and style only, and reach nothing but the Wolfram Cloud.
@@ -17,6 +18,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "src" / "pyon.html", ROOT / "index.html"
 ART = ROOT / "docs" / "mockups" / "keypad-twelve-keys.svg"
+SPACE = ROOT / "art" / "space-keys.svg"   # the space keypad and the two tabs, drawn as <symbol>s already
 NAMES = ["jump", "run", "flip", "nap", "nya", "note", "heart", "surprise", "wait", "twice", "thrice", "stop"]
 SVG = "http://www.w3.org/2000/svg"
 
@@ -34,8 +36,11 @@ def bare(s):   # drop the namespace declarations ElementTree repeats on every el
     return s.replace(' xmlns="http://www.w3.org/2000/svg"', "")
 
 symbols = "".join(f'<symbol id="k-{n}" viewBox="0 0 200 204">{bare(inner(g))}</symbol>' for n, g in zip(NAMES, keys))
+space = ET.parse(SPACE).getroot()
+space_defs = "".join(bare(ET.tostring(c, encoding="unicode")) for c in space.find(f"{{{SVG}}}defs"))
+space_syms = "".join(bare(ET.tostring(c, encoding="unicode")) for c in space if c.tag == f"{{{SVG}}}symbol")
 sprite = (f'<svg xmlns="{SVG}" class="sprite" aria-hidden="true" focusable="false">'
-          f'<defs>{bare(inner(defs))}</defs>{symbols}</svg>')
+          f'<defs>{bare(inner(defs))}{space_defs}</defs>{symbols}{space_syms}</svg>')
 
 html = SRC.read_text(encoding="utf-8")
 if "<!--KEY-ART-->" not in html or "Content-Security-Policy" in html:
