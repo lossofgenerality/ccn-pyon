@@ -20,7 +20,11 @@
 
 ## 2. Children's personal data
 
-1. **Children's accounts and their saved work are personal data** (the GDPR; Ireland's Data Protection Act 2018): the account itself, each program kept with `save as`, and each output.
+1. **A saved program is the child's own work, not personal data** (corrected by the owner, 28 November 2026, 05:51: "by PERSONAL DATA I ment the code is theirs, as in their IP nor GDPR … noting in code is personal data"):
+   1.1. **The code holds nothing personal:** a Pyon program is only its code points, such as `×3 →; 💡near nya;`.
+   1.2. **It belongs to the child who made it:** a matter of intellectual property; a blockchain option is to come for settling who made what.
+   1.3. **Program spaces** (design, section 21) are shared boxes made by a grown-up, with a random code and nothing recorded about who saved what; no names, ages, schools or places are kept.
+   1.4. **Accounts, if ever made for children,** are another matter and come under the GDPR and Ireland's Data Protection Act 2018; the items below are for that case.
 2. **CCN is a company:** the household exemption never applies.
 3. **To settle before any child uses Pyon:**
    3.1. **Consent:** the age under which a parent's consent is needed, in Ireland and in each country where children use it.

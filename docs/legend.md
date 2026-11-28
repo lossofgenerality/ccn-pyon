@@ -1,6 +1,6 @@
 # Pyon · The legend of the keys
 
-*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 28 November 2026, 05:08 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
+*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 28 November 2026, 06:00 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
 
 *By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory*
 
@@ -57,7 +57,17 @@
 | <img src="legend/thrice.svg" width="48" alt="three times"> | **three times** · さんかい | `×3` · U+E132 | Does the whole line three times: a number in front of the line. |
 | <img src="legend/stop.svg" width="48" alt="stop"> | **stop** · ストップ | `🛑` · U+E133 | Stops everything at once; puts no tile in the strip. |
 
-## 4. The strip and the controls
+## 4. The program space, the fourth tab
+
+*A shared box of nine slots in the Wolfram Cloud, made by a grown-up and opened in the grown-ups' corner by its code, or by a link ending in #code; nothing is kept on the device (design, section 21).*
+
+| Key | Name | What it does |
+|---|---|---|
+| <img src="legend/slot.svg" width="48" alt="a slot, 1 to 9"> | **a slot, 1 to 9** | Tap: the program kept in this slot comes back into the strip. Its picture is the program's first move. |
+| <img src="legend/save.svg" width="48" alt="put away"> | **put away** | Tap it, then a slot: the strip is kept in that slot of the program space, in the Wolfram Cloud. |
+| <img src="legend/clear.svg" width="48" alt="clear"> | **clear** | Tap it, then a slot: that slot is emptied. |
+
+## 5. The strip and the controls
 
 | Control | What it does |
 |---|---|
@@ -70,12 +80,12 @@
 | tapping a line or a tile | A line tapped becomes the current one; a tile tapped does its move once. |
 | the tabs | Swap the keypads: tricks, the square, the lamps. Every keypad has twelve keys, four a row. |
 
-## 5. How the keys combine
+## 6. How the keys combine
 
-5.1. **A line** is read left to right: who acts, then its lamps and numbers, then its moves, ending with a semicolon (the new-line key).
+6.1. **A line** is read left to right: who acts, then its lamps and numbers, then its moves, ending with a semicolon (the new-line key).
 
-5.2. **Every number in a line multiplies the whole line,** lamps included: ×2 · 💡near · jump is "jump twice when near, never when apart". No number is once; 0 makes the line vanish. There is no if and there are no brackets (patterns, P1 to P5, P17).
+6.2. **Every number in a line multiplies the whole line,** lamps included: ×2 · 💡near · jump is "jump twice when near, never when apart". No number is once; 0 makes the line vanish. There is no if and there are no brackets (patterns, P1 to P5, P17).
 
-5.3. **Who acts** holds for its line and the lines after it, until another who; Mochi at first.
+6.3. **Who acts** holds for its line and the lines after it, until another who; Mochi at first.
 
 © Computational Classnotes · CC BY-NC-SA 4.0

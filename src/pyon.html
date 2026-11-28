@@ -101,6 +101,14 @@
   .key svg { width: 100%; height: 100%; display: block; }
   .key.down { transform: scale(.92) translateY(3px); }
   .key.said { filter: brightness(1.08) drop-shadow(0 0 6px #ffd23f); }
+  .key.slot { position: relative; }
+  .key.slot .num { position: absolute; right: 9%; bottom: 10%; font: 900 15px system-ui; color: #a8652a; background: #fff7ec; border-radius: 9px; padding: 0 6px; }
+  .key.slot .inner { position: absolute; left: 16%; top: 14%; width: 68%; height: 68%; }
+  .key.slot.empty .inner { border: 3px dashed #e0c09a; border-radius: 18px; box-sizing: border-box; }
+  .key.armed { filter: drop-shadow(0 0 8px #22a34a) brightness(1.05); transform: translateY(-3px); }
+  .key.off { opacity: .45; }
+  #space-code { font: 16px ui-monospace, Menlo, monospace; padding: 6px 8px; border: 2px solid #f1dfc4; border-radius: 10px; width: 14ch; }
+  .small-note { font-size: 13px; color: #8a7a6a; margin: 4px 0 0; }
   .stamp { text-align: center; font-size: 10px; color: #b3a79a; padding: 2px 0 8px; }
 
   /* 4. The grown-ups' corner, opened by holding ⚙ */
@@ -142,6 +150,7 @@
     <button class="tab on" type="button" data-pad="tricks" aria-label="tricks"><svg viewBox="0 0 200 190"><use href="#tab-tricks"/></svg></button>
     <button class="tab" type="button" data-pad="space" aria-label="the square"><svg viewBox="0 0 200 200"><use href="#tab-space"/></svg></button>
     <button class="tab" type="button" data-pad="lamps" aria-label="the lamps"><svg viewBox="0 0 200 204"><use href="#tab-lamps"/></svg></button>
+    <button class="tab" type="button" data-pad="spaces" aria-label="the program space"><svg viewBox="0 0 200 204"><use href="#tab-spaces"/></svg></button>
   </nav>
   <section id="pad" aria-label="the keypad"></section>
   <div class="stamp" id="stamp"></div>
@@ -174,6 +183,12 @@
       <label><input type="radio" name="grid" value="6" checked> 6 × 6</label>
       <label><input type="radio" name="grid" value="8"> 8 × 8</label>
     </div>
+    <h3>The program space</h3>
+    <div class="row">
+      <input id="space-code" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="its code, eight letters and digits">
+      <button class="btn" id="space-open" type="button">Open</button>
+    </div>
+    <p class="small-note" id="space-note">No space is open. A grown-up makes a space in the Wolfram Cloud (pyonMakeSpace[]) and gives its code; a link ending in #code opens it too. Nothing is kept on this device.</p>
     <h3>The strip, in Pyon text</h3>
     <code id="pyon-text"></code>
     <h3>What is sent to the Wolfram Cloud</h3>
@@ -696,6 +711,8 @@ const APP_BUILD = 'unbuilt';
   function showPad(name) {
     padName = name;
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.pad === name));
+    if (name === "spaces") { pad.replaceChildren(...spaceKeys()); setSpace(hasArrows(lines)); return; }
+    armed = "";
     pad.replaceChildren(...PADS[name].map((id) => keyButton(BY[id])));
     setSpace(name !== "tricks" || hasArrows(lines));
   }
@@ -799,8 +816,99 @@ const APP_BUILD = 'unbuilt';
     });
   });
 
-  // 13. The legend: every key of the three keypads, and the controls, from the table of keys above.
+  // 13. Program spaces (design, section 21): a shared box of nine slots in the Wolfram Cloud, made by a grown-up;
+  //     its code is held only while the page is open, or comes in the link as #code; nothing is kept on the device.
+  var spaceCode = "", spaceSlots = null, armed = "";
+  const BYCP = Object.fromEntries(KEYS.map((k) => [k.cp, k]));
+  async function kernel(params) {
+    const r = await fetch(KERNEL, { method: "POST", body: new URLSearchParams(params) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.Success === false || j.Failure) throw new Error(String(j.Failure || ("status " + r.status)).replace(/^Failure\[\w+, <\|Message -> (.*)\|>\]$/, "$1"));
+    return j;
+  }
+  // a saved program back into the strip: Pyon's code points, line by line
+  function linesFromText(text) {
+    const out = [];
+    text.split(";").map((t) => t.trim()).filter(Boolean).slice(0, MAX_LINES).forEach((t) => {
+      const l = { who: null, lamps: [], nums: [], acts: [] };
+      [...t].filter((ch) => ch.trim()).forEach((ch) => {
+        const k = BYCP[ch.codePointAt(0)];
+        if (!k || ch.codePointAt(0) === START.cp) return;
+        if (k.who) l.who = k.id; else if (k.lamp || k.dice) l.lamps.push(k.id);
+        else if (k.n !== undefined) l.nums.push(k.n); else if (k.id !== "stop" && k.id !== "newline") l.acts.push(k.id);
+      });
+      if (tileCount(l) > MAX_TILES) l.acts = l.acts.slice(0, Math.max(0, MAX_TILES - l.lamps.length - l.nums.length));
+      out.push(l);
+    });
+    return out.length ? out : [{ who: null, lamps: [], nums: [], acts: [] }];
+  }
+  const firstTile = (text) => { const ls = linesFromText(text); for (const l of ls) if (l.acts.length) return l.acts[0];
+    for (const l of ls) if (l.lamps.length) return l.lamps[0]; return null; };
+  function spaceKeys() {
+    const slot = (i) => {
+      const b = document.createElement("button"), p = spaceSlots && spaceSlots[String(i)], first = p ? firstTile(p.text) : null;
+      b.className = "key slot" + (p ? "" : " empty") + (spaceCode ? "" : " off"); b.type = "button";
+      b.setAttribute("aria-label", `slot ${i}`);
+      b.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-slot"/></svg>` + (first ? `<svg class="inner" viewBox="0 0 200 204"><use href="#k-${first}"/></svg>` : `<span class="inner"></span>`) + `<span class="num">${i}</span>`;
+      b.addEventListener("click", () => slotPressed(i));
+      return b;
+    };
+    const tool = (id, label) => {
+      const b = document.createElement("button");
+      b.className = "key" + (armed === id ? " armed" : "") + (spaceCode ? "" : " off"); b.type = "button"; b.setAttribute("aria-label", label);
+      b.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg>`;
+      b.addEventListener("click", () => { wake(); if (!spaceCode) return noSpace(); armed = armed === id ? "" : id; showPad("spaces");
+        say(mochi, armed === "save" ? "💾 ?" : armed === "clear" ? "🧹 ?" : ""); });
+      return b;
+    };
+    return [...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(slot), tool("save", "put away"), tool("clear", "clear a slot"), keyButton(BY.stop)];
+  }
+  function noSpace() { say(mochi, "☁ ?"); lastCloudFault = "no program space is open; a grown-up opens one in this corner"; setTimeout(() => rest(mochi), 1200); }
+  async function openSpace(code) {
+    code = (code || "").trim().toLowerCase();
+    if (!/^[a-z0-9]{8}$/.test(code)) { $("#space-note").textContent = "A code is eight letters and digits."; return; }
+    try {
+      const j = await kernel({ mode: "list", space: code });
+      spaceCode = code; spaceSlots = j.slots || {};
+      const n = Object.values(spaceSlots).filter(Boolean).length;
+      $("#space-note").textContent = `Space ${code} is open: ${n} of 9 slots hold programs. Nothing is kept on this device.`;
+    } catch (e) { spaceCode = ""; spaceSlots = null; $("#space-note").textContent = `The space could not be opened (${e.message}).`; }
+    if (padName === "spaces") showPad("spaces");
+  }
+  async function slotPressed(i) {
+    wake();
+    if (!spaceCode) return noSpace();
+    const mode = armed || "load"; armed = "";
+    say(mochi, "☁ …");
+    try {
+      if (mode === "save") {
+        if (!lines.some((l) => tileCount(l) || l.who)) { say(mochi, "…"); full(); setTimeout(() => rest(mochi), 900); showPad("spaces"); return; }
+        await kernel({ mode: "save", space: spaceCode, slot: String(i), text_b64: b64(storyText()) });
+        VOICE.cheer(mochi.pitch); say(mochi, "💾 ♪", true);
+      } else if (mode === "clear") {
+        await kernel({ mode: "clear", space: spaceCode, slot: String(i) });
+        VOICE.pop(mochi.pitch); say(mochi, "🧹");
+      } else {
+        const j = await kernel({ mode: "load", space: spaceCode, slot: String(i) });
+        if (!j.program) { say(mochi, "…"); setTimeout(() => rest(mochi), 900); showPad("spaces"); return; }
+        stopAll(); lines = linesFromText(j.program.text); cur = lines.length - 1; history.length = 0;
+        draw(); setSpace(padName !== "tricks" || hasArrows(lines)); boardFromStrip();
+        VOICE.tune(mochi.pitch); say(mochi, "♪", true);
+      }
+      spaceSlots = (await kernel({ mode: "list", space: spaceCode })).slots || {};
+      $("#space-note").textContent = `Space ${spaceCode} is open: ${Object.values(spaceSlots).filter(Boolean).length} of 9 slots hold programs. Nothing is kept on this device.`;
+    } catch (e) { say(mochi, "☁ ?"); lastCloudFault = e.message; }
+    setTimeout(() => rest(mochi), 1100);
+    showPad("spaces");
+  }
+  $("#space-open").addEventListener("click", () => openSpace($("#space-code").value));
+  if (/^#[a-z0-9]{8}$/.test(location.hash)) openSpace(location.hash.slice(1));
+
+  // 14. The legend: every key of the three keypads, and the controls, from the table of keys above.
   const PAD_TITLES = { tricks: "Tricks (the first tab)", space: "The square (the second tab)", lamps: "The lamps (the third tab)" };
+  const SPACE_KEYS = [["slot", "A slot, 1 to 9", "Tap: the program kept in this slot comes back into the strip. Its picture is the program's first move."],
+    ["save", "Put away", "Tap it, then a slot: the strip is kept in that slot of the program space, in the Wolfram Cloud."],
+    ["clear", "Clear", "Tap it, then a slot: that slot is emptied."]];
   function legend() {
     const body = $("#legend-body"); body.replaceChildren();
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -812,6 +920,10 @@ const APP_BUILD = 'unbuilt';
           <div class="cp">${esc(k.sa)} · U+${k.cp.toString(16).toUpperCase().padStart(4, "0")}</div></td><td>${esc(k.does || "")}</td></tr>`; }).join("");
       body.append(t);
     }
+    { const h = document.createElement("h3"); h.textContent = "The program space (the fourth tab)"; body.append(h);
+      const t = document.createElement("table"); t.className = "legend";
+      t.innerHTML = SPACE_KEYS.map(([id, n, d]) => `<tr><td><svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg></td><td class="nm">${n}</td><td>${d}</td></tr>`).join("");
+      body.append(t); }
     const h = document.createElement("h3"); h.textContent = "The strip and the controls"; body.append(h);
     const t = document.createElement("table"); t.className = "legend";
     const ctl = [["⚑", "#22a34a", "#fff", "Start", "The beginning of the story: the first line starts here (U+E101)."],

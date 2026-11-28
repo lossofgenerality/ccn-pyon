@@ -58,7 +58,19 @@ for i, (pad, ids) in enumerate(pads.items(), 1):
         cp = "U+" + k["cp"][2:].upper().rjust(4, "0")
         md.append(f'| <img src="legend/{id_}.svg" width="48" alt="{k["en"]}"> | **{k["en"]}** · {k["ja"]} | `{k["sa"]}` · {cp} | {k["does"]} |')
     md.append("")
-n = len(pads) + 1
+# the program space keypad, the fourth tab: its keys are the page's, not Pyon's, so they have no code point
+SPACE = [("slot", "a slot, 1 to 9", "Tap: the program kept in this slot comes back into the strip. Its picture is the program's first move."),
+         ("save", "put away", "Tap it, then a slot: the strip is kept in that slot of the program space, in the Wolfram Cloud."),
+         ("clear", "clear", "Tap it, then a slot: that slot is emptied.")]
+for id_, _, _ in SPACE:
+    m = re.search(r'<symbol id="k-%s" viewBox="0 0 200 204">(.*?)</symbol>' % id_, sprite, re.S)
+    (PICS / f"{id_}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 204" width="96" height="98"><defs>{defs}</defs>{m.group(1)}</svg>\n', encoding="utf-8")
+k = len(pads) + 1
+md += [f"## {k}. The program space, the fourth tab", "",
+       "*A shared box of nine slots in the Wolfram Cloud, made by a grown-up and opened in the grown-ups' corner by its code, or by a link ending in #code; nothing is kept on the device (design, section 21).*", "",
+       "| Key | Name | What it does |", "|---|---|---|"]
+md += [f'| <img src="legend/{id_}.svg" width="48" alt="{name}"> | **{name}** | {does} |' for id_, name, does in SPACE] + [""]
+n = len(pads) + 2
 md += [f"## {n}. The strip and the controls", "",
        "| Control | What it does |", "|---|---|",
        "| ⚑ start | The beginning of the story: the first line starts here (U+E101). |",

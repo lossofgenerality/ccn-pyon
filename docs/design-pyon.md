@@ -528,4 +528,29 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 1. **PyonKernel reads the lamps** and returns, for each line, every lamp with its name, lit or dark, and its value, and the line's times with the lamps multiplied in.
 2. **Tested** on a Wolfram kernel with every Cloud write blocked: home lit at the start; near lit after Mochi walks onto Onigiri's square, and dark lamps the complement; wall lit for Mochi after a bump, not for Onigiri in the middle; 0 and the dice. The notebook was saved by the front end itself (one Input cell; eleven comment openers, eleven closers; SyntaxQ true). Live once the owner evaluates it.
 
+## 21. Program spaces: where children keep their programs (28 November 2026)
+
+*The owner, 05:44: "Create program spaces so the kids could save their programs. We can do it in Wolfram cloud"; 05:51: the code is the child's own (intellectual property), and "noting in code is personal data".*
+
+### 21.1 What a space is
+
+1. **A shared box of nine slots** in the Wolfram Cloud: one private object, `ccn2/Pyon/spaces/<code>`, with a random code of eight letters and digits.
+2. **Made by the owner** with `pyonMakeSpace[]`, defined in `kernel/ff_pyonkernel.nb`, which returns the new code; the page can never make or remove a space, only fill the slots of one that exists. Removing a space is the owner's, by `DeleteFile`.
+3. **A slot holds** the program's Pyon text (its code points) and when it was saved; nothing about who saved it.
+
+### 21.2 What the child and the grown-up do
+
+1. **The grown-up opens a space** in the grown-ups' corner by its code, or by a link ending in `#code`, such as `…/ccn-pyon/#abcd2345`; the code is held only while the page is open, and nothing is kept on the device.
+2. **The fourth tab,** a little box, shows the nine slots; a filled slot shows its program's first move as its picture.
+3. **Put away:** tap the box key, then a slot: the strip is kept there. **Clear:** tap the eraser, then a slot. **Load:** tap a slot: its program comes back into the strip, line by line, ready to play.
+
+### 21.3 In the Wolfram Cloud
+
+1. **PyonKernel's new modes,** `list`, `save`, `load` and `clear`, take the space's code and a slot (1 to 9); a program is 1 to 2,000 characters, kept as data and never run.
+2. **Tested** on a Wolfram kernel with the Cloud replaced by an in-memory stand-in: a space made, two slots saved, listed, loaded and one cleared; a slot outside 1 to 9, an unknown space and an empty program refused. In a phone-sized browser with a stand-in kernel: a program of two lines put away, the strip emptied, and the program loaded back exactly. The notebook was saved by the front end itself (one Input cell; twelve comment openers, twelve closers; SyntaxQ true).
+
+### 21.4 Ownership
+
+1. **A saved program is its maker's own work** (regulatory document, section 2.1, corrected that morning); a blockchain option is to come for settling who made what.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
