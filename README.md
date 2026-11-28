@@ -24,6 +24,7 @@
 | Path | What it is |
 |---|---|
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
+| `docs/ideology.md` and `.pdf` | **the ideology:** why we build Pyon as we do, above all to teach children to make their own neural nets |
 | `docs/patterns.md` and `.pdf` | **captured patterns:** the rules found while designing Pyon (the vanishing zero, otherwise as 1 − *c*, repeating as multiplying, flat lines, nesting for experts, code points under pictures, policy in the Cloud …), for the free-form language and CCN's other little languages |
 | `docs/regulatory.md` and `.pdf` | **the regulatory document:** what Pyon must disclose or abide by with young people: children's data in the Wolfram Cloud, AI-model helpers (Article 50), operators switched off per account, teaching keys, and what must be settled before children use it |
 | `docs/mockups/` | pictures only, not code: the twelve kawaii keys, and the keys on a phone (28 November 2026) |
@@ -38,6 +39,7 @@
 | GitHub ccn-voices, `docs/design-creature-agents.md` | the creatures as AI-model agents that write Pyon tricks, built on the EU AI Act's transparency rules |
 | GitHub ccn-voices, `docs/design-creatures-travel.md` | the creatures carrying their Pyon tricks from app to app |
 | GitHub ccn-keypad | the pictorial keypad Pyon's keys are built on |
+| **"CCN nets"** (GitHub ccn-nets) and **"monoid nets"** (GitHub monoid-algebra-nets) | our own small neural nets, such as SubjectNet and TensorNets, the model for Pyon's own free-form readers (design, section 17) |
 | GitHub ccn-fugue-composer, `ui/fugue-composer-ui_v004.html`, section 1 | the model of a display that answers every key, with keys, a staff and text in step; **read only, never changed** |
 
 ## 5. The record

@@ -397,4 +397,40 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 3. **Whether numbers other than 0 to 3** may be written, and by whom (older children).
 4. **The symbols** for lit lamp, dark lamp and dice, in the list of section 15.
 
+## 17. Tiny nets of our own, for the free form
+
+*The owner, 28 November 2026, 01:24: "can we find a way for our free-form language to train small, tiny neural networks that work on a short sentence and avoid using Anthropic? Not because I don't want to pay them money, because I want to teach those kids when they grow up how to make their own neural networks." And: "I would like to have both options."*
+
+### 17.1 Both readers
+
+1. **Our own tiny nets,** the first choice, above all for children: they run in the Wolfram Cloud, the children's words stay there, and they teach how nets are made.
+2. **The AI-model,** the second option, through a kernel with its key, for phrases our nets cannot yet read.
+3. **Either way, one checker:** the reader only proposes a Pyon line; the exact grammar checks it; the child accepts it as tiles (captured patterns, P16).
+
+### 17.2 What is already shown ("CCN nets" and "monoid nets")
+
+1. **CCN nets** (GitHub ccn-nets) and **monoid nets** (GitHub monoid-algebra-nets) are the owner's names for the two repositories of our small nets.
+2. **SubjectNet** (ccn-nets, `free-form/subjectnet/`), beside the free-form motion reader: one hidden layer, 65,634 numbers, trained in about one second, in our own NumPy code and in Wolfram; 99.5 to 100 % on template parts with unseen words, and 88 % (21 of 24) on harder sentences.
+3. **TensorNets** (monoid-algebra-nets): small Transformers on ⨁/⨂ expressions, 84.5 % exact match from infix to prefix; 95.5 % of integrations verified by differentiation; and four lessons, from an LSTM seq2seq to building one's own Transformer.
+
+### 17.3 The plan
+
+1. **The grammar writes its own training data:** from each Pyon line, the Cloud makes thousands of loose phrases, with synonyms ("hop", "jump", "ぴょん"), filler words ("please", "and then", "um"), other orders, and misspellings ("jmup"), as SubjectNet's templates and TensorNets' symbolic data were made.
+2. **The net's job is kept tiny:** it labels each word as a move, a number, a who, a condition, or filler; the exact grammar then assembles the line. A labeller that reads pieces of words, not whole words, copes with bad spelling.
+3. **Small enough to train in seconds,** in the Wolfram Cloud, with the same net in Python, as SubjectNet is.
+4. **Good enough at 90 %:** a wrong label shows as a wrong tile, and the child taps the right one; the correction becomes a new training example.
+
+### 17.4 Teaching children how nets are made
+
+1. **"Teach Mochi a new word":** a child says "boing", then shows Mochi that it means jump; that is a new example, the net retrains in a second, and Mochi now understands "boing".
+2. **Watch it learn:** a child's version of SubjectNet's "fly over" page, where the word lights its way through the net to its label.
+3. **When they are older:** the lessons of monoid nets, up to building their own Transformer.
+4. **The aim is the ideology** (`docs/ideology.md`): to teach children, when they grow up, to make their own neural nets.
+
+### 17.5 Still to settle
+
+1. The labels and the size of the first net.
+2. How a child's new words are kept: in that child's account only, under the regulatory document.
+3. When the AI-model is used, and how a parent or teacher switches it off.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
