@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pN8IgED/AvILXgl6qRLLcCeD7dmsOC5WeWN7JbiwtdY='; style-src 'sha256-2XGXEvpFaehhajhFKzdIHs+tINgZ2IaHe8iM9FB3XPY='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tjSbbFXSKXQmQCOF8xLp5Cx2I4KHyfRFsAe8MfvfIAI='; style-src 'sha256-CyZi6RBOifKTD/mamKFHPmYaddzWi8/sOtbnZ1ewaa4='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>Pyon · ぴょん</title>
@@ -53,6 +53,15 @@
   #gear { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; z-index: 4;
           background: rgba(255,255,255,.55); color: #9a8aa8; font-size: 18px; padding: 0; }
   #gear.hold { background: #ffe3b8; }
+  #help { position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; z-index: 4;
+          background: rgba(255,255,255,.55); color: #9a8aa8; font: 800 18px system-ui; padding: 0; }
+  .legend { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
+  .legend td { border-top: 1px solid #f1e6d8; padding: 4px 6px; vertical-align: middle; }
+  .legend td:first-child { width: 46px; padding-left: 0; }
+  .legend svg { width: 42px; height: 42px; display: block; }
+  .legend .nm { font-weight: 700; white-space: nowrap; }
+  .legend .cp { font: 11px ui-monospace, Menlo, monospace; color: #8a7a6a; white-space: nowrap; }
+  .legend .big { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-weight: 900; font-size: 20px; }
 
   /* 2. The story strip: one strip a line, up to four lines (patterns, P5) */
   #strip { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--strip);
@@ -161,6 +170,7 @@
     <div class="actor" id="mochi"><div class="body"></div><span class="bubble"></span></div>
     <div class="actor" id="onigiri"><div class="body"></div><span class="bubble"></span></div>
     <button id="gear" type="button" aria-label="Grown-ups' corner: hold">⚙</button>
+    <button id="help" type="button" aria-label="What the keys do">?</button>
   </section>
   <section id="strip" aria-label="the story strip">
     <div id="lines"></div>
@@ -177,6 +187,15 @@
   <section id="pad" aria-label="the keypad"></section>
   <div class="stamp" id="stamp"></div>
 </div>
+
+<dialog id="legend">
+  <div class="corner">
+    <h2>What the keys do</h2>
+    <div id="legend-body"></div>
+    <div class="row"><button class="btn plain" id="legend-close" type="button">Close</button></div>
+  </div>
+  <div class="foot">The legend is drawn from the page's own table of keys. © Computational Classnotes · CC BY-NC-SA 4.0</div>
+</dialog>
 
 <dialog id="corner">
   <div class="corner">
@@ -218,7 +237,7 @@
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const APP_BUILD = '2026.11.28-0501';
+const APP_BUILD = '2026.11.28-0508';
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -227,35 +246,35 @@ const APP_BUILD = '2026.11.28-0501';
   // 1. The keys. Code points from Pyon's own block of the Private Use Area (design, section 15.2);
   //    the stand-in is what documents and tests show; the words are what the readers accept.
   const KEYS = [
-    { id: "jump",     cp: 0xE110, sa: "⤴",  en: "jump",     ja: "ジャンプ", words: ["jump", "hop", "leap", "bounce", "ジャンプ", "とぶ", "ぴょん"] },
-    { id: "run",      cp: 0xE111, sa: "🏃", en: "run",      ja: "はしる",   words: ["run", "dash", "はしる"] },
-    { id: "flip",     cp: 0xE112, sa: "↻",  en: "flip",     ja: "くるん",   words: ["flip", "spin", "くるん", "くるり"] },
-    { id: "nap",      cp: 0xE113, sa: "💤", en: "nap",      ja: "おひるね", words: ["nap", "sleep", "snooze", "rest", "ねる", "おひるね"] },
-    { id: "up",       cp: 0xE114, sa: "↑",  en: "up",       ja: "うえ",     words: ["up", "うえ"], arrow: [0, 1] },
-    { id: "down",     cp: 0xE115, sa: "↓",  en: "down",     ja: "した",     words: ["down", "した"], arrow: [0, -1] },
-    { id: "left",     cp: 0xE116, sa: "←",  en: "left",     ja: "ひだり",   words: ["left", "ひだり"], arrow: [-1, 0] },
-    { id: "right",    cp: 0xE117, sa: "→",  en: "right",    ja: "みぎ",     words: ["right", "みぎ"], arrow: [1, 0] },
-    { id: "nya",      cp: 0xE120, sa: "💬", en: "nya",      ja: "にゃ",     words: ["nya", "meow", "miaow", "にゃ", "にゃー"] },
-    { id: "note",     cp: 0xE121, sa: "♪",  en: "sing",     ja: "うた",     words: ["sing", "song", "tune", "note", "うた", "♫", "🎵"] },
-    { id: "heart",    cp: 0xE122, sa: "❤",  en: "heart",    ja: "ハート",   words: ["heart", "love", "ハート", "❤️", "♥"] },
-    { id: "surprise", cp: 0xE123, sa: "❗", en: "surprise", ja: "びっくり", words: ["surprise", "wow", "びっくり", "!"] },
-    { id: "wait",     cp: 0xE130, sa: "⏳", en: "wait",     ja: "まって",   words: ["wait", "pause", "まって"] },
-    { id: "twice",    cp: 0xE131, sa: "×2", en: "two times",   ja: "にかい",   n: 2, words: ["twice", "x2", "*2", "２回", "2回"] },
-    { id: "thrice",   cp: 0xE132, sa: "×3", en: "three times", ja: "さんかい", n: 3, words: ["thrice", "x3", "*3", "３回", "3回"] },
-    { id: "stop",     cp: 0xE133, sa: "🛑", en: "stop",     ja: "ストップ", words: ["stop"] },
-    { id: "mochi",    cp: 0xE140, sa: "Mochi",   en: "Mochi",   ja: "もち",     who: true, words: ["mochi", "もち", "モチ"] },
-    { id: "onigiri",  cp: 0xE141, sa: "Onigiri", en: "Onigiri", ja: "おにぎり", who: true, words: ["onigiri", "おにぎり"] },
-    { id: "both",     cp: 0xE142, sa: "both",    en: "both",    ja: "ふたり",   who: true, words: ["both", "ふたり"] },
-    { id: "newline",  cp: 0x3B,   sa: ";",  en: "new line", ja: "つぎ",     words: [] },
+    { id: "jump",     cp: 0xE110, sa: "⤴",  en: "jump",     ja: "ジャンプ", does: "Jumps once, on the spot.", words: ["jump", "hop", "leap", "bounce", "ジャンプ", "とぶ", "ぴょん"] },
+    { id: "run",      cp: 0xE111, sa: "🏃", en: "run",      ja: "はしる",   does: "Runs a little way and back.", words: ["run", "dash", "はしる"] },
+    { id: "flip",     cp: 0xE112, sa: "↻",  en: "flip",     ja: "くるん",   does: "Jumps and turns a somersault, then is a little dizzy.", words: ["flip", "spin", "くるん", "くるり"] },
+    { id: "nap",      cp: 0xE113, sa: "💤", en: "nap",      ja: "おひるね", does: "Takes a short nap: z z z.", words: ["nap", "sleep", "snooze", "rest", "ねる", "おひるね"] },
+    { id: "up",       cp: 0xE114, sa: "↑",  en: "up",       ja: "うえ",     does: "Moves one square up, leaving a paw print; at a wall it squishes and stays.", words: ["up", "うえ"], arrow: [0, 1] },
+    { id: "down",     cp: 0xE115, sa: "↓",  en: "down",     ja: "した",     does: "Moves one square down, leaving a paw print; at a wall it squishes and stays.", words: ["down", "した"], arrow: [0, -1] },
+    { id: "left",     cp: 0xE116, sa: "←",  en: "left",     ja: "ひだり",   does: "Moves one square left, leaving a paw print; at a wall it squishes and stays.", words: ["left", "ひだり"], arrow: [-1, 0] },
+    { id: "right",    cp: 0xE117, sa: "→",  en: "right",    ja: "みぎ",     does: "Moves one square right, leaving a paw print; at a wall it squishes and stays.", words: ["right", "みぎ"], arrow: [1, 0] },
+    { id: "nya",      cp: 0xE120, sa: "💬", en: "nya",      ja: "にゃ",     does: "Says にゃ!", words: ["nya", "meow", "miaow", "にゃ", "にゃー"] },
+    { id: "note",     cp: 0xE121, sa: "♪",  en: "sing",     ja: "うた",     does: "Sings a little tune: ♪ ♫.", words: ["sing", "song", "tune", "note", "うた", "♫", "🎵"] },
+    { id: "heart",    cp: 0xE122, sa: "❤",  en: "heart",    ja: "ハート",   does: "Shows a heart: ❤.", words: ["heart", "love", "ハート", "❤️", "♥"] },
+    { id: "surprise", cp: 0xE123, sa: "❗", en: "surprise", ja: "びっくり", does: "Looks surprised: !", words: ["surprise", "wow", "びっくり", "!"] },
+    { id: "wait",     cp: 0xE130, sa: "⏳", en: "wait",     ja: "まって",   does: "Waits a moment.", words: ["wait", "pause", "まって"] },
+    { id: "twice",    cp: 0xE131, sa: "×2", en: "two times",   ja: "にかい",   n: 2, does: "Does the whole line two times: a number in front of the line.", words: ["twice", "x2", "*2", "２回", "2回"] },
+    { id: "thrice",   cp: 0xE132, sa: "×3", en: "three times", ja: "さんかい", n: 3, does: "Does the whole line three times: a number in front of the line.", words: ["thrice", "x3", "*3", "３回", "3回"] },
+    { id: "stop",     cp: 0xE133, sa: "🛑", en: "stop",     ja: "ストップ", does: "Stops everything at once; puts no tile in the strip.", words: ["stop"] },
+    { id: "mochi",    cp: 0xE140, sa: "Mochi",   en: "Mochi",   ja: "もち",     who: true, does: "Who acts: Mochi does this line, and the lines after it, until another who.", words: ["mochi", "もち", "モチ"] },
+    { id: "onigiri",  cp: 0xE141, sa: "Onigiri", en: "Onigiri", ja: "おにぎり", who: true, does: "Who acts: Onigiri does this line, and the lines after it, until another who.", words: ["onigiri", "おにぎり"] },
+    { id: "both",     cp: 0xE142, sa: "both",    en: "both",    ja: "ふたり",   who: true, does: "Who acts: Mochi and Onigiri do this line together, and the lines after it.", words: ["both", "ふたり"] },
+    { id: "newline",  cp: 0x3B,   sa: ";",  en: "new line", ja: "つぎ",     does: "Starts a new line in the strip, under this one (up to four lines).", words: [] },
     // the lamps: canned booleans, 1 when lit and 0 when dark, read when the line's turn comes (design, section 20)
-    { id: "lamp-near", cp: 0xE150, sa: "💡near", en: "near",        ja: "となり",   lamp: ["near", 1], words: ["near", "close", "となり"] },
-    { id: "lamp-wall", cp: 0xE151, sa: "💡wall", en: "at the wall", ja: "かべ",     lamp: ["wall", 1], words: ["wall", "かべ"] },
-    { id: "lamp-home", cp: 0xE152, sa: "💡home", en: "at home",     ja: "おうち",   lamp: ["home", 1], words: ["home", "おうち"] },
-    { id: "dice",      cp: 0xE153, sa: "🎲",     en: "sometimes",   ja: "ときどき", dice: true, words: ["dice", "sometimes", "ときどき"] },
-    { id: "dark-near", cp: 0xE158, sa: "🌑near", en: "far",         ja: "とおい",   lamp: ["near", 0], words: ["far", "とおい"] },
-    { id: "dark-wall", cp: 0xE159, sa: "🌑wall", en: "in the middle", ja: "まんなか", lamp: ["wall", 0], words: ["middle", "まんなか"] },
-    { id: "dark-home", cp: 0xE15A, sa: "🌑home", en: "away",        ja: "おでかけ", lamp: ["home", 0], words: ["away", "おでかけ"] },
-    { id: "zero",      cp: 0x30,   sa: "0",      en: "never",       ja: "ゼロ",     n: 0, words: [] },
+    { id: "lamp-near", cp: 0xE150, sa: "💡near", en: "near",        ja: "となり",   lamp: ["near", 1], does: "A lamp: 1 when Mochi and Onigiri are side by side or on one square, otherwise 0. The line happens that many times.", words: ["near", "close", "となり"] },
+    { id: "lamp-wall", cp: 0xE151, sa: "💡wall", en: "at the wall", ja: "かべ",     lamp: ["wall", 1], does: "A lamp: 1 when the one acting stands against a wall, otherwise 0.", words: ["wall", "かべ"] },
+    { id: "lamp-home", cp: 0xE152, sa: "💡home", en: "at home",     ja: "おうち",   lamp: ["home", 1], does: "A lamp: 1 when the one acting is on its home square, otherwise 0.", words: ["home", "おうち"] },
+    { id: "dice",      cp: 0xE153, sa: "🎲",     en: "sometimes",   ja: "ときどき", dice: true, does: "The dice: 1 half the time, 0 the other half.", words: ["dice", "sometimes", "ときどき"] },
+    { id: "dark-near", cp: 0xE158, sa: "🌑near", en: "far",         ja: "とおい",   lamp: ["near", 0], does: "A dark lamp, 1 − near: 1 when Mochi and Onigiri are apart, otherwise 0.", words: ["far", "とおい"] },
+    { id: "dark-wall", cp: 0xE159, sa: "🌑wall", en: "in the middle", ja: "まんなか", lamp: ["wall", 0], does: "A dark lamp, 1 − wall: 1 when the one acting is away from the walls, otherwise 0.", words: ["middle", "まんなか"] },
+    { id: "dark-home", cp: 0xE15A, sa: "🌑home", en: "away",        ja: "おでかけ", lamp: ["home", 0], does: "A dark lamp, 1 − home: 1 when the one acting is away from its home square, otherwise 0.", words: ["away", "おでかけ"] },
+    { id: "zero",      cp: 0x30,   sa: "0",      en: "never",       ja: "ゼロ",     n: 0, does: "×0: the line never happens; it is switched off.", words: [] },
   ];
   const BY = Object.fromEntries(KEYS.map((k) => [k.id, k]));
   const PADS = {   // two keypads of twelve, all keys visible; the tabs swap them (design, section 14.3)
@@ -820,6 +839,35 @@ const APP_BUILD = '2026.11.28-0501';
       if (tok === token) { setPlaying(false); draw(); }
     });
   });
+
+  // 13. The legend: every key of the three keypads, and the controls, from the table of keys above.
+  const PAD_TITLES = { tricks: "Tricks (the first tab)", space: "The square (the second tab)", lamps: "The lamps (the third tab)" };
+  function legend() {
+    const body = $("#legend-body"); body.replaceChildren();
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    for (const [pad, ids] of Object.entries(PADS)) {
+      const h = document.createElement("h3"); h.textContent = PAD_TITLES[pad]; body.append(h);
+      const t = document.createElement("table"); t.className = "legend";
+      t.innerHTML = [...new Set(ids)].map((id) => { const k = BY[id];
+        return `<tr><td><svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg></td><td><div class="nm">${esc(k.en)} · ${esc(k.ja)}</div>
+          <div class="cp">${esc(k.sa)} · U+${k.cp.toString(16).toUpperCase().padStart(4, "0")}</div></td><td>${esc(k.does || "")}</td></tr>`; }).join("");
+      body.append(t);
+    }
+    const h = document.createElement("h3"); h.textContent = "The strip and the controls"; body.append(h);
+    const t = document.createElement("table"); t.className = "legend";
+    const ctl = [["⚑", "#22a34a", "#fff", "Start", "The beginning of the story: the first line starts here (U+E101)."],
+      ["▶", "#22a34a", "#fff", "Play", "Sends the story to the Wolfram Cloud and plays what comes back; while playing it is ■, which stops."],
+      ["↺", "#fff", "#c07a2c", "Undo", "Takes back the last thing done; on the square the creatures go home and the strip's arrows are walked again."],
+      ["?", "#fff", "#9a8aa8", "This legend", "What every key does."],
+      ["⚙", "#fff", "#9a8aa8", "Grown-ups' corner", "Hold for a second: language, sounds, keys a row, the size of the square, the Pyon text, phrases, and who reads them."],
+      ["👆", "#fff7ec", "#3b2f2f", "Hold a key", "Says the key's name aloud, without pressing it."],
+      ["▭", "#fff7ec", "#3b2f2f", "Tap a line or a tile", "A line tapped becomes the current one; a tile tapped does its move once."]];
+    t.innerHTML = ctl.map(([g, bg, fg, n, d]) => `<tr><td><div class="big" style-x="${bg}|${fg}">${g}</div></td><td class="nm">${n}</td><td>${d}</td></tr>`).join("");
+    t.querySelectorAll(".big").forEach((b) => { const [bg, fg] = b.getAttribute("style-x").split("|"); b.style.background = bg; b.style.color = fg; b.removeAttribute("style-x"); });
+    body.append(t);
+  }
+  $("#help").addEventListener("click", () => { stopAll(); legend(); $("#legend").showModal(); });
+  $("#legend-close").addEventListener("click", () => $("#legend").close());
 
   addEventListener("resize", () => { if (space) layout(); });
   showPad("tricks"); layout(); draw();

@@ -41,6 +41,7 @@ for name in sys.argv[1:]:
         css, html = pathlib.Path(tmp, "style.css"), pathlib.Path(tmp, "doc.html")
         css.write_text(CSS, encoding="utf-8")
         subprocess.run(["pandoc", str(md), "-f", "gfm", "-s", "--metadata", f"pagetitle={md.stem}",
+                        "--resource-path", str(md.parent),   # pictures beside the document, such as docs/legend/
                         "--css", str(css), "--embed-resources", "-o", str(html)], check=True)
         asyncio.run(pdf(html, md.with_suffix(".pdf")))
     print("Wrote", md.with_suffix(".pdf").name)
