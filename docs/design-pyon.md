@@ -458,5 +458,6 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 2. **What it does:** `mode=read` with `text` (or `text_b64`) returns JSON: each line with its numbers, its dice as drawn, how many times it happens, its moves, its unknown words and its Pyon text; the steps, each line *c* · *x* rewritten into the moves of *x* repeated *c* times (section 16.5.4); and kind notes. `mode=ping` says which deployment is live.
 3. **Public, and safe so:** no key, nothing stored, only the text sent is read; browsers may call it only from `https://lossofgenerality.github.io`; at most 2,000 characters, 12 lines, 9 times a line, 12 moves a line and 80 steps.
 4. **Tested** on a Wolfram kernel with every Cloud write blocked, before release: ping; `×2 ⤴ 💬; 0 💤;`; loose words with "dance" unknown; 2 · 3 and 2 · 3 · 3 capped at 9; Pyon's own code points; ぴょん, にゃ and 2回.
+5. **Live** (deployed by the owner, 28 November 2026, 02:41): `ping` answers `PyonKernel 2026-11-28 02:17`; the test phrases read as above; a call from `https://lossofgenerality.github.io` is answered, with `access-control-allow-origin: *`, and one from any other origin is refused.
 
 © Computational Classnotes · CC BY-NC-SA 4.0
