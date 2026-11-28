@@ -24,6 +24,7 @@
 | Path | What it is |
 |---|---|
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
+| `docs/mockups/` | pictures only, not code: the twelve kawaii keys, and the keys on a phone (28 November 2026) |
 | `sounds/pyon-japanese.mp3` | ぴょん, said in Japanese (Open JTalk): normal, slow, and "ぴょん、ぴょん！" |
 | `LICENSE.md` | CC BY-NC-SA 4.0 |
 

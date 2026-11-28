@@ -257,6 +257,17 @@ Decisions and points from the owner's talks with Hikari Noor Hoshino, from 00:03
 2. **Tabs only later,** for older children, when there are more than twelve keys.
 3. **Built on the CCN Keypad,** GitHub ccn-keypad (a floating keypad of tabs over a grid of keys, one `PADS` table), which agents may read (owner, 00:15).
 
+### 14.5 Larger keys, and absolutely kawaii (owner, 00:25)
+
+1. **"Make the keys sizes larger, and images on the absolutely Kwaawii Japanese anime."**
+2. **A mockup, not code:** `docs/mockups/keypad-twelve-keys.png` (and `.svg`), and `docs/mockups/keypad-on-a-phone.png`.
+   2.1. Big, glossy, rounded keys in three pastel rows: blue for moves, pink for sounds and bubbles, orange for wait and repeat.
+   2.2. **Mochi stars in the four move keys:** jumping with a happy face, running with speed lines, flipping with dizzy eyes, napping under a moon.
+   2.3. **Pink:** a cat-eared speech bubble with a paw (にゃ), two smiling musical notes (♪), a blushing heart (❤), and a burst of surprise (!).
+   2.4. **Orange:** an hourglass with a little face (wait), two and three paw prints (×2, ×3), and **Onigiri with a tiny stop sign** (stop).
+3. **Size:** four keys a row on a phone come to about 86 points, about 1.4 cm on an iPhone, double the 44 points Apple advises as the least for adults. Three a row, in four rows, would give about 115 points, about 1.8 cm. **Still to choose.**
+4. **Original drawings,** in the style of Mochi and Onigiri; no known character.
+
 ### 14.4 The display, the important part (owner, 00:15)
 
 1. **"The display where the keys pressed something happens on the display":** every key pressed shows its effect on the display at once. In Pyon, the creature acts on the stage the moment the key is tapped, and its tile appears in the story strip.
