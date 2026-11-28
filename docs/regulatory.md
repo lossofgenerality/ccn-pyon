@@ -34,7 +34,8 @@
 
 1. **The EU AI Act's transparency rules (Article 50)** have applied since 2 August 2026: people must be told, clearly and at the latest at the first interaction, that they are dealing with an AI system, unless that is obvious; and the guidelines ask for extra care with children.
 2. **Pyon itself has no AI-model.** Its free-form reader is a word list and sentence patterns, working without one.
-3. **If AI-model helpers are ever added,** such as Mochi and Onigiri as agents, they follow GitHub ccn-voices `docs/design-creature-agents.md`: a card in plain words before their first word, a ✨ mark on everything they make, a machine-readable mark in the data, and asleep by default on children's devices.
+3. **Reading loose phrases** (captured patterns, P16): if a child's free-form words are read by the AI-model, they go to an outside service, which needs its own entry in CCN's rules and laws, a data agreement, and the plain-words notice; if they are read by our own small nets, they stay in the Wolfram Cloud. For children, our own nets are to be preferred where they are good enough.
+4. **If AI-model helpers are ever added,** such as Mochi and Onigiri as agents, they follow GitHub ccn-voices `docs/design-creature-agents.md`: a card in plain words before their first word, a ✨ mark on everything they make, a machine-readable mark in the data, and asleep by default on children's devices.
 
 ## 4. Policy enforced in the Cloud
 

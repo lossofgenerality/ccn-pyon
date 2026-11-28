@@ -92,4 +92,31 @@ Each entry gives the pattern, its rule, where it came from, and where it is used
 3. **From:** the owner, 00:15.
 4. **Used in:** design, section 14.4.
 
+## P13. One operator for loop and if
+
+1. **Pattern:** an integer times a line, or times a group of lines in brackets for experts, repeats it that many times: that is the loop (a "for" or "do"). Times 1 keeps it once; times 0 throws it out: that is the if.
+2. **Rule:** *n* ✕ *x* = *x* repeated *n* times; a condition is an *n* that is 0 or 1. One operator does the work of loops and ifs.
+3. **From:** the owner, 28 November 2026, 01:15 to 01:17: "a time circle … a circle with an X inside it … it repeats it that many times. That's a loop. If it is zero, then that's an if statement."
+4. **Its glyph is still to choose.** The circled times ⊗ already means the tensor product in TensorNets and DistributeNet, and the owner finds it "intimidating" for children (01:18); something "much more pleasant to look at" is to be chosen together. On the keypad it is already ×2 and ×3.
+
+## P14. One human symbol hides a lot of machinery
+
+1. **Pattern:** a symbol everyone understands stands for a large piece of work done in the Cloud: 🔐 makes an Ethereum-style key pair; a branch of a tree, on a key, could grow a whole tree by a Lindenmayer system (L-system).
+2. **Rule:** where other languages need many imports and library calls, one symbol is enough; nobody needs to know how the lock works to know what a lock is for.
+3. **From:** the owner, 01:14 to 01:15.
+
+## P15. Loose phrases
+
+1. **Pattern:** children, and anyone who spells badly, say what they want in a few loose words, as people speak at home; the free form accepts them, and leaves out the words a program does not need ("this", "that", "please", "and then").
+2. **Rule:** a loose phrase is read into a Pyon line; the line, not the phrase, is what runs.
+3. **From:** the owner, 01:19: "we want them to be loose … spoken loosely".
+4. **Languages:** English first, others later.
+
+## P16. Two readers, one checker
+
+1. **Pattern:** a loose phrase is read by one of two readers: the AI-model, which needs a key, or **our own small neural nets**, which also teach the public how neural nets are made (owner, 01:20: "we're going to use both").
+2. **Rule:** whichever reads it, the reader only **proposes** a line; the exact grammar in the Wolfram Cloud checks it, and the child sees it as tiles and accepts or changes it. A wrong guess never runs unchecked. This is the design of TensorNets (GitHub monoid-algebra-nets): each net paired with an exact symbolic counterpart that labels its training data and checks its answers.
+3. **Why small nets may do:** Pyon's phrases are very short. TensorNets so far trained only small test nets, none at full size, so this is still to be shown; Pyon would be a good first test.
+4. **Privacy:** with the AI-model, a child's words go to an outside service; with our own nets they stay in the Wolfram Cloud (regulatory document, section 3).
+
 © Computational Classnotes · CC BY-NC-SA 4.0
