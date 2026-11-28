@@ -4,8 +4,6 @@
 
 *By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory · Computational Classnotes*
 
-**State, 28 November 2026: design only.** No code yet, until the owner says.
-
 ## 1. What Pyon is
 
 1. **One program, seen three ways:** picture keys and tiles for the youngest; free form, in their own words, in English or Japanese; and short Pyon text for those ready to type. Whichever a child uses, the other two follow at once.
