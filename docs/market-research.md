@@ -1,32 +1,32 @@
-# Pyon · Market research: kawaii goods and trading cards in Japan, and marketing plans
+# Pyon · Market research: Kawaii goods and trading cards in Japan, and marketing plans
 
 *Written 28 November 2026 at the owner's request: "See how the Japanese market the Kawaii products and merchandize them; also they manufacture cards … which the kids trade like baseball cards … come up with marketing plans … based upon actual successful cases." By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory*
 
-*Sources: public web sources only (industry bodies, company investor-relations pages, the press and reference works), listed in section 9 and numbered [S1] … in the text. No private business database was available for this report; several market figures come from Statista's summaries of Yano Research and the Japan Toy Association, whose full tables are behind a paywall. Figures are as published; where a source is secondary, it says so. Not financial or legal advice.*
+*Sources: public web sources only (industry bodies, company investor-relations pages, the press and reference works), listed in section 9 and numbered [S1] … in the text. No private business database was available for this report; several market figures come from Statista's summaries of Yano Research and the Japan Toy Association, whose full tables are behind a paywall. Figures are as published; where a source is secondary, it says so. Euro amounts in brackets use one rate throughout, €1 ≈ ¥186 (mid-market, November 2026 [S45]), rounded; they are a guide only, as the rate moves and older figures were earned at older rates. Not financial or legal advice.*
 
 © Computational Classnotes · CC BY-NC-SA 4.0
 
 ## 1. In brief
 
-1. **The market is large and still growing.** Japan's character business was about ¥2.61 trillion in fiscal 2022 by Yano Research's count [S1], and later reports put it near ¥2.7 trillion. The toy market reached a record ¥1.1 trillion in fiscal 2024, led by trading cards and character goods [S2].
-2. **Cards are the largest single toy segment.** Card and trading-card games were over ¥235 billion in fiscal 2022, the largest segment of the toy market [S3]; Bandai puts the trading-card market at ¥319.7 billion in the year to March 2025, up 11.7 % [S43].
+1. **The market is large and still growing.** Japan's character business was about ¥2.61 trillion (about €14.0 billion) in fiscal 2022 by Yano Research's count [S1], and later reports put it near ¥2.7 trillion (about €14.5 billion). The toy market reached a record ¥1.1 trillion (about €5.91 billion) in fiscal 2024, led by trading cards and character goods [S2].
+2. **Cards are the largest single toy segment.** Card and trading-card games were over ¥235 billion (about €1.26 billion) in fiscal 2022, the largest segment of the toy market [S3]; Bandai puts the trading-card market at ¥319.7 billion (about €1.72 billion) in the year to March 2025, up 11.7 % [S43].
 3. **Cards that are read by a machine work best for small children.** Sega's Mushiking, Bandai's Data Carddass (Aikatsu! and others) and Takara Tomy's Pokémon Mezastar turned physical cards into keys for a game, and sold them in the billions and tens of millions [S5–S8]. This is the closest model for Pyon: **a card that carries a program**.
 4. **Kawaii characters now start small and grow by social media,** then by licensing: Chiikawa began as drawings posted on Twitter and became a national-level IP within a few years [S9, S10]; Sanrio's record profits come from licensing many characters, not one [S11, S12]; San-X grew from stationery [S13].
 5. **There are clear warnings.** The "complete gacha" sales method was ruled illegal in 2012 [S14]; Pokémon cards now suffer scalping, lotteries, ID checks and a government task force [S15–S17]. Pyon's cards should reward making and trading programs, not chance and scarcity.
-6. **Pyon has an advantage no character brand has:** programming has been compulsory in Japanese elementary schools since 2020, and teachers need help [S18, S19]. A kawaii creature that children program is both a character and a lesson.
+6. **Pyon has an advantage no character brand has:** programming has been compulsory in Japanese elementary schools since 2020, and teachers need help [S18, S19]. A Kawaii creature that children program is both a character and a lesson.
 
-## 2. The Japanese kawaii and character market
+## 2. The Japanese Kawaii and character market
 
-1. **Size.** Yano Research valued the character business at about ¥2.61 trillion in fiscal 2022, with growth forecast [S1]; of this, licensing was ¥1.34 trillion [S20] and character merchandising ¥1.27 trillion [S21].
-2. **Toys are no longer only for children.** The Japan Toy Association reported a record ¥1.1 trillion toy market in fiscal 2024, up 7.9 % in a year and 36 % in ten years, with adults buying toys as a hobby and for self-expression; Tamagotchi and stuffed toys also grew [S2].
-3. **Capsule toys (gacha).** Shipments reached about ¥141 billion in 2024, up 22.6 % on 2023 and nearly double fiscal 2022, with more than 700 specialist capsule-toy shops [S22]; Bandai's GASHAPON is recorded as the world's largest capsule-toy brand [S23]. Bandai says the market long sat near ¥30 to 35 billion, and that specialist stores changed it [S24].
-4. **Children's programming education.** About ¥19.9 billion in 2022, forecast to grow strongly after programming became compulsory in elementary schools in 2020 [S19].
+1. **Size.** Yano Research valued the character business at about ¥2.61 trillion (about €14.0 billion) in fiscal 2022, with growth forecast [S1]; of this, licensing was ¥1.34 trillion (about €7.20 billion) [S20] and character merchandising ¥1.27 trillion (about €6.83 billion) [S21].
+2. **Toys are no longer only for children.** The Japan Toy Association reported a record ¥1.1 trillion (about €5.91 billion) toy market in fiscal 2024, up 7.9 % in a year and 36 % in ten years, with adults buying toys as a hobby and for self-expression; Tamagotchi and stuffed toys also grew [S2].
+3. **Capsule toys (gacha).** Shipments reached about ¥141 billion (about €758 million) in 2024, up 22.6 % on 2023 and nearly double fiscal 2022, with more than 700 specialist capsule-toy shops [S22]; Bandai's GASHAPON is recorded as the world's largest capsule-toy brand [S23]. Bandai says the market long sat near ¥30 to 35 billion (about €161 to €188 million), and that specialist stores changed it [S24].
+4. **Children's programming education.** About ¥19.9 billion (about €107 million) in 2022, forecast to grow strongly after programming became compulsory in elementary schools in 2020 [S19].
 
-## 3. How the Japanese sell kawaii: five successful cases
+## 3. How the Japanese sell Kawaii: five successful cases
 
 ### 3.1 Sanrio: many characters, licensed everywhere
 
-1. **What happened.** After Tomokuni Tsuji became president in 2020, Sanrio restructured around profitability and licensing [S25]. In the year to March 2025, sales rose 44.9 % to ¥144.9 billion and operating profit 92.2 % to ¥51.8 billion, a record for the second year running, with an operating margin of 35.8 % [S11]; secondary reports give ¥194 billion of revenue and ¥79.3 billion of operating profit for the year to March 2026 [S25].
+1. **What happened.** After Tomokuni Tsuji became president in 2020, Sanrio restructured around profitability and licensing [S25]. In the year to March 2025, sales rose 44.9 % to ¥144.9 billion (about €779 million) and operating profit 92.2 % to ¥51.8 billion (about €278 million), a record for the second year running, with an operating margin of 35.8 % [S11]; secondary reports give ¥194 billion (about €1.04 billion) of revenue and ¥79.3 billion (about €426 million) of operating profit for the year to March 2026 [S25].
 2. **Why it worked.** A "multi-character strategy": licensees use a wide range of Sanrio characters, not only Hello Kitty, across a wide range of fields [S12]; anniversaries (Hello Kitty's 50th) and the annual Sanrio Character Ranking keep fans engaged [S27]; a membership programme, Sanrio+, had 2.52 million members by March 2025 [S27].
 3. **Lesson for Pyon.** Two creatures are a start; a family of creatures (the eggs and little ones of the plan) gives licensees and fans more to choose from, and a yearly "which creature do you love most" vote costs little.
 
@@ -34,12 +34,12 @@
 
 1. **What happened.** The illustrator Nagano began posting the characters on Twitter in 2017, with a dedicated series from January 2020; already a leading LINE-sticker creator with about 330,000 followers, Nagano partnered with Spiralcute, a character-licensing company [S9, S10]. Its X account passed 4 million followers; a Miniso pop-up in Shanghai took about US\$1.1 million in three days [S28]; it has won the Japan Character Awards' grand prize three years running [S29].
 2. **Why it worked.** Short, frequent, nearly wordless strips that travel across languages; emotional stories behind the cuteness; licensing handled by specialists once the following existed [S10, S28].
-3. **The caution.** LINE stickers reached ¥100 billion in sales in 2021, yet fewer than 0.01 % of 3.9 million registered creators earned a living from them [S9]: the channel is open to all, and few succeed.
+3. **The caution.** LINE stickers reached ¥100 billion (about €538 million) in sales in 2021, yet fewer than 0.01 % of 3.9 million registered creators earned a living from them [S9]: the channel is open to all, and few succeed.
 4. **Lesson for Pyon.** Post Mochi and Onigiri daily, wordless, and show the little Pyon program under each clip: the cuteness draws the eye, the program is the hook.
 
 ### 3.3 San-X and Sumikko Gurashi: stationery first
 
-1. **What happened.** San-X began as a stationery company; Tarepanda (1998) reached ¥30 billion of sales by 1999 and turned it into a character company [S13]. Sumikko Gurashi, designed by a first-year staff designer, launched in 2012 as stationery and plush toys and was selling about ¥20 billion a year by 2019 [S30]; its first film earned about ¥1.3 billion [S31].
+1. **What happened.** San-X began as a stationery company; Tarepanda (1998) reached ¥30 billion (about €161 million) of sales by 1999 and turned it into a character company [S13]. Sumikko Gurashi, designed by a first-year staff designer, launched in 2012 as stationery and plush toys and was selling about ¥20 billion (about €108 million) a year by 2019 [S30]; its first film earned about ¥1.3 billion (about €7 million) [S31].
 2. **Why it worked.** Cheap everyday items (pencils, stickers, notebooks) put the characters in children's hands daily; slightly melancholy characters with small stories; patient growth into film and games [S13, S30].
 3. **Lesson for Pyon.** Stickers and stationery are the cheapest first goods; a sticker can carry a program path too.
 
@@ -59,7 +59,7 @@
 
 ## 4. Trading cards in Japan
 
-1. **Size and leaders.** Card games were about ¥286 billion in fiscal 2024 by Bandai Namco's count [S36], and the trading-card market ¥319.7 billion in the year to March 2025 [S43]; the Pokémon Trading Card Game was the best-selling in Japan, with about ¥133.7 billion (US\$857 million) from April 2023 to March 2024, as much as the next eight games together [S37]; worldwide, 10.2 billion Pokémon cards were printed in the year to March 2025 [S44].
+1. **Size and leaders.** Card games were about ¥286 billion (about €1.54 billion) in fiscal 2024 by Bandai Namco's count [S36], and the trading-card market ¥319.7 billion (about €1.72 billion) in the year to March 2025 [S43]; the Pokémon Trading Card Game was the best-selling in Japan, with about ¥133.7 billion (about €719 million) (US\$857 million) from April 2023 to March 2024, as much as the next eight games together [S37]; worldwide, 10.2 billion Pokémon cards were printed in the year to March 2025 [S44].
 2. **Who buys.** Increasingly adults and collectors; rare prints are treated as investments [S39].
 3. **The problems.** Shortages, scalping and resale: Pokémon Center stores moved to lotteries [S15]; some products now need a national ID (My Number) and some stores use facial recognition [S16]; Japan's government formed a task force on scalping and counterfeits [S17]. Theft of cards has followed their resale value [S40].
 4. **Lesson for Pyon.** Do not design for scarcity. Pyon cards gain their value from what the program does and who made it, not from random rarity.
@@ -108,7 +108,7 @@
 ### 6.5 Plan E: eggs and capsules, carefully
 
 1. **What.** Later, small capsule figures of the creatures, each with a program card inside; and "Pyon eggs" in the app that hatch when a program is run.
-2. **Why.** Capsule toys are a ¥141 billion market [S22]; Tamagotchi shows the pull of an egg [S34, S35].
+2. **Why.** Capsule toys are a ¥141 billion (about €758 million) market [S22]; Tamagotchi shows the pull of an egg [S34, S35].
 3. **How, safely.** No prize for completing a set [S14]; show what each capsule may contain; the program inside is always playable.
 
 ## 7. Order of work
@@ -169,5 +169,6 @@
 40. [S42] The Japan Times, firms' programming classes for children: https://www.japantimes.co.jp/news/2023/05/21/national/japanese-firms-programming-classes-for-children/
 41. [S43] Bandai Namco Holdings, "Card Game Business Expanding": https://www.bandainamco.co.jp/en/ir/library/feature02_01_2025.html
 42. [S44] SNKRDUNK Magazine, Pokémon cards printed 2024–25 (citing The Pokémon Company): https://snkrdunk.com/en/magazine/?p=461170
+43. [S45] Pluang, euro to yen rate (about ¥186 to the euro): https://pluang.com/en/tools/currency-converter/eur-jpy
 
 © Computational Classnotes · CC BY-NC-SA 4.0
