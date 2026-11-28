@@ -6,9 +6,11 @@
 
 ## 1. The statement
 
-> "Can we find a way for our free-form language to train small, tiny neural networks that work on a short sentence and avoid using Anthropic? Not because I don't want to pay them money, because I want to teach those kids when they grow up how to make their own neural networks."
+> "Basically, there you did something very interesting that I give you a challenge, to read and parse and simplify small expressions made of tensors and variables. That's what I asked you to do. You did them brilliantly and very, very nicely, and reported that you could get them with fairly good accuracy, for a few minutes or so of training. But can we find a way for our free-form language to train small, tiny neural networks that work on a short sentence and avoid using Anthropic? Not because I don't want to pay them money, because I want to teach those kids when they grow up how to make their own neural networks."
 >
-> — the owner, 28 November 2026, 01:24
+> — the owner, 28 November 2026, 01:24, by voice; the challenge he speaks of is TensorNets, in GitHub monoid-algebra-nets ("monoid nets")
+>
+> "The last long thing that I told you … that's a part of the ideology." (01:24)
 
 ## 2. What we hold to
 
