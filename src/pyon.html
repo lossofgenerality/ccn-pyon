@@ -453,7 +453,7 @@ const APP_BUILD = 'unbuilt';
       if (l.who) row.append(tile(l.who));
       (l.lamps || []).forEach((id, i) => { const t = tile(id); t.dataset.lamp = i; row.append(t); });
       if (l.label !== undefined && l.label !== 1) { const t = document.createElement("div"); t.className = "tile start"; t.textContent = "×" + l.label; row.append(t); }
-      l.nums.forEach((n) => row.append(tilenumId(n)));
+      l.nums.forEach((n) => row.append(tile(numId(n))));
       l.acts.forEach((id, i) => { const t = tile(id); t.dataset.i = i; row.append(t); });
       for (let i = tileCount(l) + (l.who ? 1 : 0); i < MAX_TILES; i++) { const e = document.createElement("div"); e.className = "tile empty"; row.append(e); }
       box.append(row);
