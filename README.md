@@ -23,6 +23,7 @@
 
 | Path | What it is |
 |---|---|
+| `CONTEXT.md` | **for every session:** what to read first, what Pyon is, what is decided and open, and the rules |
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
 | `docs/ideology.md` and `.pdf` | **the ideology:** why we build Pyon as we do, above all to teach children to make their own neural nets |
 | `docs/patterns.md` and `.pdf` | **captured patterns:** the rules found while designing Pyon (the vanishing zero, otherwise as 1 − *c*, repeating as multiplying, flat lines, nesting for experts, code points under pictures, policy in the Cloud …), for the free-form language and CCN's other little languages |
