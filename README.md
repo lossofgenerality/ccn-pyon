@@ -1,0 +1,45 @@
+# Pyon · ぴょん
+
+*A programming language so simple that a child of 6 can teach Mochi and Onigiri, the two creatures of CCN's apps, new tricks.*
+
+*By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory · Computational Classnotes*
+
+**State, 28 November 2026: design only.** No code yet, until the owner says.
+
+## 1. What Pyon is
+
+1. **One program, seen three ways:** picture keys and tiles for the youngest; free form, in their own words, in English or Japanese; and short Pyon text for those ready to type. Whichever a child uses, the other two follow at once.
+2. **The display answers every key:** a key tapped, and the creature does it on the screen at once, while its tile appears in the story strip.
+3. **Safe by design:** a Pyon trick is data, never code to the browser. It can move the creatures, make them speak and make their little sounds, and nothing else.
+4. **Also from the Wolfram Cloud:** a `CCNCreatures` package turns Wolfram expressions into Pyon tricks, for tricks made from mathematics and data.
+
+## 2. The name
+
+1. **ぴょん** is the sound of a light hop in Japanese manga.
+2. **Said as one quick syllable,** "pyo", with a short humming ん held for one beat: "pyohn", never "pie-on". Hear it in `sounds/pyon-japanese.mp3`.
+3. Whether to keep this spelling is still open (design, section 14.1).
+
+## 3. What is here
+
+| Path | What it is |
+|---|---|
+| `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |
+| `sounds/pyon-japanese.mp3` | ぴょん, said in Japanese (Open JTalk): normal, slow, and "ぴょん、ぴょん！" |
+| `LICENSE.md` | CC BY-NC-SA 4.0 |
+
+## 4. Its neighbours
+
+| Where | What Pyon takes from it |
+|---|---|
+| GitHub ccn-voices, `web/creatures.js`; `docs/creatures.md` | Mochi and Onigiri themselves, their moods and sounds, their bios and the etymology of their names |
+| GitHub ccn-voices, `docs/design-creature-agents.md` | the creatures as AI-model agents that write Pyon tricks, built on the EU AI Act's transparency rules |
+| GitHub ccn-voices, `docs/design-creatures-travel.md` | the creatures carrying their Pyon tricks from app to app |
+| GitHub ccn-keypad | the pictorial keypad Pyon's keys are built on |
+| GitHub ccn-fugue-composer, `ui/fugue-composer-ui_v004.html`, section 1 | the model of a display that answers every key, with keys, a staff and text in step; **read only, never changed** |
+
+## 5. The record
+
+The record of the conversations behind Pyon is kept in GitHub ccn-hoshino-and-colleagues, `records/ccn-pyon/`, and its context in `projects/ccn-pyon.md` there. The earlier talks are in `records/ccn-voices/`, R155 to R169.
+
+---
+© Computational Classnotes · CC BY-NC-SA 4.0

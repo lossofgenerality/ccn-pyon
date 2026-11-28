@@ -1,0 +1,266 @@
+# Pyon, a language for children to program Mochi and Onigiri
+
+*Written 27 November 2026. By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)*
+*AI System Programming Laboratory*
+*Moved from GitHub ccn-voices to GitHub ccn-pyon on 28 November 2026; section 14, the talks of 28 November, added.*
+
+A design, not yet built: a programming language so simple that a child can teach Mochi and Onigiri new tricks, by snapping picture blocks together or by writing in their own words. Task 1 of the owner's two tasks of 27 November 2026, 06:35. This is the "monster programming language" of the TODO list, item 3 under the free-form language, aimed also at children.
+
+© Computational Classnotes · CC BY-NC-SA 4.0
+
+## 1. The idea
+
+1. **Pyon** (ぴょん, the sound of a hop) is a small language for one job only: telling Mochi and Onigiri what to do.
+2. **One program, three ways to see it:**
+   2.1. **Blocks:** coloured picture tiles snapped together with a finger or the mouse, for the youngest;\
+   2.2. **Free form:** plain words, in English or Japanese, such as "when I tap Mochi, jump twice and say にゃ!";\
+   2.3. **Pyon text:** short tidy lines, for those ready to type real code.\
+   Whichever way a child writes, the other two are shown at once, always in step. Writing in words and seeing the blocks appear teaches what code is.
+3. **The creatures try it at once,** on the screen, so a child sees the trick the moment it is written.
+4. **Nothing can go wrong outside the creatures:** a Pyon program can move them, make them speak and make their little sounds, and nothing else (section 7).
+
+## 2. Who it is for
+
+| Who | How they use it |
+|---|---|
+| children of about 6 to 8 | blocks only, with pictures and few words |
+| children of about 8 to 12 | blocks and free form; reading the Pyon text |
+| older children and adults | free form and Pyon text; making new creatures (section 9) |
+| teachers and parents | ready-made lessons (section 10), and sharing tricks with a class |
+
+## 3. A first look
+
+The same trick in all three ways:
+
+**Free form:**
+> When I tap Mochi, jump twice and say "にゃ!". Sometimes do a flip too.
+
+**Blocks:**
+
+| Block | Colour |
+|---|---|
+| 👆 **when** I tap **Mochi** | yellow (when) |
+| ⤴️ **jump** · **2** times | blue (move) |
+| 💬 **say** にゃ! | pink (speak) |
+| 🎲 **sometimes** | orange (choose) |
+| ↻ **flip** | blue (move), inside "sometimes" |
+
+**Pyon text:**
+```
+when tapped Mochi
+  jump 2
+  say "にゃ!"
+  sometimes
+    flip
+```
+
+## 4. What Pyon knows
+
+### 4.1 When (events), the yellow blocks
+
+| Block | Pyon text | Happens |
+|---|---|---|
+| when the page opens | `when start` | once, at the beginning |
+| when I tap a creature | `when tapped Mochi` | a tap or click on it |
+| when the finger or mouse comes near | `when near` | within a short distance |
+| when they meet | `when meet` | Mochi and Onigiri touch |
+| when it lands | `when land` | after a jump or a fall |
+| when someone joins the room | `when someone joins` | in a call |
+| when a message arrives | `when message` | in a call; also `when message has "hello"` |
+| every few seconds | `every 5 seconds` | again and again |
+
+### 4.2 Move, the blue blocks
+
+`run left`, `run right`, `jump`, `jump high`, `jump onto a button`, `climb`, `flip`, `trip`, `go to the floor`, `go to the middle`, `chase friend`, `chase finger`, `run away`, `go home` (into the house), `come out`.
+
+### 4.3 Look and speak, the pink blocks
+
+`say "…"` (a speech bubble, up to 12 characters), `sound nya`, `sound squeak`, `sound boing`, `sound pop`, `sound yawn`, `sound purr`, `eyes happy`, `eyes sleepy`, `eyes dizzy`, `nap`, `wash`, `look around`.
+
+### 4.4 Choose and repeat, the orange blocks
+
+| Block | Pyon text |
+|---|---|
+| repeat a number of times | `repeat 3` |
+| sometimes (half the time) | `sometimes` |
+| rarely (one time in five) | `rarely` |
+| one of these, at random | `one of` … `or` … |
+| if, else | `if near` … `else` … |
+| wait | `wait 2 seconds` |
+
+### 4.5 Numbers and feelings, the green blocks
+
+1. **Numbers:** 1 to 10 for counts; `random 1 to 5`.
+2. **Feelings,** as sliders from 0 to 10, which change how a creature does everything:
+
+   | Feeling | Low | High |
+   |---|---|---|
+   | `brave` | runs away early | pounces from far |
+   | `sleepy` | rarely naps | naps often |
+   | `speedy` | ambles | dashes |
+   | `chatty` | few bubbles | many bubbles |
+   | `clumsy` | lands neatly | trips and tumbles |
+
+   For example: `Mochi brave 9`, `Onigiri sleepy 8`.
+3. **Names:** `Mochi`, `Onigiri`, `both`, `friend` (the other one), `me` (the one running the trick).
+
+## 5. Free form: writing in one's own words
+
+1. **The child types, or says, what they want.** The page turns it into blocks and shows them straight away, so the child sees how it was understood.
+2. **It is forgiving:** "jump jump", "jump two times", "hop twice" and "2回ジャンプ" are all `jump 2`. Small spelling slips are put right ("jmup" is "jump").
+3. **Many words for each block,** in English and Japanese, such as:
+
+   | Pyon | Words that mean it |
+   |---|---|
+   | `jump` | jump, hop, leap, bounce, ジャンプ, とぶ, ぴょん |
+   | `nap` | nap, sleep, snooze, rest, ねる, おひるね |
+   | `say` | say, shout, tell, write, いう |
+   | `sometimes` | sometimes, maybe, now and then, ときどき |
+   | `when tapped` | when I tap, when I touch, when I click, タップしたら |
+
+4. **When something is not understood,** the page never says "error". It asks, kindly, with a choice:
+   > I did not understand "dance". Did you mean: **flip**, **jump**, or **run left and right**?
+   The word the child chose is remembered on that device for next time.
+5. **Free form understanding works without the Internet:** a list of words and simple sentence patterns, in the page itself. An AI-model helper may help with harder sentences later (the companion design, GitHub ccn-voices `docs/design-creature-agents.md`), always showing the blocks it made for the child to accept, and marked ✨ as made by an AI-model, as the EU AI Act's transparency rules require (GitHub ccn-voices `docs/design-creature-agents.md`, section 2).
+
+## 6. Blocks: the visual editor
+
+1. **A tray of blocks** at the bottom, sorted by colour; **a board** above, where blocks snap together like puzzle pieces. Blocks that cannot fit do not snap, so a program is always valid.
+2. **Big, round, colourful blocks** with a picture and one or two words, easy to drag with a small finger.
+3. **Numbers and words** in a block are changed by tapping them: a wheel for numbers, a box for words.
+4. **▶ Try it** runs the trick at once on the screen; **■ Stop** stops it. A glow runs along the block being done, so the child sees the program working step by step.
+5. **Undo,** and a bin to drop blocks into.
+6. **Mochi and Onigiri watch the board,** and cheer ("わーい!") when a trick works.
+
+## 7. Safe by design
+
+1. **Pyon can only move the creatures, make them speak and make their sounds.** It cannot reach the network, the page, the microphone, other people's screens, or anything stored on the device.
+2. **A Pyon program is data, never code to the browser:** the page reads it and does each step itself. Nothing a child or anyone else writes ever becomes JavaScript.
+3. **No runaway programs:** a loop without a wait gets a short pause by itself; at most a few actions a second; a trick that runs too long is stopped gently ("Mochi is tired, zzz").
+4. **Kind words only:** speech bubbles are short, and pass through a list of words not allowed, in English and Japanese.
+5. **Sounds stay soft:** the creatures' own six sounds only, at their usual quiet volume, and only when the page's sounds are on.
+6. **The person in charge still wins:** "🏠 Quarantine" stops every trick, and the creatures never cover buttons or block taps.
+7. **Another person's tricks never run by themselves** on your screen (section 8).
+
+## 8. Saving and sharing
+
+1. **Tricks are saved on the device,** with a name the child chooses, such as "Mochi's dizzy dance".
+2. **A trick is short text,** so it can be shared as a link, or in a room's chat: "Lucia shared a trick: Mochi's dizzy dance. ▶ Try it?" It runs only when the person receiving it taps "Try it".
+3. **A class gallery,** later: the teacher's room keeps the tricks of the session, and they are gone afterwards, as with everything in CCN Voices.
+
+## 9. Making new creatures (the monster part, later)
+
+1. **A creature maker:** pick a body (round, rice ball, star, cloud), ears, tail, eyes, colours and a voice (higher or lower), and give it a name.
+2. **New creatures obey Pyon** just as Mochi and Onigiri do.
+3. **Our own shapes only,** drawn by us, so that every creature is original and safe to share.
+
+## 10. Learning step by step
+
+| Level | What one learns | Example |
+|---|---|---|
+| 1 | one action | `jump` |
+| 2 | order: one thing after another | `jump`, `say "やった!"`, `nap` |
+| 3 | events: when something happens | `when tapped Mochi` … |
+| 4 | repeating and chance | `repeat 3`, `sometimes` |
+| 5 | choices | `if near` … `else` … |
+| 6 | feelings and two creatures together | `Mochi brave 9`, `chase friend` |
+| 7 | Pyon text, typed | the whole trick as lines |
+
+Each level has three short challenges, such as "Make Onigiri nap when Mochi lands", with a star when done.
+
+## 11. How it would be built (for later)
+
+1. **The interpreter:** a small one in the page, written by us, that runs a Pyon program, held as a tree of steps, one step at a time, alongside the creatures' own physics in `web/creatures.js`. The creatures' moods become the steps Pyon can ask for.
+2. **The block editor:** either our own, or Blockly (Apache License 2.0) kept on our own site, since the page allows scripts from itself only. Our own keeps the anime look and needs no outside credit.
+3. **The free form reader:** a word list and sentence patterns in English and Japanese, in the page, working offline.
+4. **Pyon text:** a tiny grammar, one statement a line, indented blocks, `#` for notes.
+5. **The same safety tests as the rest of CCN Voices,** plus tests that no program, however strange, can do anything outside section 7.
+6. **Where it lives:** a "🧩 Teach" button beside "🏠 Quarantine" opens the editor, on any screen.
+
+## 12. Programming them from the Wolfram Cloud
+
+The owner's note of 06:37: "We like also program these creatures from Wolfram cloud as well!"
+
+### 12.1 The idea
+
+1. **A Wolfram Language package,** `CCNCreatures`, speaks Pyon: each block is a Wolfram function, and a trick is a Wolfram expression.
+   ```
+   trick = When[Tapped[Mochi], {Jump[2], Say["にゃ!"], Sometimes[Flip[]]}];
+   ```
+2. **The package turns a trick into the same Pyon data** the page already reads, and checks it against section 7 before it leaves the notebook. Wolfram never sends code to the browser, only Pyon.
+3. **So anything Wolfram can compute can become a trick:** a dance from a list, a path from a curve, a rhythm from a sequence.
+
+### 12.2 What Wolfram adds
+
+| Idea | Example |
+|---|---|
+| tricks from mathematics | Mochi runs along a sine wave, or the outline of a heart curve: `FollowPath[Table[{t, Sin[t]}, {t, 0, 2 Pi, Pi/8}]]` |
+| tricks from data | Onigiri hops once for each day of rain in Otaru this week |
+| tricks from sequences | the Fibonacci numbers as jump heights, gently capped |
+| a preview in the notebook | the path drawn as a plot, and the steps as a timeline, before it is sent |
+| many tricks at once | `Table` makes a choreography of 20 small variations, for a class to compare |
+| teaching | a lesson in a notebook: the mathematics on one side, the creature doing it on the other |
+
+1. **A new block, `follow path`,** lets a creature trace a list of points across the window (as fractions of its width and height, at most 50 points, at its usual speed). It is useful from blocks too, by drawing with a finger.
+
+### 12.3 How a trick gets from the Wolfram Cloud to the creatures
+
+1. **Deploying:** `CCNCreaturesDeploy[trick, "Mochi dizzy dance"]` saves the Pyon data as a cloud object, for example `ccn2/Creatures/mochi-dizzy-dance`, and returns its link.
+2. **Loading in CCN Voices:** a member taps "🧩 Teach", then "From the Wolfram Cloud", and pastes the link; or opens `…/?trick=<the link>`.
+3. **The page cannot fetch from the Wolfram Cloud itself,** since its security policy allows connections to the site alone. So the signalling service on the Mac fetches it: only from `https://www.wolframcloud.com/obj/ccn2/Creatures/`, at most 16 KB, checked as Pyon again, then passed to the page. Anything else is refused.
+4. **Live, into a room:** a notebook joins a room as a text participant, as Hoshino does, and offers tricks there: "The Wolfram notebook shared a trick: Fibonacci hops. ▶ Try it?" As with all shared tricks, it runs only for those who tap "Try it".
+5. **No keys travel:** a public trick is a read-only cloud object; a private one is read by the Mac with a pass key kept in `~/.ccn-voices`, under the same convention as Hoshino's (`common/cloud-keys.md` in GitHub ccn-hoshino-and-colleagues).
+
+### 12.4 To build (for later)
+
+1. The `CCNCreatures` package, written in a fresh notebook with the code pasted in, as the build rules require.
+2. The page's "From the Wolfram Cloud" choice and `?trick=`.
+3. The service's fetch, limited to that one place and checked as Pyon.
+4. The `follow path` block.
+
+## 13. Questions for the owner
+
+1. **The name:** Pyon (ぴょん), or another?
+2. **The first level to build:** blocks first, or free form first?
+3. **The age to aim at first:** 6 to 8, or 8 to 12?
+4. **Blocks:** our own editor, or Blockly?
+5. **Languages:** English and Japanese first; which next?
+6. **Sharing in rooms:** from the start, or later?
+7. **The Wolfram Cloud:** a first step of tricks deployed as cloud objects and loaded by link, with live tricks in rooms later?
+8. **Where `CCNCreatures` lives:** in GitHub ccn-voices, or in a repository of its own?
+
+## 14. The talks of 28 November 2026
+
+Decisions and points from the owner's talks with Hikari Noor Hoshino, from 00:03. No code yet, until the owner says.
+
+### 14.1 The name and its sound
+
+1. **ぴょん is said as one quick syllable,** "pyo", gliding *p* into *yo*, then a short humming ん held for one beat: "pyohn", never "pie-on".
+2. **"It soulds nothing like its spelling"** (owner, 00:05): in English letters, "Pyon" invites "pie-on". Still to settle: keep "Pyon" with a guide to saying it, spell it otherwise ("Pyonn", "Pyohn"), or choose another name.
+3. **A recording,** made with Open JTalk: `sounds/pyon-japanese.mp3`, at normal speed, slowly, then "ぴょん、ぴょん！".
+
+### 14.2 The environment for a 6-year-old (owner, 00:09)
+
+1. **No reading and no typing:** pictures, taps and sound do everything.
+2. **One screen, three bands, no menus:** the stage on top, with Mochi and Onigiri; the story strip in the middle, up to six big picture tiles read left to right from a trigger tile (a green flag, or a hand: "when I tap Mochi"); the keypad at the bottom.
+3. **A tap on a key adds its tile to the strip, and the creature does it at once;** the big green ▶ plays the whole strip, with a glow on the tile being done; ■ stops it.
+4. **Counting by dots, not digits:** the creature counts aloud, いち、に、さん.
+5. **A held key says its name aloud,** in English or Japanese; ↺ undoes; a tile dragged down falls into the bin.
+6. **No errors:** every strip is a valid program; a finished trick earns a cheer and a sticker.
+7. **First steps:** one tile; three in a row; a trigger; repeat.
+8. **Not for this age:** free form typing, Pyon text, speech (it would go to outside services), and the Wolfram Cloud; those wait behind a "grown-up view".
+9. **A grown-ups' corner,** opened by a long press: volume, a time limit, language, sharing.
+
+### 14.3 The pictorial keypad (owner, 00:10 and 00:14)
+
+1. **One grid of twelve keys, all visible at once, with no tabs:** a row of four blue moves (jump, run, flip, nap), a row of four pink sounds and bubbles (にゃ, ♪, ❤, !), and a row of four orange keys (wait, ×2, ×3, stop).
+2. **Tabs only later,** for older children, when there are more than twelve keys.
+3. **Built on the CCN Keypad,** GitHub ccn-keypad (a floating keypad of tabs over a grid of keys, one `PADS` table), which agents may read (owner, 00:15).
+
+### 14.4 The display, the important part (owner, 00:15)
+
+1. **"The display where the keys pressed something happens on the display":** every key pressed shows its effect on the display at once. In Pyon, the creature acts on the stage the moment the key is tapped, and its tile appears in the story strip.
+2. **The nearest model** is the CCN Fugue Composer's subject editor (GitHub ccn-fugue-composer, `ui/fugue-composer-ui_v004.html`, section 1), itself made from the CCN Keypad: keys for note lengths and ornaments and an on-screen piano; each key puts its note at once on a staff and in a line of text, the three kept in step; a drag across the keys plays a run. For Pyon, that is keypad, stage and Pyon text.
+3. **The Fugue Composer is read only:** "do not modify fugue composer" (owner, 00:18). Its ideas are borrowed; its code is never changed.
+
+© Computational Classnotes · CC BY-NC-SA 4.0
