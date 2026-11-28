@@ -116,7 +116,10 @@ Each entry gives the pattern, its rule, where it came from, and where it is used
 
 1. **Pattern:** a loose phrase is read by one of two readers: the AI-model, which needs a key, or **our own small neural nets**, which also teach the public how neural nets are made (owner, 01:20: "we're going to use both").
 2. **Rule:** whichever reads it, the reader only **proposes** a line; the exact grammar in the Wolfram Cloud checks it, and the child sees it as tiles and accepts or changes it. A wrong guess never runs unchecked. This is the design of TensorNets (GitHub monoid-algebra-nets): each net paired with an exact symbolic counterpart that labels its training data and checks its answers.
-3. **Why small nets may do:** Pyon's phrases are very short. TensorNets so far trained only small test nets, none at full size, so this is still to be shown; Pyon would be a good first test.
+3. **Small nets already do this** (read on 28 November 2026 in GitHub ccn-nets and monoid-algebra-nets):
+   3.1. **SubjectNet** (ccn-nets `free-form/subjectnet/`), the free-form language's own small net beside its motion reader, which turns spoken English such as "rise 4 while spinning counterclockwise then move right 3" into motions: one hidden layer, 65,634 numbers, **trained in about one second**, our own NumPy code and two Wolfram versions. It is right on 99.5 to 100 % of template parts with unseen words, and on **21 of 24 (88 %) of harder sentences**, which its guide calls the honest measure.
+   3.2. **TensorNets' small demos** (monoid-algebra-nets): a Transformer with 2 layers and width 64 turns ⨁/⨂ expressions from infix to prefix with **84.5 % exact match**; a 2-layer Transformer learns integration with **95.5 % (beam 5) of answers verified by differentiation**.
+   3.3. **So:** small nets are fast and often right on tiny expressions, but not always, which is exactly why the exact checker of this pattern is needed. Pyon's phrases are shorter still.
 4. **Privacy:** with the AI-model, a child's words go to an outside service; with our own nets they stay in the Wolfram Cloud (regulatory document, section 3).
 
 © Computational Classnotes · CC BY-NC-SA 4.0
