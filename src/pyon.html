@@ -32,6 +32,7 @@
   .paw { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; opacity: .75; pointer-events: none; }
   .paw.mochi { background: radial-gradient(circle, #ff9ab8 0 45%, transparent 47%); }
   .paw.onigiri { background: radial-gradient(circle, #6fcf97 0 45%, transparent 47%); }
+  #stage:not(.space) .paw { display: none; }
   .actor { position: absolute; bottom: 16%; width: 92px; margin-left: -46px; z-index: 2; }
   .actor.ingrid { bottom: auto; margin-left: 0; }
   .actor .body { transform-origin: 50% 80%; }
@@ -363,6 +364,22 @@ const APP_BUILD = 'unbuilt';
     stage.insertBefore(p, mochi.el);
   }
   const clearPaws = () => stage.querySelectorAll(".paw").forEach((p) => p.remove());
+  // the board follows the strip: home, then every arrow in the strip walked once, as the keys did,
+  // with its paw prints; so an empty strip leaves an empty board (owner, 04:44: "the dots remain")
+  function boardFromStrip() {
+    at = home(); clearPaws();
+    lines.forEach((l, li) => {
+      const ids = movers(whoOf(li)).map((c) => c.id);
+      l.acts.forEach((m) => {
+        if (!BY[m].arrow) return;
+        ids.forEach((id) => {
+          const to = [Math.max(0, Math.min(g - 1, at[id][0] + BY[m].arrow[0])), Math.max(0, Math.min(g - 1, at[id][1] + BY[m].arrow[1]))];
+          if (to[0] !== at[id][0] || to[1] !== at[id][1]) { at[id] = to; if (space) paw(PALS[id], to); }
+        });
+      });
+    });
+    layout();
+  }
   async function walk(c, to, bumped) {
     if (bumped) {   // the wall: a squish where it stands
       VOICE.pop(c.pitch); say(c, "ぷに!");
@@ -653,6 +670,7 @@ const APP_BUILD = 'unbuilt';
     cur = Math.min(h.type === "line" ? h.li - 1 : h.li, lines.length - 1);
     stopAll(); draw();
     if (padName !== "space") setSpace(hasArrows(lines));
+    boardFromStrip();
   });
   $("#lines").addEventListener("click", (e) => {
     const t = e.target.closest(".tile[data-i]"), row = e.target.closest(".line");
@@ -678,7 +696,7 @@ const APP_BUILD = 'unbuilt';
   document.querySelectorAll("input[name=cols]").forEach((r) => r.addEventListener("change", () => pad.classList.toggle("three", r.value === "3" && r.checked)));
   document.querySelectorAll("input[name=grid]").forEach((r) => r.addEventListener("change", () => {
     if (!r.checked) return;
-    g = +r.value; at = home(); clearPaws(); gridEl.replaceChildren(); layout(); showText();
+    g = +r.value; gridEl.replaceChildren(); boardFromStrip(); showText();
   }));
   $("#phrases").value = "Mochi ×3 →;\n×3 ↑;\n×3 ←;\n×3 ↓;\nboth jump nya;";
   $("#run-phrases").addEventListener("click", async () => {

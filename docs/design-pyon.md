@@ -477,6 +477,7 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 2. **An arrow moves a creature one square** and leaves a paw print, pink for Mochi and green for Onigiri; at a wall it squishes, "ぷに!", and stays where it is.
 3. **The tricks still work on the square,** done where the creature stands.
 4. **▶ starts every story from the same squares,** with the paw prints cleared, so that what is drawn is the program's drawing.
+5. **The board follows the strip** (owner, 04:44: "clear all the symbols and the dots remain on the board"): after each ↺, the creatures go home and the strip's arrows are walked again at once, as the keys did, with their paw prints; an empty strip leaves an empty board.
 
 ### 19.3 A story of strips, and who acts
 
