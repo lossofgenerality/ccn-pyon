@@ -134,4 +134,12 @@ Each entry gives the pattern, its rule, where it came from, and where it is used
 4. **Shown in:** PyonKernel (`kernel/ff_pyonkernel.nb`, design section 18.3), deployed that night: its whole grammar is one table of twelve keys and one reading loop, written, tested and deployed in under an hour; its only faults in testing were in the alphabet ("2回") and in a pattern's characters (`*)`), never in the structure.
 5. **For the free-form language:** many of its grammars could be one engine with one alphabet table each, in its own Cloud object (P11), with the operators each account may use switched in the Cloud (P9); the upgrade planned before the end of 2026 could start from this.
 
+
+## P18. Every program is a Cloud object
+
+1. **Pattern:** each program a child or anyone writes is its own object in the Wolfram Cloud, named by a path.
+2. **Rule:** the object gives the program its address (the path), its data (the text and when it was saved), synchronisation (one object for every page and device that opens it), and space for its code and whatever grows with it; the same path opens it everywhere.
+3. **From:** the owner, 28 November 2026, 06:05: "each program forms a cloud object which provides its address, data, synchronization, space for its code and more"; it is how his Unity games are kept in the Wolfram Cloud (05:59).
+4. **Used in:** design, section 22; for the free-form language's other grammars too (P11).
+
 © Computational Classnotes · CC BY-NC-SA 4.0

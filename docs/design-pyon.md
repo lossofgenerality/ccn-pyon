@@ -553,4 +553,28 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 
 1. **A saved program is its maker's own work** (regulatory document, section 2.1, corrected that morning); a blockchain option is to come for settling who made what.
 
+## 22. Every program is a Cloud object (28 November 2026; more details to come from the owner)
+
+*The owner, 06:00: "when the child saves the program it has a unique name group/user/program_id, group might be <5 or >12 indicating the age of the child"; for example `>12/noor/spiral_1`; 05:59: "that is how my current Unity games are maintained in the Wolfram cloud"; 06:05: "each program forms a cloud object which provides its address, data, synchronization, space for its code and more".*
+
+### 22.1 What the Cloud object gives a program
+
+1. **Its address:** a unique path, `<group>/<user>/<program_id>`, under `ccn2/Pyon/programs/`; the same path opens it in the page, in the external viewer and from Wolfram.
+2. **Its data:** the program's Pyon text (its code points) and when it was saved.
+3. **Synchronisation:** one object, read and written by every page and device that opens the path, so that all see the same program.
+4. **Space for its code:** room beside the Pyon text for what grows with it, such as Wolfram phrases for older children (ideology, section 4).
+5. **And more,** to be added by the owner.
+
+### 22.2 The path
+
+1. **Group:** the age group of the child, such as `<5` or `>12`.
+2. **User:** the child's name in Pyon.
+3. **Program:** its name, such as `spiral_1`.
+4. **Proposed, for the owner to settle:** groups stored as `lt5`, `5to8`, `8to12` and `gt12` (since `<` and `>` are awkward in Cloud names and links), shown as `<5` … `>12`; user names as nicknames chosen by a grown-up; for children who cannot yet type, an automatic program name from the first move and a number (`right_1`), which a grown-up can rename.
+
+### 22.3 The external program viewer
+
+1. **A stand-alone single page:** a large tiled 2D square, the big brother of the phone's little square, with an input box on top that takes a path such as `>12/noor/spiral_1`, and plays that program with the same creatures, paw prints and lamps.
+2. **It replaces the nine slots of section 21** as the way programs are kept, once the details are settled; the slot-based kernel of 05:57 is not to be deployed.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
