@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-af6yNqBJ2CtGIgAgG//KYaOM5YGjv11m22V4IZofu28='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3hVOtmzx/JHrfCgcfMK2XIwp3OS4u7ti/fLW54YEyak='; style-src 'sha256-5oFBnAePjSJVfoiDhA/HtbSijXn/jZ0hGlJGYIp8Ed0='; connect-src https://www.wolframcloud.com; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>Pyon · ぴょん</title>
@@ -169,7 +169,7 @@
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const APP_BUILD = '2026.11.28-0211';
+const APP_BUILD = '2026.11.28-0247';
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -332,11 +332,12 @@ const APP_BUILD = '2026.11.28-0211';
     if (view === line) showText();
   }
   const actTile = (i) => $(`#tiles .tile[data-i="${i}"]`);
+  const stripCodes = () => [START.cp, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).cp), ...line.acts.map((id) => BY[id].cp)];
+  const stripText = () => stripCodes().map((c) => String.fromCodePoint(c)).join(" ") + ";";   // what goes to the Cloud: Pyon's code points
   function showText() {
     const sa = [START.sa, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).sa), ...line.acts.map((id) => BY[id].sa)].join(" ") + ";";
-    const cps = [START.cp, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).cp), ...line.acts.map((id) => BY[id].cp)];
     $("#pyon-text").textContent = sa;
-    $("#sent").textContent = cps.map((c) => String.fromCodePoint(c)).join(" ") + ";   " + cps.map((c) => "U+" + c.toString(16).toUpperCase()).join(" ") + " ;";
+    $("#sent").textContent = stripText() + "   " + stripCodes().map((c) => "U+" + c.toString(16).toUpperCase()).join(" ") + " ;";
   }
   function full() { const s = $("#strip"); s.classList.remove("full"); void s.offsetWidth; s.classList.add("full"); }
 
@@ -424,7 +425,25 @@ const APP_BUILD = '2026.11.28-0211';
     if ($("#play").classList.contains("playing")) { stopAll(); return; }
     if (!line.acts.length) { full(); return; }
     stopAll(); setPlaying(true);
-    then(async (tok) => { await playLine(line, tok); await cheer(tok); if (tok === token) setPlaying(false); });
+    // The strip goes to PyonKernel as Pyon's code points; Mochi plays the line it sends back.
+    // With "this page" chosen in the grown-ups' corner, the page reads it instead; never silently.
+    then(async (tok) => {
+      let l;
+      if (document.querySelector("input[name=reader]:checked").value === "cloud") {
+        say(mochi, "☁ …");
+        try { l = (await readInCloud(stripText())).lines[0]; }
+        catch (e) {
+          if (tok === token) { say(mochi, "☁ ?"); lastCloudFault = e.message; await sleep(1400); rest(mochi); setPlaying(false); }
+          return;
+        }
+        if (tok !== token) return;
+        rest(mochi);
+      } else l = readInPage(stripText()).lines[0];
+      if (!l || !l.acts.length) { setPlaying(false); return; }
+      await playLine({ nums: [l.n], acts: l.acts }, tok);
+      await cheer(tok);
+      if (tok === token) setPlaying(false);
+    });
   });
   $("#undo").addEventListener("click", () => {
     const last = line.history.pop();
@@ -439,7 +458,10 @@ const APP_BUILD = '2026.11.28-0211';
   // 10. The grown-ups' corner: held for a moment, so that a child does not open it by chance.
   const gear = $("#gear"), corner = $("#corner");
   let gearTimer = 0;
-  gear.addEventListener("pointerdown", () => { gear.classList.add("hold"); gearTimer = setTimeout(() => { gear.classList.remove("hold"); stopAll(); showText(); corner.showModal(); }, 800); });
+  gear.addEventListener("pointerdown", () => { gear.classList.add("hold"); gearTimer = setTimeout(() => {
+    gear.classList.remove("hold"); stopAll(); showText();
+    if (lastCloudFault) { $("#notes").replaceChildren(Object.assign(document.createElement("li"), { textContent: `▶ last asked the Wolfram Cloud and had no answer (${lastCloudFault}).` })); lastCloudFault = ""; }
+    corner.showModal(); }, 800); });
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => gear.addEventListener(ev, () => { clearTimeout(gearTimer); gear.classList.remove("hold"); }));
   $("#close").addEventListener("click", () => corner.close());
   document.querySelectorAll("input[name=cols]").forEach((r) => r.addEventListener("change", () => pad.classList.toggle("three", r.value === "3" && r.checked)));
@@ -476,6 +498,7 @@ const APP_BUILD = '2026.11.28-0211';
   // 12. Reading the phrases: by Pyon's grammar in the Wolfram Cloud (PyonKernel), or, by choice, in the page.
   //     The Cloud draws 🎲 and multiplies each line itself; the page plays the lines it sends back.
   const KERNEL = "https://www.wolframcloud.com/obj/ccn2/PyonKernel";
+  let lastCloudFault = "";
   const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
   async function readInCloud(text) {
     const r = await fetch(KERNEL, { method: "POST", body: new URLSearchParams({ mode: "read", text_b64: b64(text) }) });

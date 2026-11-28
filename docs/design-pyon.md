@@ -459,5 +459,6 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 3. **Public, and safe so:** no key, nothing stored, only the text sent is read; browsers may call it only from `https://lossofgenerality.github.io`; at most 2,000 characters, 12 lines, 9 times a line, 12 moves a line and 80 steps.
 4. **Tested** on a Wolfram kernel with every Cloud write blocked, before release: ping; `×2 ⤴ 💬; 0 💤;`; loose words with "dance" unknown; 2 · 3 and 2 · 3 · 3 capped at 9; Pyon's own code points; ぴょん, にゃ and 2回.
 5. **Live** (deployed by the owner, 28 November 2026, 02:41): `ping` answers `PyonKernel 2026-11-28 02:17`; the test phrases read as above; a call from `https://lossofgenerality.github.io` is answered, with `access-control-allow-origin: *`, and one from any other origin is refused.
+6. **The strip through the Cloud** (owner, 02:46, "2.1 agreed"): ▶ sends the strip to PyonKernel as Pyon's code points, such as U+E101 U+E131 U+E110 U+E120 `;`, and Mochi plays the line that comes back, with a glow on each tile. Each key still answers at once on the stage, in the page. While the Cloud is asked, Mochi shows "☁ …"; if it does not answer, Mochi shows "☁ ?", nothing is played, and the grown-ups' corner says why. The page reads the strip itself only when "this page" is chosen there.
 
 © Computational Classnotes · CC BY-NC-SA 4.0
