@@ -492,4 +492,35 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 2. **Where a creature ends is the sum of its steps,** which does not depend on their order; the path it draws does: both kinds of monoid at once (patterns, P6).
 3. **Tested** on a Wolfram kernel with every Cloud write blocked: the square returns Mochi to (1, 1); Onigiri bumps at the right wall; "both" moves the two; a line without who acts keeps the one before; Pyon's code points read as words do. The notebook was saved by the front end itself (one Input cell; nine comment openers, nine closers; SyntaxQ true). Deployed by the owner at 04:33 and checked live: `PyonKernel 2026-11-28 04:17`; the square sent as code points brings Mochi back to (1, 1); Onigiri bumps at (5, 1); "both" jumps together.
 
+## 20. The lamps: a third keypad of canned booleans (28 November 2026)
+
+*The owner, 04:49: "Make a third keypad where the booleans reside"; "not sure but we can do canned booleans?"*
+
+### 20.1 The lamps keypad
+
+1. **A third tab,** a lit lamp, beside the tricks and the square; twelve keys, all visible.
+2. **Yellow row, lit lamps:** 💡near (U+E150), 💡wall (U+E151), 💡home (U+E152), and the dice 🎲 (U+E153).
+3. **Night-blue row, dark lamps:** 🌑near (U+E158), 🌑wall (U+E159), 🌑home (U+E15A), and ×0 (a line switched off).
+4. **The orange row,** as on the other keypads.
+
+### 20.2 What a lamp reads (canned booleans)
+
+1. **near:** Mochi and Onigiri side by side, or on one square.
+2. **wall:** the one acting stands against a wall of the square.
+3. **home:** the one acting is on its home square.
+4. **the dice:** 1 half the time.
+5. **A dark lamp is 1 − *c*** (patterns, P2); each lamp is a number, 1 or 0, in front of its line, multiplied with the line's other numbers (P1, P3). There is no if: a line multiplied by 0 simply vanishes.
+
+### 20.3 When, and what the child sees
+
+1. **Read when the line's turn comes,** where the creatures stand at that moment (section 16.7.2, decided so).
+2. **A tap on a lamp key** shows what the lamp reads now: "💡 = 1" or "🌑 = 0", with a little tune or a yawn.
+3. **During ▶,** each line's lamps glow and show their numbers before the line plays; a line that came to 0 is faded and does nothing.
+4. **For example:** `Mochi ×3 →; 💡near nya; 🌑near nap;`: Mochi walks onto Onigiri's square, "💡 = 1", にゃ; then "🌑 = 0", and the nap line vanishes.
+
+### 20.4 In the Wolfram Cloud
+
+1. **PyonKernel reads the lamps** and returns, for each line, every lamp with its name, lit or dark, and its value, and the line's times with the lamps multiplied in.
+2. **Tested** on a Wolfram kernel with every Cloud write blocked: home lit at the start; near lit after Mochi walks onto Onigiri's square, and dark lamps the complement; wall lit for Mochi after a bump, not for Onigiri in the middle; 0 and the dice. The notebook was saved by the front end itself (one Input cell; eleven comment openers, eleven closers; SyntaxQ true). Live once the owner evaluates it.
+
 © Computational Classnotes · CC BY-NC-SA 4.0

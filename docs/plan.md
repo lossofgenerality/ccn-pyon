@@ -13,7 +13,7 @@
 | 1 | Who acts: Mochi, Onigiri or both | nothing | **done, 04:20** (design, section 19) |
 | 2 | More than one line: a story of strips | nothing | **done, 04:20** (design, section 19) |
 | 2a | The square: a geometrical space, with a second keypad | nothing | **done, 04:20** (owner, 04:07; design, section 19) |
-| 3 | The lamps 💡 and 🌑 | what lights a lamp, and when it is read | one session, after the decision |
+| 3 | The lamps 💡 and 🌑 | what lights a lamp, and when it is read | **done, 04:55:** canned booleans near, wall, home and the dice, read at the line's turn (design, section 20) |
 | 4 | The glyphs still to draw | the owner's shapes, or leave to draw | one session |
 | 5 | Our own tiny net for loose words | the labels and the size of the first net | two or three sessions |
 | 6 | One engine for many grammars | the decision on the free-form upgrade | to be scoped together |

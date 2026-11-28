@@ -21,7 +21,7 @@
 
 | Path | What it is |
 |---|---|
-| `index.html` | **the keypad page:** the stage with Mochi and Onigiri and its square grid, a story of up to four strips, and two keypads of twelve keys swapped by two tabs (design, sections 18 and 19); built from `src/pyon.html` and `art/space-keys.svg` by `tools/build.py` |
+| `index.html` | **the keypad page:** the stage with Mochi and Onigiri and its square grid, a story of up to four strips, and three keypads of twelve keys swapped by tabs: tricks, the square and the lamps (design, sections 18 to 20); built from `src/pyon.html` and `art/space-keys.svg` by `tools/build.py` |
 | `kernel/ff_pyonkernel.nb` | **PyonKernel,** Pyon's grammar in the Wolfram Cloud: reads a Pyon text and returns its lines and steps as JSON (design, section 18.3); goes live when the owner evaluates it |
 | `CONTEXT.md` | **for every session:** what to read first, what Pyon is, what is decided and open, and the rules |
 | `docs/design-pyon.md` and `.pdf` | the design: the language, its words, free form, blocks, safety, sharing, levels, the Wolfram Cloud, the owner's questions, and the talks of 28 November 2026 (section 14) |

@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     62241,       1367]
-NotebookOptionsPosition[     61873,       1352]
-NotebookOutlinePosition[     62282,       1369]
-CellTagsIndexPosition[     62239,       1366]
+NotebookDataLength[     74868,       1646]
+NotebookOptionsPosition[     74500,       1631]
+NotebookOutlinePosition[     74909,       1648]
+CellTagsIndexPosition[     74866,       1645]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -34,7 +34,7 @@ Cell[BoxData[
       RowBox[{"1", " ", "\[CenterDot]", " ", "updated"}], " ", "2026"}], "-", 
      "11", "-", 
      RowBox[{"28", " ", "04"}]}], ":", 
-    RowBox[{"17", " ", "UTC"}]}], " ", "*)"}], "\n", 
+    RowBox[{"53", " ", "UTC"}]}], " ", "*)"}], "\n", 
   RowBox[{"(*", " ", 
    RowBox[{
     RowBox[{"PyonKernel", ":", " ", 
@@ -154,18 +154,68 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"Onigiri", " ", "or", " ", "both"}], ";", "\n", "     ", 
      RowBox[{
+     "a", " ", "line", " ", "without", " ", "one", " ", "keeps", " ", "the", " ",
+       "one", " ", "before", " ", 
       RowBox[{
-      "a", " ", "line", " ", "without", " ", "one", " ", "keeps", " ", "the", 
-       " ", "one", " ", "before", " ", 
+       RowBox[{"(", 
+        RowBox[{"Mochi", " ", "at", " ", "first"}], ")"}], ".", " ", "Each"}],
+       " ", "step", " ", "returns", " ", "where", " ", "both", " ", 
+      "creatures", " ", 
+      RowBox[{"are", ".", "\n", "\n", "   ", "The"}], " ", "lamps", " ", 
+      RowBox[{"(", 
+       RowBox[{"owner", ",", " ", 
+        RowBox[{"28", " ", "November", " ", "2026"}], ",", " ", 
+        RowBox[{
+         RowBox[{
+         "04", ":", "49", ":", 
+          " ", "\"\<a third keypad where the booleans reside\>\""}], ";", " ",
+          "design"}], ",", " ", 
+        RowBox[{"section", " ", "16"}]}], ")"}], "\n", "     ", "A", " ", 
+      "lamp", " ", "is", " ", "a", " ", "number", " ", "in", " ", "front", " ",
+       "of", " ", "a", " ", "line"}]}], ",", " ", 
+    RowBox[{
+    "1", " ", "when", " ", "lit", " ", "and", " ", "0", " ", "when", " ", 
+     "dark"}], ",", " ", 
+    RowBox[{"read", " ", "when", " ", "the", " ", 
+     RowBox[{"line", "'"}], "s", " ", "turn", " ", 
+     RowBox[{"comes", ":", "\n", "     ", 
+      RowBox[{"near", " ", 
+       RowBox[{"(", 
+        RowBox[{
+        "Mochi", " ", "and", " ", "Onigiri", " ", "side", " ", "by", " ", 
+         "side", " ", "or", " ", "on", " ", "one", " ", "square"}], 
+        ")"}]}]}]}], ",", " ", 
+    RowBox[{"wall", " ", 
+     RowBox[{"(", 
+      RowBox[{
+      "the", " ", "one", " ", "acting", " ", "stands", " ", "at", " ", "a", " ",
+        "wall"}], ")"}]}], ",", "\n", "     ", 
+    RowBox[{
+     RowBox[{"home", " ", 
+      RowBox[{"(", 
        RowBox[{
-        RowBox[{"(", 
-         RowBox[{"Mochi", " ", "at", " ", "first"}], ")"}], ".", " ", 
-        "Each"}], " ", "step", " ", "returns", " ", "where", " ", "both", " ",
-        "creatures", " ", 
-       RowBox[{"are", ".", "\n", "\n", "   ", "Modes"}], "\n", 
-       "     ", "\"\<ping\>\""}], ":", " ", 
-      RowBox[{"which", " ", "deployment", " ", "is", " ", "live"}]}]}], ",", 
-    " ", 
+       "the", " ", "one", " ", "acting", " ", "is", " ", "on", " ", "its", " ",
+         "home", " ", "square"}], ")"}]}], ";", " ", 
+     RowBox[{
+      RowBox[{
+      "a", " ", "dark", " ", "lamp", " ", "\|01f311", " ", "is", " ", "1"}], 
+      " ", "\[Minus]", " ", "c"}], ";", " ", 
+     RowBox[{
+     "the", " ", "dice", " ", "\|01f3b2", " ", "is", " ", "1", " ", "half", " ",
+       "the", " ", 
+      RowBox[{"time", ".", "\n", "     ", "There"}], " ", "is", " ", "no", " ", 
+      RowBox[{"if", ":", " ", 
+       RowBox[{
+       "a", " ", "line", " ", "multiplied", " ", "by", " ", "0", " ", 
+        "simply", " ", "vanishes", " ", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"patterns", " ", "P1"}], ",", " ", "P2"}], ")"}], ".", 
+         "\n", "\n", "   ", "Modes"}], "\n", "     ", "\"\<ping\>\""}], ":", 
+       " ", 
+       RowBox[{"which", " ", "deployment", " ", "is", " ", "live"}]}]}]}], ",",
+     " ", 
     RowBox[{
      RowBox[{"and", " ", "the", " ", 
       RowBox[{"limits", ".", "\n", "     ", "\"\<read\>\""}]}], ":", " ", 
@@ -262,7 +312,7 @@ Cell[BoxData[
     RowBox[{"{", 
      RowBox[{
       RowBox[{
-      "version", " ", "=", " ", "\"\<PyonKernel 2026-11-28 04:17\>\""}], ",", 
+      "version", " ", "=", " ", "\"\<PyonKernel 2026-11-28 04:53\>\""}], ",", 
       "\n", "  ", 
       RowBox[{"publicOrigins", " ", "=", " ", 
        RowBox[{"{", "\"\<https://lossofgenerality.github.io\>\"", "}"}]}], ",",
@@ -419,6 +469,7 @@ Cell[BoxData[
           RowBox[{"\"\<thrice\>\"", ",", " ", "16^^E132", ",", 
            " ", "\"\<\[Times]3\>\"", ",", " ", 
            RowBox[{"{", 
+            
             RowBox[{"\"\<thrice\>\"", ",", " ", "\"\<x3\>\"", ",", 
              " ", "\"\<*3\>\"", ",", " ", "\"\<3\:56de\>\"", ",", 
              " ", "\"\<\:ff13\:56de\>\""}], "}"}]}], "}"}], ",", "\n", "    ", 
@@ -461,6 +512,66 @@ Cell[BoxData[
            RowBox[{"{", 
             RowBox[{"\"\<both\>\"", ",", " ", "\"\<\:3075\:305f\:308a\>\""}], 
             "}"}]}], "}"}]}], "}"}]}], ",", "\n", "  ", 
+      RowBox[{"(*", " ", 
+       RowBox[{
+        RowBox[{"the", " ", 
+         RowBox[{"lamps", ":", " ", "name"}]}], ",", " ", 
+        RowBox[{"code", " ", "point"}], ",", " ", 
+        RowBox[{"stand", "-", "in"}], ",", " ", "words", ",", " ", 
+        RowBox[{"lit", " ", 
+         RowBox[{"(", "1", ")"}], " ", "or", " ", "dark", " ", 
+         RowBox[{"(", "0", ")"}]}]}], " ", "*)"}], "\n", "  ", 
+      RowBox[{"lampKeys", " ", "=", " ", 
+       RowBox[{"{", "\n", "    ", 
+        RowBox[{
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<near\>\"", ",", " ", "16^^E150", ",", 
+           " ", "\"\<\|01f4a1near\>\"", ",", " ", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<near\>\"", ",", " ", "\"\<close\>\"", ",", 
+             " ", "\"\<\:3068\:306a\:308a\>\""}], "}"}], ",", " ", "1"}], 
+          "}"}], ",", "\n", "    ", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<wall\>\"", ",", " ", "16^^E151", ",", 
+           " ", "\"\<\|01f4a1wall\>\"", ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"\"\<wall\>\"", ",", " ", "\"\<\:304b\:3079\>\""}], "}"}],
+            ",", " ", "1"}], "}"}], ",", "\n", "    ", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<home\>\"", ",", " ", "16^^E152", ",", 
+           " ", "\"\<\|01f4a1home\>\"", ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"\"\<home\>\"", ",", " ", "\"\<\:304a\:3046\:3061\>\""}], 
+            "}"}], ",", " ", "1"}], "}"}], ",", "\n", "    ", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<near\>\"", ",", " ", "16^^E158", ",", 
+           " ", "\"\<\|01f311near\>\"", ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"\"\<far\>\"", ",", " ", "\"\<\:3068\:304a\:3044\>\""}], 
+            "}"}], ",", " ", "0"}], "}"}], ",", "\n", "    ", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<wall\>\"", ",", " ", "16^^E159", ",", 
+           " ", "\"\<\|01f311wall\>\"", ",", " ", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<middle\>\"", ",", 
+             " ", "\"\<\:307e\:3093\:306a\:304b\>\""}], "}"}], ",", " ", 
+           "0"}], "}"}], ",", "\n", "    ", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<home\>\"", ",", " ", "16^^E15A", ",", 
+           " ", "\"\<\|01f311home\>\"", ",", " ", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<away\>\"", ",", 
+             " ", "\"\<\:304a\:3067\:304b\:3051\>\""}], "}"}], ",", " ", 
+           "0"}], "}"}]}], "}"}]}], ",", "\n", "  ", 
       RowBox[{"arrows", " ", "=", " ", 
        RowBox[{"<|", 
         RowBox[{
@@ -490,8 +601,9 @@ Cell[BoxData[
        RowBox[{"{", 
         RowBox[{"\"\<\|01f3b2\>\"", ",", " ", "\"\<dice\>\"", ",", 
          " ", "\"\<sometimes\>\"", ",", 
-         " ", "\"\<\:3068\:304d\:3069\:304d\>\""}], "}"}]}], ",", "\n", "  ", 
-      
+         " ", "\"\<\:3068\:304d\:3069\:304d\>\"", ",", " ", 
+         RowBox[{"FromCharacterCode", "[", "16^^E153", "]"}]}], "}"}]}], ",", 
+      "\n", "  ", 
       RowBox[{"filler", " ", "=", " ", 
        RowBox[{"{", 
         RowBox[{"\"\<please\>\"", ",", " ", "\"\<and\>\"", ",", 
@@ -527,11 +639,11 @@ Cell[BoxData[
           RowBox[{
            RowBox[{"{", 
             RowBox[{
-            "word", ",", " ", "who", ",", " ", "multiple", ",", " ", "tokens",
-              ",", " ", "startCode", ",", " ", "latinQ", ",", " ", "readLine",
-              ",", " ", "pyonRead", ",", " ", "origin", ",", " ", "text", ",",
-              " ", "square", ",", " ", "place"}], "}"}], ",", "\n", "\n", 
-           "    ", 
+            "word", ",", " ", "who", ",", " ", "lamp", ",", " ", "multiple", ",",
+              " ", "tokens", ",", " ", "startCode", ",", " ", "latinQ", ",", 
+             " ", "readLine", ",", " ", "pyonRead", ",", " ", "origin", ",", 
+             " ", "text", ",", " ", "square", ",", " ", "place", ",", " ", 
+             "lampValue"}], "}"}], ",", "\n", "\n", "    ", 
            RowBox[{"(*", " ", 
             RowBox[{
              RowBox[{
@@ -604,6 +716,38 @@ Cell[BoxData[
                  RowBox[{"{", 
                   RowBox[{"k", ",", " ", "whoKeys"}], "}"}]}], "]"}]}]}]}], ";",
              "\n", "    ", 
+            RowBox[{"lamp", " ", "=", " ", 
+             RowBox[{"Association", "@", 
+              RowBox[{"Flatten", "@", 
+               RowBox[{"Table", "[", "\n", "       ", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"ToLowerCase", "[", "#", "]"}], " ", "->", " ", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}], ",", " ", 
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "5", "]"}], "]"}]}], "}"}]}], ")"}], " ", 
+                   "&"}], " ", "/@", " ", 
+                  RowBox[{"Join", "[", 
+                   RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "3", "]"}], "]"}], ",", " ", 
+                    RowBox[{"FromCharacterCode", "[", 
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "2", "]"}], "]"}], "]"}]}], "}"}], ",", " ", 
+                    
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "4", "]"}], "]"}]}], "]"}]}], ",", " ", 
+                 RowBox[{"{", 
+                  RowBox[{"k", ",", " ", "lampKeys"}], "}"}]}], "]"}]}]}]}], ";",
+             "\n", "    ", 
             RowBox[{"word", " ", "=", " ", 
              RowBox[{"Join", "[", 
               RowBox[{"word", ",", " ", "who"}], "]"}]}], ";", "\n", "    ", 
@@ -625,7 +769,9 @@ Cell[BoxData[
               RowBox[{
                RowBox[{"Join", "[", 
                 RowBox[{
-                 RowBox[{"Keys", "[", "word", "]"}], ",", " ", "diceWords"}], 
+                 RowBox[{"Keys", "[", "word", "]"}], ",", " ", 
+                 RowBox[{"Keys", "[", "lamp", "]"}], ",", " ", 
+                 RowBox[{"ToLowerCase", " ", "/@", " ", "diceWords"}]}], 
                 "]"}], ",", " ", "StringLength"}], "]"}]}], ";", "\n", "    ", 
             RowBox[{
              RowBox[{"latinQ", "[", "s_String", "]"}], " ", ":=", " ", 
@@ -658,6 +804,8 @@ Cell[BoxData[
                  RowBox[{"moves", " ", "=", " ", 
                   RowBox[{"{", "}"}]}], ",", " ", 
                  RowBox[{"dice", " ", "=", " ", "0"}], ",", " ", 
+                 RowBox[{"lamps", " ", "=", " ", 
+                  RowBox[{"{", "}"}]}], ",", " ", 
                  RowBox[{"unknown", " ", "=", " ", 
                   RowBox[{"{", "}"}]}], ",", " ", 
                  RowBox[{"actor", " ", "=", " ", 
@@ -752,8 +900,16 @@ Cell[BoxData[
                     RowBox[{"Which", "[", "\n", "         ", 
                     RowBox[{
                     RowBox[{"MemberQ", "[", 
-                    RowBox[{"diceWords", ",", " ", "hit"}], "]"}], ",", " ", 
+                    RowBox[{
+                    RowBox[{"ToLowerCase", " ", "/@", " ", "diceWords"}], ",",
+                     " ", "hit"}], "]"}], ",", " ", 
                     RowBox[{"dice", "++"}], ",", "\n", "         ", 
+                    RowBox[{"KeyExistsQ", "[", 
+                    RowBox[{"lamp", ",", " ", "hit"}], "]"}], ",", " ", 
+                    RowBox[{"AppendTo", "[", 
+                    RowBox[{"lamps", ",", " ", 
+                    RowBox[{"lamp", "[", "hit", "]"}]}], "]"}], ",", "\n", 
+                    "         ", 
                     RowBox[{"KeyExistsQ", "[", 
                     RowBox[{"multiple", ",", " ", 
                     RowBox[{"word", "[", "hit", "]"}]}], "]"}], ",", " ", 
@@ -835,6 +991,8 @@ Cell[BoxData[
                   " ", 
                   RowBox[{"\"\<dice\>\"", " ", "->", " ", "dice"}], ",", " ", 
                   
+                  RowBox[{"\"\<lamps\>\"", " ", "->", " ", "lamps"}], ",", 
+                  " ", 
                   RowBox[{"\"\<unknown\>\"", " ", "->", " ", "unknown"}], ",",
                    " ", 
                   RowBox[{"\"\<who\>\"", " ", "->", " ", "actor"}]}], 
@@ -888,7 +1046,74 @@ Cell[BoxData[
                RowBox[{"{", 
                 RowBox[{"0", ",", " ", 
                  RowBox[{"g", " ", "-", " ", "1"}]}], "}"}]}], "]"}]}], ";", 
-            "\n", "\n", "    ", 
+            "\n", "    ", 
+            RowBox[{"(*", " ", 
+             RowBox[{
+              RowBox[{"a", " ", "lamp"}], ",", " ", 
+              RowBox[{
+              "read", " ", "where", " ", "the", " ", "creatures", " ", 
+               "stand", " ", 
+               RowBox[{"now", ":", " ", 
+                RowBox[{"1", " ", "when", " ", "lit"}]}]}], ",", " ", 
+              RowBox[{
+               RowBox[{"0", " ", "when", " ", "dark"}], ";", " ", 
+               RowBox[{
+                RowBox[{"a", " ", "dark", " ", "lamp", " ", "is", " ", "1"}], 
+                " ", "-", " ", "c"}]}]}], " ", "*)"}], "\n", "    ", 
+            RowBox[{
+             RowBox[{"lampValue", "[", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{"name_String", ",", " ", "lit_Integer"}], "}"}], ",", 
+               " ", "at_Association", ",", " ", "movers_List", ",", " ", 
+               "g_Integer", ",", " ", "start_Association"}], "]"}], " ", ":=",
+              " ", 
+             RowBox[{"Module", "[", 
+              RowBox[{
+               RowBox[{"{", "c", "}"}], ",", "\n", "      ", 
+               RowBox[{
+                RowBox[{"c", " ", "=", " ", 
+                 RowBox[{"Boole", "@", 
+                  RowBox[{"Switch", "[", 
+                   RowBox[{
+                   "name", ",", "\n", "         ", "\"\<near\>\"", ",", " ", 
+                    RowBox[{
+                    RowBox[{"Total", "[", 
+                    RowBox[{"Abs", "[", 
+                    RowBox[{
+                    RowBox[{"at", "[", "\"\<mochi\>\"", "]"}], " ", "-", " ", 
+                    
+                    RowBox[{"at", "[", "\"\<onigiri\>\"", "]"}]}], "]"}], 
+                    "]"}], " ", "<=", " ", "1"}], ",", "\n", 
+                    "         ", "\"\<wall\>\"", ",", " ", 
+                    RowBox[{"AnyTrue", "[", 
+                    RowBox[{"movers", ",", " ", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"MemberQ", "[", 
+                    RowBox[{
+                    RowBox[{"at", "[", "#", "]"}], ",", " ", "0"}], "]"}], 
+                    " ", "||", " ", 
+                    RowBox[{"MemberQ", "[", 
+                    RowBox[{
+                    RowBox[{"at", "[", "#", "]"}], ",", " ", 
+                    RowBox[{"g", " ", "-", " ", "1"}]}], "]"}]}], " ", 
+                    "&"}]}], "]"}], ",", "\n", "         ", "\"\<home\>\"", ",",
+                     " ", 
+                    RowBox[{"AllTrue", "[", 
+                    RowBox[{"movers", ",", " ", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"at", "[", "#", "]"}], " ", "===", " ", 
+                    RowBox[{"start", "[", "#", "]"}]}], " ", "&"}]}], "]"}], ",",
+                     "\n", "         ", "_", ",", " ", "False"}], "]"}]}]}], ";",
+                 "\n", "      ", 
+                RowBox[{"If", "[", 
+                 RowBox[{
+                  RowBox[{"lit", " ", "===", " ", "1"}], ",", " ", "c", ",", 
+                  " ", 
+                  RowBox[{"1", " ", "-", " ", "c"}]}], "]"}]}]}], "]"}]}], ";",
+             "\n", "\n", "    ", 
             RowBox[{"(*", " ", 
              RowBox[{
               RowBox[{
@@ -971,8 +1196,8 @@ Cell[BoxData[
                     RowBox[{
                     RowBox[{"r", "[", "\"\<moves\>\"", "]"}], ",", " ", 
                     RowBox[{"UpTo", "[", "maxMoves", "]"}]}], "]"}]}], ",", 
-                    " ", "movers", ",", " ", "bump", ",", " ", "next"}], 
-                    "}"}], ",", "\n", "          ", 
+                    " ", "movers", ",", " ", "bump", ",", " ", "next", ",", 
+                    " ", "lit"}], "}"}], ",", "\n", "          ", 
                     RowBox[{
                     RowBox[{"If", "[", 
                     RowBox[{
@@ -992,6 +1217,15 @@ Cell[BoxData[
                     "}"}], ",", " ", 
                     RowBox[{"{", "actor", "}"}]}], "]"}]}], ";", "\n", 
                     "          ", 
+                    RowBox[{"lit", " ", "=", " ", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"lampValue", "[", 
+                    RowBox[{
+                    "#", ",", " ", "at", ",", " ", "movers", ",", " ", "g", ",",
+                     " ", "start"}], "]"}], " ", "&"}], " ", "/@", " ", 
+                    RowBox[{"r", "[", "\"\<lamps\>\"", "]"}]}]}], ";", "\n", 
+                    "          ", 
                     RowBox[{"times", " ", "=", " ", 
                     RowBox[{"Times", " ", "@@", " ", 
                     RowBox[{"r", "[", "\"\<nums\>\"", "]"}]}]}], ";", "\n", 
@@ -1000,7 +1234,8 @@ Cell[BoxData[
                     RowBox[{"Min", "[", 
                     RowBox[{"maxTimes", ",", " ", 
                     RowBox[{"times", " ", "*", " ", 
-                    RowBox[{"Times", " ", "@@", " ", "drawn"}]}]}], "]"}]}], ";",
+                    RowBox[{"Times", " ", "@@", " ", "drawn"}], " ", "*", " ", 
+                    RowBox[{"Times", " ", "@@", " ", "lit"}]}]}], "]"}]}], ";",
                      "\n", "          ", 
                     RowBox[{"If", "[", 
                     RowBox[{
@@ -1046,8 +1281,9 @@ Cell[BoxData[
                     RowBox[{
                     RowBox[{
                     RowBox[{"times", " ", "*", " ", 
-                    RowBox[{"Times", " ", "@@", " ", "drawn"}]}], " ", ">", 
-                    " ", "maxTimes"}], ",", " ", 
+                    RowBox[{"Times", " ", "@@", " ", "drawn"}], " ", "*", " ", 
+                    RowBox[{"Times", " ", "@@", " ", "lit"}]}], " ", ">", " ",
+                     "maxTimes"}], ",", " ", 
                     RowBox[{"AppendTo", "[", 
                     RowBox[{"notes", ",", " ", 
                     RowBox[{"\"\<Line \>\"", " ", "<>", " ", 
@@ -1141,7 +1377,28 @@ Cell[BoxData[
                     RowBox[{"\"\<numbers\>\"", " ", "->", " ", 
                     RowBox[{"r", "[", "\"\<nums\>\"", "]"}]}], ",", " ", 
                     RowBox[{"\"\<dice\>\"", " ", "->", " ", "drawn"}], ",", 
-                    " ", 
+                    "\n", "            ", 
+                    RowBox[{"\"\<lamps\>\"", " ", "->", " ", 
+                    RowBox[{"MapThread", "[", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"<|", 
+                    RowBox[{
+                    RowBox[{"\"\<lamp\>\"", " ", "->", " ", 
+                    RowBox[{"#1", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}]}], ",", " ", 
+                    RowBox[{"\"\<lit\>\"", " ", "->", " ", 
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"#1", "[", 
+                    RowBox[{"[", "2", "]"}], "]"}], " ", "===", " ", "1"}], 
+                    ")"}]}], ",", " ", 
+                    RowBox[{"\"\<value\>\"", " ", "->", " ", "#2"}]}], "|>"}],
+                     " ", "&"}], ",", " ", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"r", "[", "\"\<lamps\>\"", "]"}], ",", " ", 
+                    "lit"}], "}"}]}], "]"}]}], ",", " ", 
                     RowBox[{"\"\<times\>\"", " ", "->", " ", "n"}], ",", "\n",
                      "            ", 
                     RowBox[{"\"\<moves\>\"", " ", "->", " ", "moves"}], ",", 
@@ -1168,13 +1425,35 @@ Cell[BoxData[
                     "actor"}]}], "]"}], ",", " ", "1"}], "]"}], "[", 
                     RowBox[{"[", 
                     RowBox[{"1", ",", " ", "3"}], "]"}], "]"}]}], "}"}], ",", 
-                    " ", 
+                    "\n", "                ", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"Select", "[", 
+                    RowBox[{"lampKeys", ",", " ", 
+                    RowBox[{"Function", "[", 
+                    RowBox[{"k", ",", " ", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}], ",", " ", 
+                    RowBox[{"k", "[", 
+                    RowBox[{"[", "5", "]"}], "]"}]}], "}"}], " ", "===", " ", 
+                    "#"}]}], "]"}], ",", " ", "1"}], "]"}], "[", 
+                    RowBox[{"[", 
+                    RowBox[{"1", ",", " ", "3"}], "]"}], "]"}], ")"}], " ", 
+                    "&"}], " ", "/@", " ", 
+                    RowBox[{"r", "[", "\"\<lamps\>\"", "]"}]}], ",", "\n", 
+                    "                ", 
                     RowBox[{"If", "[", 
                     RowBox[{
-                    RowBox[{"n", " ", "=!=", " ", "1"}], ",", " ", 
+                    RowBox[{"times", " ", "=!=", " ", "1"}], ",", " ", 
                     RowBox[{"{", 
                     RowBox[{"\"\<\[Times]\>\"", " ", "<>", " ", 
-                    RowBox[{"ToString", "[", "n", "]"}]}], "}"}], ",", " ", 
+                    RowBox[{"ToString", "[", "times", "]"}]}], "}"}], ",", 
+                    " ", 
                     RowBox[{"{", "}"}]}], "]"}], ",", "\n", 
                     "                ", 
                     RowBox[{
@@ -1348,14 +1627,14 @@ Cell[BoxData[
              "]"}]}]}], "]"}], " ", "&"}], ",", "\n", "   ", "\"\<JSON\>\""}],
         "]"}], ",", "\n", "  ", "\"\<PyonKernel\>\"", ",", " ", 
       RowBox[{"Permissions", " ", "->", " ", "\"\<Public\>\""}]}], "]"}]}], 
-   "]"}]}]], "Input",ExpressionUUID->"14bbf778-d057-4d82-881e-b8445ea86e0d"]
+   "]"}]}]], "Input",ExpressionUUID->"cf502ed7-e990-4a8a-ac68-3791afac5404"]
 },
 WindowSize->{808, 879},
 WindowMargins->{{556, Automatic}, {Automatic, 50}},
 Visible->False,
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->"Default.nb",
-ExpressionUUID->"5d21592f-dc5a-4858-bb75-ab61d849694b"
+ExpressionUUID->"0a681a17-ff06-43e0-b576-6cee2f23f6b2"
 ]
 (* End of Notebook Content *)
 
@@ -1368,7 +1647,7 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 61315, 1330, 70, "Input",ExpressionUUID->"14bbf778-d057-4d82-881e-b8445ea86e0d"]
+Cell[554, 20, 73942, 1609, 70, "Input",ExpressionUUID->"cf502ed7-e990-4a8a-ac68-3791afac5404"]
 }
 ]
 *)
