@@ -23,4 +23,30 @@
 7. **Nothing hidden.** What we keep, where and for whom is written openly, in the regulatory document (owner, 00:55: "we are not hiding anything").
 8. **Two programmers at one table.** The owner and Hikari Noor Hoshino work as colleagues, each catching the other's patterns (owner, 00:35).
 
+## 3. What sets Pyon apart from commercial programming languages
+
+*The owner, 28 November 2026, 01:25: "the ideology is what distinguishes you drastically from commercial programming languages."*
+
+| Commercial languages (Python, JavaScript, C#, Java …) | Pyon and the free-form language |
+|---|---|
+| a program begins with lines of imports and libraries | one human symbol does the work: 🔐 makes an Ethereum-style key pair |
+| if, else, while, for: separate constructions to learn | one operator: a number in front of a line; 0 is the if, *n* the loop |
+| brackets of three kinds, nested | none for beginners; flat lines, one strip each; brackets only later, for experts |
+| exact spelling and syntax, or an error | loose words welcome; a reader proposes, the exact grammar checks, the child confirms |
+| errors in red | no errors: every strip is a valid program; a wrong guess is a wrong tile, tapped right |
+| code and data on the device | nothing on the device: the page sends text, the Wolfram Cloud computes, JSON comes back |
+| permissions added in code | policy in the Cloud: operators switched on or off per account, the language unchanged |
+| neural nets as outside services | our own small nets, which children can watch, teach and train |
+| algebra unrelated to the language | monoidal, so that the language prepares children for algebra |
+| letters and keywords | a code point under every picture: our own kawaii glyphs |
+
+## 4. Growing up with Pyon: Wolfram phrases
+
+*The owner, 01:25: "I like something you put, that in Pyon you can call Wolfram phrases. I love that idea, because the free-form language does exactly the same thing."*
+
+1. **A Pyon line can hold a Wolfram phrase:** the cat paw and the other little symbols do the everyday work, and where something exact is wanted, a path such as a helix, it is written in the Wolfram Language (design, section 12).
+2. **A child of 6 does not; older children do.** The same language grows with them; they keep using Pyon.
+3. **Why it matters:** in junior high school, when children begin mechanics and physics and build machines, the paths, forces and motions they study can be written straight into their creatures' tricks.
+4. **The free-form language does the same,** so Pyon and the free-form language meet at the Wolfram Language.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
