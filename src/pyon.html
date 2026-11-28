@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     Pyon · ぴょん: the twelve-key keypad, the story strip and the stage (design, sections 14 to 16).
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     This is the source: tools/build.py puts the key pictures in place of KEY-ART, stamps the
+     build time and adds the security policy, and writes index.html. Edit this file, not that one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Pyon · ぴょん</title>
+<style>
+  :root { --cream: #fffaf3; --ink: #3b2f2f; --green: #22a34a; --green-d: #15803d; --strip: #fff4e4; --dash: #f2b86a; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #efe9df; }
+  body { font: 16px/1.35 system-ui, -apple-system, "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; color: var(--ink);
+         display: flex; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .app { width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; background: var(--cream);
+         padding-bottom: env(safe-area-inset-bottom); }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* 1. The stage */
+  #stage { position: relative; flex: 1 1 auto; min-height: 170px; overflow: hidden;
+           background: linear-gradient(#fbf6ff, #f3ecff 78%, #ece2fb 78%, #e9def8); }
+  .actor { position: absolute; bottom: 16%; width: 92px; margin-left: -46px; }
+  .actor .body { transform-origin: 50% 80%; }
+  .actor svg { display: block; width: 92px; height: auto; overflow: visible; filter: drop-shadow(0 4px 3px rgba(60,30,80,.22)); }
+  .actor .eyes.shut, .actor .eyes.dizzy { display: none; }
+  .actor.sleep .eyes.open, .actor.dizzy .eyes.open { display: none; }
+  .actor.sleep .eyes.shut { display: inline; }
+  .actor.dizzy .eyes.dizzy { display: inline; }
+  .actor.run .feet { animation: feet .28s steps(2) infinite; }
+  @keyframes feet { 50% { transform: translateY(-7px); } }
+  .bubble { position: absolute; left: 50%; bottom: 100%; transform: translate(-30%, -4px); white-space: nowrap;
+            font-weight: 800; font-size: 20px; color: #e8710a; background: #fff; border: 3px solid #ffb25c; border-radius: 16px;
+            padding: 2px 10px; opacity: 0; transition: opacity .12s; pointer-events: none; }
+  .bubble.on { opacity: 1; }
+  .bubble.pink { color: #e0457b; border-color: #ff9ec2; }
+  #gear { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0;
+          background: rgba(255,255,255,.55); color: #9a8aa8; font-size: 18px; padding: 0; }
+  #gear.hold { background: #ffe3b8; }
+
+  /* 2. The story strip */
+  #strip { display: flex; align-items: center; gap: 6px; padding: 10px 10px; background: var(--strip);
+           border-top: 3px dashed var(--dash); border-bottom: 1px solid #f1dfc4; }
+  .tiles { flex: 1 1 auto; display: flex; gap: 5px; min-width: 0; }
+  .tile { flex: 1 1 0; max-width: 58px; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; position: relative; }
+  .tile svg { width: 100%; height: 100%; }
+  .tile.empty { border: 3px dashed var(--dash); }
+  .tile.start { background: var(--green); color: #fff; font-size: 26px; font-weight: 900; box-shadow: 0 3px 0 var(--green-d); }
+  .tile.glow { animation: glow .45s ease-in-out infinite alternate; }
+  @keyframes glow { to { transform: translateY(-4px) scale(1.08); filter: drop-shadow(0 0 7px #ffd23f) brightness(1.08); } }
+  .tile.pop { animation: pop .28s ease-out; }
+  @keyframes pop { from { transform: scale(.4); } 70% { transform: scale(1.12); } }
+  .tile.faded { opacity: .3; filter: grayscale(.7); }
+  #strip.full { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .round { flex: none; border: 0; border-radius: 50%; display: grid; place-items: center; padding: 0; }
+  #undo { width: 46px; height: 46px; background: #fff; color: #c07a2c; font-size: 26px; font-weight: 900; box-shadow: 0 3px 0 #ecd2ad; }
+  #play { width: 62px; height: 62px; background: var(--green); box-shadow: 0 4px 0 var(--green-d); }
+  #play svg { width: 30px; height: 30px; margin-left: 5px; }
+  #play.playing { background: #f59e0b; box-shadow: 0 4px 0 #b45309; }
+  #play.playing svg { margin-left: 0; }
+  .round:active { transform: translateY(3px); box-shadow: none; }
+
+  /* 3. The keypad: twelve keys, all visible, no tabs (design, section 14.3) */
+  #pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 12px 6px; }
+  #pad.three { grid-template-columns: repeat(3, 1fr); }
+  .key { border: 0; padding: 0; background: none; aspect-ratio: 200 / 204; cursor: pointer; transition: transform .08s; }
+  .key svg { width: 100%; height: 100%; display: block; }
+  .key.down { transform: scale(.92) translateY(3px); }
+  .key.said { filter: brightness(1.08) drop-shadow(0 0 6px #ffd23f); }
+  .stamp { text-align: center; font-size: 10px; color: #b3a79a; padding: 2px 0 8px; }
+
+  /* 4. The grown-ups' corner, opened by holding ⚙ */
+  dialog { border: 0; border-radius: 18px; padding: 0; width: min(94vw, 520px); max-height: 92vh; color: var(--ink); background: #fff; }
+  dialog::backdrop { background: rgba(40,20,50,.35); }
+  .corner { padding: 14px 16px 10px; user-select: text; -webkit-user-select: text; }
+  .corner h2 { margin: 0 0 8px; font-size: 18px; }
+  .corner h3 { margin: 14px 0 6px; font-size: 14px; color: #8a6b4e; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  .corner code { display: block; font: 15px/1.5 ui-monospace, Menlo, monospace; background: #fbf5ec; border-radius: 8px; padding: 6px 8px; word-break: break-all; }
+  .corner code.small { font-size: 12px; color: #7c6a58; }
+  textarea { width: 100%; min-height: 128px; font: 16px/1.5 ui-monospace, Menlo, monospace; border: 2px solid #f1dfc4; border-radius: 10px; padding: 8px; }
+  .btn { font: 700 15px system-ui; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--green); color: #fff; }
+  .btn.plain { background: #f3ebe0; color: var(--ink); }
+  #notes { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  #notes:empty { display: none; }
+  .foot { font-size: 11px; color: #a3968a; border-top: 1px solid #f1e6d8; padding: 8px 16px 12px; }
+  @media (prefers-reduced-motion: reduce) { .tile.glow { animation: none; outline: 3px solid #ffd23f; } }
+</style>
+</head>
+<body>
+<!--KEY-ART-->
+<div class="app">
+  <section id="stage" aria-label="the stage">
+    <div class="actor" id="mochi"><div class="body"></div><span class="bubble"></span></div>
+    <div class="actor" id="onigiri"><div class="body"></div><span class="bubble"></span></div>
+    <button id="gear" type="button" aria-label="Grown-ups' corner: hold">⚙</button>
+  </section>
+  <section id="strip" aria-label="the story strip">
+    <div class="tiles" id="tiles"></div>
+    <button class="round" id="undo" type="button" aria-label="undo">↺</button>
+    <button class="round" id="play" type="button" aria-label="play">
+      <svg viewBox="0 0 24 24" id="play-icon"><path d="M5 3 L21 12 L5 21 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+  <section id="pad" aria-label="the keypad"></section>
+  <div class="stamp" id="stamp"></div>
+</div>
+
+<dialog id="corner">
+  <div class="corner">
+    <h2>Grown-ups' corner</h2>
+    <div class="row">
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="ja"> 日本語</label>
+      <label><input type="checkbox" id="sounds" checked> Sounds</label>
+    </div>
+    <div class="row">
+      <span>Keys a row:</span>
+      <label><input type="radio" name="cols" value="4" checked> four (about 1.4 cm on a phone)</label>
+      <label><input type="radio" name="cols" value="3"> three (about 1.8 cm)</label>
+    </div>
+    <h3>The strip, in Pyon text</h3>
+    <code id="pyon-text"></code>
+    <h3>What would be sent to the Wolfram Cloud</h3>
+    <code class="small" id="sent"></code>
+    <h3>Try phrases, one a line, each ending with ;</h3>
+    <textarea id="phrases" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn" id="run-phrases" type="button">▶ Try them</button>
+      <button class="btn plain" id="close" type="button">Close</button>
+    </div>
+    <ul id="notes"></ul>
+  </div>
+  <div class="foot" id="foot"></div>
+</dialog>
+
+<script>
+"use strict";
+// © Computational Classnotes · CC BY-NC-SA 4.0
+const APP_BUILD = 'unbuilt';
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AMP = still ? 0.25 : 1;
+
+  // 1. The keys. Code points from Pyon's own block of the Private Use Area (design, section 15.2);
+  //    the stand-in is what documents and tests show; the words are what the reader accepts.
+  const KEYS = [
+    { id: "jump",     cp: 0xE110, sa: "⤴",  en: "jump",     ja: "ジャンプ", words: ["jump", "hop", "leap", "bounce", "ジャンプ", "とぶ", "ぴょん"] },
+    { id: "run",      cp: 0xE111, sa: "🏃", en: "run",      ja: "はしる",   words: ["run", "dash", "はしる"] },
+    { id: "flip",     cp: 0xE112, sa: "↻",  en: "flip",     ja: "くるん",   words: ["flip", "spin", "くるん", "くるり"] },
+    { id: "nap",      cp: 0xE113, sa: "💤", en: "nap",      ja: "おひるね", words: ["nap", "sleep", "snooze", "rest", "ねる", "おひるね"] },
+    { id: "nya",      cp: 0xE120, sa: "💬", en: "nya",      ja: "にゃ",     words: ["nya", "meow", "miaow", "にゃ", "にゃー"] },
+    { id: "note",     cp: 0xE121, sa: "♪",  en: "sing",     ja: "うた",     words: ["sing", "song", "tune", "note", "うた", "♫", "🎵"] },
+    { id: "heart",    cp: 0xE122, sa: "❤",  en: "heart",    ja: "ハート",   words: ["heart", "love", "ハート", "❤️", "♥"] },
+    { id: "surprise", cp: 0xE123, sa: "❗", en: "surprise", ja: "びっくり", words: ["surprise", "wow", "びっくり", "!"] },
+    { id: "wait",     cp: 0xE130, sa: "⏳", en: "wait",     ja: "まって",   words: ["wait", "pause", "まって"] },
+    { id: "twice",    cp: 0xE131, sa: "×2", en: "two times",   ja: "にかい",   n: 2, words: ["twice", "x2", "*2", "２回", "2回"] },
+    { id: "thrice",   cp: 0xE132, sa: "×3", en: "three times", ja: "さんかい", n: 3, words: ["thrice", "x3", "*3", "３回", "3回"] },
+    { id: "stop",     cp: 0xE133, sa: "🛑", en: "stop",     ja: "ストップ", words: ["stop"] },
+  ];
+  const BY = Object.fromEntries(KEYS.map((k) => [k.id, k]));
+  const START = { cp: 0xE101, sa: "⚑" };
+  const MAX_TILES = 6, MAX_TIMES = 9;
+
+  // 2. Mochi and Onigiri, as drawn in GitHub ccn-voices, web/creatures.js (27 November 2026).
+  const LOOKS = {
+    mochi: `<svg viewBox="0 0 200 190">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      <g class="eyes open"><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g>
+      <g class="eyes shut"><path d="M66 108 q12 10 24 0 M110 108 q12 10 24 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="eyes dizzy"><path d="M70 100 l16 16 M86 100 l-16 16 M114 100 l16 16 M130 100 l-16 16" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g>
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g class="feet"><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g></svg>`,
+    onigiri: `<svg viewBox="0 0 200 190">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      <g class="eyes open shut"><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="eyes dizzy"><path d="M70 88 l14 14 M84 88 l-14 14 M116 88 l14 14 M130 88 l-14 14" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g>
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="feet"><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g></svg>`,
+  };
+  const actor = (id, x, dir, pitch) => {
+    const el = $("#" + id);
+    el.querySelector(".body").innerHTML = LOOKS[id];
+    el.style.left = x + "%";
+    return { el, body: el.querySelector(".body"), bubble: el.querySelector(".bubble"), dir, pitch };
+  };
+  const mochi = actor("mochi", 24, 1, 1.15), onigiri = actor("onigiri", 76, -1, 0.85);
+
+  // 3. Their little voices, made on the device (Web Audio), as in creatures.js; soft, and only when Sounds is on.
+  let actx = null;
+  const soundsOn = () => $("#sounds").checked;
+  const wake = () => { const AC = window.AudioContext || window.webkitAudioContext; if (!actx && AC) actx = new AC(); if (actx && actx.state === "suspended") actx.resume(); };
+  function tone(shape, f0, f1, f2, dur, vol, at = 0) {
+    if (!actx || actx.state !== "running" || !soundsOn()) return;
+    const t = actx.currentTime + at, o = actx.createOscillator(), g = actx.createGain(), bp = actx.createBiquadFilter();
+    o.type = shape;
+    o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f1, t + dur * 0.45); o.frequency.linearRampToValueAtTime(f2, t + dur);
+    bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.9;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(bp).connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  const VOICE = {
+    nya:    (p) => tone("triangle", 620 * p, 1080 * p, 760 * p, 0.28, 0.08),
+    squeak: (p) => { tone("sine", 900 * p, 1700 * p, 1500 * p, 0.11, 0.06); tone("sine", 1000 * p, 1800 * p, 1600 * p, 0.1, 0.05, 0.13); },
+    boing:  (p) => tone("sine", 260 * p, 640 * p, 520 * p, 0.17, 0.06),
+    pop:    (p) => tone("square", 420 * p, 180 * p, 120 * p, 0.12, 0.03),
+    yawn:   (p) => tone("triangle", 560 * p, 420 * p, 300 * p, 0.7, 0.05),
+    purr:   (p) => { for (let i = 0; i < 6; i++) tone("sawtooth", 95 * p, 105 * p, 95 * p, 0.09, 0.02, i * 0.1); },
+    tune:   (p) => { [523, 659, 784].forEach((f, i) => tone("sine", f * p, f * p, f * p, 0.2, 0.06, i * 0.2)); },
+    cheer:  (p) => { tone("triangle", 700 * p, 1200 * p, 1000 * p, 0.25, 0.06); tone("triangle", 900 * p, 1400 * p, 1300 * p, 0.25, 0.05, 0.22); },
+  };
+  const lang = () => document.querySelector("input[name=lang]:checked").value;
+  function speak(text) {
+    if (!soundsOn() || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang() === "ja" ? "ja-JP" : "en-GB"; u.rate = 0.9; u.pitch = 1.3;
+    speechSynthesis.speak(u);
+  }
+
+  // 4. What each key does on the stage. Every action returns a promise; ■ cancels them all.
+  let token = 0;
+  const live = new Set();
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function anim(el, frames, ms, easing = "ease-in-out") {
+    if (!el.animate) return sleep(ms);
+    const a = el.animate(frames, { duration: ms, easing });
+    live.add(a);
+    return a.finished.catch(() => {}).finally(() => live.delete(a));
+  }
+  const ty = (px) => `translateY(${px * AMP}px)`;
+  function say(c, text, pink = false) {
+    c.bubble.textContent = text;
+    c.bubble.classList.toggle("pink", pink);
+    c.bubble.classList.toggle("on", !!text);
+  }
+  const ACT = {
+    async jump(c) { VOICE.boing(c.pitch); say(c, "ぴょん!");
+      await anim(c.el, [{ transform: ty(0) }, { transform: ty(-95), offset: 0.45, easing: "ease-out" }, { transform: ty(0), easing: "ease-in" }], 720);
+      await anim(c.body, [{ transform: "scale(1.12, .86)" }, { transform: "scale(1)" }], 160); },
+    async run(c) {
+      const d = Math.min(140, $("#stage").clientWidth * 0.3) * c.dir * AMP;
+      c.el.classList.add("run"); say(c, "たたた");
+      await Promise.all([
+        anim(c.el, [{ transform: "translateX(0)" }, { transform: `translateX(${d}px)`, offset: 0.5 }, { transform: "translateX(0)" }], 1100),
+        anim(c.body, [{ transform: "scaleX(1)" }, { transform: "scaleX(1)", offset: 0.49 }, { transform: "scaleX(-1)", offset: 0.51 }, { transform: "scaleX(-1)", offset: 0.98 }, { transform: "scaleX(1)" }], 1100, "linear"),
+      ]);
+      c.el.classList.remove("run"); },
+    async flip(c) { VOICE.boing(c.pitch); say(c, "わぁ!");
+      await Promise.all([
+        anim(c.el, [{ transform: ty(0) }, { transform: ty(-115), offset: 0.5, easing: "ease-out" }, { transform: ty(0), easing: "ease-in" }], 900),
+        anim(c.body, [{ transform: "rotate(0deg)" }, { transform: `rotate(${360 * c.dir}deg)` }], 900),
+      ]);
+      VOICE.pop(c.pitch); c.el.classList.add("dizzy"); say(c, "@_@");
+      await anim(c.body, [{ transform: "rotate(-6deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(0)" }], 520);
+      c.el.classList.remove("dizzy"); },
+    async nap(c) { VOICE.yawn(c.pitch); c.el.classList.add("sleep"); say(c, "z z z");
+      await anim(c.body, [{ transform: "scale(1)" }, { transform: "scale(1.05, .96)" }, { transform: "scale(1)" }, { transform: "scale(1.05, .96)" }, { transform: "scale(1)" }], 1600);
+      c.el.classList.remove("sleep"); },
+    async nya(c) { VOICE.nya(c.pitch); say(c, "にゃ!", true);
+      await anim(c.body, [{ transform: "scale(1)" }, { transform: "scale(1.14, .9)" }, { transform: "scale(1)" }], 600); },
+    async note(c) { VOICE.tune(c.pitch); say(c, "♪ ♫", true);
+      await anim(c.body, [{ transform: "rotate(0)" }, { transform: "rotate(-9deg)" }, { transform: "rotate(9deg)" }, { transform: "rotate(-9deg)" }, { transform: "rotate(0)" }], 900); },
+    async heart(c) { VOICE.purr(c.pitch); say(c, "❤", true);
+      await anim(c.body, [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], 900); },
+    async surprise(c) { VOICE.squeak(c.pitch); say(c, "!");
+      await anim(c.el, [{ transform: ty(0) }, { transform: ty(-34), offset: 0.4 }, { transform: ty(0) }], 420); await sleep(200); },
+    async wait(c) { say(c, "…"); await sleep(1000); },
+  };
+  const COUNT = { en: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], ja: ["いち", "に", "さん", "し", "ご", "ろく", "なな", "はち", "きゅう"] };
+  function rest(c) { say(c, ""); c.el.classList.remove("run", "sleep", "dizzy"); }
+
+  // 5. The line in the strip: numbers in front, then the moves (design, section 16).
+  //    A number multiplies the whole line, wherever its tile stands (patterns P3, P5).
+  const line = { nums: [], acts: [], history: [] };
+  const times = (nums) => nums.reduce((a, n) => a * n, 1);
+  const tileCount = () => line.nums.length + line.acts.length;
+  function tile(id, cls = "") {
+    const d = document.createElement("div");
+    d.className = "tile " + cls;
+    d.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg>`;
+    return d;
+  }
+  function draw(view = line, faded = false) {
+    const box = $("#tiles");
+    box.replaceChildren();
+    const s = document.createElement("div"); s.className = "tile start"; s.textContent = "⚑"; box.append(s);
+    view.nums.forEach((n) => box.append(tile(n === 2 ? "twice" : "thrice", faded ? "faded" : "")));
+    view.acts.forEach((id, i) => { const t = tile(id, faded ? "faded" : ""); t.dataset.i = i; box.append(t); });
+    for (let i = view.nums.length + view.acts.length; i < MAX_TILES; i++) { const e = document.createElement("div"); e.className = "tile empty"; box.append(e); }
+    if (view === line) showText();
+  }
+  const actTile = (i) => $(`#tiles .tile[data-i="${i}"]`);
+  function showText() {
+    const sa = [START.sa, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).sa), ...line.acts.map((id) => BY[id].sa)].join(" ") + ";";
+    const cps = [START.cp, ...line.nums.map((n) => (n === 2 ? BY.twice : BY.thrice).cp), ...line.acts.map((id) => BY[id].cp)];
+    $("#pyon-text").textContent = sa;
+    $("#sent").textContent = cps.map((c) => String.fromCodePoint(c)).join(" ") + ";   " + cps.map((c) => "U+" + c.toString(16).toUpperCase()).join(" ") + " ;";
+  }
+  function full() { const s = $("#strip"); s.classList.remove("full"); void s.offsetWidth; s.classList.add("full"); }
+
+  // 6. Playing: each line n times, counting aloud, with a glow on the tile being done.
+  async function playLine(view, tok, withTiles = true) {
+    const n = times(view.nums);
+    for (let k = 0; k < n && tok === token; k++) {
+      if (n > 1) { const w = COUNT[lang()][k]; say(mochi, w); speak(w); await sleep(520); }
+      for (let i = 0; i < view.acts.length && tok === token; i++) {
+        const t = withTiles ? actTile(i) : null;
+        t && t.classList.add("glow");
+        await ACT[view.acts[i]](mochi);
+        t && t.classList.remove("glow");
+      }
+    }
+    rest(mochi);
+  }
+  async function cheer(tok) {
+    if (tok !== token) return;
+    VOICE.cheer(onigiri.pitch); say(onigiri, "わーい!", true);
+    await anim(onigiri.el, [{ transform: ty(0) }, { transform: ty(-40), offset: 0.5 }, { transform: ty(0) }], 500);
+    await sleep(500); rest(onigiri);
+  }
+  let busy = Promise.resolve(), queued = 0;
+  function then(job) {               // at most two waiting, so that quick taps never pile up
+    if (queued >= 2) return;
+    queued++;
+    const tok = token;
+    busy = busy.then(() => (tok === token ? job(tok) : null)).catch(() => {}).finally(() => { queued--; });
+  }
+  function stopAll() {
+    token++;
+    live.forEach((a) => a.cancel()); live.clear();
+    document.querySelectorAll(".tile.glow").forEach((t) => t.classList.remove("glow"));
+    rest(mochi); rest(onigiri); setPlaying(false);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+  function setPlaying(on) {
+    $("#play").classList.toggle("playing", on);
+    $("#play-icon").innerHTML = on ? '<rect x="5" y="5" width="14" height="14" rx="2" fill="#fff"/>' : '<path d="M5 3 L21 12 L5 21 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+  }
+
+  // 7. A tap on a key: the creature does it at once, and its tile goes into the strip (design, section 14.4).
+  function press(k) {
+    wake();
+    if (k.id === "stop") { stopAll(); say(mochi, BY.stop[lang()]); setTimeout(() => rest(mochi), 700); return; }
+    if (k.n) {
+      if (tileCount() >= MAX_TILES || times(line.nums) * k.n > MAX_TIMES) { full(); return; }
+      line.nums.push(k.n); line.history.push("num"); draw();
+      $("#tiles").children[line.nums.length].classList.add("pop");
+      if (line.acts.length) then((tok) => playLine(line, tok));
+      else { const w = COUNT[lang()].slice(0, times(line.nums)).join("、"); say(mochi, w); setTimeout(() => rest(mochi), 900); }
+      return;
+    }
+    if (tileCount() < MAX_TILES) {
+      line.acts.push(k.id); line.history.push("act"); draw();
+      actTile(line.acts.length - 1).classList.add("pop");
+    } else full();
+    then(() => ACT[k.id](mochi).then(() => rest(mochi)));
+  }
+
+  // 8. The keypad: twelve keys; a tap does the key, holding it says its name aloud (design, section 14.2).
+  const pad = $("#pad");
+  KEYS.forEach((k) => {
+    const b = document.createElement("button");
+    b.className = "key"; b.type = "button"; b.setAttribute("aria-label", k.en);
+    b.innerHTML = `<svg viewBox="0 0 200 204"><use href="#k-${k.id}"/></svg>`;
+    let timer = 0, held = false;
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault(); held = false; b.classList.add("down");
+      timer = setTimeout(() => { held = true; b.classList.add("said"); wake(); speak(k[lang()]); }, 550);
+    });
+    const up = (fire) => { clearTimeout(timer); b.classList.remove("down", "said"); if (fire && !held) press(k); held = true; };
+    b.addEventListener("pointerup", () => up(true));
+    b.addEventListener("pointerleave", () => up(false));
+    b.addEventListener("pointercancel", () => up(false));
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(k); } });
+    pad.append(b);
+  });
+
+  // 9. ▶ plays the strip (■ while playing); ↺ takes back the last tile; a tile tapped does its move once.
+  $("#play").addEventListener("click", () => {
+    wake();
+    if ($("#play").classList.contains("playing")) { stopAll(); return; }
+    if (!line.acts.length) { full(); return; }
+    stopAll(); setPlaying(true);
+    then(async (tok) => { await playLine(line, tok); await cheer(tok); if (tok === token) setPlaying(false); });
+  });
+  $("#undo").addEventListener("click", () => {
+    const last = line.history.pop();
+    if (last === "num") line.nums.pop(); else if (last === "act") line.acts.pop(); else { full(); return; }
+    stopAll(); draw();
+  });
+  $("#tiles").addEventListener("click", (e) => {
+    const t = e.target.closest(".tile[data-i]");
+    if (t) { wake(); then(() => ACT[line.acts[+t.dataset.i]](mochi).then(() => rest(mochi))); }
+  });
+
+  // 10. The grown-ups' corner: held for a moment, so that a child does not open it by chance.
+  const gear = $("#gear"), corner = $("#corner");
+  let gearTimer = 0;
+  gear.addEventListener("pointerdown", () => { gear.classList.add("hold"); gearTimer = setTimeout(() => { gear.classList.remove("hold"); stopAll(); showText(); corner.showModal(); }, 800); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => gear.addEventListener(ev, () => { clearTimeout(gearTimer); gear.classList.remove("hold"); }));
+  $("#close").addEventListener("click", () => corner.close());
+  document.querySelectorAll("input[name=cols]").forEach((r) => r.addEventListener("change", () => pad.classList.toggle("three", r.value === "3" && r.checked)));
+  $("#phrases").value = "⤴;\n×2 ⤴ 💬;\n🎲 ↻;\n0 💤;\njump jump nya;\n3 hop ♪;";
+
+  // 11. Phrases, typed by a grown-up: a small stand-in reader for this first trial only.
+  //     In Pyon proper the text goes to the Wolfram Cloud and its grammar reads it (design, section 15.1).
+  const WORDS = new Map();
+  KEYS.forEach((k) => { [k.sa, String.fromCodePoint(k.cp), k.id, ...k.words].forEach((w) => WORDS.set(w.toLowerCase(), k)); });
+  const NUMBER_WORDS = { one: 1, two: 2, three: 3, once: 1, "×": null };
+  const FILLER = new Set(["please", "and", "then", "times", "time", "do", "mochi", "the", "a", "um", "⚑", "👆", String.fromCodePoint(START.cp)]);
+  const tokens = [...WORDS.keys(), "🎲", "dice", "sometimes", "ときどき"].sort((a, b) => b.length - a.length);
+  function readLine(text) {
+    const out = { nums: [], acts: [], dice: 0, unknown: [] };
+    let s = text.trim();
+    while (s.length) {
+      const ws = s.match(/^\s+/); if (ws) { s = s.slice(ws[0].length); continue; }
+      const num = s.match(/^[×x*]?\s*(\d+)/i);
+      if (num) { out.nums.push(+num[1]); s = s.slice(num[0].length); continue; }
+      const low = s.toLowerCase();
+      const hit = tokens.find((t) => low.startsWith(t) && (!/^[a-z]/.test(t) || !/^[a-z]/i.test(s.slice(t.length))));
+      if (hit) {
+        if (["🎲", "dice", "sometimes", "ときどき"].includes(hit)) out.dice++;
+        else { const k = WORDS.get(hit); if (k.n) out.nums.push(k.n); else if (k.id !== "stop") out.acts.push(k.id); }
+        s = s.slice(hit.length); continue;
+      }
+      const word = s.match(/^\S+/)[0]; s = s.slice(word.length);
+      const w = word.toLowerCase().replace(/[.,!?]+$/, "");
+      if (w in NUMBER_WORDS && NUMBER_WORDS[w]) out.nums.push(NUMBER_WORDS[w]);
+      else if (!FILLER.has(w) && w) out.unknown.push(word);
+    }
+    return out;
+  }
+  $("#run-phrases").addEventListener("click", () => {
+    wake();
+    const notes = $("#notes"); notes.replaceChildren();
+    const note = (t) => { const li = document.createElement("li"); li.textContent = t; notes.append(li); };
+    const lines = $("#phrases").value.split(";").map((t) => t.trim()).filter(Boolean).slice(0, 8);
+    const read = lines.map(readLine);
+    read.forEach((r, i) => {
+      if (r.unknown.length) note(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
+      if (!r.acts.length) note(`Line ${i + 1}: no move to do.`);
+      if (times(r.nums) > MAX_TIMES) note(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
+    });
+    if (!read.some((r) => r.acts.length)) return;
+    corner.close(); stopAll(); setPlaying(true);
+    then(async (tok) => {
+      for (const r of read) {
+        if (tok !== token) break;
+        // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns P1, P4).
+        const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
+        const n = Math.min(MAX_TIMES, times(r.nums) * times(dice));
+        const view = { nums: n > 1 ? [n] : [], acts: r.acts.slice(0, MAX_TILES) };
+        drawPhrase(view, n, r.dice);
+        if (n === 0) { say(mochi, "…"); await sleep(900); rest(mochi); continue; }
+        await playLine({ nums: [n], acts: view.acts }, tok);
+        await sleep(250);
+      }
+      await cheer(tok);
+      if (tok === token) { setPlaying(false); draw(); }
+    });
+  });
+  function drawPhrase(view, n, dice) {
+    const box = $("#tiles");
+    box.replaceChildren();
+    const s = document.createElement("div"); s.className = "tile start"; s.textContent = dice ? "🎲" : "⚑"; box.append(s);
+    if (n !== 1) { const t = document.createElement("div"); t.className = "tile start"; t.textContent = "×" + n; box.append(t); }
+    view.acts.forEach((id, i) => { const t = tile(id, n === 0 ? "faded" : ""); t.dataset.i = i; box.append(t); });
+  }
+
+  draw();
+  $("#stamp").textContent = `Pyon · ぴょん · built ${APP_BUILD} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`;
+  $("#foot").textContent = `Built ${APP_BUILD} UTC. The phrases are read in the page for this first trial; in Pyon proper they go to the Wolfram Cloud. © Computational Classnotes · CC BY-NC-SA 4.0`;
+})();
+</script>
+</body>
+</html>

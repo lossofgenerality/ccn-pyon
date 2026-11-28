@@ -433,4 +433,23 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 2. How a child's new words are kept: in that child's account only, under the regulatory document.
 3. When the AI-model is used, and how a parent or teacher switches it off.
 
+## 18. The first keypad trial (28 November 2026)
+
+*The owner, 01:44: "prepare a keypad as such and we start programming some simple phrases in Pyon and see how it goes"; 01:53: "the purpose is to explore the language on the keyboard and its display".*
+
+### 18.1 What is built
+
+1. **One page,** `index.html`, built from `src/pyon.html` by `tools/build.py`: the stage with Mochi and Onigiri, the story strip of six tiles behind a green ⚑, and the twelve keys of the mockup, drawn from `docs/mockups/keypad-twelve-keys.svg` itself.
+2. **The display answers every key:** a tap makes Mochi do the move at once and puts its tile in the strip. A held key says its name aloud; ▶ plays the strip, with a glow on the tile being done, and Onigiri cheers "わーい!" at the end; ↺ takes back the last tile; a tile tapped does its move once.
+3. **×2 and ×3 multiply the whole line** (patterns P3, P5): their tiles stand in front of the moves, and Mochi counts aloud, いち、に、さん. At most nine times a line, and six tiles a strip.
+4. **The stop key** halts everything at once and adds no tile.
+5. **The grown-ups' corner,** opened by holding ⚙: English or Japanese, sounds, four or three keys a row (to compare the two sizes of section 14.5 on a real phone), the strip as Pyon text and as the code points that would be sent, and a box for typing phrases.
+6. **Phrases,** one a line ending with a semicolon, in stand-ins, code points or words: `⤴;`, `×2 ⤴ 💬;`, `🎲 ↻;`, `0 💤;`, `jump jump nya;`. A number anywhere in a line multiplies the whole line; 0 makes it vanish; 🎲 is drawn as 1 or 0 when the line runs; unknown words are named kindly and left out.
+
+### 18.2 What this trial is not
+
+1. **The phrases are read in the page, for this trial only.** In Pyon proper the text goes to the Wolfram Cloud, where Pyon's grammar reads it (section 15.1; patterns P10, P11); nothing is sent yet, and nothing is written to the Cloud.
+2. **Nothing is kept:** no account, no saving, no storage on the device.
+3. **Not yet:** the lamps 💡 and 🌑, the tap trigger, Onigiri as the one who acts, more than one line in the strip, and the drag to the bin.
+
 © Computational Classnotes · CC BY-NC-SA 4.0
