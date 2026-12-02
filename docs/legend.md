@@ -1,6 +1,6 @@
 # Pyon · The legend of the keys
 
-*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 2 December 2026, 12:24 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
+*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 2 December 2026, 12:27 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
 
 *By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory*
 
