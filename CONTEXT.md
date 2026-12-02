@@ -41,6 +41,7 @@
 5. **Children's data and AI-model helpers:** follow `docs/regulatory.md`; nothing for children goes live before the solicitor and the owner have settled its section 7.
 6. **Every reply indexed 1, 1.1, with no bullets;** formal British English; the copyright line on every piece of work; "conversational-construct", not "LLM"; "AI-model", not vendor names, in write-ups.
 7. **Records:** in GitHub ccn-hoshino-and-colleagues, `records/ccn-pyon/`, R/A indexed; nothing written into ccn-pyon about the sessions themselves beyond this file.
+9. **The release, Pyon 1.0a1** (owner, 1 December 2026, 23:52): **a preview for grown-ups**, not yet for children's own use; PyonKernel in the account **`ccn`** (`ping` and `read` only, the account guard); program spaces held back (`SPACES_ON = false`). Delivery as one installable web app with an Update button (`docs/mobile.md`; `common/app-delivery.md`). After every build run `python3 tools/audit.py` alone and push only if it ends *audit passed*; after every push fetch the live site and compare it with the repository. The page and documents say **CCN Cloud** and **CCN Key**, never *Wolfram* (`common/working-practice.md`).
 8. **The owner's drive:** after each push, copy the changed files to `/Volumes/Seagate Portable Drive/noor/Pyon/` and check them by checksum (owner, 01:49: "You are authorized to access Seagate Drive /noor/Pyon").
 
 © Computational Classnotes · CC BY-NC-SA 4.0

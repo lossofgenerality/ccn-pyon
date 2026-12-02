@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Pyon · ぴょん · the app icon: Mochi and Onigiri, as drawn in GitHub ccn-voices, web/creatures.js. © Computational Classnotes · CC BY-NC-SA 4.0 -->
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ff"/><stop offset="1" stop-color="#ece2fb"/></linearGradient></defs>
+<rect width="512" height="512" rx="0" fill="url(#bg)"/><g transform="translate(256 270) scale(0.78) translate(-256 -270)">
+  <ellipse cx="256" cy="400" rx="220" ry="28" fill="#e3d6f6"/>
+  <g transform="translate(6 92) scale(1.62)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      <g class="eyes open"><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g>
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g class="feet"><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g></g>
+  <g transform="translate(236 120) scale(1.42)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      <g class="eyes open shut"><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g>
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="feet"><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g></g>
+  </g></svg>

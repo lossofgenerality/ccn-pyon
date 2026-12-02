@@ -10,10 +10,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
+<meta name="description" content="Pyon (ぴょん): a picture language in which Mochi and Onigiri are programmed with a keypad. A preview for grown-ups.">
+<meta name="theme-color" content="#fffaf3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pyon">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>Pyon · ぴょん</title>
 <style>
   :root { --cream: #fffaf3; --ink: #3b2f2f; --green: #22a34a; --green-d: #15803d; --strip: #fff4e4; --dash: #f2b86a; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; height: 100%; background: #efe9df; }
   body { font: 16px/1.35 system-ui, -apple-system, "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; color: var(--ink);
          display: flex; justify-content: center; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -111,6 +121,12 @@
   .small-note { font-size: 13px; color: #8a7a6a; margin: 4px 0 0; }
   .stamp { text-align: center; font-size: 10px; color: #b3a79a; padding: 2px 0 8px; }
 
+  /* 3b. A new release: a small dot on ⚙; the status line of the Update button */
+  #gear.new::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  .upd-say { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; max-width: 90vw;
+             margin: 0; padding: 8px 14px; border-radius: 12px; background: #3b2f2f; color: #fff; font-size: 14px; white-space: pre-line; text-align: center; }
+  .preview { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: #fff1d6; color: #7a4b12; font-size: 13px; }
+  .corner a { color: #7c3aed; }
   /* 4. The grown-ups' corner, opened by holding ⚙ */
   dialog { border: 0; border-radius: 18px; padding: 0; width: min(94vw, 520px); max-height: 92vh; color: var(--ink); background: #fff; }
   dialog::backdrop { background: rgba(40,20,50,.35); }
@@ -168,6 +184,14 @@
 <dialog id="corner">
   <div class="corner">
     <h2>Grown-ups' corner</h2>
+    <p class="preview" id="preview">Pyon 1.0a1 is a preview for grown-ups: parents, teachers and developers trying the language. It is not yet released for children to use on their own. It asks for no name or account, keeps nothing on the device and sends only the story, to be read in the CCN Cloud.</p>
+    <div class="row">
+      <button class="btn" id="ccn-update" type="button">Update</button>
+      <span class="small-note" id="version-line"></span>
+    </div>
+    <p class="small-note">Guides: <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/user-guide.md" target="_blank" rel="noopener">how to use Pyon</a> ·
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/mobile.md" target="_blank" rel="noopener">installing on phones and computers</a> ·
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/privacy-and-safety.md" target="_blank" rel="noopener">privacy and safety</a></p>
     <div class="row">
       <label><input type="radio" name="lang" value="en" checked> English</label>
       <label><input type="radio" name="lang" value="ja"> 日本語</label>
@@ -183,21 +207,21 @@
       <label><input type="radio" name="grid" value="6" checked> 6 × 6</label>
       <label><input type="radio" name="grid" value="8"> 8 × 8</label>
     </div>
-    <h3>The program space</h3>
-    <div class="row">
+    <h3 class="spaces-only">The program space</h3>
+    <div class="row spaces-only">
       <input id="space-code" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="its code, eight letters and digits">
       <button class="btn" id="space-open" type="button">Open</button>
     </div>
-    <p class="small-note" id="space-note">No space is open. A grown-up makes a space in the Wolfram Cloud (pyonMakeSpace[]) and gives its code; a link ending in #code opens it too. Nothing is kept on this device.</p>
+    <p class="small-note spaces-only" id="space-note">No space is open. A grown-up makes a space in the CCN Cloud (pyonMakeSpace[]) and gives its code; a link ending in #code opens it too. Nothing is kept on this device.</p>
     <h3>The strip, in Pyon text</h3>
     <code id="pyon-text"></code>
-    <h3>What is sent to the Wolfram Cloud</h3>
+    <h3>What is sent to the CCN Cloud</h3>
     <code class="small" id="sent"></code>
     <h3>Try phrases, one a line, each ending with ;</h3>
     <textarea id="phrases" spellcheck="false"></textarea>
     <div class="row">
       <span>Read by:</span>
-      <label><input type="radio" name="reader" value="cloud" checked> the Wolfram Cloud (PyonKernel)</label>
+      <label><input type="radio" name="reader" value="cloud" checked> the CCN Cloud (PyonKernel)</label>
       <label><input type="radio" name="reader" value="page"> this page</label>
     </div>
     <div class="row">
@@ -212,6 +236,8 @@
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
 const APP_BUILD = 'unbuilt';
+const RELEASE = 'Pyon 1.0a1';      // the version string: a preview for grown-ups (owner, 1 December 2026)
+const SPACES_ON = false;           // program spaces wait for the path scheme (design, section 22); not in this release
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -507,9 +533,9 @@ const APP_BUILD = 'unbuilt';
   }
   function full() { const s = $("#strip"); s.classList.remove("full"); void s.offsetWidth; s.classList.add("full"); }
 
-  // 7. Reading a story: by PyonKernel in the Wolfram Cloud, or, by choice, in the page; both give
+  // 7. Reading a story: by PyonKernel in the CCN Cloud, or, by choice, in the page; both give
   //    the same lines and steps, each step saying where both creatures stand (design, section 18.3).
-  const KERNEL = "https://www.wolframcloud.com/obj/ccn2/PyonKernel";
+  const KERNEL = "https://www.wolframcloud.com/obj/ccn/PyonKernel";   // the account ccn: a public page calls only ccn (common/cloud-accounts.md)
   let lastCloudFault = "";
   const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
   const inCloud = () => document.querySelector("input[name=reader]:checked").value === "cloud";
@@ -584,8 +610,10 @@ const APP_BUILD = 'unbuilt';
     say(mochi, "☁ …");
     try { const r = await readInCloud(text); if (tok === token) rest(mochi); return r; }
     catch (e) {
-      if (tok === token) { say(mochi, "☁ ?"); lastCloudFault = e.message; await sleep(1400); rest(mochi); }
-      return null;
+      // no answer (offline, or the CCN Cloud unreachable): the page reads the story itself, by the same rules, so play goes on offline
+      lastCloudFault = e.message;
+      if (tok === token) { say(mochi, "📱"); await sleep(700); rest(mochi); }
+      const r = readInPage(text); r.notes = [`The CCN Cloud did not answer (${e.message}); this page read the story.`, ...(r.notes || [])]; return r;
     }
   }
 
@@ -783,7 +811,7 @@ const APP_BUILD = 'unbuilt';
   let gearTimer = 0;
   gear.addEventListener("pointerdown", () => { gear.classList.add("hold"); gearTimer = setTimeout(() => {
     gear.classList.remove("hold"); stopAll(); showText();
-    if (lastCloudFault) { $("#notes").replaceChildren(Object.assign(document.createElement("li"), { textContent: `▶ last asked the Wolfram Cloud and had no answer (${lastCloudFault}).` })); lastCloudFault = ""; }
+    if (lastCloudFault) { $("#notes").replaceChildren(Object.assign(document.createElement("li"), { textContent: `▶ last asked the CCN Cloud and had no answer (${lastCloudFault}); this page read the story.` })); lastCloudFault = ""; }
     corner.showModal(); }, 800); });
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => gear.addEventListener(ev, () => { clearTimeout(gearTimer); gear.classList.remove("hold"); }));
   $("#close").addEventListener("click", () => corner.close());
@@ -798,10 +826,10 @@ const APP_BUILD = 'unbuilt';
     const notes = $("#notes"); notes.replaceChildren();
     const note = (t) => { const li = document.createElement("li"); li.textContent = t; notes.append(li); };
     const tok0 = token;
-    if (inCloud()) note("Asking the Wolfram Cloud …");
-    const res = inCloud() ? await readInCloud($("#phrases").value).catch((e) => ({ fault: e.message })) : readInPage($("#phrases").value);
+    if (inCloud()) note("Asking the CCN Cloud …");
+    let res = inCloud() ? await readInCloud($("#phrases").value).catch((e) => ({ fault: e.message })) : readInPage($("#phrases").value);
     notes.replaceChildren();
-    if (res.fault) { note(`The Wolfram Cloud did not answer (${res.fault}). Nothing was played; choose “this page” to read the phrases here.`); return; }
+    if (res.fault) { note(`The CCN Cloud did not answer (${res.fault}); this page read the phrases.`); res = readInPage($("#phrases").value); }
     note(`Read by ${res.by}.`);
     res.notes.forEach(note);
     if (!res.lines.some((l) => l.acts.length) || tok0 !== token) return;
@@ -816,7 +844,7 @@ const APP_BUILD = 'unbuilt';
     });
   });
 
-  // 13. Program spaces (design, section 21): a shared box of nine slots in the Wolfram Cloud, made by a grown-up;
+  // 13. Program spaces (design, section 21): a shared box of nine slots in the CCN Cloud, made by a grown-up;
   //     its code is held only while the page is open, or comes in the link as #code; nothing is kept on the device.
   var spaceCode = "", spaceSlots = null, armed = "";
   const BYCP = Object.fromEntries(KEYS.map((k) => [k.cp, k]));
@@ -902,12 +930,12 @@ const APP_BUILD = 'unbuilt';
     showPad("spaces");
   }
   $("#space-open").addEventListener("click", () => openSpace($("#space-code").value));
-  if (/^#[a-z0-9]{8}$/.test(location.hash)) openSpace(location.hash.slice(1));
+  if (SPACES_ON && /^#[a-z0-9]{8}$/.test(location.hash)) openSpace(location.hash.slice(1));
 
   // 14. The legend: every key of the three keypads, and the controls, from the table of keys above.
   const PAD_TITLES = { tricks: "Tricks (the first tab)", space: "The square (the second tab)", lamps: "The lamps (the third tab)" };
   const SPACE_KEYS = [["slot", "A slot, 1 to 9", "Tap: the program kept in this slot comes back into the strip. Its picture is the program's first move."],
-    ["save", "Put away", "Tap it, then a slot: the strip is kept in that slot of the program space, in the Wolfram Cloud."],
+    ["save", "Put away", "Tap it, then a slot: the strip is kept in that slot of the program space, in the CCN Cloud."],
     ["clear", "Clear", "Tap it, then a slot: that slot is emptied."]];
   function legend() {
     const body = $("#legend-body"); body.replaceChildren();
@@ -920,17 +948,17 @@ const APP_BUILD = 'unbuilt';
           <div class="cp">${esc(k.sa)} · U+${k.cp.toString(16).toUpperCase().padStart(4, "0")}</div></td><td>${esc(k.does || "")}</td></tr>`; }).join("");
       body.append(t);
     }
-    { const h = document.createElement("h3"); h.textContent = "The program space (the fourth tab)"; body.append(h);
+    if (SPACES_ON) { const h = document.createElement("h3"); h.textContent = "The program space (the fourth tab)"; body.append(h);
       const t = document.createElement("table"); t.className = "legend";
       t.innerHTML = SPACE_KEYS.map(([id, n, d]) => `<tr><td><svg viewBox="0 0 200 204"><use href="#k-${id}"/></svg></td><td class="nm">${n}</td><td>${d}</td></tr>`).join("");
       body.append(t); }
     const h = document.createElement("h3"); h.textContent = "The strip and the controls"; body.append(h);
     const t = document.createElement("table"); t.className = "legend";
     const ctl = [["⚑", "#22a34a", "#fff", "Start", "The beginning of the story: the first line starts here (U+E101)."],
-      ["▶", "#22a34a", "#fff", "Play", "Sends the story to the Wolfram Cloud and plays what comes back; while playing it is ■, which stops."],
+      ["▶", "#22a34a", "#fff", "Play", "Sends the story to the CCN Cloud and plays what comes back (offline, this page reads it); while playing it is ■, which stops."],
       ["↺", "#fff", "#c07a2c", "Undo", "Takes back the last thing done; on the square the creatures go home and the strip's arrows are walked again."],
       ["?", "#fff", "#9a8aa8", "This legend", "What every key does."],
-      ["⚙", "#fff", "#9a8aa8", "Grown-ups' corner", "Hold for a second: language, sounds, keys a row, the size of the square, the Pyon text, phrases, and who reads them."],
+      ["⚙", "#fff", "#9a8aa8", "Grown-ups' corner", "Hold for a second: Update, language, sounds, keys a row, the size of the square, the Pyon text, phrases, and who reads them."],
       ["👆", "#fff7ec", "#3b2f2f", "Hold a key", "Says the key's name aloud, without pressing it."],
       ["▭", "#fff7ec", "#3b2f2f", "Tap a line or a tile", "A line tapped becomes the current one; a tile tapped does its move once."]];
     t.innerHTML = ctl.map(([g, bg, fg, n, d]) => `<tr><td><div class="big" style-x="${bg}|${fg}">${g}</div></td><td class="nm">${n}</td><td>${d}</td></tr>`).join("");
@@ -942,8 +970,65 @@ const APP_BUILD = 'unbuilt';
 
   addEventListener("resize", () => { if (space) layout(); });
   showPad("tricks"); layout(); draw();
-  $("#stamp").textContent = `Pyon · ぴょん · built ${APP_BUILD} UTC · © Computational Classnotes · CC BY-NC-SA 4.0`;
-  $("#foot").textContent = `Built ${APP_BUILD} UTC. Stories are read by PyonKernel in the Wolfram Cloud, or by this page when chosen. © Computational Classnotes · CC BY-NC-SA 4.0`;
+  if (!SPACES_ON) { document.querySelectorAll(".spaces-only, .tab[data-pad=spaces]").forEach((e) => { e.hidden = true; }); }
+
+  // 15. The release (common/app-delivery.md): installable, offline, and an Update button in the grown-ups' corner that
+  //     reinstalls the app inside itself on a click (7.2), keeping the settings (7.3), never while a story plays (7.4);
+  //     it also looks for a new release when opened, when brought back to the screen and every half hour (7.5).
+  const CACHE_PREFIX = "pyon-", SITE = new URL("./", location.href).href;
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const buildDate = (b) => { const m = /^(\d{4})\.(\d{2})\.(\d{2})-(\d{2})(\d{2})$/.exec(b); return m ? `${+m[3]} ${months[m[2] - 1]} ${m[1]}, ${m[4]}:${m[5]} UTC` : b; };
+  const versionLine = (b = APP_BUILD) => `${RELEASE} · build ${b} · ${buildDate(b)}`;
+  let sayEl = null;
+  function updSay(text, ms = 3500) {
+    if (!sayEl) { sayEl = document.createElement("p"); sayEl.className = "upd-say"; sayEl.setAttribute("role", "status"); sayEl.addEventListener("click", () => { sayEl.hidden = true; }); document.body.append(sayEl); }
+    sayEl.textContent = text; sayEl.hidden = false; clearTimeout(updSay.t); updSay.t = setTimeout(() => { sayEl.hidden = true; }, ms);
+  }
+  const storyPlaying = () => $("#play").classList.contains("playing");
+  const FROM = "pyon-update-from";
+  let justUpdated = null;
+  if (/[?&]reinstall=/.test(location.search)) {
+    try { justUpdated = sessionStorage.getItem(FROM) || ""; sessionStorage.removeItem(FROM); } catch (e) { justUpdated = ""; }
+    window.history.replaceState(null, "", location.pathname + location.hash);   // window.: the page's own history is the undo list
+  }
+  async function reinstall() {
+    if (location.protocol === "file:") return updSay("Updating needs the app's web address.");
+    if (storyPlaying()) return updSay("A story is playing: stop it first, then update.");
+    updSay("Updating…", 15000);
+    try { const r = await fetch(location.pathname + "?pyon-net=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(String(r.status)); }
+    catch (e) { return updSay("No connection: the app was not changed. Try again online."); }
+    const own = [...new Set(performance.getEntriesByType("resource").map((e) => e.name.split("#")[0]).filter((u) => u.startsWith(SITE)))];
+    own.push(location.href.split(/[?#]/)[0], SITE + "sw.js", SITE + "manifest.webmanifest");
+    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) { /* no caches */ }
+    try { const regs = await navigator.serviceWorker?.getRegistrations?.(); for (const r of regs || []) if (r.scope.startsWith(SITE)) await r.unregister(); } catch (e) { /* none */ }
+    await Promise.all(own.map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
+    try { sessionStorage.setItem(FROM, APP_BUILD); } catch (e) { /* private mode */ }
+    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
+  }
+  let told = "";
+  async function checkForUpdate() {
+    if (location.protocol === "file:" || !navigator.onLine) return;
+    try {
+      const v = await (await fetch(SITE + "sw.js?pyon-net=" + Date.now(), { cache: "no-store" })).text();
+      const b = /const BUILD = '([^']+)'/.exec(v)?.[1] || "", newer = !!b && b !== APP_BUILD && APP_BUILD !== "unbuilt";
+      $("#ccn-update").textContent = newer ? "Update now" : "Update";
+      $("#gear").classList.toggle("new", newer);
+      if (newer && told !== b && justUpdated === null) { told = b; updSay(`A new release is ready\n${versionLine(b)}\nHold ⚙ and tap Update now.`); }
+      (await navigator.serviceWorker?.getRegistration?.(SITE))?.update().catch(() => {});
+    } catch (e) { /* offline or unreachable: nothing to say */ }
+  }
+  $("#ccn-update").addEventListener("click", reinstall);
+  $("#version-line").textContent = versionLine();
+  if (justUpdated !== null) updSay(`Updated\n${versionLine()}\n${!justUpdated || justUpdated === APP_BUILD ? "Already the newest" : "Was build " + justUpdated}`);
+  if ("serviceWorker" in navigator && isSecureContext) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+  }
+  checkForUpdate();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(); });
+  setInterval(checkForUpdate, 30 * 60 * 1000);
+
+  $("#stamp").textContent = `${RELEASE} · preview for grown-ups · build ${APP_BUILD} · © Computational Classnotes · CC BY-NC-SA 4.0`;
+  $("#foot").textContent = `${versionLine()}. Stories are read by PyonKernel in the CCN Cloud, or by this page when chosen or offline. © Computational Classnotes · CC BY-NC-SA 4.0`;
 })();
 </script>
 </body>

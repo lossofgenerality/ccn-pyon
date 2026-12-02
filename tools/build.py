@@ -10,7 +10,8 @@
    the two tabs come from art/space-keys.svg (k-up, k-mochi, k-newline, tab-space, ...).
 2. The page is stamped with its build time (UTC), shown in its footer.
 3. A hash-based Content-Security-Policy is added, as in GitHub ccn-keypad's tools/build_csp.py:
-   the page may run its own one script and style only, and reach nothing but the Wolfram Cloud.
+   the page may run its own one script and style only, and reach nothing but its own site and the CCN Cloud.
+4. sw.js is written from src/sw.js with the same build stamped in it (the Update button compares builds).
 """
 import base64, datetime, hashlib, pathlib, re
 import xml.etree.ElementTree as ET
@@ -57,9 +58,14 @@ styles = re.findall(r"<style>(.*?)</style>", html, re.S)
 csp = ("default-src 'none'; "
        f"script-src {' '.join(map(sha, scripts))}; "
        f"style-src {' '.join(map(sha, styles))}; "
-       "connect-src https://www.wolframcloud.com; "
-       "img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'")
+       "connect-src 'self' https://www.wolframcloud.com; "
+       "img-src data: 'self'; manifest-src 'self'; worker-src 'self'; "
+       "base-uri 'none'; form-action 'none'; object-src 'none'")
 meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n'
 html = html.replace('<meta name="referrer"', meta + '<meta name="referrer"', 1)
 OUT.write_text(html, encoding="utf-8")
-print(f"Wrote {OUT.name}, build {build}, {len(html):,} bytes")
+# 4. The service worker, with the same build, so that the Update button sees a new release (common/app-delivery.md, 7)
+sw = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
+sw = re.sub(r"const BUILD = '[^']*';", f"const BUILD = '{build}';", sw, count=1)
+(ROOT / "sw.js").write_text(sw, encoding="utf-8")
+print(f"Wrote {OUT.name} and sw.js, build {build}, {len(html):,} bytes")
