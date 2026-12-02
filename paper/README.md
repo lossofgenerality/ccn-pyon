@@ -8,6 +8,7 @@
 2. `pyon-paper.tex`: its source. Build it here with `xelatex pyon-paper.tex`, run twice. It needs Latin Modern, DejaVu Sans Mono and Noto Serif CJK JP.
 3. `figures/`: the phone screens. They were taken from the game at 390 × 844 while it played the kernel's recorded answers of 2 December 2026, 05:58 UTC.
 4. `keys/`: every key as drawn by the game, and the few emoji the text uses.
+5. `IMAGES.md` and `IMAGES.pdf`: a short description of every image, saying what it shows and where the paper uses it.
 
 The shorter web version is `docs/how-pyon-reads.md`.
 
