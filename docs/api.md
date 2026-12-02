@@ -30,7 +30,7 @@ AI System Programming Laboratory
 | `grammar` | `pyon` |
 | `public` | `true` |
 | `origins` | the pages allowed to call it from a browser |
-| `passkey_found`, `apikey_found` | `true` or `false` only: whether `Pyon/passkey` and `Pyon/apikey` exist. Neither is used in this release; both are `false` until a later release needs them. |
+| `passkey_found`, `apikey_found` | `true` or `false` only: whether `Pyon/passkey` and `Pyon/apikey` exist. Neither is used in this release. Both were set by the owner on 2 December 2026, so both are `true`. |
 | `grid` | `default` 6, `smallest` 3, `largest` 12 |
 | `limits` | `chars` 2000, `lines` 12, `times` 9, `moves` 12, `steps` 80 |
 
@@ -53,11 +53,13 @@ AI System Programming Laboratory
 |---|---|
 | `kernel` | the deployment |
 | `grid`, `start` | the grid used, and where both creatures began |
-| `lines` | one entry a line: `line`, `text`, `who`, `numbers`, `dice` (the draws), `lamps` (each `lamp`, `lit`, `value`), `times` (how many times it is done), `moves`, `unknown` (words not known), `pyon` (the line in stand-ins) |
+| `lines` | one entry a line: `line`, `text`, `who`, `numbers`, `dice` (the draws), `lamps` (each `lamp`; `lit`, `true` for the lamp 💡 and `false` for the dark lamp 🌑; and `value`, what it read, 1 or 0, before the line or before an again's first round), `times` (how many times it is done), `moves`, `unknown` (words not known), `pyon` (the line in stand-ins) |
 | `steps` | one entry a move done: `line`, `round`, `tile`, `move`, `who`, `at` (where both creatures stand after it), `bump` (who met a wall) |
 | `notes` | plain sentences: unknown words, empty lines, lines cut to nine times, stories cut to twelve lines or eighty steps |
 
-3.3. **Try:** `curl -s -X POST https://www.wolframcloud.com/obj/ccn/PyonKernel -d mode=read --data-urlencode 'text=×2 ⤴ 💬; 0 💤;'` gives four steps (jump, nya, twice) and a second line done 0 times.
+3.3. **Worked examples:** `docs/how-pyon-reads.md` reads five stories and the kernel's answers key by key.
+
+3.4. **Try:** `curl -s -X POST https://www.wolframcloud.com/obj/ccn/PyonKernel -d mode=read --data-urlencode 'text=×2 ⤴ 💬; 0 💤;'` gives four steps (jump, nya, twice) and a second line done 0 times.
 
 ## 4. Refusals
 

@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How Pyon reads a story · Pyon</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fffaf3;--ink:#1f2937;--muted:#64748b;--rule:#f1dcc4;--accent:#fa8f2b;--accent-ink:#c2410c;--head:#1e3a5f;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--ink:#ece6df;--muted:#a8a29e;--rule:#3b3026;--accent:#ffb35e;--accent-ink:#ffb35e;--head:#9cc3ef;--code:#1e1914}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans CJK JP",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.top nav{font-size:.92rem}
+main img[alt="Computational Classnotes"]{display:none}
+.logo img{display:block;width:150px;height:auto;background:#fff;border-radius:10px;padding:4px}
+h1{font:800 2.2rem/1.15 system-ui,sans-serif;margin:.4rem 0 .2rem;border-bottom:4px solid var(--accent);padding-bottom:.4rem;color:var(--accent-ink)}
+h1 + p em{color:var(--muted);font-style:normal}
+h2{font:700 1.32rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--head)}
+h3{font:650 1.05rem system-ui,sans-serif;margin-top:1.6rem;color:var(--accent-ink)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.5}
+pre code{font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="../welcome.html" aria-label="Computational Classnotes"><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes"></a>
+  <nav><a href="../index.html">Play Pyon</a> · <a href="../welcome.html">Welcome</a></nav>
+</div>
+<main>
+<p><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1 id="how-pyon-reads-a-story">How Pyon reads a story</h1>
+<p><em>Pyon 1.0a1 · five stories played in the CCN Cloud, with every key
+explained</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)<br />
+AI System Programming Laboratory, Computational Classnotes · 2 December
+2026</p>
+<p><strong>Pyon</strong> (ぴょん) is a picture language for children. A
+child writes a <strong>story</strong> by pressing keys. Each key is a
+picture: a jump, a nap, an arrow, a lamp, a number. The story is played
+by two friends, <strong>Mochi</strong>, a round cat, and
+<strong>Onigiri</strong>, a rice ball with cat ears, on a stage or on a
+square grid. The language has no words to spell and no punctuation to
+learn beyond the end of a line. Yet it has the three ideas on which
+every programming language rests:</p>
+<ul>
+<li><strong>sequence:</strong> the keys of a line are done in order, and
+the lines of a story one after another;</li>
+<li><strong>choice:</strong> a line happens or vanishes, according to
+what its lamps see;</li>
+<li><strong>repetition:</strong> a line is done a set number of times,
+or again and again while a lamp stays lit.</li>
+</ul>
+<p>When ▶ is pressed, the page does not play the keys itself. It sends
+the story to <strong>PyonKernel</strong>, Pyon’s reader in the CCN
+Cloud, at <code>https://www.wolframcloud.com/obj/ccn/PyonKernel</code>.
+PyonKernel reads the story and returns it as JSON in two parts:</p>
+<ol type="1">
+<li><strong><code>lines</code></strong>: how it understood each line:
+who acts, which numbers and lamps it found, what each lamp read, and how
+many times the line is to be done.</li>
+<li><strong><code>steps</code></strong>: every move to be played, in
+order, with where both friends stand after it.</li>
+</ol>
+<p>The page then plays the steps, one by one. PyonKernel stores nothing,
+writes nothing and keeps nothing about the child. If the CCN Cloud does
+not answer, the page reads the story itself by the same rules, so that
+Pyon plays offline.</p>
+<p>This document reads five stories key by key, then opens the kernel
+itself: its design and the code that gives each answer. All five were
+sent to the live kernel (<em>PyonKernel 2026-12-02 02:40</em>, release
+<em>Pyon 1.0a1</em>) on 2 December 2026 between 05:40 and 05:49 UTC,
+exactly as the page sends them. Every answer below is quoted as the CCN
+Cloud returned it. Each answer was then checked independently by
+replaying the story from the rules of the user guide alone (see the
+Notes).</p>
+<hr />
+<h2 id="the-language-in-five-pieces">The language in five pieces</h2>
+<p>Every story uses the same few pieces. They are listed with their
+pictures in <code>docs/legend.md</code>, and explained for parents in
+<code>docs/user-guide.md</code>, §4.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Written</th>
+<th>Read as</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>⚑ … ;</code></td>
+<td>“a story, line by line”</td>
+<td>⚑ marks the start of the story. Each line ends with <code>;</code>.
+A line is read left to right: <strong>who</strong> acts, then
+<strong>lamps and numbers</strong>, then <strong>moves</strong>.</td>
+</tr>
+<tr class="even">
+<td><code>Mochi</code>, <code>Onigiri</code>, <code>both</code></td>
+<td>“who acts”</td>
+<td>the one who does this line and the lines after it, until another
+<em>who</em>. A story that names no one is Mochi’s.</td>
+</tr>
+<tr class="odd">
+<td><code>×2</code>, <code>×3</code>, <code>0</code></td>
+<td>“two times”, “three times”, “never”</td>
+<td>a number multiplies the <strong>whole line</strong>. Numbers
+together multiply (×2 ×3 is six times); at most nine. Zero makes the
+line vanish.</td>
+</tr>
+<tr class="even">
+<td><code>💡near</code>, <code>💡wall</code>, <code>💡home</code>,
+<code>🌑…</code>, <code>🎲</code></td>
+<td>“a lamp”, “a dark lamp”, “the dice”</td>
+<td>a lamp is a number that looks at the stage when the line’s turn
+comes: <strong>1</strong> when lit, <strong>0</strong> when dark.
+<em>near</em>: the friends side by side or on one square. <em>wall</em>:
+the one acting stands at a wall. <em>home</em>: the one acting stands
+where it began. A dark lamp 🌑 is the opposite, 1 − <em>c</em>. The dice
+🎲 is 1 or 0 by chance.</td>
+</tr>
+<tr class="odd">
+<td><code>🔁</code></td>
+<td>“again”</td>
+<td>the line is done again and again <strong>while</strong> its lamps
+are lit, read anew after each round; at most nine rounds, or the number
+in the line.</td>
+</tr>
+</tbody>
+</table>
+<p>One rule runs through all of them: <strong>a line is done (numbers ×
+dice × lamps) times.</strong> Every number, die and lamp is a factor of
+one product. There is no <em>if</em> in Pyon beyond this: a factor of 0
+is the only way to make a line not happen. <strong>Again</strong> is the
+same product, read again before every round.</p>
+<p><strong>The square.</strong> When a story has arrows, the stage is a
+6 × 6 grid of squares (0, 0) to (5, 5), counted from the bottom left.
+Mochi begins at (1, 1) and Onigiri at (4, 1); those are their
+<em>home</em> squares. Each arrow moves the one acting one square; at a
+wall it squishes and stays.</p>
+<p><strong>The two boxes.</strong> In each example below:</p>
+<ol type="1">
+<li><strong>What the page sent</strong> is the story, as code points.
+Pyon’s keys have their own code points, in a block of the Unicode
+Private Use Area (U+E100 to U+E1FF), so that a story is a short string.
+The page sends it as base 64 of UTF-8, in a field named
+<code>text_b64</code>.</li>
+<li><strong>What the CCN Cloud answered</strong> is PyonKernel’s JSON.
+Its <code>pyon</code> field writes each line back in printable stand-ins
+(⤴ for jump, 💬 for nya, and so on), so that a reader can check what was
+understood.</li>
+</ol>
+<hr />
+<h2 id="example-1-twice-and-never-2-and-0">Example 1 · Twice, and never
+(×2 and 0)</h2>
+<p><strong>The story:</strong> <em>Mochi jumps and says にゃ, twice;
+then a nap, never.</em></p>
+<pre><code>⚑ ×2 ⤴ 💬;
+0 💤;</code></pre>
+<h3 id="what-the-page-sent">What the page sent</h3>
+<pre><code>U+E101 U+E131 U+E110 U+E120 ;
+0 U+E113 ;</code></pre>
+<h3 id="key-by-key">Key by key</h3>
+<p><strong>1. <code>⚑</code> (U+E101): the start.</strong> Every story
+begins with it. It is not a move.</p>
+<p><strong>2. <code>×2</code> (U+E131): two times.</strong> A number
+anywhere in a line multiplies the whole line. It stands before the moves
+only by custom.</p>
+<p><strong>3. <code>⤴</code> (U+E110), <code>💬</code> (U+E120): jump,
+then にゃ.</strong> Two moves, done in order: that is
+<strong>sequence</strong>.</p>
+<p><strong>4. No <em>who</em>.</strong> Neither line names anyone, so
+both are Mochi’s.</p>
+<p><strong>5. <code>;</code> then <code>0 💤</code>: a line multiplied
+by zero.</strong> The nap is written but never done. A child can switch
+a line off without deleting it, and switch it on again by taking the 0
+away.</p>
+<h3 id="what-the-ccn-cloud-answered">What the CCN Cloud answered</h3>
+<p>The two lines, as PyonKernel read them:</p>
+<pre><code>{&quot;line&quot;:1, &quot;who&quot;:&quot;mochi&quot;, &quot;numbers&quot;:[2], &quot;dice&quot;:[], &quot;lamps&quot;:[], &quot;times&quot;:2,
+ &quot;moves&quot;:[&quot;jump&quot;,&quot;nya&quot;], &quot;again&quot;:false, &quot;pyon&quot;:&quot;⚑ Mochi ×2 ⤴ 💬;&quot;}
+{&quot;line&quot;:2, &quot;who&quot;:&quot;mochi&quot;, &quot;numbers&quot;:[0], &quot;dice&quot;:[], &quot;lamps&quot;:[], &quot;times&quot;:0,
+ &quot;moves&quot;:[&quot;nap&quot;], &quot;again&quot;:false, &quot;pyon&quot;:&quot;⚑ Mochi ×0 💤;&quot;}</code></pre>
+<p>and the steps:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Line</th>
+<th>Round</th>
+<th>Move</th>
+<th>Mochi at</th>
+<th>Onigiri at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>jump</td>
+<td>(1, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>nya</td>
+<td>(1, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>jump</td>
+<td>(1, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>nya</td>
+<td>(1, 1)</td>
+<td>(4, 1)</td>
+</tr>
+</tbody>
+</table>
+<p><code>notes</code> was empty.</p>
+<h3 id="reading-it">Reading it</h3>
+<ul>
+<li><strong><code>times</code> is the product.</strong> Line 1: 2, so
+the pair <em>jump, nya</em> is played twice: four steps. Line 2: 0, so
+no step at all.</li>
+<li><strong>The whole line repeats, not the key after the
+number.</strong> The steps go jump, nya, jump, nya, never jump, jump,
+nya. This is the first thing children test, and the answer is always the
+same: a number belongs to its line.</li>
+<li><strong>The <code>pyon</code> field fills in what was
+implied:</strong> it writes <em>Mochi</em> where no one was named, and
+<em>×0</em> for the 0 key.</li>
+</ul>
+<hr />
+<h2 id="example-2-who-moves-mochi-then-onigiri">Example 2 · Who moves:
+Mochi, then Onigiri</h2>
+<p><strong>The story:</strong> <em>Mochi walks two squares right; then
+Onigiri walks two squares up.</em></p>
+<pre><code>⚑ Mochi → →;
+Onigiri ↑ ↑;</code></pre>
+<h3 id="what-the-page-sent-1">What the page sent</h3>
+<pre><code>U+E101 U+E140 U+E117 U+E117 ;
+U+E141 U+E114 U+E114 ;</code></pre>
+<h3 id="key-by-key-1">Key by key</h3>
+<p><strong>1. <code>Mochi</code> (U+E140): who acts.</strong> It begins
+line 1. On the keypad, choosing Mochi on the grid tab makes every key
+show Mochi.</p>
+<p><strong>2. <code>→ →</code> (U+E117 twice): two squares
+right.</strong> Each arrow is one square.</p>
+<p><strong>3. <code>Onigiri</code> (U+E141): a new
+<em>who</em>.</strong> From line 2 on, Onigiri acts, and the keys on the
+keypad now show Onigiri. To move both friends together, the <em>who</em>
+is <code>both</code> (U+E142).</p>
+<p><strong>4. <code>↑ ↑</code> (U+E114 twice): two squares
+up.</strong></p>
+<h3 id="what-the-ccn-cloud-answered-1">What the CCN Cloud answered</h3>
+<pre><code>{&quot;line&quot;:1, &quot;who&quot;:&quot;mochi&quot;,   &quot;times&quot;:1, &quot;moves&quot;:[&quot;right&quot;,&quot;right&quot;], &quot;pyon&quot;:&quot;⚑ Mochi → →;&quot;}
+{&quot;line&quot;:2, &quot;who&quot;:&quot;onigiri&quot;, &quot;times&quot;:1, &quot;moves&quot;:[&quot;up&quot;,&quot;up&quot;],       &quot;pyon&quot;:&quot;⚑ Onigiri ↑ ↑;&quot;}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Line</th>
+<th>Move</th>
+<th>Who</th>
+<th>Mochi at</th>
+<th>Onigiri at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>right</td>
+<td>Mochi</td>
+<td>(2, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>right</td>
+<td>Mochi</td>
+<td>(3, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>up</td>
+<td>Onigiri</td>
+<td>(3, 1)</td>
+<td>(4, 2)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+<td>up</td>
+<td>Onigiri</td>
+<td>(3, 1)</td>
+<td>(4, 3)</td>
+</tr>
+</tbody>
+</table>
+<p>No one met a wall (<code>bump</code> was empty at every step), and
+<code>notes</code> was empty.</p>
+<h3 id="reading-it-1">Reading it</h3>
+<ul>
+<li><strong>Each step moves only the one acting.</strong> In steps 1 and
+2 Onigiri stays at (4, 1); in steps 3 and 4 Mochi stays at (3, 1).</li>
+<li><strong>Who is remembered.</strong> A third line with no
+<em>who</em> would still be Onigiri’s. This answers the question
+grown-ups most often ask, <em>“why does Onigiri never move?”</em>:
+Onigiri moves only on lines that name it, or that follow one that
+does.</li>
+</ul>
+<hr />
+<h2 id="example-3-near-or-else-two-lamps-make-an-otherwise">Example 3 ·
+Near, or else: two lamps make an <em>otherwise</em></h2>
+<p><strong>The story:</strong> <em>Mochi walks right. If the friends are
+near, Mochi says にゃ; if they are far, Mochi naps.</em> It was played
+twice: once with one step right, once with two.</p>
+<pre><code>⚑ Mochi →;            ⚑ Mochi → →;
+💡near 💬;             💡near 💬;
+🌑near 💤;             🌑near 💤;</code></pre>
+<h3 id="what-the-page-sent-2">What the page sent</h3>
+<pre><code>U+E101 U+E140 U+E117 ;                 U+E101 U+E140 U+E117 U+E117 ;
+U+E150 U+E120 ;                        U+E150 U+E120 ;
+U+E158 U+E113 ;                        U+E158 U+E113 ;</code></pre>
+<h3 id="key-by-key-2">Key by key</h3>
+<p><strong>1. <code>💡near</code> (U+E150): the lamp
+<em>near</em>.</strong> 1 when Mochi and Onigiri stand side by side (one
+square apart, not diagonally) or on one square; otherwise 0. It is read
+when the line’s turn comes, not when the story starts.</p>
+<p><strong>2. <code>🌑near</code> (U+E158): the dark lamp
+<em>near</em>.</strong> It reads 1 − <em>near</em>: lit exactly when
+<em>near</em> is dark.</p>
+<p><strong>3. The two lines together.</strong> Since <em>near</em> + (1
+− <em>near</em>) = 1, exactly one of the two lines happens, never both
+and never neither. This is how Pyon writes <em>if … otherwise</em>,
+without a word for either: <strong>choice</strong> as a product.</p>
+<h3 id="what-the-ccn-cloud-answered-2">What the CCN Cloud answered</h3>
+<p>One step right: Mochi stops at (2, 1), two squares from Onigiri.</p>
+<pre><code>{&quot;line&quot;:2, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;near&quot;,&quot;lit&quot;:true, &quot;value&quot;:0}], &quot;times&quot;:0, &quot;moves&quot;:[&quot;nya&quot;]}
+{&quot;line&quot;:3, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;near&quot;,&quot;lit&quot;:false,&quot;value&quot;:1}], &quot;times&quot;:1, &quot;moves&quot;:[&quot;nap&quot;]}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Line</th>
+<th>Move</th>
+<th>Mochi at</th>
+<th>Onigiri at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>right</td>
+<td>(2, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3</td>
+<td>nap</td>
+<td>(2, 1)</td>
+<td>(4, 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Two steps right: Mochi stops at (3, 1), beside Onigiri.</p>
+<pre><code>{&quot;line&quot;:2, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;near&quot;,&quot;lit&quot;:true, &quot;value&quot;:1}], &quot;times&quot;:1, &quot;moves&quot;:[&quot;nya&quot;]}
+{&quot;line&quot;:3, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;near&quot;,&quot;lit&quot;:false,&quot;value&quot;:0}], &quot;times&quot;:0, &quot;moves&quot;:[&quot;nap&quot;]}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Line</th>
+<th>Move</th>
+<th>Mochi at</th>
+<th>Onigiri at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>right</td>
+<td>(2, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>right</td>
+<td>(3, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>nya</td>
+<td>(3, 1)</td>
+<td>(4, 1)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reading-it-2">Reading it</h3>
+<ul>
+<li><strong>In each lamp, <code>lit</code> names the key and
+<code>value</code> is what it read.</strong> <code>lit: true</code> is
+the bright lamp 💡, <code>lit: false</code> the dark one 🌑. The reading
+is in <code>value</code>: 1 or 0.</li>
+<li><strong>One step:</strong> near reads 0, so にゃ vanishes and the
+nap happens. <strong>Two steps:</strong> near reads 1, so にゃ happens
+and the nap vanishes. One extra arrow in line 1 changed which of the
+later lines happened. That is what a lamp is for.</li>
+</ul>
+<hr />
+<h2 id="example-4-sometimes-the-dice">Example 4 · Sometimes: the
+dice</h2>
+<p><strong>The story:</strong> <em>Sometimes, Mochi shows a
+heart.</em></p>
+<pre><code>⚑ 🎲 ❤;</code></pre>
+<h3 id="what-the-page-sent-3">What the page sent</h3>
+<pre><code>U+E101 U+E153 U+E122 ;</code></pre>
+<h3 id="key-by-key-3">Key by key</h3>
+<p><strong>1. <code>🎲</code> (U+E153): the dice.</strong> It is a
+factor like a number, but it is 1 or 0 by chance, drawn afresh each time
+the line’s turn comes.</p>
+<p><strong>2. <code>❤</code> (U+E122): a heart.</strong></p>
+<h3 id="what-the-ccn-cloud-answered-3">What the CCN Cloud answered</h3>
+<p>The same story was sent four times. The draws, in order:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Play</th>
+<th><code>dice</code></th>
+<th><code>times</code></th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>[0]</td>
+<td>0</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reading-it-3">Reading it</h3>
+<ul>
+<li><strong>The same story, different outcomes.</strong> Three plays out
+of four showed the heart. Over many plays it is about half. Four plays
+are too few to show the half, and that is itself worth a child
+noticing.</li>
+<li><strong>The draw is reported.</strong> <code>dice</code> lists every
+die the line drew, so a grown-up can see why a line did not happen,
+rather than suspect the page.</li>
+</ul>
+<hr />
+<h2
+id="example-5-again-walking-to-the-wall-and-the-dizzy-ceiling">Example 5
+· Again: walking to the wall, and the dizzy ceiling</h2>
+<p><strong>The stories:</strong> <em>Again, while not at the wall, Mochi
+walks right.</em> And: <em>Again, while at home, Mochi says
+にゃ.</em></p>
+<pre><code>⚑ 🔁 🌑wall →;
+⚑ 🔁 💡home 💬;</code></pre>
+<h3 id="what-the-page-sent-4">What the page sent</h3>
+<pre><code>U+E101 U+E154 U+E159 U+E117 ;
+U+E101 U+E154 U+E152 U+E120 ;</code></pre>
+<h3 id="key-by-key-4">Key by key</h3>
+<p><strong>1. <code>🔁</code> (U+E154): again.</strong> It turns the
+line into a loop: <em>while the lamps are lit, do the line, then read
+the lamps again</em>. That is <strong>repetition</strong> with a
+condition, a <em>while</em> loop.</p>
+<p><strong>2. <code>🌑wall</code> (U+E159): in the middle.</strong> 1
+while the one acting is away from every wall.</p>
+<p><strong>3. <code>💡home</code> (U+E152): at home.</strong> 1 while
+the one acting is on the square where it began.</p>
+<p><strong>4. The ceiling.</strong> A loop whose lamp never goes dark
+would never end. Pyon stops every <em>again</em> after nine rounds, or
+after the number in the line if there is one (<code>🔁 ×3</code> is at
+most three rounds). If the lamps are still lit when the ceiling is
+reached, the one acting is <strong>dizzy</strong> (💫 9!) and the page
+says why.</p>
+<h3 id="what-the-ccn-cloud-answered-4">What the CCN Cloud answered</h3>
+<p>To the wall:</p>
+<pre><code>{&quot;line&quot;:1, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;wall&quot;,&quot;lit&quot;:false,&quot;value&quot;:1}], &quot;times&quot;:4,
+ &quot;moves&quot;:[&quot;right&quot;], &quot;again&quot;:true, &quot;ceiling&quot;:false, &quot;pyon&quot;:&quot;⚑ Mochi 🔁 🌑wall →;&quot;}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Round</th>
+<th>Move</th>
+<th>Mochi at</th>
+<th>Onigiri at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>right</td>
+<td>(2, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>right</td>
+<td>(3, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>right</td>
+<td>(4, 1)</td>
+<td>(4, 1)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>right</td>
+<td>(5, 1)</td>
+<td>(4, 1)</td>
+</tr>
+</tbody>
+</table>
+<p>At home:</p>
+<pre><code>{&quot;line&quot;:1, &quot;lamps&quot;:[{&quot;lamp&quot;:&quot;home&quot;,&quot;lit&quot;:true,&quot;value&quot;:1}], &quot;times&quot;:9,
+ &quot;moves&quot;:[&quot;nya&quot;], &quot;again&quot;:true, &quot;ceiling&quot;:true, &quot;pyon&quot;:&quot;⚑ Mochi 🔁 💡home 💬;&quot;}</code></pre>
+<p>Nine steps, each <em>nya</em> with Mochi at (1, 1), rounds 1 to 9,
+and the note:</p>
+<pre><code>Line 1: again stopped after 9 rounds, with the lamps still lit; Mochi is dizzy.</code></pre>
+<h3 id="reading-it-4">Reading it</h3>
+<ul>
+<li><strong>To the wall: four rounds, and the loop counted
+them.</strong> Mochi begins at (1, 1), one square from the left wall but
+not at it, so the dark lamp reads 1. After each round the lamp is read
+again. After round 4 Mochi stands at (5, 1), the right wall: the lamp
+reads 0, and the loop stops by itself. No one wrote the number 4; the
+stage decided it. In round 3 Mochi shares Onigiri’s square, which is
+allowed.</li>
+<li><strong>The lamp in <code>lamps</code> is the first
+reading.</strong> It is the value before round 1; <code>times</code> is
+how many rounds were done.</li>
+<li><strong>At home: the ceiling.</strong> にゃ does not move Mochi, so
+<em>home</em> stays lit for ever. The loop stops at nine,
+<code>ceiling</code> is <code>true</code>, and the note explains. A
+child learns that a loop must change something its lamp can see.</li>
+</ul>
+<hr />
+<h2 id="the-kernel-behind-the-answers-its-design-and-its-code">The
+kernel behind the answers: its design and its code</h2>
+<p>PyonKernel is written in <strong>Wolfram Language</strong>, as one
+input cell of the notebook <code>kernel/ff_pyonkernel.nb</code> (cell id
+<code>de8aca6e-345c-4326-8964-f8e6f290a2e1</code>, 210 lines).
+Evaluating that cell, signed in to the CCN Cloud account
+<code>ccn</code>, deploys the kernel as a public web API. The excerpts
+below are taken from the cell as deployed on 2 December 2026 at 02:40
+UTC. Lines marked <code>…</code> are left out; nothing else is
+changed.</p>
+<h3 id="the-design-in-one-picture">The design in one picture</h3>
+<pre><code>the page ──POST mode=read, text_b64──▶ APIFunction ──▶ is the Origin Pyon&#39;s own page?
+                                                         │ yes
+                                                         ▼
+      text ──split at ;──▶ lines ──readLine──▶ who, numbers, dice, lamps, again, moves
+                                                         │
+                                                         ▼  for each line, in order
+                   lamps read on the stage now ──▶ times = numbers × dice × lamps
+                   (again: read before every round, at most 9)
+                                                         │
+                                                         ▼
+                   doRound: each move, each square, both friends&#39; places ──▶ steps
+                                                         │
+the page ◀──────────────── JSON: kernel, grid, start, lines, steps, notes ◀┘</code></pre>
+<p>Five decisions shape it:</p>
+<ol type="1">
+<li><strong>One reader, one truth.</strong> The kernel turns a story
+into a list of steps, and the page only plays them. Every rule of the
+language lives in one place.</li>
+<li><strong>Stateless.</strong> The kernel keeps nothing between calls:
+no story, no address, no child. A call is a pure function of the story,
+the grid and the two starting squares, except for the dice.</li>
+<li><strong>Read only, and public.</strong> There are two modes,
+<code>ping</code> and <code>read</code>, and no key is needed, so that
+anyone may try Pyon. A browser may call it only from Pyon’s own
+pages.</li>
+<li><strong>Bounded.</strong> Every story ends: at most 2000 characters,
+12 lines, 12 moves a line, 9 times a line, 9 rounds of again and 80
+steps.</li>
+<li><strong>Released only where it belongs.</strong> The cell refuses to
+deploy into any account but <code>ccn</code>, the account that holds
+only what the public reaches.</li>
+</ol>
+<h3 id="the-account-guard">1. The account guard</h3>
+<p>Before anything is written, the cell asks where the name
+<code>PyonKernel</code> would resolve. Anywhere but <code>ccn</code>, it
+returns a refusal and writes nothing:</p>
+<pre><code>pyonAccountBase = &quot;https://www.wolframcloud.com/obj/ccn/&quot;;
+pyonAccountOf[] := Quiet[Check[First[CloudObject[&quot;PyonKernel&quot;]], &quot;&quot;]];
+If[! StringStartsQ[ToString[pyonAccountOf[]], pyonAccountBase], pyonWrongAccount[],
+ With[{version = &quot;PyonKernel 2026-12-02 02:40&quot;, release = &quot;Pyon 1.0a1&quot;,
+   publicOrigins = {&quot;https://lossofgenerality.github.io&quot;},
+   maxChars = 2000, maxLines = 12, maxTimes = 9, maxMoves = 12, maxSteps = 80, …},
+  CloudDeploy[APIFunction[…], &quot;PyonKernel&quot;, Permissions -&gt; &quot;Public&quot;]]]</code></pre>
+<p><code>With</code> writes the constants into the deployed code itself,
+so the kernel needs no other object in the CCN Cloud to read a
+story.</p>
+<h3 id="the-keys-as-data">2. The keys as data</h3>
+<p>Each key is one row: its name, its code point, its printable
+stand-in, and the words a child or a grown-up might type for it, in
+English and Japanese:</p>
+<pre><code>keys = {
+  {&quot;jump&quot;, 16^^E110, &quot;⤴&quot;, {&quot;jump&quot;, &quot;hop&quot;, &quot;leap&quot;, &quot;bounce&quot;, &quot;ジャンプ&quot;, &quot;とぶ&quot;, &quot;ぴょん&quot;}},
+  {&quot;nap&quot;,  16^^E113, &quot;💤&quot;, {&quot;nap&quot;, &quot;sleep&quot;, &quot;snooze&quot;, &quot;rest&quot;, &quot;ねる&quot;, &quot;おひるね&quot;}},
+  {&quot;nya&quot;,  16^^E120, &quot;💬&quot;, {&quot;nya&quot;, &quot;meow&quot;, &quot;miaow&quot;, &quot;にゃ&quot;, &quot;にゃー&quot;}},
+  {&quot;right&quot;, 16^^E117, &quot;→&quot;, {&quot;right&quot;, &quot;みぎ&quot;}},
+  {&quot;twice&quot;, 16^^E131, &quot;×2&quot;, {&quot;twice&quot;, &quot;x2&quot;, &quot;*2&quot;, &quot;2回&quot;, &quot;２回&quot;}}, …};
+lampKeys = {
+  {&quot;near&quot;, 16^^E150, &quot;💡near&quot;, {&quot;near&quot;, &quot;close&quot;, &quot;となり&quot;}, 1},
+  {&quot;near&quot;, 16^^E158, &quot;🌑near&quot;, {&quot;far&quot;, &quot;とおい&quot;}, 0}, …};</code></pre>
+<p>The last entry of a lamp, 1 or 0, is the polarity: the bright lamp or
+the dark one. It is the <code>lit</code> of the answer.</p>
+<h3 id="reading-a-line-the-longest-key-first">3. Reading a line: the
+longest key first</h3>
+<p><code>readLine</code> walks along a line. At each place it tries
+every way of writing a key, <strong>longest first</strong>, so that
+<code>💡near</code> is read as one lamp and not as a stray 💡 followed
+by the word <em>near</em>:</p>
+<pre><code>tokens = ReverseSortBy[Join[Keys[word], Keys[lamp],
+    ToLowerCase /@ diceWords, ToLowerCase /@ againWords], StringLength];
+…
+hit = SelectFirst[tokens,
+  StringStartsQ[low, #] &amp;&amp; ! (latinQ[#] &amp;&amp; latinQ[StringDrop[low, StringLength[#]]]) &amp;, Missing[]];
+If[! MissingQ[hit],
+ Which[
+  MemberQ[ToLowerCase /@ againWords, hit], again = True,
+  MemberQ[ToLowerCase /@ diceWords, hit], dice++,
+  KeyExistsQ[lamp, hit], AppendTo[lamps, lamp[hit]],
+  KeyExistsQ[multiple, word[hit]], AppendTo[nums, multiple[word[hit]]],
+  KeyExistsQ[who, hit], actor = who[hit],
+  word[hit] =!= &quot;stop&quot;, AppendTo[moves, word[hit]]];
+ rest = StringDrop[rest, StringLength[hit]]; Continue[]];</code></pre>
+<p>The test with <code>latinQ</code> keeps a word whole:
+<em>upstairs</em> is not read as <em>up</em> followed by
+<em>stairs</em>. Each key falls into exactly one class: again, dice,
+lamp, number, who, or move. Order matters only among the moves, which is
+why the numbers and the lamps may stand anywhere in a line.</p>
+<h3 id="a-lamp-read-on-the-stage">4. A lamp, read on the stage</h3>
+<pre><code>lampValue[{name_String, lit_Integer}, at_Association, movers_List, g_Integer, start_Association] :=
+ Module[{c},
+  c = Boole@Switch[name,
+     &quot;near&quot;, Total[Abs[at[&quot;mochi&quot;] - at[&quot;onigiri&quot;]]] &lt;= 1,
+     &quot;wall&quot;, AnyTrue[movers, MemberQ[at[#], 0] || MemberQ[at[#], g - 1] &amp;],
+     &quot;home&quot;, AllTrue[movers, at[#] === start[#] &amp;],
+     _, False];
+  If[lit === 1, c, 1 - c]]</code></pre>
+<p><em>near</em> is a distance of at most one square, counted along the
+grid (side by side, or on one square, never diagonally). <em>wall</em>
+asks whether any of those acting has a coordinate 0 or g − 1.
+<em>home</em> asks whether all of them stand where they began. The last
+line makes the dark lamp, 1 − <em>c</em>. <code>at</code> is the stage
+<strong>now</strong>, so a lamp sees what the lines before it have done
+(Example 3).</p>
+<h3 id="the-product-and-the-guarded-loop">5. The product, and the
+guarded loop</h3>
+<p>For each line, the kernel reads the lamps, multiplies, and either
+plays the line that many times or, for again, loops:</p>
+<pre><code>lit = lampValue[#, at, movers, g, start] &amp; /@ r[&quot;lamps&quot;];
+times = Times @@ r[&quot;nums&quot;];
+If[TrueQ[r[&quot;again&quot;]],
+ cap = If[r[&quot;nums&quot;] === {}, maxTimes, Min[maxTimes, times]];
+ n = 0; d2 = drawn; l2 = lit;
+ While[n &lt; cap &amp;&amp; Times @@ d2 * Times @@ l2 == 1 &amp;&amp; moves =!= {} &amp;&amp; Length[steps] &lt; maxSteps,
+  n++; doRound[n];
+  d2 = RandomInteger[1, r[&quot;dice&quot;]];
+  l2 = lampValue[#, at, movers, g, start] &amp; /@ r[&quot;lamps&quot;]];
+ ceiling = n === cap &amp;&amp; r[&quot;nums&quot;] === {} &amp;&amp; Times @@ d2 * Times @@ l2 == 1,
+ n = Min[maxTimes, times * Times @@ drawn * Times @@ lit];
+ Do[doRound[k], {k, n}]]</code></pre>
+<p><code>Times @@ {}</code> is 1, so a line with no number, no dice and
+no lamp is done once. The ordinary line is the product of Example 1:
+<code>times * dice * lamps</code>, capped at nine. The again line is a
+<code>While</code> whose guard is the same product, recomputed after
+every round from the stage as it now is. Written as algebra, an again
+line <em>x</em> with lamps <em>c</em> is one term of 1 + <em>x</em> +
+<em>x</em>² + … : the lamps choose which. It is a <em>guarded</em> star,
+and <code>cap</code> guarantees that the sum is finite.
+<code>ceiling</code> is true only when the loop was stopped by the cap
+with its guard still 1 (Example 5).</p>
+<h3 id="one-round-the-steps">6. One round: the steps</h3>
+<pre><code>doRound[k_] := Do[If[Length[steps] &lt; maxSteps, Module[{bump = {}, next},
+    If[KeyExistsQ[arrows, moves[[j]]],
+     Do[next = place[at[c], moves[[j]], g];
+      If[next === at[c], AppendTo[bump, c]];
+      at[c] = next, {c, movers}]];
+    AppendTo[steps, &lt;|&quot;line&quot; -&gt; i[[1]], &quot;round&quot; -&gt; k, &quot;tile&quot; -&gt; j, &quot;move&quot; -&gt; moves[[j]],
+      &quot;who&quot; -&gt; actor, &quot;at&quot; -&gt; at, &quot;bump&quot; -&gt; bump|&gt;]]], {j, Length[moves]}];
+place[at_List, move_String, g_Integer] := Clip[at + arrows[move], {0, g - 1}];</code></pre>
+<p><code>place</code> adds the arrow and <code>Clip</code>s to the
+square: at a wall the position does not change, and the creature is
+listed in <code>bump</code> (the page squishes it). Every step records
+where <strong>both</strong> friends stand, so the page can play any step
+without remembering the ones before it.</p>
+<h3 id="the-two-modes-and-the-door">7. The two modes, and the door</h3>
+<pre><code>Which[
+ #mode === &quot;ping&quot;, &lt;|&quot;kernel&quot; -&gt; version, &quot;release&quot; -&gt; release, &quot;grammar&quot; -&gt; &quot;pyon&quot;, &quot;public&quot; -&gt; True, …|&gt;,
+ #mode =!= &quot;read&quot;, Failure[&quot;BadMode&quot;, &lt;|&quot;Message&quot; -&gt; &quot;mode is read or ping&quot;|&gt;],
+ ! MemberQ[Append[publicOrigins, &quot;&quot;], origin[]],
+   Failure[&quot;Forbidden&quot;, &lt;|&quot;Message&quot; -&gt; &quot;Pyon is read only for its own pages&quot;|&gt;],
+ True, Module[{g = Clip[#grid, {3, 12}]},
+   pyonRead[text, g, &lt;|&quot;mochi&quot; -&gt; square[#[&quot;mochi_at&quot;], g, {1, 1}],
+     &quot;onigiri&quot; -&gt; square[#[&quot;onigiri_at&quot;], g, {Min[4, g - 1], 1}]|&gt;]]]] &amp;</code></pre>
+<p><code>ping</code> says what is deployed. <code>read</code> is the
+only other mode. The <code>Origin</code> header admits Pyon’s own pages
+and calls with no browser at all (<code>""</code>), and refuses any
+other web page. The grid is clipped to 3 to 12 whatever is asked.
+Nothing in the cell writes to the CCN Cloud once deployed. The only
+<code>CloudGet</code>, in <code>ping</code>, checks whether the two key
+objects exist and returns <code>true</code> or <code>false</code>, never
+their contents.</p>
+<hr />
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>Where the answers come from.</strong> All five examples were
+sent to <code>https://www.wolframcloud.com/obj/ccn/PyonKernel</code>
+with <code>mode=read</code>, the story in <code>text_b64</code>, and the
+default grid (6) and starting squares, on 2 December 2026, 05:40 to
+05:49 UTC. The kernel answered
+<code>"kernel":"PyonKernel 2026-12-02 02:40"</code> every time. The JSON
+above is shortened only by leaving out fields that were empty or
+unchanged (<code>text</code>, <code>unknown</code>, <code>bump</code>,
+and repeated positions). No value was altered.</li>
+<li><strong>Checked independently.</strong> Each deterministic story
+(all but the dice) was replayed by a separate program written from the
+rules of <code>docs/user-guide.md</code>, §4, alone, not from the code
+of either reader. It gave the same steps, in the same order, with the
+same positions, for all six plays of Examples 1, 2, 3 and 5. The dice
+story was checked against its own report: <code>times</code> was 1
+exactly when <code>dice</code> was [1].</li>
+<li><strong>One finding.</strong> In the <code>pyon</code> field, a line
+with the dice is written without its 🎲 (<code>"⚑ Mochi ❤;"</code> for
+<code>⚑ 🎲 ❤;</code>). The dice is read and drawn correctly (see the
+<code>dice</code> field and the steps). Only the printed echo leaves it
+out: the <code>StringRiffle</code> that builds <code>pyon</code> joins
+<em>who</em>, again, the lamps, the numbers and the moves, and has no
+term for the dice. The correction is one term,
+<code>Table["🎲", r["dice"]]</code>, and belongs in the next deployment
+of the kernel, with the owner’s approval of the CCN Cloud write.</li>
+<li><strong>The <code>lit</code> field.</strong> In <code>lamps</code>,
+<code>lit</code> says which key was written (💡 <code>true</code>, 🌑
+<code>false</code>), and <code>value</code> what it read;
+<code>docs/api.md</code>, §3.2, now says so.</li>
+<li><strong>The page’s own reader.</strong> It follows the same rules
+and is used when the corner’s setting is <em>this page</em>, or when the
+CCN Cloud does not answer (<code>docs/api.md</code>, §5).</li>
+<li><strong>Further reading.</strong> <code>docs/user-guide.md</code>
+(the rules, for parents); <code>docs/design-pyon.md</code>, §23 (again
+as a guarded loop); <code>docs/patterns.md</code> (the patterns behind
+the product of factors); <code>docs/api.md</code> (every field of the
+kernel’s answer); <code>docs/privacy-and-safety.md</code> (what Pyon
+never does: no messages, no data kept, nothing shown but Pyon).</li>
+</ul>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main>
+</body>
+</html>
