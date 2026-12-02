@@ -7,6 +7,8 @@
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  
 AI System Programming Laboratory, Computational Classnotes · 2 December 2026
 
+*The web companion of the paper **Pyon: a picture language for children in which a line is a product** ([`paper/pyon-paper.pdf`](../paper/pyon-paper.pdf), draft of 2 December 2026). The paper has the algebra, the phone screens, the safety design and the references; this page has the same stories and the same code, read key by key. The two agree.*
+
 **Pyon** (ぴょん) is a picture language for children. A child writes a **story** by pressing keys. Each key is a picture: a jump, a nap, an arrow, a lamp, a number. The story is played by two friends, **Mochi** (もち), a soft round rice cake, and **Onigiri** (おにぎり), a rice ball in a seaweed coat, both with cat ears, on a stage or on a square grid. The language has no words to spell and no punctuation to learn beyond the end of a line. Yet it has the three ideas on which every programming language rests:
 
 - **sequence:** the keys of a line are done in order, and the lines of a story one after another;
@@ -20,7 +22,7 @@ When ▶ is pressed, the page does not play the keys itself. It sends the story 
 
 The page then plays the steps, one by one. PyonKernel stores nothing, writes nothing and keeps nothing about the child. If the CCN Cloud does not answer, the page reads the story itself by the same rules, so that Pyon plays offline.
 
-This document reads five stories key by key, then opens the kernel itself: its design and the code that gives each answer. All five were sent to the live kernel (*PyonKernel 2026-12-02 02:40*, release *Pyon 1.0a1*) on 2 December 2026 between 05:40 and 05:49 UTC, exactly as the page sends them. Every answer below is quoted as the CCN Cloud returned it. Each answer was then checked independently by replaying the story from the rules of the user guide alone (see the Notes).
+This document reads five stories key by key, then opens the kernel itself: its design and the code that gives each answer. All five were sent to the live kernel (*PyonKernel 2026-12-02 02:40*, release *Pyon 1.0a1*) on 2 December 2026 between 05:40 and 05:59 UTC, exactly as the page sends them. Every answer below is quoted as the CCN Cloud returned it. Each answer was then checked independently by replaying the story from the rules of the user guide alone (see the Notes).
 
 ---
 
@@ -31,12 +33,14 @@ Every story uses the same few pieces. They are listed with their pictures in `do
 | Written | Read as | What it does |
 |---|---|---|
 | `⚑ … ;` | "a story, line by line" | ⚑ marks the start of the story. Each line ends with `;`. A line is read left to right: **who** acts, then **lamps and numbers**, then **moves**. |
-| `Mochi`, `Onigiri`, `both` | "who acts" | the one who does this line and the lines after it, until another *who*. A story that names no one is Mochi's. |
-| `×2`, `×3`, `0` | "two times", "three times", "never" | a number multiplies the **whole line**. Numbers together multiply (×2 ×3 is six times); at most nine. Zero makes the line vanish. |
-| `💡near`, `💡wall`, `💡home`, `🌑…`, `🎲` | "a lamp", "a dark lamp", "the dice" | a lamp is a number that looks at the stage when the line's turn comes: **1** when lit, **0** when dark. *near*: the friends side by side or on one square. *wall*: the one acting stands at a wall. *home*: the one acting stands where it began. A dark lamp 🌑 is the opposite, 1 − *c*. The dice 🎲 is 1 or 0 by chance. |
-| `🔁` | "again" | the line is done again and again **while** its lamps are lit, read anew after each round; at most nine rounds, or the number in the line. |
+| <img src="legend/mochi.svg" width="30" alt="Mochi"><img src="legend/onigiri.svg" width="30" alt="Onigiri"><img src="legend/both.svg" width="30" alt="both"><br>`Mochi`, `Onigiri`, `both` | "who acts" | the one who does this line and the lines after it, until another *who*. A story that names no one is Mochi's. |
+| <img src="legend/twice.svg" width="30" alt="×2"><img src="legend/thrice.svg" width="30" alt="×3"><img src="legend/zero.svg" width="30" alt="×0"><br>`×2`, `×3`, `0` | "two times", "three times", "never" | a number multiplies the **whole line**. Numbers together multiply (×2 ×3 is six times); at most nine. Zero makes the line vanish. |
+| <img src="legend/lamp-near.svg" width="30" alt="near"><img src="legend/lamp-wall.svg" width="30" alt="wall"><img src="legend/lamp-home.svg" width="30" alt="home"><img src="legend/dark-near.svg" width="30" alt="far"><img src="legend/dark-wall.svg" width="30" alt="middle"><img src="legend/dark-home.svg" width="30" alt="away"><img src="legend/dice.svg" width="30" alt="dice"><br>`💡near`, `💡wall`, `💡home`, `🌑…`, `🎲` | "a lamp", "a dark lamp", "the dice" | a lamp is a number that looks at the stage when the line's turn comes: **1** when lit, **0** when dark. *near*: the friends side by side or on one square. *wall*: the one acting stands at a wall. *home*: the one acting stands where it began. A dark lamp 🌑 is the opposite, 1 − *c*. The dice 🎲 is 1 or 0 by chance. |
+| <img src="legend/again.svg" width="30" alt="again"><br>`🔁` | "again" | the line is done again and again **while** its lamps and dice read 1, read anew before every round; at most nine rounds, or the number in the line. Its key is a loop arrow around a lit bulb. |
 
 One rule runs through all of them: **a line is done (numbers × dice × lamps) times.** Every number, die and lamp is a factor of one product. There is no *if* in Pyon beyond this: a factor of 0 is the only way to make a line not happen. **Again** is the same product, read again before every round.
+
+**The algebra** (paper, §2.3–2.4). Lines joined by "then" form a monoid: joining is associative, the empty line is its identity, and order matters. The numbers act on it as powers: 0·*x* is the empty line, (*m* + *n*)·*x* = *m*·*x* + *n*·*x*, and *m*·(*n*·*x*) = (*mn*)·*x*. In Kozen's Kleene algebra with tests, a lamp is a test *b*, the dark lamp is its complement *b̄*, and the pair of lines "*ℓ x*; (1 − *ℓ*) *y*" is *bx* + *b̄y*. Again is the guarded loop (*bx*)\**b̄*, cut off at nine rounds, so that every story ends. If the loop reaches the ceiling with its lamps still lit, the one acting is dizzy.
 
 **The square.** When a story has arrows, the stage is a 6 × 6 grid of squares (0, 0) to (5, 5), counted from the bottom left. Mochi begins at (1, 1) and Onigiri at (4, 1); those are their *home* squares. Each arrow moves the one acting one square; at a wall it squishes and stays.
 
@@ -212,18 +216,21 @@ Two steps right: Mochi stops at (3, 1), beside Onigiri.
 
 ### What the CCN Cloud answered
 
-The same story was sent four times. The draws, in order:
+The same story was sent seven times, at 05:58 UTC. These are the plays the paper reports (§5.4). The draws, in order:
 
 | Play | `dice` | `times` | Steps |
 |---|---|---|---|
-| 1 | [1] | 1 | heart |
-| 2 | [1] | 1 | heart |
-| 3 | [0] | 0 | none |
+| 1 | [0] | 0 | none |
+| 2 | [0] | 0 | none |
+| 3 | [1] | 1 | heart |
 | 4 | [1] | 1 | heart |
+| 5 | [1] | 1 | heart |
+| 6 | [1] | 1 | heart |
+| 7 | [1] | 1 | heart |
 
 ### Reading it
 
-- **The same story, different outcomes.** Three plays out of four showed the heart. Over many plays it is about half. Four plays are too few to show the half, and that is itself worth a child noticing.
+- **The same story, different outcomes.** Five plays out of seven showed the heart. Over many plays it is about half. Seven plays are too few to show the half, and that is itself worth a child noticing.
 - **The draw is reported.** `dice` lists every die the line drew, so a grown-up can see why a line did not happen, rather than suspect the page.
 
 ---
@@ -436,12 +443,13 @@ Which[
 
 ## Notes
 
-- **Where the answers come from.** All five examples were sent to `https://www.wolframcloud.com/obj/ccn/PyonKernel` with `mode=read`, the story in `text_b64`, and the default grid (6) and starting squares, on 2 December 2026, 05:40 to 05:49 UTC. The kernel answered `"kernel":"PyonKernel 2026-12-02 02:40"` every time. The JSON above is shortened only by leaving out fields that were empty or unchanged (`text`, `unknown`, `bump`, and repeated positions). No value was altered.
-- **Checked independently.** Each deterministic story (all but the dice) was replayed by a separate program written from the rules of `docs/user-guide.md`, §4, alone, not from the code of either reader. It gave the same steps, in the same order, with the same positions, for all six plays of Examples 1, 2, 3 and 5. The dice story was checked against its own report: `times` was 1 exactly when `dice` was [1].
+- **Where the answers come from.** All five examples were sent to `https://www.wolframcloud.com/obj/ccn/PyonKernel` with `mode=read`, the story in `text_b64`, and the default grid (6) and starting squares, on 2 December 2026, 05:40 to 05:59 UTC. The kernel answered `"kernel":"PyonKernel 2026-12-02 02:40"` every time. The JSON above is shortened only by leaving out fields that were empty or unchanged (`text`, `unknown`, `bump`, and repeated positions). No value was altered.
+- **Checked independently.** Each deterministic story (all but the dice) was replayed by a separate program written from the rules of `docs/user-guide.md`, §4, alone, not from the code of either reader. It gave the same steps, in the same order, with the same positions, for all six plays of Examples 1, 2, 3 and 5. The dice story was checked against its own report: `times` was 1 exactly when `dice` was [1], in all seven plays.
 - **One finding.** In the `pyon` field, a line with the dice is written without its 🎲 (`"⚑ Mochi ❤;"` for `⚑ 🎲 ❤;`). The dice is read and drawn correctly (see the `dice` field and the steps). Only the printed echo leaves it out: the `StringRiffle` that builds `pyon` joins *who*, again, the lamps, the numbers and the moves, and has no term for the dice. The correction is one term, `Table["🎲", r["dice"]]`, and belongs in the next deployment of the kernel, with the owner's approval of the CCN Cloud write.
+- **A second finding, corrected.** Taking the phone screens for the paper showed that the grown-ups' corner and the game's footer read "build unbuilt": the version line was written before the build was known. It was corrected in the page on 2 December 2026 (`8b2b298`).
 - **The `lit` field.** In `lamps`, `lit` says which key was written (💡 `true`, 🌑 `false`), and `value` what it read; `docs/api.md`, §3.2, now says so.
 - **The page's own reader.** It follows the same rules and is used when the corner's setting is *this page*, or when the CCN Cloud does not answer (`docs/api.md`, §5).
-- **Further reading.** `docs/user-guide.md` (the rules, for parents); `docs/design-pyon.md`, §23 (again as a guarded loop); `docs/patterns.md` (the patterns behind the product of factors); `docs/api.md` (every field of the kernel's answer); `docs/privacy-and-safety.md` (what Pyon never does: no messages, no data kept, nothing shown but Pyon).
+- **Further reading.** The paper, `paper/pyon-paper.pdf`, for the algebra, the phone screens and the safety design; `docs/user-guide.md` (the rules, for parents); `docs/design-pyon.md`, §23 (again as a guarded loop); `docs/patterns.md` (the patterns behind the product of factors); `docs/api.md` (every field of the kernel's answer); `docs/privacy-and-safety.md` (what Pyon never does: no messages, no data kept, nothing shown but Pyon).
 
 ---
 

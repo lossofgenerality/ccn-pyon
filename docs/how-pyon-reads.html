@@ -42,6 +42,12 @@ explained</em></p>
 <p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)<br />
 AI System Programming Laboratory, Computational Classnotes · 2 December
 2026</p>
+<p><em>The web companion of the paper <strong>Pyon: a picture language
+for children in which a line is a product</strong> (<a
+href="../paper/pyon-paper.pdf"><code>paper/pyon-paper.pdf</code></a>,
+draft of 2 December 2026). The paper has the algebra, the phone screens,
+the safety design and the references; this page has the same stories and
+the same code, read key by key. The two agree.</em></p>
 <p><strong>Pyon</strong> (ぴょん) is a picture language for children. A
 child writes a <strong>story</strong> by pressing keys. Each key is a
 picture: a jump, a nap, an arrow, a lamp, a number. The story is played
@@ -76,7 +82,7 @@ Pyon plays offline.</p>
 <p>This document reads five stories key by key, then opens the kernel
 itself: its design and the code that gives each answer. All five were
 sent to the live kernel (<em>PyonKernel 2026-12-02 02:40</em>, release
-<em>Pyon 1.0a1</em>) on 2 December 2026 between 05:40 and 05:49 UTC,
+<em>Pyon 1.0a1</em>) on 2 December 2026 between 05:40 and 05:59 UTC,
 exactly as the page sends them. Every answer below is quoted as the CCN
 Cloud returned it. Each answer was then checked independently by
 replaying the story from the rules of the user guide alone (see the
@@ -108,21 +114,24 @@ A line is read left to right: <strong>who</strong> acts, then
 <strong>lamps and numbers</strong>, then <strong>moves</strong>.</td>
 </tr>
 <tr class="even">
-<td><code>Mochi</code>, <code>Onigiri</code>, <code>both</code></td>
+<td><img src="legend/mochi.svg" width="30" alt="Mochi"><img src="legend/onigiri.svg" width="30" alt="Onigiri"><img src="legend/both.svg" width="30" alt="both"><br><code>Mochi</code>,
+<code>Onigiri</code>, <code>both</code></td>
 <td>“who acts”</td>
 <td>the one who does this line and the lines after it, until another
 <em>who</em>. A story that names no one is Mochi’s.</td>
 </tr>
 <tr class="odd">
-<td><code>×2</code>, <code>×3</code>, <code>0</code></td>
+<td><img src="legend/twice.svg" width="30" alt="×2"><img src="legend/thrice.svg" width="30" alt="×3"><img src="legend/zero.svg" width="30" alt="×0"><br><code>×2</code>,
+<code>×3</code>, <code>0</code></td>
 <td>“two times”, “three times”, “never”</td>
 <td>a number multiplies the <strong>whole line</strong>. Numbers
 together multiply (×2 ×3 is six times); at most nine. Zero makes the
 line vanish.</td>
 </tr>
 <tr class="even">
-<td><code>💡near</code>, <code>💡wall</code>, <code>💡home</code>,
-<code>🌑…</code>, <code>🎲</code></td>
+<td><img src="legend/lamp-near.svg" width="30" alt="near"><img src="legend/lamp-wall.svg" width="30" alt="wall"><img src="legend/lamp-home.svg" width="30" alt="home"><img src="legend/dark-near.svg" width="30" alt="far"><img src="legend/dark-wall.svg" width="30" alt="middle"><img src="legend/dark-home.svg" width="30" alt="away"><img src="legend/dice.svg" width="30" alt="dice"><br><code>💡near</code>,
+<code>💡wall</code>, <code>💡home</code>, <code>🌑…</code>,
+<code>🎲</code></td>
 <td>“a lamp”, “a dark lamp”, “the dice”</td>
 <td>a lamp is a number that looks at the stage when the line’s turn
 comes: <strong>1</strong> when lit, <strong>0</strong> when dark.
@@ -132,11 +141,11 @@ where it began. A dark lamp 🌑 is the opposite, 1 − <em>c</em>. The dice
 🎲 is 1 or 0 by chance.</td>
 </tr>
 <tr class="odd">
-<td><code>🔁</code></td>
+<td><img src="legend/again.svg" width="30" alt="again"><br><code>🔁</code></td>
 <td>“again”</td>
 <td>the line is done again and again <strong>while</strong> its lamps
-are lit, read anew after each round; at most nine rounds, or the number
-in the line.</td>
+and dice read 1, read anew before every round; at most nine rounds, or
+the number in the line. Its key is a loop arrow around a lit bulb.</td>
 </tr>
 </tbody>
 </table>
@@ -145,6 +154,18 @@ dice × lamps) times.</strong> Every number, die and lamp is a factor of
 one product. There is no <em>if</em> in Pyon beyond this: a factor of 0
 is the only way to make a line not happen. <strong>Again</strong> is the
 same product, read again before every round.</p>
+<p><strong>The algebra</strong> (paper, §2.3–2.4). Lines joined by
+“then” form a monoid: joining is associative, the empty line is its
+identity, and order matters. The numbers act on it as powers:
+0·<em>x</em> is the empty line, (<em>m</em> + <em>n</em>)·<em>x</em> =
+<em>m</em>·<em>x</em> + <em>n</em>·<em>x</em>, and
+<em>m</em>·(<em>n</em>·<em>x</em>) = (<em>mn</em>)·<em>x</em>. In
+Kozen’s Kleene algebra with tests, a lamp is a test <em>b</em>, the dark
+lamp is its complement <em>b̄</em>, and the pair of lines “<em>ℓ x</em>;
+(1 − <em>ℓ</em>) <em>y</em>” is <em>bx</em> + <em>b̄y</em>. Again is the
+guarded loop (<em>bx</em>)*<em>b̄</em>, cut off at nine rounds, so that
+every story ends. If the loop reaches the ceiling with its lamps still
+lit, the one acting is dizzy.</p>
 <p><strong>The square.</strong> When a story has arrows, the stage is a
 6 × 6 grid of squares (0, 0) to (5, 5), counted from the bottom left.
 Mochi begins at (1, 1) and Onigiri at (4, 1); those are their
@@ -455,7 +476,8 @@ factor like a number, but it is 1 or 0 by chance, drawn afresh each time
 the line’s turn comes.</p>
 <p><strong>2. <code>❤</code> (U+E122): a heart.</strong></p>
 <h3 id="what-the-ccn-cloud-answered-3">What the CCN Cloud answered</h3>
-<p>The same story was sent four times. The draws, in order:</p>
+<p>The same story was sent seven times, at 05:58 UTC. These are the
+plays the paper reports (§5.4). The draws, in order:</p>
 <table>
 <thead>
 <tr class="header">
@@ -468,24 +490,42 @@ the line’s turn comes.</p>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>[1]</td>
-<td>1</td>
-<td>heart</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>[1]</td>
-<td>1</td>
-<td>heart</td>
-</tr>
-<tr class="odd">
-<td>3</td>
 <td>[0]</td>
 <td>0</td>
 <td>none</td>
 </tr>
 <tr class="even">
+<td>2</td>
+<td>[0]</td>
+<td>0</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="even">
 <td>4</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>[1]</td>
+<td>1</td>
+<td>heart</td>
+</tr>
+<tr class="odd">
+<td>7</td>
 <td>[1]</td>
 <td>1</td>
 <td>heart</td>
@@ -494,8 +534,8 @@ the line’s turn comes.</p>
 </table>
 <h3 id="reading-it-3">Reading it</h3>
 <ul>
-<li><strong>The same story, different outcomes.</strong> Three plays out
-of four showed the heart. Over many plays it is about half. Four plays
+<li><strong>The same story, different outcomes.</strong> Five plays out
+of seven showed the heart. Over many plays it is about half. Seven plays
 are too few to show the half, and that is itself worth a child
 noticing.</li>
 <li><strong>The draw is reported.</strong> <code>dice</code> lists every
@@ -770,7 +810,7 @@ their contents.</p>
 sent to <code>https://www.wolframcloud.com/obj/ccn/PyonKernel</code>
 with <code>mode=read</code>, the story in <code>text_b64</code>, and the
 default grid (6) and starting squares, on 2 December 2026, 05:40 to
-05:49 UTC. The kernel answered
+05:59 UTC. The kernel answered
 <code>"kernel":"PyonKernel 2026-12-02 02:40"</code> every time. The JSON
 above is shortened only by leaving out fields that were empty or
 unchanged (<code>text</code>, <code>unknown</code>, <code>bump</code>,
@@ -781,7 +821,7 @@ rules of <code>docs/user-guide.md</code>, §4, alone, not from the code
 of either reader. It gave the same steps, in the same order, with the
 same positions, for all six plays of Examples 1, 2, 3 and 5. The dice
 story was checked against its own report: <code>times</code> was 1
-exactly when <code>dice</code> was [1].</li>
+exactly when <code>dice</code> was [1], in all seven plays.</li>
 <li><strong>One finding.</strong> In the <code>pyon</code> field, a line
 with the dice is written without its 🎲 (<code>"⚑ Mochi ❤;"</code> for
 <code>⚑ 🎲 ❤;</code>). The dice is read and drawn correctly (see the
@@ -791,6 +831,11 @@ out: the <code>StringRiffle</code> that builds <code>pyon</code> joins
 term for the dice. The correction is one term,
 <code>Table["🎲", r["dice"]]</code>, and belongs in the next deployment
 of the kernel, with the owner’s approval of the CCN Cloud write.</li>
+<li><strong>A second finding, corrected.</strong> Taking the phone
+screens for the paper showed that the grown-ups’ corner and the game’s
+footer read “build unbuilt”: the version line was written before the
+build was known. It was corrected in the page on 2 December 2026
+(<code>8b2b298</code>).</li>
 <li><strong>The <code>lit</code> field.</strong> In <code>lamps</code>,
 <code>lit</code> says which key was written (💡 <code>true</code>, 🌑
 <code>false</code>), and <code>value</code> what it read;
@@ -798,12 +843,14 @@ of the kernel, with the owner’s approval of the CCN Cloud write.</li>
 <li><strong>The page’s own reader.</strong> It follows the same rules
 and is used when the corner’s setting is <em>this page</em>, or when the
 CCN Cloud does not answer (<code>docs/api.md</code>, §5).</li>
-<li><strong>Further reading.</strong> <code>docs/user-guide.md</code>
-(the rules, for parents); <code>docs/design-pyon.md</code>, §23 (again
-as a guarded loop); <code>docs/patterns.md</code> (the patterns behind
-the product of factors); <code>docs/api.md</code> (every field of the
-kernel’s answer); <code>docs/privacy-and-safety.md</code> (what Pyon
-never does: no messages, no data kept, nothing shown but Pyon).</li>
+<li><strong>Further reading.</strong> The paper,
+<code>paper/pyon-paper.pdf</code>, for the algebra, the phone screens
+and the safety design; <code>docs/user-guide.md</code> (the rules, for
+parents); <code>docs/design-pyon.md</code>, §23 (again as a guarded
+loop); <code>docs/patterns.md</code> (the patterns behind the product of
+factors); <code>docs/api.md</code> (every field of the kernel’s answer);
+<code>docs/privacy-and-safety.md</code> (what Pyon never does: no
+messages, no data kept, nothing shown but Pyon).</li>
 </ul>
 <hr />
 <p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
