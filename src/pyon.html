@@ -1042,10 +1042,10 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
   $("#ccn-update").addEventListener("click", PyonRelease.reinstall);
   $("#ccn-update-bar").addEventListener("click", PyonRelease.reinstall);
   $("#ccn-install").addEventListener("click", PyonRelease.install);
-  $("#version-line").textContent = versionLine();
+  $("#version-line").textContent = versionLine(APP_BUILD);
   PyonRelease.start({ build: APP_BUILD, busy: () => $("#play").classList.contains("playing"), onChange: showRelease });
 
-  $("#foot").textContent = `${versionLine()}. Stories are read by PyonKernel in the CCN Cloud, or by this page when chosen or offline. © Computational Classnotes · CC BY-NC-SA 4.0`;
+  $("#foot").textContent = `${versionLine(APP_BUILD)}. Stories are read by PyonKernel in the CCN Cloud, or by this page when chosen or offline. © Computational Classnotes · CC BY-NC-SA 4.0`;
 })();
 </script>
 </body>

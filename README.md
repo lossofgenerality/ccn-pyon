@@ -31,6 +31,7 @@
 |---|---|
 | `docs/mobile.md` | **read first: Pyon on every device:** installing, the screen on a phone, the Update button; screenshots in `docs/screenshots/` |
 | `docs/user-guide.md` | **the user guide:** the screen, a first story, the rules of the language, stories to try, the grown-ups' corner, what to do when something goes wrong |
+| `paper/pyon-paper.pdf` (`.tex`) | **The paper:** *Pyon: a picture language for children in which a line is a product*, 18 pages, in the format of the Geometric Phase Lab paper. It covers the language and its algebra, the phone interface (35 screens), PyonKernel's design and code, five stories in the live kernel, safety, verification and references (`paper/README.md`). |
 | `docs/how-pyon-reads.md` (`.html`, `.pdf`) | **How Pyon reads a story:** the paper. Five stories sent to the live kernel and read key by key, with the CCN Cloud's answers; the kernel's design and its Wolfram Language code, excerpted; checked independently. Page: https://lossofgenerality.github.io/ccn-pyon/docs/how-pyon-reads.html |
 | `docs/api.md` | **PyonKernel, every call:** `ping` and `read`, their parameters and answers, the refusals, the release |
 | `docs/privacy-and-safety.md` | **privacy and safety,** in plain words: nothing asked, nothing kept, only the story sent |

@@ -7,7 +7,7 @@
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  
 AI System Programming Laboratory, Computational Classnotes · 2 December 2026
 
-**Pyon** (ぴょん) is a picture language for children. A child writes a **story** by pressing keys. Each key is a picture: a jump, a nap, an arrow, a lamp, a number. The story is played by two friends, **Mochi**, a round cat, and **Onigiri**, a rice ball with cat ears, on a stage or on a square grid. The language has no words to spell and no punctuation to learn beyond the end of a line. Yet it has the three ideas on which every programming language rests:
+**Pyon** (ぴょん) is a picture language for children. A child writes a **story** by pressing keys. Each key is a picture: a jump, a nap, an arrow, a lamp, a number. The story is played by two friends, **Mochi** (もち), a soft round rice cake, and **Onigiri** (おにぎり), a rice ball in a seaweed coat, both with cat ears, on a stage or on a square grid. The language has no words to spell and no punctuation to learn beyond the end of a line. Yet it has the three ideas on which every programming language rests:
 
 - **sequence:** the keys of a line are done in order, and the lines of a story one after another;
 - **choice:** a line happens or vanishes, according to what its lamps see;

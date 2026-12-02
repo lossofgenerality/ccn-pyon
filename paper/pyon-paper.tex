@@ -1,0 +1,553 @@
+% Pyon: a picture language in which a line is a product
+% © Computational Classnotes · CC BY-NC-SA 4.0
+% Build: xelatex pyon-paper.tex (twice), in this folder.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\newfontfamily\jpfont{Noto Serif CJK JP}[Scale=0.92]
+\newfontfamily\symfont{DejaVu Sans}[Scale=0.9]
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{placeins}
+
+\definecolor{pyon}{HTML}{FA8F2B}
+\definecolor{ink}{HTML}{1E3A5F}
+\definecolor{codebg}{HTML}{F6F7F9}
+
+\newcommand{\jp}[1]{{\jpfont #1}}
+\newcommand{\sym}[1]{{\symfont #1}}
+\newcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=1.35em]{keys/#1.png}}}
+\newcommand{\E}[1]{\raisebox{-0.14em}{\includegraphics[height=0.95em]{keys/emo-#1.png}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\phone}[2]{\includegraphics[width=#1\textwidth]{figures/#2.jpg}}
+
+% code: fancyvrb with ¦ « » as command characters, so that emoji and Japanese can be set as pictures and CJK
+\DefineVerbatimEnvironment{wl}{Verbatim}{commandchars=\¦\«\»,fontsize=\footnotesize,frame=leftline,framerule=1.6pt,rulecolor=\color{pyon},xleftmargin=6pt,framesep=6pt,baselinestretch=1.02}
+\DefineVerbatimEnvironment{json}{Verbatim}{commandchars=\¦\«\»,fontsize=\footnotesize,frame=leftline,framerule=1.6pt,rulecolor=\color{ink},xleftmargin=6pt,framesep=6pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+
+\thispagestyle{plain}
+\noindent\includegraphics[width=5.6cm]{ccn-brand-stacked.png}\par
+\vspace{0.6cm}
+\begin{center}
+{\LARGE\bfseries Pyon\par}
+\vspace{0.4em}
+{\large A picture language for children in which a line is a product:\\
+sequence, choice and repetition with keys, lamps and one multiplication,\\
+read by a kernel in the CCN Cloud\par}
+\vspace{1.2em}
+{\large Dara O Shayda\\ Hikari Noor Hoshino (\jp{星野ヌール})\par}
+\vspace{0.6em}
+AI System Programming Laboratory, Computational Classnotes\\
+\texttt{dara@compclassnotes.com}\par
+\vspace{1em}
+Draft of 2 December 2026
+\end{center}
+\vspace{0.4em}
+\begin{abstract}
+\noindent
+Children of five or six can say what they want a character to do long before they can spell it, and most programming environments for them still ask for reading, nesting or both. We present Pyon (\jp{ぴょん}, ``the hop''), a picture language in which a child programs two friends, Mochi and Onigiri, by pressing keys. A story is a list of lines; a line is read left to right as \emph{who} acts, then numbers and lamps, then moves. The language has one rule: \emph{a line is done (numbers~\(\times\)~dice~\(\times\)~lamps) times}. Repetition is multiplication by 2 or 3; choice is multiplication by a lamp, a canned Boolean that reads the stage and is 1 when lit and 0 when dark; ``otherwise'' is the dark lamp \(1-c\); chance is a die that is 1 or 0. There is no \emph{if}, no bracket and no nesting, and the lines form an ordered monoid on which the numbers act as powers. A single further key, \emph{again}, turns a line into a guarded loop, the Kleene star of the line cut to one term by its lamps and to at most nine rounds by a ceiling, so that every program ends. Stories are read by PyonKernel, a public, stateless, read-only kernel of about two hundred lines of Wolfram Language in the CCN Cloud, which returns the lines it understood and every step to play; the phone page plays the steps on a stage or a \(6\times6\) square and reads the story itself, by the same rules, when offline. We describe the language, the interface on the phone, the kernel's design and code, five stories played in the live kernel and verified independently, and the safety design of a release that sends no messages, keeps nothing about the child and shows nothing but Pyon. Pyon~1.0a1 is released as a preview for grown-ups.
+\end{abstract}
+
+\noindent\textbf{Keywords:} programming for young children; visual programming languages; pictographic keypads; conditionals without \emph{if}; monoid actions; guarded loops; Kleene algebra with tests; progressive web applications; privacy by design; Wolfram Language.
+
+\medskip
+\noindent\textbf{Availability.} The game runs at \url{https://lossofgenerality.github.io/ccn-pyon/}, with a welcome page for children and parents at \url{https://lossofgenerality.github.io/ccn-pyon/welcome.html}. The page, the kernel notebook, the documents and this paper's sources are at \url{https://github.com/lossofgenerality/ccn-pyon}. The kernel answers at \url{https://www.wolframcloud.com/obj/ccn/PyonKernel}.
+
+\section{Background}
+
+\paragraph{Programming for young children.} Papert's Logo let children program a turtle with a handful of commands and made the case that children learn powerful ideas by commanding a body they can identify with \cite{papert}. Block languages removed syntax errors: Scratch assembles programs from interlocking blocks \cite{scratch}, and ScratchJr, designed for children of five to seven, replaced text in the blocks by icons so that children who cannot yet read can program characters on a stage \cite{scratchjr}. Tangible systems such as KIBO moved the blocks into wooden pieces \cite{bers2018}. Computational thinking, in Wing's phrase, has since become a goal of schooling \cite{wing}.
+
+\paragraph{What remains hard.} Two things remain in all of these: the \emph{conditional}, which asks a child to hold a test and two branches in mind and to nest one inside the other, and \emph{brackets} of some kind, whether typed or drawn as the jaws of a block that must enclose what it governs. Pyon's design began from the observation that both can be removed at once if a condition is a number. Multiplying a line by 0 makes it vanish and multiplying it by 1 keeps it, so a test that is 1 or 0 placed in front of a line is already an \emph{if}; and since a number applies to the whole of its line, nothing needs to be enclosed.
+
+\paragraph{The algebra behind it.} Programs as algebra are old. Kleene introduced the star for the iteration of events \cite{kleene}; Dijkstra's guarded commands made a Boolean guard the gate of a command and of a loop \cite{dijkstra}; Hoare gave the logic of such programs \cite{hoare}; and Kozen's Kleene algebra with tests (KAT) put tests and programs in one algebra, in which \emph{if \(b\) then \(p\) else \(q\)} is \(bp + \bar b q\) and \emph{while \(b\) do \(p\)} is \((bp)^{*}\bar b\) \cite{kozen}. Pyon is a children's surface for a small fragment of this algebra, with two differences that matter to a six-year-old: the sum is ordered (a story is a sequence, not a choice), and every star is cut off at a finite ceiling.
+
+\paragraph{What this paper adds.}
+\begin{enumerate}[leftmargin=*]
+\item A language with a single rule, a line is a product, in which repetition, choice, ``otherwise'' and chance are all factors of that product, and the while loop is one more factor (Section~\ref{sec:language}).
+\item Its realisation on a phone: three keypads of pictures, a strip of lines, a stage and a square, keys that show who acts, and a corner for grown-ups (Section~\ref{sec:phone}).
+\item PyonKernel, the reader in the CCN Cloud, whose whole grammar is a table of keys and one reading loop; its design and its code (Section~\ref{sec:kernel}).
+\item Five stories played in the live kernel and checked by an independent replay (Section~\ref{sec:stories}), and the release's verification (Section~\ref{sec:verification}).
+\item A safety design for a children's product that sends no messages, keeps nothing and shows nothing but itself (Section~\ref{sec:safety}).
+\end{enumerate}
+
+\section{The language}\label{sec:language}
+
+\subsection{Pieces}
+
+A Pyon \emph{story} is a list of \emph{lines}, each ending with a semicolon; the first begins with the start flag \sym{⚑}. Every key is a picture, drawn by the page, and also a code point in Pyon's own block of the Unicode Private Use Area, U+E100 to U+E1FF \cite{unicode}, so that a story travels as a short string. Table~\ref{tab:pieces} lists the five kinds of piece, and Figure~\ref{fig:keys} shows every key as the child sees it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{2.6cm}X@{}}
+\toprule
+Keys & Read as & What it does\\
+\midrule
+\sym{⚑} \dots{} \code{;} & a story, line by line & A line is read left to right: \emph{who} acts, then lamps and numbers, then moves.\\
+\K{mochi}\,\K{onigiri}\,\K{both} & who acts & Mochi, Onigiri or both do this line and the lines after it, until another \emph{who}. A story that names no one is Mochi's.\\
+\K{twice}\,\K{thrice}\,\K{zero} & 2, 3, 0 & A number multiplies the whole line; numbers together multiply (\(\times2\times3\) is six times), at most nine. Zero makes the line vanish.\\
+\K{lamp-near}\,\K{lamp-wall}\,\K{lamp-home} \K{dark-near}\,\K{dark-wall}\,\K{dark-home} \K{dice} & lamp, dark lamp, dice & A lamp reads the stage when the line's turn comes: \emph{near} (the friends side by side or on one square), \emph{wall} (the one acting at a wall), \emph{home} (the one acting where it began). It is 1 when lit and 0 when dark; a dark lamp is \(1-c\). The die is 1 or 0 by chance.\\
+\K{again} & again & The line is done again and again while its lamps and dice read 1, read anew before every round; at most nine rounds, or the number in the line.\\
+\bottomrule
+\end{tabularx}
+\caption{The five kinds of piece. Moves (jump, run, flip, nap, \jp{にゃ}, sing, heart, surprise, wait and the four arrows) are done in order; everything else in a line is a factor.}
+\label{tab:pieces}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\renewcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=2.6em]{keys/#1.png}}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccccccc}
+\K{jump}&\K{run}&\K{flip}&\K{nap}&\K{nya}&\K{note}&\K{heart}&\K{surprise}&\K{wait}&\K{stop}\\[-2pt]
+\scriptsize jump&\scriptsize run&\scriptsize flip&\scriptsize nap&\scriptsize \jp{にゃ}&\scriptsize sing&\scriptsize heart&\scriptsize wow&\scriptsize wait&\scriptsize stop\\[4pt]
+\K{up}&\K{down}&\K{left}&\K{right}&\K{mochi}&\K{onigiri}&\K{both}&\K{newline}&\K{twice}&\K{thrice}\\[-2pt]
+\scriptsize up&\scriptsize down&\scriptsize left&\scriptsize right&\scriptsize Mochi&\scriptsize Onigiri&\scriptsize both&\scriptsize new line&\scriptsize \(\times2\)&\scriptsize \(\times3\)\\[4pt]
+\K{lamp-near}&\K{lamp-wall}&\K{lamp-home}&\K{dark-near}&\K{dark-wall}&\K{dark-home}&\K{dice}&\K{again}&\K{zero}&\\[-2pt]
+\scriptsize near&\scriptsize wall&\scriptsize home&\scriptsize far&\scriptsize middle&\scriptsize away&\scriptsize dice&\scriptsize again&\scriptsize \(\times0\)&\\
+\end{tabular}
+\caption{Every key of Pyon~1.0a1, drawn as on the phone. Blue keys move, pink keys speak, orange keys time and count, green keys say who acts, yellow lamps are lit, grey lamps are dark. Keys that show a friend show the one who acts on the current line (Figure~\ref{fig:who}).}
+\label{fig:keys}
+\end{figure}
+
+\subsection{One rule}
+
+Write a line as \(c\cdot x\), where \(x\) is its word of moves and \(c\) the product of its factors:
+\begin{equation}
+c \;=\; \prod_{\text{numbers}} n \;\times\; \prod_{\text{dice}} d \;\times\; \prod_{\text{lamps}} \ell, \qquad n\in\{0,2,3\},\; d,\ell\in\{0,1\}.
+\label{eq:product}
+\end{equation}
+The line is played as \(x\) repeated \(\min(c,9)\) times. An empty product is 1, so a line with no factor is played once. Everything that other languages express with statements is a value of \(c\):
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+In other languages & In Pyon & Why it works\\
+\midrule
+repeat 3 times & \K{thrice}\,\(x\) & \(3\cdot x = x+x+x\)\\
+if \(b\) & \(\ell\cdot x\) & \(1\cdot x = x\), \(0\cdot x = \varepsilon\)\\
+if \(b\) then \(x\) else \(y\) & \(\ell\cdot x\); \((1-\ell)\cdot y\) & exactly one of \(\ell\), \(1-\ell\) is 1\\
+if \(b\) and \(b'\) & \(\ell\,\ell'\cdot x\) & a product of tests is their conjunction\\
+sometimes & \K{dice}\,\(x\) & \(d\) is 1 half the time\\
+never (a line switched off) & \K{zero}\,\(x\) & \(0\cdot x=\varepsilon\)\\
+while \(b\) do \(x\) & \K{again}\,\(\ell\,x\) & Section~\ref{sec:again}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The algebra}
+
+Lines are joined by ``then''. Joining is associative, the empty line \(\varepsilon\) is its identity, and it keeps order: \(x+y\) is not \(y+x\). The lines therefore form a monoid, and the numbers act on it as powers:
+\begin{equation}
+0\cdot x=\varepsilon,\quad 1\cdot x=x,\quad (m+n)\cdot x = m\cdot x + n\cdot x,\quad m\cdot(n\cdot x)=(mn)\cdot x .
+\end{equation}
+The structure is not a semiring, since joining does not commute. For a test \(\ell\in\{0,1\}\) the action also distributes, \(\ell\cdot(x+y)=\ell\cdot x+\ell\cdot y\); this is why a condition in front of a line can stand for a condition in front of a group of lines, and why nested conditions are products, \(\ell\cdot(\ell'\cdot x + (1-\ell')\cdot y)\). For repeats it does not distribute: \(2\cdot(x+y)\) is \(x,y,x,y\), the whole group twice, which is also what children expect. Pyon~1.0a1 shows children only flat lines; the bracketed form is kept for grown-ups.
+
+In KAT terms \cite{kozen}, a lamp is a test \(b\), the dark lamp its complement \(\bar b\), and the pair of lines ``\(\ell\,x\); \((1-\ell)\,y\)'' is \(bx+\bar by\), read once in order. The difference from KAT is the evaluation: Pyon's tests are read on the stage \emph{when the line's turn comes}, after the lines before it have moved the friends. A lamp therefore sees what the story has done so far (Section~\ref{sec:ex3}).
+
+\subsection{Again: the while loop as one more factor}\label{sec:again}
+
+The key \K{again} makes a line a loop. Before every round its lamps and dice are read again, and the round is played only while their product is 1:
+\begin{equation}
+\textit{again}\;\ell\,x \;=\; \sum_{k=0}^{K} x^{k},\qquad K=\min\{\,k : \ell \text{ reads 0 after } k \text{ rounds}\,\}\;\wedge\;N,
+\end{equation}
+where \(N\) is the number in the line if there is one and 9 otherwise. The lamps choose one term of the star \(1+x+x^{2}+\cdots\), and the ceiling \(N\) makes the sum finite. In KAT notation the uncut loop is \((bx)^{*}\bar b\) \cite{kozen}; Pyon's is its truncation at \(N\) rounds. If the ceiling is reached with the lamps still lit, the one acting is \emph{dizzy}, shown as \E{dizzy}\,9!, and a note says why. The child learns the one thing worth learning about loops: a loop ends only if its body changes what its lamp can see.
+
+\section{Pyon on the phone}\label{sec:phone}
+
+Pyon is one web page built for a phone held upright; on a tablet or computer it keeps the phone's shape in the middle of the screen. Figure~\ref{fig:home} shows its first screen. The top half is the \emph{stage}: Mochi (\jp{もち}), a soft round rice cake, stands on the left and Onigiri (\jp{おにぎり}), a rice ball in a seaweed coat, on the right; both have cat ears. Below the stage is the \emph{strip}, the story being written: the start flag, six places for keys, Undo and Play. Below the strip are three tabs and the keypad of the open tab.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-home}\caption{The first screen: the stage, the strip, the tricks keypad.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-grid-mochi}\caption{The square tab: arrows, who acts, a new line, the counters.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-lamps}\caption{The lamps tab: lit lamps, dice, dark lamps, \(\times0\), again.}\end{subfigure}
+\caption{The three keypads. A tab is a picture: Mochi's face for the tricks, a small grid for the square, a lit bulb for the lamps. Pressing a key puts its picture in the strip at once; when a story has arrows the stage becomes a \(6\times6\) square.}
+\label{fig:home}
+\end{figure}
+
+\paragraph{Three keypads.} The \emph{tricks} keypad holds the moves that happen on the spot (jump, run, flip, nap; \jp{にゃ}, sing, heart, surprise) and the counters (wait, \(\times2\), \(\times3\), stop). The \emph{square} keypad holds the four arrows, the three \emph{who} keys and the new-line key. The \emph{lamps} keypad holds the three lamps, the die, the three dark lamps, the zero and \emph{again}. Keys are large, four to a row, about 1.4\,cm on a phone, and a grown-up may choose three to a row.
+
+\paragraph{Keys that show who acts.} A key that shows a friend doing something shows the friend who acts on the current line (Figure~\ref{fig:who}). When Onigiri is chosen on the square tab, the jump key shows Onigiri jumping, and so do run, flip and nap; when both are chosen, the keys show both. The tricks tab's own picture follows too. This was a correction made during the release: a child who had chosen Onigiri and then saw Mochi on every key reasonably concluded that Mochi would move.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-grid-onigiri}\caption{Onigiri chosen: the line begins with Onigiri, and the first tab shows Onigiri.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-tricks-onigiri}\caption{The tricks keypad then shows Onigiri jumping, running, flipping and napping.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-tricks-both}\caption{On a second line, \emph{both}: the keys and the tab show the two friends together.}\end{subfigure}
+\caption{Keys that show who acts. The keypad follows the line being written, so the picture on a key is always the friend who will do it.}
+\label{fig:who}
+\end{figure}
+
+\paragraph{Playing.} Play \E{play} sends the story to the kernel (Section~\ref{sec:kernel}), and the page plays the steps it returns. A small bubble over the one acting names each factor as it is read (\E{bulb}\,=\,1, \E{moon}\,=\,0, \E{dice}\,=\,1) and counts the rounds (``one'', ``two'', ``four''); moves on the square leave paw prints; at a wall the friend squishes and stays. Lines that are played zero times are shown faded, so the child sees which line did not happen and, from its lamp, why. While a story plays, the Play button becomes a Stop button.
+
+\paragraph{The legend and the corner.} The round buttons beside the tabs open the legend of every key (?), the welcome page (\E{wave}), installation (\E{down}), update (\sym{↻}) and, held for a second, the grown-ups' corner (\E{gear}), shown in Figure~\ref{fig:corner}. The corner holds the release notice, Update, the guides, language (English or Japanese), sounds, key size, the size of the square, the story in Pyon text, the exact text sent to the CCN Cloud, a box in which grown-ups may type phrases (``Mochi \(\times3\) \(\rightarrow\); near nya; …''), and the choice of reader: the CCN Cloud or this page.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-help}\caption{The legend (?): every key, what it does, drawn from the page's own table of keys.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-corner}\caption{The grown-ups' corner, opened by holding \sym{⚙}: the release notice and the two promises.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-corner2}\caption{Lower in the corner: the story as text, what is sent to the CCN Cloud, phrases, and who reads them.}\end{subfigure}
+\caption{For grown-ups. Nothing in the corner is needed to play; a child is not expected to open it.}
+\label{fig:corner}
+\end{figure}
+
+\paragraph{An installable application.} Pyon is a progressive web application \cite{manifest,sw}: a manifest names its icons and shortcuts, and a service worker keeps the page's own files so that it starts offline. Install \E{down} uses the browser's own offer where there is one and otherwise shows the steps for the device (Figure~\ref{fig:welcome}f); Update \sym{↻} fetches the newest release and reinstalls it, and turns orange when one is waiting. When the CCN Cloud cannot be reached, the page reads the story itself by the same rules, and Mochi shows \E{phone} so that a grown-up knows which reader answered.
+
+\paragraph{The welcome page.} A second page, for children and for parents, explains Pyon in pictures (Figure~\ref{fig:welcome}): six steps for children, stories to try, each with a \emph{Try it} button that opens the game and plays it, four \emph{again} stories, the friends in twenty poses, and a minute for parents and teachers. It opens with two promises, which flash: \emph{Your child will not be messaged by anyone in Pyon}, and \emph{Your child will not be shown anything other than the Pyon game}.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-top}\caption{The welcome page: Play, Install, Update, and the two promises.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-children}\caption{For children: tap a key, add more, press \E{play}.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-try}\caption{Stories to try, each one tap from playing.}\end{subfigure}\\[8pt]
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-again}\caption{Again and again: four loops, among them the dizzy ceiling.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-parents}\caption{For parents and teachers: sit beside your child; only Pyon; nothing kept.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-install}\caption{Install, where the browser makes no offer: the steps for the device.}\end{subfigure}
+\caption{The welcome page, the way in for children and parents, and installing Pyon.}
+\label{fig:welcome}
+\end{figure}
+
+\section{PyonKernel: design and code}\label{sec:kernel}
+
+PyonKernel is the reader of Pyon stories. It is written in the Wolfram Language \cite{wolfram} as one input cell of the notebook \code{kernel/ff\_pyonkernel.nb}, 210 lines including its comments, and deployed by evaluating that cell as a public web API in the CCN Cloud account \code{ccn}. The excerpts in this section are from the cell as deployed on 2 December 2026 at 02:40~UTC (\emph{PyonKernel 2026-12-02 02:40}); lines marked \code{…} are omitted and nothing else is changed. Figure~\ref{fig:kernel} shows the design.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink,rounded corners=3pt,fill=codebg,align=center,font=\small,inner sep=4pt,text width=3.05cm,minimum height=13mm},
+  page/.style={box,draw=pyon,fill=pyon!10},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=ink!80}]
+\node[page] (p) at (0,0) {phone page\\ \footnotesize the story as code points};
+\node[box]  (o) at (4.1,0) {the door\\ \footnotesize Pyon's own page, or no browser?};
+\node[box]  (s) at (8.2,0) {split at \texttt{;}\\ \footnotesize at most 12 lines};
+\node[box]  (r) at (12.3,0) {\texttt{readLine}\\ \footnotesize who, numbers, dice, lamps, again, moves};
+\node[box]  (l) at (12.3,-2.6) {\texttt{lampValue}\\ \footnotesize lamps read on the stage \emph{now}};
+\node[box]  (t) at (8.2,-2.6) {\(c\) = numbers \(\times\) dice \(\times\) lamps\\ \footnotesize again: \texttt{While}, cap 9};
+\node[box]  (d) at (4.1,-2.6) {\texttt{doRound}\\ \footnotesize each move, both friends' places};
+\node[page] (j) at (0,-2.6) {JSON answer\\ \footnotesize lines, steps, notes; the page plays};
+\draw[arr] (p) -- node[above,font=\scriptsize]{POST} (o);
+\draw[arr] (o) -- (s); \draw[arr] (s) -- (r);
+\draw[arr] (r) -- node[right,font=\scriptsize]{each line} (l);
+\draw[arr] (l) -- (t); \draw[arr] (t) -- (d); \draw[arr] (d) -- node[above,font=\scriptsize]{steps} (j);
+\draw[arr,dashed] (d.south) -- ++(0,-0.55) -| node[pos=0.25,below,font=\scriptsize]{again: next round, lamps read again} (l.south);
+\end{tikzpicture}
+\caption{PyonKernel. The page sends the story; the kernel reads each line into its factors and moves, reads the lamps on the stage as it then stands, multiplies, and plays the line into steps that record where both friends stand. Again loops back to the lamps before every round.}
+\label{fig:kernel}
+\end{figure}
+
+\subsection{Five decisions}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{One reader, one truth.} The kernel turns a story into a list of steps and the page only plays them, so every rule of the language lives in one place. The page's offline reader is a copy of these rules, checked against the kernel.
+\item \textbf{Stateless.} The kernel keeps nothing between calls: no story, no address, nothing about the child. A call is a function of the story, the grid and the two starting squares, apart from the dice.
+\item \textbf{Read only and public.} There are two modes, \code{ping} and \code{read}. No key is needed, so anyone may try Pyon; a browser may call the kernel only from Pyon's own pages.
+\item \textbf{Bounded.} Every story ends: at most 2000 characters, 12 lines, 12 moves a line, 9 times a line, 9 rounds of again and 80 steps.
+\item \textbf{Released only where it belongs.} The cell refuses to deploy into any account but \code{ccn}, which holds only what the public reaches.
+\end{enumerate}
+
+\subsection{The account guard}
+Before anything is written, the cell asks where the name \code{PyonKernel} would resolve, and anywhere but \code{ccn} it returns a refusal and writes nothing. \code{With} writes the constants into the deployed code, so the kernel needs no other object in the CCN Cloud to read a story.
+\begin{wl}
+pyonAccountBase = "https://www.wolframcloud.com/obj/ccn/";
+pyonAccountOf[] := Quiet[Check[First[CloudObject["PyonKernel"]], ""]];
+If[! StringStartsQ[ToString[pyonAccountOf[]], pyonAccountBase], pyonWrongAccount[],
+ With[{version = "PyonKernel 2026-12-02 02:40", release = "Pyon 1.0a1",
+   publicOrigins = {"https://lossofgenerality.github.io"},
+   maxChars = 2000, maxLines = 12, maxTimes = 9, maxMoves = 12, maxSteps = 80, …},
+  CloudDeploy[APIFunction[…], "PyonKernel", Permissions -> "Public"]]]
+\end{wl}
+
+\subsection{The keys as data}
+Each key is one row: its name, its code point, its printable stand-in, and the words a child or a grown-up might type for it, in English and Japanese. A lamp's last entry is its polarity, 1 for the lit lamp and 0 for the dark one.
+\begin{wl}
+keys = {
+  {"jump", 16^^E110, "¦E«jumpa»", {"jump", "hop", "leap", "bounce", "¦jp«ジャンプ»", "¦jp«とぶ»", "¦jp«ぴょん»"}},
+  {"nap",  16^^E113, "¦E«zzz»", {"nap", "sleep", "snooze", "rest", "¦jp«ねる»", "¦jp«おひるね»"}},
+  {"nya",  16^^E120, "¦E«speech»", {"nya", "meow", "miaow", "¦jp«にゃ»", "¦jp«にゃー»"}},
+  {"right", 16^^E117, "→", {"right", "¦jp«みぎ»"}},
+  {"twice", 16^^E131, "×2", {"twice", "x2", "*2", "2¦jp«回»", "¦jp«２回»"}}, …};
+lampKeys = {
+  {"near", 16^^E150, "¦E«bulb»near", {"near", "close", "¦jp«となり»"}, 1},
+  {"near", 16^^E158, "¦E«moon»near", {"far", "¦jp«とおい»"}, 0}, …};
+\end{wl}
+
+\subsection{Reading a line: the longest key first}
+\code{readLine} walks along a line, and at each place tries every way of writing a key, longest first, so that \E{bulb}\code{near} is one lamp and not a bulb followed by the word \emph{near}. The test with \code{latinQ} keeps words whole (\emph{upstairs} is not \emph{up} and \emph{stairs}). Each key falls into one class: again, dice, lamp, number, who or move. Only moves keep their order, which is why numbers and lamps may stand anywhere in a line.
+\begin{wl}
+tokens = ReverseSortBy[Join[Keys[word], Keys[lamp],
+    ToLowerCase /@ diceWords, ToLowerCase /@ againWords], StringLength];
+…
+hit = SelectFirst[tokens,
+  StringStartsQ[low, #] && ! (latinQ[#] && latinQ[StringDrop[low, StringLength[#]]]) &, Missing[]];
+If[! MissingQ[hit],
+ Which[
+  MemberQ[ToLowerCase /@ againWords, hit], again = True,
+  MemberQ[ToLowerCase /@ diceWords, hit], dice++,
+  KeyExistsQ[lamp, hit], AppendTo[lamps, lamp[hit]],
+  KeyExistsQ[multiple, word[hit]], AppendTo[nums, multiple[word[hit]]],
+  KeyExistsQ[who, hit], actor = who[hit],
+  word[hit] =!= "stop", AppendTo[moves, word[hit]]];
+ rest = StringDrop[rest, StringLength[hit]]; Continue[]];
+\end{wl}
+
+\subsection{A lamp, read on the stage}
+\emph{near} is a distance of at most one square along the grid, never diagonal; \emph{wall} asks whether any of those acting has a coordinate 0 or \(g-1\); \emph{home} whether all of them stand where they began. The last line makes the dark lamp. \code{at} is the stage now, so a lamp sees what the lines before it have done.
+\begin{wl}
+lampValue[{name_String, lit_Integer}, at_Association, movers_List, g_Integer, start_Association] :=
+ Module[{c},
+  c = Boole@Switch[name,
+     "near", Total[Abs[at["mochi"] - at["onigiri"]]] <= 1,
+     "wall", AnyTrue[movers, MemberQ[at[#], 0] || MemberQ[at[#], g - 1] &],
+     "home", AllTrue[movers, at[#] === start[#] &],
+     _, False];
+  If[lit === 1, c, 1 - c]]
+\end{wl}
+
+\subsection{The product, and the guarded loop}
+For each line the kernel reads the lamps and multiplies, equation~\eqref{eq:product}. \code{Times @@ \{\}} is 1, so a line with no factor is played once. The again line is a \code{While} whose guard is the same product, recomputed after every round from the stage as it then stands; \code{ceiling} is true only when the cap stopped the loop with its guard still 1.
+\begin{wl}
+lit = lampValue[#, at, movers, g, start] & /@ r["lamps"];
+times = Times @@ r["nums"];
+If[TrueQ[r["again"]],
+ cap = If[r["nums"] === {}, maxTimes, Min[maxTimes, times]];
+ n = 0; d2 = drawn; l2 = lit;
+ While[n < cap && Times @@ d2 * Times @@ l2 == 1 && moves =!= {} && Length[steps] < maxSteps,
+  n++; doRound[n];
+  d2 = RandomInteger[1, r["dice"]];
+  l2 = lampValue[#, at, movers, g, start] & /@ r["lamps"]];
+ ceiling = n === cap && r["nums"] === {} && Times @@ d2 * Times @@ l2 == 1,
+ n = Min[maxTimes, times * Times @@ drawn * Times @@ lit];
+ Do[doRound[k], {k, n}]]
+\end{wl}
+
+\subsection{One round: the steps}
+\code{place} adds the arrow and clips to the square, so at a wall the position does not change and the friend is listed in \code{bump}. Every step records where both friends stand, so the page can play any step without remembering the ones before it.
+\begin{wl}
+doRound[k_] := Do[If[Length[steps] < maxSteps, Module[{bump = {}, next},
+    If[KeyExistsQ[arrows, moves[[j]]],
+     Do[next = place[at[c], moves[[j]], g];
+      If[next === at[c], AppendTo[bump, c]];
+      at[c] = next, {c, movers}]];
+    AppendTo[steps, <|"line" -> i[[1]], "round" -> k, "tile" -> j, "move" -> moves[[j]],
+      "who" -> actor, "at" -> at, "bump" -> bump|>]]], {j, Length[moves]}];
+place[at_List, move_String, g_Integer] := Clip[at + arrows[move], {0, g - 1}];
+\end{wl}
+
+\subsection{The two modes, and the door}
+\code{ping} says what is deployed; \code{read} is the only other mode. The \code{Origin} header admits Pyon's own pages and calls with no browser at all, and refuses any other web page. The grid is clipped to 3--12 whatever is asked. Once deployed nothing in the cell writes to the CCN Cloud; the only \code{CloudGet}, in \code{ping}, reports whether two key objects exist, never their contents.
+\begin{wl}
+Which[
+ #mode === "ping", <|"kernel" -> version, "release" -> release, "grammar" -> "pyon", "public" -> True, …|>,
+ #mode =!= "read", Failure["BadMode", <|"Message" -> "mode is read or ping"|>],
+ ! MemberQ[Append[publicOrigins, ""], origin[]],
+   Failure["Forbidden", <|"Message" -> "Pyon is read only for its own pages"|>],
+ True, Module[{g = Clip[#grid, {3, 12}]},
+   pyonRead[text, g, <|"mochi" -> square[#["mochi_at"], g, {1, 1}],
+     "onigiri" -> square[#["onigiri_at"], g, {Min[4, g - 1], 1}]|>]]]] &
+\end{wl}
+
+\subsection{The answer}
+Table~\ref{tab:api} lists the fields of a \code{read} answer. Every field is plain data; the page needs nothing else to play.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}X@{}}
+\toprule
+Field & Meaning\\
+\midrule
+\code{kernel} & the deployment, \emph{PyonKernel 2026-12-02 02:40}\\
+\code{grid}, \code{start} & the size of the square, and where both friends began\\
+\code{lines} & one entry a line: \code{who}, \code{numbers}, \code{dice} (the draws), \code{lamps} (each \code{lamp}; \code{lit}, true for \E{bulb} and false for \E{moon}; \code{value}, the reading), \code{times}, \code{moves}, \code{unknown}, \code{again}, \code{ceiling}, and \code{pyon}, the line written back in stand-ins\\
+\code{steps} & one entry a move: \code{line}, \code{round}, \code{tile}, \code{move}, \code{who}, \code{at} (both friends' squares after it), \code{bump}\\
+\code{notes} & plain sentences: unknown words, empty lines, lines cut to nine, the dizzy ceiling\\
+\bottomrule
+\end{tabularx}
+\caption{PyonKernel's answer to \code{mode=read}.}
+\label{tab:api}
+\end{table}
+
+\section{Five stories in the CCN Cloud}\label{sec:stories}
+
+Each story below was sent to the live kernel on 2 December 2026 between 05:40 and 05:59~UTC, exactly as the page sends it: the story in \code{text\_b64}, grid 6, Mochi at \((1,1)\) and Onigiri at \((4,1)\), squares counted from \((0,0)\) at the bottom left. The answers are quoted as returned, shortened only by leaving out empty or repeated fields. The phone screens were taken from the game playing those same answers.
+
+\subsection{Twice, and never}
+\noindent\textbf{Story.} \sym{⚑}\,\K{twice}\,\K{jump}\,\K{nya}\,\code{;} \K{zero}\,\K{nap}\,\code{;} \quad \emph{Mochi jumps and says \jp{にゃ}, twice; then a nap, never.}
+\begin{json}
+{"line":1, "who":"mochi", "numbers":[2], "times":2, "moves":["jump","nya"], "pyon":"⚑ Mochi ×2 ¦E«jumpa» ¦E«speech»;"}
+{"line":2, "who":"mochi", "numbers":[0], "times":0, "moves":["nap"],        "pyon":"⚑ Mochi ×0 ¦E«zzz»;"}
+steps: jump, nya, jump, nya   (rounds 1, 1, 2, 2; Mochi at (1,1) throughout)
+\end{json}
+The number belongs to the whole line: the steps go jump, \jp{にゃ}, jump, \jp{にゃ}, never jump, jump, \jp{にゃ}. Line~2 is multiplied by zero and gives no step; a child can switch a line off without deleting it. With no arrows, the story plays on the stage (Figure~\ref{fig:ex1}).
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-00900}\caption{Round ``one''.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-01800}\caption{\jp{ぴょん}! (jump).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-02700}\caption{Round ``two''.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-09500}\caption{Done: line 2 faded.}\end{subfigure}
+\caption{Twice, and never. The bubble counts the rounds; the line multiplied by zero is shown faded in the strip.}
+\label{fig:ex1}
+\end{figure}
+
+\subsection{Who moves: Mochi, then Onigiri}
+\noindent\textbf{Story.} \sym{⚑}\,\K{mochi}\,\K{right}\,\K{right}\,\code{;} \K{onigiri}\,\K{up}\,\K{up}\,\code{;}
+\begin{json}
+{"line":1, "who":"mochi",   "times":1, "moves":["right","right"], "pyon":"⚑ Mochi → →;"}
+{"line":2, "who":"onigiri", "times":1, "moves":["up","up"],       "pyon":"⚑ Onigiri ↑ ↑;"}
+steps: Mochi (2,1), (3,1); then Onigiri (4,2), (4,3); no bump
+\end{json}
+Each step moves only the one acting, and \emph{who} is remembered: a third line naming no one would still be Onigiri's. This answers the question grown-ups ask most often, ``why does Onigiri never move?'': Onigiri moves only on lines that name it, or that follow one that does. Choosing \emph{both} moves the two together (Figure~\ref{fig:ex2}d).
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-01800}\caption{Mochi, two squares right.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-02700}\caption{Onigiri goes up.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-05000}\caption{Done; paw prints remain.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{both-01800}\caption{\emph{both} \K{up}\K{up}: together.}\end{subfigure}
+\caption{Who moves. In (c) the keypad shows Onigiri, the one acting on the last line.}
+\label{fig:ex2}
+\end{figure}
+
+\subsection{Near, or else}\label{sec:ex3}
+\noindent\textbf{Story,} played twice. \sym{⚑}\,\K{mochi}\,\K{right}\,\code{;} \K{lamp-near}\,\K{nya}\,\code{;} \K{dark-near}\,\K{nap}\,\code{;} and the same with \K{right}\,\K{right} in line~1.
+\begin{json}
+one step right, Mochi at (2,1):
+{"line":2, "lamps":[{"lamp":"near","lit":true, "value":0}], "times":0, "moves":["nya"]}
+{"line":3, "lamps":[{"lamp":"near","lit":false,"value":1}], "times":1, "moves":["nap"]}
+two steps right, Mochi at (3,1), beside Onigiri:
+{"line":2, "lamps":[{"lamp":"near","lit":true, "value":1}], "times":1, "moves":["nya"]}
+{"line":3, "lamps":[{"lamp":"near","lit":false,"value":0}], "times":0, "moves":["nap"]}
+\end{json}
+Since \(\ell + (1-\ell) = 1\), exactly one of the two lines happens: Pyon's \emph{if \dots otherwise}, without a word for either. One extra arrow in line~1 decided which of the later lines happened, because the lamp is read when its line's turn comes (Figure~\ref{fig:ex3}). In \code{lamps}, \code{lit} names the key and \code{value} is what it read.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
+\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken.}
+\label{fig:ex3}
+\end{figure}
+
+\subsection{Sometimes}
+\noindent\textbf{Story.} \sym{⚑}\,\K{dice}\,\K{heart}\,\code{;} \quad \emph{Sometimes, Mochi shows a heart.} Sent seven times, the die came up 0, 0, 1, 1, 1, 1, 1; each answer reported its draw in \code{dice}, and \code{times} was 1 exactly when \code{dice} was \code{[1]}. Seven plays are too few to show the half, which is itself worth a child noticing. The draw is reported so that a grown-up can see why a line did not happen rather than suspect the page (Figure~\ref{fig:ex4}).
+
+\subsection{Again: to the wall, and the dizzy ceiling}
+\noindent\textbf{Stories.} \sym{⚑}\,\K{again}\,\K{dark-wall}\,\K{right}\,\code{;} \emph{(while not at a wall, walk right)} and \sym{⚑}\,\K{again}\,\K{lamp-home}\,\K{nya}\,\code{;} \emph{(while at home, say \jp{にゃ})}.
+\begin{json}
+{"lamps":[{"lamp":"wall","lit":false,"value":1}], "times":4, "again":true, "ceiling":false}
+steps: Mochi (2,1), (3,1), (4,1), (5,1)   rounds 1-4
+{"lamps":[{"lamp":"home","lit":true,"value":1}],  "times":9, "again":true, "ceiling":true}
+steps: nya ×9 at (1,1); note: "Line 1: again stopped after 9 rounds, with the lamps still lit; Mochi is dizzy."
+\end{json}
+To the wall: Mochi begins away from every wall, so the dark lamp reads 1; after each round it is read again, and after round~4 Mochi stands at \((5,1)\), the right wall, and the loop stops by itself. No one wrote the number 4; the stage decided it. At home: \jp{にゃ} does not move Mochi, so \emph{home} stays lit; the loop stops at nine, \code{ceiling} is true, and Mochi is dizzy (Figure~\ref{fig:ex5}).
+
+\begin{figure}[tp]
+\centering
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
+\caption{Sometimes (a, b), and again to the wall (c--f): the dark wall lamp is read before each round, and the walk ends at the right wall after four rounds.}
+\label{fig:ex4}
+\end{figure}
+
+\begin{figure}[tp]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-00900}\caption{\E{bulb}\,=\,1: at home.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-02700}\caption{\jp{にゃ}!, round after round.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-15000}\caption{\E{dizzy}\,9!: the ceiling.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{both-07000}\caption{Both, after \K{up}\K{up}.}\end{subfigure}
+\caption{The dizzy ceiling: a loop whose body cannot change its lamp stops at nine rounds, and the one acting is dizzy. (d) completes Figure~\ref{fig:ex2}d.}
+\label{fig:ex5}
+\end{figure}
+
+\section{Safety and privacy by design}\label{sec:safety}
+
+Pyon is for children, and its release was designed backwards from what a parent must be able to rely on. The two promises on the welcome page and in the corner are properties of the code, not of a policy:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{No one can message a child.} Pyon has no accounts, no chat, no sharing and no other users. Nothing a child does leaves the phone except the story sent to the kernel, and nothing comes back but its reading.
+\item \textbf{Nothing is shown but Pyon.} The page is self-contained: its pictures, fonts and code are in the file. A content security policy with a hash for each script and style allows connections only to the page's own site and to the CCN Cloud. The game has no adverts, no videos, no other games, no third-party scripts and no links to other sites; the guides for grown-ups are linked only from the welcome page and the grown-ups' corner.
+\item \textbf{Nothing is kept.} The page stores nothing about the child: no cookies, no local storage of stories, no identifiers. The kernel is stateless and keeps nothing between calls. Saving programs (``program spaces'') is designed but switched off in this release.
+\item \textbf{Grown-ups first.} Pyon~1.0a1 is released as a preview for grown-ups, who are asked to sit beside a child. It is not yet released for children to use on their own: the obligations of the UK Age Appropriate Design Code \cite{ico}, the GDPR's conditions for children \cite{gdpr} and COPPA \cite{coppa} are being reviewed with a solicitor before that step.
+\end{enumerate}
+A release audit, run before every publication, checks these properties in the built page itself (Section~\ref{sec:verification}).
+
+\section{Verification}\label{sec:verification}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+What is checked & Result\\
+\midrule
+Release audit of the built page and welcome page (\code{tools/audit.py}): the security policy, connections only to the kernel's account \code{ccn}, no external resources, no storage, the build stamped alike in page and service worker, Install, Update and the promises present & 42 of 42\\
+Kernel, as a stranger, read only: \code{ping} and the stories of Section~\ref{sec:stories}, including again's four rounds and the ceiling & as quoted\\
+Independent replay, written from the user guide's rules alone, of every deterministic story of Section~\ref{sec:stories} (six plays) & identical steps\\
+Dice: \code{times} = 1 exactly when \code{dice} = \code{[1]}, seven plays & 7 of 7\\
+Every code line quoted in Section~\ref{sec:kernel}, compared with the deployed cell & all found\\
+Live site and the owner's archive, compared byte for byte with the repository after each publication & by SHA-256\\
+\bottomrule
+\end{tabularx}
+\caption{The checks behind this paper.}
+\label{tab:checks}
+\end{table}
+
+Table~\ref{tab:checks} gathers the checks. The independent replay is the strongest of them: a separate program written from the user guide's statement of the rules, not from either reader's code, reproduced the kernel's steps, rounds and positions for every play except the dice, whose answers were checked against their own reported draws. Writing the paper also found two faults, both now recorded. The kernel's \code{pyon} field, which writes each line back in stand-ins, leaves out the die: \code{⚑ Mochi ❤;} for a line with \E{dice}. The reading and the draw are correct; only the echo omits it, because the \code{StringRiffle} that builds it has no term for the dice, and the correction is one term in the next deployment. And taking the phone screens for Figure~\ref{fig:corner} showed that the corner's version line was written before the build was known and read ``build unbuilt''; it was corrected in the page before this draft.
+
+\FloatBarrier
+\section{Discussion and limitations}
+
+The claim of this paper is a design claim: that sequence, choice and repetition can be given to young children with one rule and no nesting, and that the rule can be read by a kernel small enough to be checked line by line. We have not yet measured what children learn from Pyon. The release is a preview for grown-ups precisely so that such a study, and the regulatory review, come before children use it alone.
+
+The product rule has costs. A child cannot write \emph{if near, jump twice, otherwise nap} as one unit; it is two lines whose lamps are complements, and the pairing is a convention the child must see. The lamps are canned: \emph{near}, \emph{wall} and \emph{home} are the only conditions, chosen because a six-year-old can see each on the stage; children cannot yet make their own. Distribution over groups, \(\ell\cdot(x+y)\), exists in the algebra but not on the keypad. The die is a fair coin only. Program spaces, in which each story would be its own object in the CCN Cloud, wait for a path scheme and for the regulatory review.
+
+\section{Conclusion}
+
+Pyon teaches three ideas, sequence, choice and repetition, through one rule, a line is a product, in one alphabet of pictures. Making the condition a number removed the \emph{if} and the brackets together; making the loop one more factor kept the rule whole; and the ceiling on every loop kept every program finite. The rule made the kernel small: a table of keys and one reading loop, which a reader of this paper can check against the stories it plays. Two friends on a phone, a lamp that lights when they stand side by side, and a loop that ends when Mochi reaches the wall are enough to carry the algebra of programs to a child who cannot yet read.
+
+\vspace{1em}
+\noindent{\small © Computational Classnotes · CC BY-NC-SA 4.0}
+
+\begin{thebibliography}{99}\small
+\bibitem{bers2018} M. U. Bers, \emph{Coding as a Playground: Programming and Computational Thinking in the Early Childhood Classroom}, Routledge, New York, 2018.
+\bibitem{coppa} Federal Trade Commission, Children's Online Privacy Protection Rule, 16 C.F.R. Part 312.
+\bibitem{dijkstra} E. W. Dijkstra, Guarded commands, nondeterminacy and formal derivation of programs, \emph{Commun. ACM} 18 (1975) 453--457.
+\bibitem{scratchjr} L. P. Flannery, B. Silverman, E. R. Kazakoff, M. U. Bers, P. Bontá and M. Resnick, Designing ScratchJr: support for early childhood learning through computer programming, in \emph{Proc. 12th Int. Conf. on Interaction Design and Children}, ACM, 2013, 1--10.
+\bibitem{gdpr} Regulation (EU) 2016/679 of the European Parliament and of the Council (General Data Protection Regulation), Article 8, Conditions applicable to child's consent in relation to information society services.
+\bibitem{hoare} C. A. R. Hoare, An axiomatic basis for computer programming, \emph{Commun. ACM} 12 (1969) 576--580.
+\bibitem{ico} Information Commissioner's Office, \emph{Age appropriate design: a code of practice for online services}, London, 2020.
+\bibitem{kleene} S. C. Kleene, Representation of events in nerve nets and finite automata, in C. E. Shannon and J. McCarthy (eds.), \emph{Automata Studies}, Princeton University Press, 1956, 3--41.
+\bibitem{kozen} D. Kozen, Kleene algebra with tests, \emph{ACM Trans. Program. Lang. Syst.} 19 (1997) 427--443.
+\bibitem{papert} S. Papert, \emph{Mindstorms: Children, Computers, and Powerful Ideas}, Basic Books, New York, 1980.
+\bibitem{scratch} M. Resnick, J. Maloney, A. Monroy-Hernández, N. Rusk, E. Eastmond, K. Brennan, A. Millner, E. Rosenbaum, J. Silver, B. Silverman and Y. Kafai, Scratch: programming for all, \emph{Commun. ACM} 52(11) (2009) 60--67.
+\bibitem{unicode} The Unicode Consortium, \emph{The Unicode Standard}, Private-Use Characters (the Private Use Area, U+E000 to U+F8FF).
+\bibitem{manifest} W3C, \emph{Web Application Manifest}, World Wide Web Consortium.
+\bibitem{sw} W3C, \emph{Service Workers}, World Wide Web Consortium.
+\bibitem{wing} J. M. Wing, Computational thinking, \emph{Commun. ACM} 49(3) (2006) 33--35.
+\bibitem{wolfram} S. Wolfram, \emph{An Elementary Introduction to the Wolfram Language}, 2nd ed., Wolfram Media, Champaign, 2017.
+\end{thebibliography}
+
+\end{document}
