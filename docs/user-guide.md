@@ -67,6 +67,8 @@ AI System Programming Laboratory
 
 4.5.3. **home:** the one acting is on its home square, where it began.
 
+4.5a. **Again 🔁** (on the lamps tab): the line is done again and again while its lamps are lit, read after each round: *again 🌑wall →* walks until a wall. A number in the line caps the rounds (*again ×3*); otherwise at most 9, and if the lamps are still lit then, the one acting is dizzy (💫 9!).
+
 4.6. **A dark lamp** (the moon) is the opposite: 1 − *c*, lit when the lamp would be dark. *Near nya* and *dark-near nap* together make an *otherwise*: one or the other happens, never both.
 
 4.7. **Who acts:** a line may begin with Mochi, Onigiri or both; a line without one keeps the one before (Mochi at first). **To move Onigiri:** open the grid tab, tap **Onigiri**, then the arrows. **To move both together:** tap **both**, then the arrows. To move them one after the other, use two lines: *Mochi → →* ; (new line) *Onigiri ↑ ↑*.
@@ -85,6 +87,8 @@ AI System Programming Laboratory
 | ⚑ 🎲 ❤ | A heart, about half the time. |
 | ⚑ Onigiri 💡home ⤴ | Onigiri jumps only while still at home. |
 | ⚑ 0 ♪ | Nothing at all: the line vanishes. |
+| ⚑ 🔁 🌑wall → | Mochi walks right until she reaches the wall. |
+| ⚑ Onigiri 🔁 🌑near ← | Onigiri walks left until it is beside Mochi. |
 
 ## 6. The grown-ups' corner (hold ⚙)
 

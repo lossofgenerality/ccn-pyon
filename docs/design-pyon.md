@@ -577,4 +577,16 @@ No if and no bracket anywhere: only lines, and the numbers in front of them.
 1. **A stand-alone single page:** a large tiled 2D square, the big brother of the phone's little square, with an input box on top that takes a path such as `>12/noor/spiral_1`, and plays that program with the same creatures, paw prints and lamps.
 2. **It replaces the nine slots of section 21** as the way programs are kept, once the details are settled; the slot-based kernel of 05:57 is not to be deployed.
 
+## 23. Again: the while loop as one more factor of a line (2 December 2026)
+
+*Proposed by Hikari at 02:03; the owner's answers at 02:38: "yes to all". Built and tested the same night.*
+
+1. **The key:** **again** 🔁 (U+E154, もういちど), on the lamps tab in place of wait. It goes with a line's lamps; one a line.
+2. **What it does:** the line's lamps and dice are read before every round; the line is done again while they all read 1. *again 🌑wall →* walks to a wall; *Onigiri again 🌑near ←* walks Onigiri until it is beside Mochi.
+3. **A factor, as numbers are (3.1, yes):** a number in an again line caps its rounds: *again ×3 💡home ⤴* jumps at most three times, and only while at home.
+4. **When the lamps are read (3.2, yes):** after each whole round of the line, never in the middle of one, so a child can predict it, and the kernel and the page agree step by step.
+5. **The ceiling (3.3, yes):** at most 9 rounds, as a line is done at most nine times. When the ceiling is reached with the lamps still lit (*again 💡home 💬*), the one acting is dizzy (💫 9!) and the notes say so; 🛑 still stops everything at once.
+6. **In the monoid:** a number *n* gives *xⁿ* and a lamp *b* gives *b · x*; again gives one term of 1 + *x* + *x*² + …, the first power after which the lamps read 0: the guarded Kleene star. No if, no brackets: still one line, read left to right (patterns, P17).
+7. **Where it lives:** the page's reader (`readInPage`), PyonKernel (`ff_pyonkernel.nb`, `againWords`, `doRound`), the key picture `k-again` in `art/space-keys.svg`; each line's answer carries `again` and `ceiling`.
+
 © Computational Classnotes · CC BY-NC-SA 4.0

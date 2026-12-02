@@ -35,11 +35,13 @@ AI System Programming Laboratory
 
 2.8. **The keys show who acts** (owner, 2 December 2026, 02:11 to 02:13): every key that pictures a creature is drawn by `tools/build.py` for Mochi, for Onigiri and for both, by swapping the body and keeping the key's face, pose and props; the keypad and the strip follow the line's creature.
 
+2.9. **Again 🔁, the while loop** (design, section 23; owner, 2 December 2026, 02:38): on the lamps tab; read in the page and in PyonKernel (`ff_pyonkernel.nb` updated 2 December, 02:40; to be released again in `ccn` by the owner).
+
 ## 3. Held back
 
 3.1. **Program spaces and saving:** their tab and settings are hidden (`SPACES_ON = false`), and PyonKernel has no saving modes, until the path scheme of design section 22 is settled.
 
-3.2. **The "again" marker, eggs, swarms, free form by small nets:** `docs/plan.md`.
+3.2. **Eggs, swarms, free form by small nets:** `docs/plan.md`.
 
 ## 4. The owner's steps, in order
 

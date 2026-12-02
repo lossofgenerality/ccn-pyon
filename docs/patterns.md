@@ -142,4 +142,11 @@ Each entry gives the pattern, its rule, where it came from, and where it is used
 3. **From:** the owner, 28 November 2026, 06:05: "each program forms a cloud object which provides its address, data, synchronization, space for its code and more"; it is how his Unity games are kept in the Wolfram Cloud (05:59).
 4. **Used in:** design, section 22; for the free-form language's other grammars too (P11).
 
+## P19. The while loop is one more factor
+
+1. **The pattern:** a loop with a condition is not a new statement but one more factor in front of a line: *again*, which re-reads the line's lamps after each round and stops when they read 0, capped by the line's number or a fixed ceiling.
+2. **Why:** the grammar keeps its single rule (a line, read left to right, every factor multiplies it); the child learns nothing new about where things go, only one more key.
+3. **In algebra:** the guarded Kleene star, 1 + *x* + *x*² + …, of which the lamps choose one term; with the ceiling, a finite sum, so every program ends.
+4. **From:** the owner, 2 December 2026 ("discuss while boolean as another monoid operation", 29 November; "yes to all", 02:38). Design, section 23.
+
 © Computational Classnotes · CC BY-NC-SA 4.0

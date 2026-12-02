@@ -274,6 +274,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
     { id: "lamp-near", cp: 0xE150, sa: "💡near", en: "near",        ja: "となり",   lamp: ["near", 1], does: "A lamp: 1 when Mochi and Onigiri are side by side or on one square, otherwise 0. The line happens that many times.", words: ["near", "close", "となり"] },
     { id: "lamp-wall", cp: 0xE151, sa: "💡wall", en: "at the wall", ja: "かべ",     lamp: ["wall", 1], does: "A lamp: 1 when the one acting stands against a wall, otherwise 0.", words: ["wall", "かべ"] },
     { id: "lamp-home", cp: 0xE152, sa: "💡home", en: "at home",     ja: "おうち",   lamp: ["home", 1], does: "A lamp: 1 when the one acting is on its home square, otherwise 0.", words: ["home", "おうち"] },
+    { id: "again",     cp: 0xE154, sa: "🔁",     en: "again",       ja: "もういちど", again: true, does: "Again: the line is done again and again while its lamps are lit, read after each round (a while loop). At most 9 rounds, or the number in the line.", words: ["again", "while", "repeat", "もういちど", "また"] },
     { id: "dice",      cp: 0xE153, sa: "🎲",     en: "sometimes",   ja: "ときどき", dice: true, does: "The dice: 1 half the time, 0 the other half.", words: ["dice", "sometimes", "ときどき"] },
     { id: "dark-near", cp: 0xE158, sa: "🌑near", en: "far",         ja: "とおい",   lamp: ["near", 0], does: "A dark lamp, 1 − near: 1 when Mochi and Onigiri are apart, otherwise 0.", words: ["far", "とおい"] },
     { id: "dark-wall", cp: 0xE159, sa: "🌑wall", en: "in the middle", ja: "まんなか", lamp: ["wall", 0], does: "A dark lamp, 1 − wall: 1 when the one acting is away from the walls, otherwise 0.", words: ["middle", "まんなか"] },
@@ -284,7 +285,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
   const PADS = {   // two keypads of twelve, all keys visible; the tabs swap them (design, section 14.3)
     tricks: ["jump", "run", "flip", "nap", "nya", "note", "heart", "surprise", "wait", "twice", "thrice", "stop"],
     space:  ["up", "down", "left", "right", "mochi", "onigiri", "both", "newline", "wait", "twice", "thrice", "stop"],
-    lamps:  ["lamp-near", "lamp-wall", "lamp-home", "dice", "dark-near", "dark-wall", "dark-home", "zero", "wait", "twice", "thrice", "stop"],
+    lamps:  ["lamp-near", "lamp-wall", "lamp-home", "dice", "dark-near", "dark-wall", "dark-home", "zero", "again", "twice", "thrice", "stop"],
   };
   const START = { cp: 0xE101, sa: "⚑" };
   const MAX_TILES = 6, MAX_LINES = 4, MAX_TIMES = 9;
@@ -563,7 +564,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
     const j = await r.json();
     if (!r.ok || !Array.isArray(j.lines)) throw new Error((j && (j.Message || j.message)) || "status " + r.status);
     return { by: j.kernel, notes: j.notes || [], steps: j.steps || [],
-             lines: j.lines.map((l) => ({ who: l.who || "mochi", n: l.times, acts: (l.moves || []).filter((m) => BY[m]), dice: (l.dice || []).length, lamps: l.lamps || [] })) };
+             lines: j.lines.map((l) => ({ who: l.who || "mochi", n: l.times, acts: (l.moves || []).filter((m) => BY[m]), dice: (l.dice || []).length, lamps: l.lamps || [], again: !!l.again, ceiling: !!l.ceiling })) };
   }
   // the page's own small reader, the same rules as PyonKernel's, used only when "this page" is chosen
   const WORDS = new Map();
@@ -573,7 +574,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
   const DICE = ["🎲", "dice", "sometimes", "ときどき"];
   const tokens = [...WORDS.keys(), ...DICE].sort((a, b) => b.length - a.length);
   function readLine(text) {
-    const out = { who: null, nums: [], acts: [], lamps: [], dice: 0, unknown: [] };
+    const out = { who: null, nums: [], acts: [], lamps: [], dice: 0, again: false, unknown: [] };
     let s = text.trim();
     while (s.length) {
       const ws = s.match(/^\s+/); if (ws) { s = s.slice(ws[0].length); continue; }
@@ -583,7 +584,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
       const hit = tokens.find((t) => low.startsWith(t) && (!/^[a-z]/.test(t) || !/^[a-z]/i.test(s.slice(t.length))));
       if (hit) {
         if (DICE.includes(hit)) out.dice++;
-        else { const k = WORDS.get(hit); if (k.dice) out.dice++; else if (k.lamp) out.lamps.push(k.lamp); else if (k.n) out.nums.push(k.n);
+        else { const k = WORDS.get(hit); if (k.again) out.again = true; else if (k.dice) out.dice++; else if (k.lamp) out.lamps.push(k.lamp); else if (k.n) out.nums.push(k.n);
                else if (k.who) out.who = k.id; else if (k.id !== "stop") out.acts.push(k.id); }
         s = s.slice(hit.length); continue;
       }
@@ -602,13 +603,12 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
       if (r.unknown.length) notes.push(`Line ${i + 1}: Mochi did not know ${r.unknown.map((u) => `“${u}”`).join(", ")}, and left it out.`);
       if (!r.acts.length) notes.push(`Line ${i + 1}: no move to do.`);
       // 🎲 is 1 or 0, drawn now; 0 makes the line vanish (patterns, P1, P4).
-      const dice = Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
-      const ids = actor === "both" ? ["mochi", "onigiri"] : [actor];
-      const lamps = r.lamps.map((lp) => ({ lamp: lp[0], lit: !!lp[1], value: lampValue(lp, pos, ids) }));
-      const all = times(r.nums) * times(dice) * times(lamps.map((x) => x.value));
-      if (all > MAX_TIMES) notes.push(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
-      const n = Math.min(MAX_TIMES, all), acts = r.acts.slice(0, 12);
-      for (let k = 1; k <= n; k++) acts.forEach((m, j) => {
+      // again (design, section 23): the lamps and the dice are read before every round; the line goes on while they are 1,
+      // at most 9 rounds, or the number in the line (the guarded star: one term of 1 + x + x² + …).
+      const ids = actor === "both" ? ["mochi", "onigiri"] : [actor], acts = r.acts.slice(0, 12);
+      const readLamps = () => r.lamps.map((lp) => ({ lamp: lp[0], lit: !!lp[1], value: lampValue(lp, pos, ids) }));
+      const drawDice = () => Array.from({ length: r.dice }, () => (Math.random() < 0.5 ? 0 : 1));
+      const round = (k) => acts.forEach((m, j) => {
         if (steps.length >= 80) return;
         const bump = [];
         if (BY[m].arrow) ids.forEach((id) => {
@@ -618,6 +618,19 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
         });
         steps.push({ line: i + 1, round: k, tile: j + 1, move: m, who: actor, at: { mochi: [...pos.mochi], onigiri: [...pos.onigiri] }, bump });
       });
+      if (r.again) {
+        const cap = r.nums.length ? Math.min(MAX_TIMES, times(r.nums)) : MAX_TIMES;
+        let n = 0, first = readLamps(), dice = drawDice(), lamps = first;
+        while (n < cap && times(dice) * times(lamps.map((x) => x.value)) && acts.length && steps.length < 80) { n++; round(n); lamps = readLamps(); dice = drawDice(); }
+        const ceiling = n === cap && !r.nums.length && !!times(dice) * times(lamps.map((x) => x.value));
+        if (ceiling) notes.push(`Line ${i + 1}: again stopped after ${MAX_TIMES} rounds, with the lamps still lit; ${actor === "onigiri" ? "Onigiri" : "Mochi"} is dizzy.`);
+        return { who: actor, n, acts, dice: r.dice, lamps: first, again: true, ceiling };
+      }
+      const dice = drawDice(), lamps = readLamps();
+      const all = times(r.nums) * times(dice) * times(lamps.map((x) => x.value));
+      if (all > MAX_TIMES) notes.push(`Line ${i + 1}: more than ${MAX_TIMES} times; Mochi will do it ${MAX_TIMES} times.`);
+      const n = Math.min(MAX_TIMES, all);
+      for (let k = 1; k <= n; k++) round(k);
       return { who: actor, n, acts, dice: r.dice, lamps };
     });
     return { by: "this page", notes, lines, steps };
@@ -634,6 +647,13 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
     }
   }
 
+  // again reached its ceiling with the lamps still lit (design, section 23): the one acting is dizzy, and the notes say why
+  async function dizzy(res, tok) {
+    const lit = res.lines.filter((l) => l.ceiling); if (!lit.length || tok !== token) return;
+    const cs = movers(lit[lit.length - 1].who || "mochi");
+    cs.forEach((c) => { c.el.classList.add("dizzy"); say(c, "💫 9!", true); VOICE.yawn(c.pitch); });
+    await sleep(1300); cs.forEach((c) => c.el.classList.remove("dizzy")); cs.forEach(rest);
+  }
   // 8. Playing: every step in order, counting aloud, with a glow on the tile being done.
   async function playResult(res, view, tok) {
     if (space || hasArrows(view)) { setSpace(true); await goHome(); }
@@ -716,6 +736,12 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
         await Promise.all(cs.map((c) => anim(c.el, [{ transform: ty(0) }, { transform: ty(-30), offset: 0.4 }, { transform: ty(0) }], 420))); cs.forEach(rest); });
       return;
     }
+    if (k.again) {   // again (design, section 23): one a line, placed with the lamps
+      if (tileCount(l) >= MAX_TILES || l.lamps.includes("again")) { full(); return; }
+      l.lamps.push(k.id); history.push({ li: cur, type: "lamp" }); draw();
+      const cs = movers(whoOf(cur)); cs.forEach((c) => say(c, "🔁", true)); setTimeout(() => cs.forEach(rest), 900);
+      return;
+    }
     if (k.lamp || k.dice) {
       if (tileCount(l) >= MAX_TILES) { full(); return; }
       l.lamps.push(k.id); history.push({ li: cur, type: "lamp" }); draw();
@@ -793,6 +819,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
       const res = await read(text, tok);
       if (!res) { if (tok === token) setPlaying(false); return; }
       await playResult(res, view, tok);
+      await dizzy(res, tok);
       await cheer(tok);
       if (tok === token) { setPlaying(false); draw(); }
     });
@@ -853,9 +880,10 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
     corner.close(); stopAll(); setPlaying(true);
     const lampId = (x) => (x.lit ? "lamp-" : "dark-") + x.lamp;
     const view = res.lines.map((l, i) => ({ who: i === 0 || l.who !== res.lines[i - 1].who ? l.who : null,
-      lamps: [...(l.lamps || []).map(lampId), ...Array(l.dice || 0).fill("dice")], nums: [], acts: l.acts.slice(0, MAX_TILES), label: l.n }));
+      lamps: [...(l.again ? ["again"] : []), ...(l.lamps || []).map(lampId), ...Array(l.dice || 0).fill("dice")], nums: [], acts: l.acts.slice(0, MAX_TILES), label: l.n }));
     then(async (tok) => {
       await playResult(res, view, tok);
+      await dizzy(res, tok);
       await cheer(tok);
       if (tok === token) { setPlaying(false); draw(); }
     });
@@ -879,7 +907,7 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
       [...t].filter((ch) => ch.trim()).forEach((ch) => {
         const k = BYCP[ch.codePointAt(0)];
         if (!k || ch.codePointAt(0) === START.cp) return;
-        if (k.who) l.who = k.id; else if (k.lamp || k.dice) l.lamps.push(k.id);
+        if (k.who) l.who = k.id; else if (k.lamp || k.dice || k.again) l.lamps.push(k.id);
         else if (k.n !== undefined) l.nums.push(k.n); else if (k.id !== "stop" && k.id !== "newline") l.acts.push(k.id);
       });
       if (tileCount(l) > MAX_TILES) l.acts = l.acts.slice(0, Math.max(0, MAX_TILES - l.lamps.length - l.nums.length));

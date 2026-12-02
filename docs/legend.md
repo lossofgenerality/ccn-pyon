@@ -1,6 +1,6 @@
 # Pyon · The legend of the keys
 
-*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 28 November 2026, 06:00 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
+*What every key does, on the three keypads of the Pyon page (design, sections 14, 19 and 20). Generated 2 December 2026, 02:44 UTC by `tools/legend.py` from the page's own table of keys, so that it always agrees with the page, whose ? button shows the same legend.*
 
 *By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory*
 
@@ -52,7 +52,7 @@
 | <img src="legend/dark-wall.svg" width="48" alt="in the middle"> | **in the middle** · まんなか | `🌑wall` · U+E159 | A dark lamp, 1 − wall: 1 when the one acting is away from the walls, otherwise 0. |
 | <img src="legend/dark-home.svg" width="48" alt="away"> | **away** · おでかけ | `🌑home` · U+E15A | A dark lamp, 1 − home: 1 when the one acting is away from its home square, otherwise 0. |
 | <img src="legend/zero.svg" width="48" alt="never"> | **never** · ゼロ | `0` · U+0030 | ×0: the line never happens; it is switched off. |
-| <img src="legend/wait.svg" width="48" alt="wait"> | **wait** · まって | `⏳` · U+E130 | Waits a moment. |
+| <img src="legend/again.svg" width="48" alt="again"> | **again** · もういちど | `🔁` · U+E154 | Again: the line is done again and again while its lamps are lit, read after each round (a while loop). At most 9 rounds, or the number in the line. |
 | <img src="legend/twice.svg" width="48" alt="two times"> | **two times** · にかい | `×2` · U+E131 | Does the whole line two times: a number in front of the line. |
 | <img src="legend/thrice.svg" width="48" alt="three times"> | **three times** · さんかい | `×3` · U+E132 | Does the whole line three times: a number in front of the line. |
 | <img src="legend/stop.svg" width="48" alt="stop"> | **stop** · ストップ | `🛑` · U+E133 | Stops everything at once; puts no tile in the strip. |
