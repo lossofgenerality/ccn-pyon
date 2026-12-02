@@ -25,11 +25,11 @@ AI System Programming Laboratory
 
 <img src="screenshots/iphone.png" alt="Pyon on a phone" width="260">
 
-2.1. **The stage,** at the top: Mochi (cream, round) and Onigiri (the rice ball). **?** at the top left shows what every key does; **⚙** at the top right, held for a second, opens the grown-ups' corner; between them, **👋 Welcome**, **⬇ Install** and **↻ Update**.
+2.1. **The stage,** at the top: Mochi (cream, round) and Onigiri (the rice ball), and the square when the story has arrows. It has nothing else on it, so the square is as large as it can be.
 
 2.2. **The story strip,** in the middle: up to four lines, each of up to six tiles, beginning with the green ⚑. The line with a coloured edge is the current one: new tiles go there. **↺** takes back the last thing done; **▶** plays the story, and while playing it is **■**, which stops.
 
-2.3. **The keypad,** at the bottom: twelve keys in three rows, and three tabs above it that swap it:
+2.3. **The keypad,** at the bottom: twelve keys in three rows, and three tabs above it that swap it. Beside the tabs are five small round buttons: **?** (what every key does), **👋** (the welcome page), **⬇** (install), **↻** (update) and **⚙** (held for a second: the grown-ups' corner). The tabs:
 
 2.3.1. **tricks** (the cat tab): jump, run, flip, nap; nya, sing, heart, surprise; wait, two times, three times, stop;
 
@@ -108,7 +108,7 @@ AI System Programming Laboratory
 
 7.2. **A key does nothing and the strip shakes:** the line is full (six tiles), the story is full (four lines), or the line would be done more than nine times.
 
-7.3. **An old version seems to be running:** tap **↻ Update** on the top bar (online).
+7.3. **An old version seems to be running:** tap the round **↻** beside the keypad's tabs (online).
 
 7.4. **No sound:** check *Sounds* in the corner, and the phone's silent switch; names are said by the device's own speech voice.
 

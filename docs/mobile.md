@@ -27,7 +27,7 @@ AI System Programming Laboratory
 
 ## 2. Installing
 
-2.0. **The Install button** is on the welcome page and on the game's top bar (⬇ Install). Where the browser can install by itself (Chrome, Edge, Android), it asks at once; elsewhere it says the steps for that device, as in the table. Installed, the button is hidden on the game and reads *✓ Installed* on the welcome page.
+2.0. **The Install button** is on the welcome page and in the game, among the small round buttons beside the keypad's tabs (⬇). Where the browser can install by itself (Chrome, Edge, Android), it asks at once; elsewhere it says the steps for that device, as in the table. Installed, the button is hidden on the game and reads *✓ Installed* on the welcome page.
 
 | Device | How |
 |---|---|
@@ -53,7 +53,7 @@ AI System Programming Laboratory
 
 3.3. **The keypad** is at the bottom: twelve keys, four a row, and three tabs that swap it: tricks, the square, and the lamps.
 
-3.4. **The buttons on the stage:** **?** shows what every key does; **⚙**, held for a second so that a child does not open it by chance, opens the grown-ups' corner; the top bar between them holds **👋 Welcome** (the welcome page), **⬇ Install** and **↻ Update**.
+3.4. **The small round buttons beside the keypad's tabs:** **?** shows what every key does; **👋** opens the welcome page; **⬇** installs; **↻** updates; **⚙**, held for a second so that a child does not open it by chance, opens the grown-ups' corner. They sit off the stage, so the square has the whole stage (owner, 2 December 2026, 01:24).
 
 3.5. Pyon is laid out for screens from 360 pixels wide, upright; the phone's notch and home bar are kept clear.
 
@@ -61,7 +61,7 @@ AI System Programming Laboratory
 
 <img src="screenshots/corner-phone.png" alt="The grown-ups' corner, with the Update button" width="260">
 
-4.1. **Where:** on the game's top bar (↻ Update), on the welcome page, and in the grown-ups' corner (hold ⚙), under the preview notice. In the corner and at the foot of the welcome page are the version, the build and the date it was made, for example *Pyon 1.0a1 · build 2026.12.02-0000 · 2 December 2026, 00:00 UTC*.
+4.1. **Where:** in the game, the round **↻** beside the keypad's tabs; on the welcome page, and in the grown-ups' corner (hold ⚙), under the preview notice. In the corner and at the foot of the welcome page are the version, the build and the date it was made, for example *Pyon 1.0a1 · build 2026.12.02-0000 · 2 December 2026, 00:00 UTC*.
 
 4.2. **What it does:** it reinstalls Pyon inside itself. It first checks the connection; **offline it changes nothing** and says *No connection: the app was not changed*. Online, it deletes Pyon's own offline copy, fetches every file afresh, reloads, and says *Updated*, with the version now running.
 
@@ -69,7 +69,7 @@ AI System Programming Laboratory
 
 4.4. **It never interrupts a story:** while a story is playing, it asks for it to be stopped first.
 
-4.5. **A new release is noticed by itself** when Pyon is opened, when it is brought back to the screen, and every half hour: the buttons then read **Update now** (orange on the top bar), a small orange dot appears on ⚙, and a notice says which release is ready. Pyon never reloads by itself.
+4.5. **A new release is noticed by itself** when Pyon is opened, when it is brought back to the screen, and every half hour: the buttons then read **Update now** (in the game, ↻ turns orange), a small orange dot appears on ⚙, and a notice says which release is ready. Pyon never reloads by itself.
 
 ## 5. On a computer
 

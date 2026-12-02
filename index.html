@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aK+KqyrTMy9fJI1YCh0WCrY6jQu4lI+HpoGHu9XQz9E='; style-src 'sha256-tUWOwRb0QXQAR8aWNcebohRHMOt6lT86y0GfEK0f3hU='; connect-src 'self' https://www.wolframcloud.com; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WZVFS/NGqjheE1RdSbHJrpzCxhHZQwT0PDNVvwIMV34='; style-src 'sha256-OsRlmodV15NdUaH0b3zyJRMVlZKhzrM5VshceW9oyGM='; connect-src 'self' https://www.wolframcloud.com; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Pyon (ぴょん): a picture language in which Mochi and Onigiri are programmed with a keypad. A preview for grown-ups.">
@@ -60,11 +60,12 @@
   .ingrid .bubble { font-size: 15px; padding: 1px 7px; border-width: 2px; }
   .bubble.on { opacity: 1; }
   .bubble.pink { color: #e0457b; border-color: #ff9ec2; }
-  #gear { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; z-index: 4;
-          background: rgba(255,255,255,.55); color: #9a8aa8; font-size: 18px; padding: 0; }
+  /* the small round tools at the right of the tabs: ?, welcome, install, update, ⚙ (kept off the stage, so the board has it all) */
+  .tools { margin-left: auto; display: flex; align-items: center; gap: 3px; }
+  .tool { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
+          background: #efe6da; color: #7c6a8a; font: 800 15px/1 system-ui, sans-serif; text-decoration: none; }
   #gear.hold { background: #ffe3b8; }
-  #help { position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; z-index: 4;
-          background: rgba(255,255,255,.55); color: #9a8aa8; font: 800 18px system-ui; padding: 0; }
+  #ccn-update-bar.new { background: #f59e0b; color: #fff; }
   .legend { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
   .legend td { border-top: 1px solid #f1e6d8; padding: 4px 6px; vertical-align: middle; }
   .legend td:first-child { width: 46px; padding-left: 0; }
@@ -102,9 +103,9 @@
   .round:active { transform: translateY(3px); box-shadow: none; }
 
   /* 3. Two keypads of twelve keys, swapped by two picture tabs, as in the CCN Keypad */
-  #tabs { display: flex; gap: 8px; padding: 8px 12px 0; }
-  .tab { border: 0; padding: 4px 14px; height: 44px; border-radius: 14px 14px 6px 6px; background: #efe6da; opacity: .7; }
-  .tab svg { width: 34px; height: 34px; display: block; }
+  #tabs { display: flex; align-items: flex-end; gap: 6px; padding: 6px 10px 0; }
+  .tab { border: 0; padding: 4px 9px; height: 42px; border-radius: 14px 14px 6px 6px; background: #efe6da; opacity: .7; }
+  .tab svg { width: 32px; height: 32px; display: block; }
   .tab.on { background: #fff; opacity: 1; box-shadow: 0 -2px 0 #ffd28a inset; }
   #pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 12px 6px; }
   #pad.three { grid-template-columns: repeat(3, 1fr); }
@@ -120,14 +121,9 @@
   .key.off { opacity: .45; }
   #space-code { font: 16px ui-monospace, Menlo, monospace; padding: 6px 8px; border: 2px solid #f1dfc4; border-radius: 10px; width: 14ch; }
   .small-note { font-size: 13px; color: #8a7a6a; margin: 4px 0 0; }
-  .stamp { text-align: center; font-size: 10px; color: #b3a79a; padding: 2px 0 8px; }
 
   /* 3b. A new release: a small dot on ⚙; the status line of the Update button */
-  #relbar { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 6px; }
-  .rel { border: 0; border-radius: 999px; padding: 6px 10px; font: 700 12px/1 system-ui, sans-serif; color: #5b3f8c; background: rgba(255,255,255,.85);
-         box-shadow: 0 2px 6px rgba(90,60,140,.18); text-decoration: none; white-space: nowrap; }
-  .rel.new { background: #f59e0b; color: #fff; }
-  #gear.new::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+  #gear.new::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
   .upd-say { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; max-width: 90vw;
              margin: 0; padding: 8px 14px; border-radius: 12px; background: #3b2f2f; color: #fff; font-size: 14px; white-space: pre-line; text-align: center; }
   .preview { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: #fff1d6; color: #7a4b12; font-size: 13px; }
@@ -201,13 +197,6 @@
     <div id="grid"></div>
     <div class="actor" id="mochi"><div class="body"></div><span class="bubble"></span></div>
     <div class="actor" id="onigiri"><div class="body"></div><span class="bubble"></span></div>
-    <button id="gear" type="button" aria-label="Grown-ups' corner: hold">⚙</button>
-    <button id="help" type="button" aria-label="What the keys do">?</button>
-    <nav id="relbar" aria-label="Pyon">
-      <a class="rel" id="to-welcome" href="welcome.html">👋 Welcome</a>
-      <button class="rel" id="ccn-install" type="button">⬇ Install</button>
-      <button class="rel" id="ccn-update-bar" type="button">↻ Update</button>
-    </nav>
   </section>
   <section id="strip" aria-label="the story strip">
     <div id="lines"></div>
@@ -221,9 +210,15 @@
     <button class="tab" type="button" data-pad="space" aria-label="the square"><svg viewBox="0 0 200 200"><use href="#tab-space"/></svg></button>
     <button class="tab" type="button" data-pad="lamps" aria-label="the lamps"><svg viewBox="0 0 200 204"><use href="#tab-lamps"/></svg></button>
     <button class="tab" type="button" data-pad="spaces" aria-label="the program space"><svg viewBox="0 0 200 204"><use href="#tab-spaces"/></svg></button>
+    <span class="tools">
+      <button class="tool" id="help" type="button" aria-label="What the keys do" title="What the keys do">?</button>
+      <a class="tool" id="to-welcome" href="welcome.html" aria-label="Welcome: how to play" title="Welcome: how to play">👋</a>
+      <button class="tool" id="ccn-install" type="button" aria-label="Install Pyon" title="Install Pyon">⬇</button>
+      <button class="tool" id="ccn-update-bar" type="button" aria-label="Update Pyon" title="Update Pyon">↻</button>
+      <button class="tool" id="gear" type="button" aria-label="Grown-ups' corner: hold" title="Grown-ups' corner: hold for a second">⚙</button>
+    </span>
   </nav>
   <section id="pad" aria-label="the keypad"></section>
-  <div class="stamp" id="stamp"></div>
 </div>
 
 <dialog id="legend">
@@ -289,7 +284,7 @@
 <script>
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const APP_BUILD = '2026.12.02-0112';
+const APP_BUILD = '2026.12.02-0127';
 const SPACES_ON = false;           // program spaces wait for the path scheme (design, section 22); not in this release
 // Pyon · the release: Install and Update, shared by the game (index.html) and the welcome page (welcome.html).
 // tools/build.py puts this file, unchanged, in place of the RELEASE-JS marker in both pages, so there is one copy of the code.
@@ -554,7 +549,7 @@ const PyonRelease = (() => {
   let at = home();
   const gridEl = $("#grid"), stage = $("#stage");
   function layout() {
-    const W = stage.clientWidth, H = stage.clientHeight, side = Math.max(120, Math.min(W - 24, H - 24));
+    const W = stage.clientWidth, H = stage.clientHeight, side = Math.max(120, Math.min(W - 12, H - 12));   // the whole stage: the tools sit by the tabs, not on it
     cell = side / g; gx = (W - side) / 2; gy = (H - side) / 2;
     Object.assign(gridEl.style, { left: gx + "px", top: gy + "px", width: side + "px", height: side + "px",
       gridTemplateColumns: `repeat(${g}, 1fr)`, gridTemplateRows: `repeat(${g}, 1fr)` });
@@ -1130,7 +1125,7 @@ const PyonRelease = (() => {
   function showRelease() {
     const n = PyonRelease.hasNewer();
     $("#ccn-update").textContent = PyonRelease.updateLabel();
-    $("#ccn-update-bar").textContent = n ? "↻ Update now" : "↻ Update";
+    $("#ccn-update-bar").title = n ? "Update now: a new release is ready" : "Update Pyon";
     $("#ccn-update-bar").classList.toggle("new", n);
     $("#gear").classList.toggle("new", n);
     $("#ccn-install").hidden = PyonRelease.installed();
@@ -1141,7 +1136,6 @@ const PyonRelease = (() => {
   $("#version-line").textContent = versionLine();
   PyonRelease.start({ build: APP_BUILD, busy: () => $("#play").classList.contains("playing"), onChange: showRelease });
 
-  $("#stamp").textContent = `${RELEASE} · preview for grown-ups · build ${APP_BUILD} · © Computational Classnotes · CC BY-NC-SA 4.0`;
   $("#foot").textContent = `${versionLine()}. Stories are read by PyonKernel in the CCN Cloud, or by this page when chosen or offline. © Computational Classnotes · CC BY-NC-SA 4.0`;
 })();
 </script>
