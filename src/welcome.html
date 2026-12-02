@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     Pyon · ぴょん · the welcome page: simple instructions for children and for parents, with Mochi and Onigiri in many poses.
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     This is the source: tools/build.py puts the poses (art/poses.svg) and the key pictures in place of POSES and KEY-ART,
+     the shared Install and Update code (src/release.js) in place of RELEASE-JS, stamps the build, adds the security policy,
+     and writes welcome.html. Edit this file, not that one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Welcome to Pyon (ぴょん): teach Mochi and Onigiri new tricks with picture keys. Simple steps for children and for grown-ups.">
+<meta name="theme-color" content="#ffe3f1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Welcome to Pyon · ぴょん</title>
+<style>
+  :root { --ink: #3b2f2f; --pink: #ff6fa5; --lav: #8b5cf6; --sky: #4aa8ff; --sun: #ffc93c; --mint: #34c38f; --cream: #fffaf3; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--cream);
+         font: 17px/1.45 system-ui, -apple-system, "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  a { color: var(--lav); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .pose { display: block; width: 100%; height: auto; }
+
+  /* the top */
+  header.hero { background: linear-gradient(160deg, #ffe3f1 0%, #f1e6ff 45%, #dff1ff 100%); padding: calc(12px + env(safe-area-inset-top)) 0 34px;
+                border-radius: 0 0 36px 36px; overflow: hidden; }
+  .logo { display: block; width: 130px; height: auto; }
+  .hero h1 { margin: 8px 0 0; font-size: clamp(42px, 11vw, 76px); line-height: 1; letter-spacing: -1px; color: var(--pink);
+             text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(139, 92, 246, .25); }
+  .hero h1 small { display: block; font-size: .42em; color: var(--lav); text-shadow: none; letter-spacing: 0; margin-top: 6px; }
+  .hero p.lead { font-size: 21px; margin: 12px 0 0; font-weight: 700; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; }
+  .friends { max-width: 440px; margin: 0 auto; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { border: 0; border-radius: 999px; padding: 14px 22px; font: 800 18px/1 system-ui, sans-serif; color: #fff; cursor: pointer;
+         text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 rgba(0,0,0,.15); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+  .play { background: #22a34a; font-size: 22px; padding: 16px 28px; }
+  .install { background: var(--sky); }
+  .update { background: var(--lav); }
+  .update.new { background: #f59e0b; }
+  .preview { margin-top: 14px; font-size: 14px; background: rgba(255,255,255,.75); border-radius: 14px; padding: 8px 12px; display: inline-block; }
+
+  /* the sections */
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 30px; margin: 0 0 4px; }
+  h2 .tag { display: inline-block; font-size: 14px; padding: 4px 10px; border-radius: 999px; color: #fff; vertical-align: middle; margin-left: 6px; }
+  .sub { margin: 0 0 16px; color: #7a6a5a; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .card { background: #fff; border-radius: 24px; padding: 12px 14px 16px; box-shadow: 0 4px 14px rgba(90, 60, 140, .10); position: relative; }
+  .card .num { position: absolute; top: 10px; left: 12px; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 900;
+               display: grid; place-items: center; font-size: 18px; }
+  .card h3 { margin: 4px 0 2px; font-size: 21px; }
+  .card p { margin: 0; font-size: 16px; }
+  .card .art { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 140px; }
+  .card .art .pose { width: 140px; }
+  .key { width: 62px; height: 63px; flex: none; }
+  .key.small { width: 46px; height: 47px; }
+  .c1 { background: #fff0f6; } .c2 { background: #eef6ff; } .c3 { background: #fff8e6; } .c4 { background: #effbf4; } .c5 { background: #f5efff; } .c6 { background: #fff1ec; }
+  .n1 { background: var(--pink); } .n2 { background: var(--sky); } .n3 { background: var(--sun); color: #5a4300; } .n4 { background: var(--mint); } .n5 { background: var(--lav); } .n6 { background: #ff8a5c; }
+  .kids .card:hover .pose { animation: hop .5s ease-in-out; }
+  @keyframes hop { 40% { transform: translateY(-12px); } }
+
+  /* stories to try */
+  .story { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: #fff; border-radius: 20px; padding: 10px 12px; margin: 10px 0;
+           box-shadow: 0 3px 10px rgba(90, 60, 140, .08); }
+  .story .flag { width: 46px; height: 47px; border-radius: 12px; background: #22a34a; color: #fff; display: grid; place-items: center; font-size: 22px; }
+  .story .says { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .story .says .pose { width: 76px; }
+
+  /* the poses parade */
+  .parade { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .parade figure { margin: 0; text-align: center; background: #fff; border-radius: 18px; padding: 6px 4px 8px; }
+  .parade figcaption { font-size: 13px; font-weight: 700; color: #7a6a5a; }
+
+  /* for grown-ups */
+  .grown .card { background: #fff; }
+  .grown .card h3 { font-size: 18px; }
+  .grown .icon { font-size: 30px; }
+  .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { background: #fff; padding: 8px 14px; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: 0 2px 8px rgba(90, 60, 140, .1); }
+
+  .end { text-align: center; }
+  .end .hop { max-width: 360px; margin: 0 auto 10px; }
+  footer { margin-top: 30px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); background: #f1e6ff; text-align: center; font-size: 14px; color: #6b5a7a; }
+  footer .pose { width: 90px; display: inline-block; }
+  .upd-say { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; max-width: 92vw;
+             margin: 0; padding: 10px 16px; border-radius: 14px; background: #3b2f2f; color: #fff; font-size: 15px; white-space: pre-line; text-align: center; }
+  @media (max-width: 640px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .friends { order: -1; max-width: 330px; }
+    .hero h1, .hero p.lead { text-align: center; }
+    .buttons { justify-content: center; }
+    .hero .preview { display: block; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .friends, .kids .card:hover .pose { animation: none; } }
+</style>
+</head>
+<body>
+<!--KEY-ART-->
+<!--POSES-->
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="art/ccn-brand-stacked.png" alt="Computational Classnotes">
+    <div class="hero-grid">
+      <div>
+        <h1>Pyon <small>ぴょん · the hop!</small></h1>
+        <p class="lead">Teach Mochi and Onigiri new tricks, with picture keys. No reading needed!</p>
+        <div class="buttons">
+          <a class="btn play" href="index.html">▶ Play</a>
+          <button class="btn install" id="ccn-install" type="button">⬇ Install</button>
+          <button class="btn update" id="ccn-update" type="button">↻ Update</button>
+        </div>
+        <span class="preview">A preview for grown-ups: try it with your child beside you.</span>
+      </div>
+      <svg class="pose friends" viewBox="0 0 440 260" role="img" aria-label="Mochi and Onigiri, side by side"><use href="#pose-both-friends"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kids" id="children">
+    <h2>For children <span class="tag n1">🧒 5 steps</span></h2>
+    <p class="sub">Tap, tap, ▶ … and watch!</p>
+    <div class="cards">
+      <div class="card c1"><span class="num n1">1</span>
+        <div class="art"><svg class="key" viewBox="0 0 200 204"><use href="#k-jump"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-jump"/></svg></div>
+        <h3>Tap a key</h3><p>Mochi does it at once! Its picture goes in the strip.</p></div>
+      <div class="card c2"><span class="num n2">2</span>
+        <div class="art"><svg class="key" viewBox="0 0 200 204"><use href="#k-nya"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-nya"/></svg></div>
+        <h3>Add more</h3><p>Jump, then にゃ! Up to six pictures in a line.</p></div>
+      <div class="card c3"><span class="num n3">3</span>
+        <div class="art"><span class="btn play" aria-hidden="true">▶</span><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-wave"/></svg></div>
+        <h3>Press ▶</h3><p>They play your whole story. ↺ takes back the last one.</p></div>
+      <div class="card c4"><span class="num n4">4</span>
+        <div class="art"><svg class="key" viewBox="0 0 200 204"><use href="#k-twice"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-heart"/></svg></div>
+        <h3>×2 does it again</h3><p>Paws ×2 and ×3 make the whole line happen 2 or 3 times.</p></div>
+      <div class="card c5"><span class="num n5">5</span>
+        <div class="art"><svg class="key" viewBox="0 0 200 204"><use href="#k-right"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-walk"/></svg></div>
+        <h3>Walk the squares</h3><p>Arrows move one square. At a wall … squish!</p></div>
+      <div class="card c6"><span class="num n6">★</span>
+        <div class="art"><svg class="key" viewBox="0 0 200 204"><use href="#k-lamp-near"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-think"/></svg></div>
+        <h3>Magic lamps</h3><p>A lamp lights up only when it is true: “near”, “wall”, “home”.</p></div>
+    </div>
+  </section>
+
+  <section id="try">
+    <h2>Stories to try <span class="tag n2">🎬</span></h2>
+    <p class="sub">Tap these keys, then ▶.</p>
+    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-thrice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-jump"/></svg>
+      <span class="says">three jumps! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-jump"/></svg></span></div>
+    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-note"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-heart"/></svg>
+      <span class="says">a song and a heart <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-sing"/></svg></span></div>
+    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg>
+      <svg class="key small" viewBox="0 0 200 204"><use href="#k-newline"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-lamp-near"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-nya"/></svg>
+      <span class="says">walk over, then にゃ if near <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-nya"/></svg></span></div>
+    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-dice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-flip"/></svg>
+      <span class="says">maybe a flip … maybe not! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-flip"/></svg></span></div>
+    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-zero"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-nap"/></svg>
+      <span class="says">0 makes the line vanish <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-surprise"/></svg></span></div>
+  </section>
+
+  <section id="friends">
+    <h2>Meet the friends <span class="tag n5">💕</span></h2>
+    <p class="sub"><b>Mochi</b> (もち) is a soft round rice cake. <b>Onigiri</b> (おにぎり) is a rice ball with a seaweed coat.</p>
+    <div class="parade">
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-wave"/></svg><figcaption>hello!</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-jump"/></svg><figcaption>jump</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-run"/></svg><figcaption>run</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-nap"/></svg><figcaption>nap</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-flip"/></svg><figcaption>flip</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-heart"/></svg><figcaption>heart</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-sing"/></svg><figcaption>sing</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-surprise"/></svg><figcaption>wow!</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-nap"/></svg><figcaption>zzz</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-run"/></svg><figcaption>dash</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-walk"/></svg><figcaption>walk</figcaption></figure>
+      <figure><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-think"/></svg><figcaption>think</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="grown" id="parents">
+    <h2>For parents and teachers <span class="tag n4">👩‍👧 1 minute</span></h2>
+    <p class="sub">Pyon is a first programming language, made of pictures. A story is lines; numbers repeat a line; 0 and the lamps decide whether it happens.</p>
+    <div class="cards">
+      <div class="card"><div class="icon">🧑‍🤝‍🧑</div><h3>Sit beside your child</h3><p>Pyon 1.0a1 is a preview for grown-ups. Try it together; it is not yet released for children to use on their own.</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>Nothing asked, nothing kept</h3><p>No name, account or age. No cookies, no tracking, no adverts. Only the story is sent, to be read.</p></div>
+      <div class="card"><div class="icon">⚙</div><h3>The grown-ups' corner</h3><p>Hold ⚙ for a second: language, sounds, key size, the square's size, typed phrases, and Update.</p></div>
+      <div class="card"><div class="icon">⬇</div><h3>Install</h3><p>Tap Install above. On iPhone and iPad: Share, then Add to Home Screen. It then opens like an app.</p></div>
+      <div class="card"><div class="icon">↻</div><h3>Update</h3><p>Tap Update (here, on the game's top bar, or in the corner). It fetches the newest Pyon; offline it changes nothing.</p></div>
+      <div class="card"><div class="icon">✈</div><h3>Works offline</h3><p>Once opened, Pyon plays without a connection; the page reads the stories itself.</p></div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/user-guide.md" target="_blank" rel="noopener">📖 User guide</a>
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/mobile.md" target="_blank" rel="noopener">📱 Phones and computers</a>
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/privacy-and-safety.md" target="_blank" rel="noopener">🔒 Privacy and safety</a>
+      <a href="https://github.com/lossofgenerality/ccn-pyon/blob/main/docs/legend.md" target="_blank" rel="noopener">🗝 Every key</a>
+    </div>
+  </section>
+
+  <section class="end">
+    <svg class="pose hop" viewBox="0 0 440 260" role="img" aria-label="Mochi and Onigiri hopping"><use href="#pose-both-hop"/></svg>
+    <a class="btn play" href="index.html">▶ Let's play!</a>
+  </section>
+</main>
+
+<footer>
+  <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-wave"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-wave"/></svg>
+  <div id="version-line"></div>
+  <div>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory</div>
+  <div>© Computational Classnotes · CC BY-NC-SA 4.0</div>
+</footer>
+<script>
+"use strict";
+// © Computational Classnotes · CC BY-NC-SA 4.0
+const APP_BUILD = 'unbuilt';
+/*RELEASE-JS*/
+(() => {
+  const $ = (q) => document.querySelector(q);
+  function showRelease() {
+    $("#ccn-install").textContent = PyonRelease.installed() ? "✓ Installed" : "⬇ Install";
+    $("#ccn-update").textContent = PyonRelease.hasNewer() ? "↻ Update now" : "↻ Update";
+    $("#ccn-update").classList.toggle("new", PyonRelease.hasNewer());
+  }
+  $("#ccn-install").addEventListener("click", PyonRelease.install);
+  $("#ccn-update").addEventListener("click", PyonRelease.reinstall);
+  $("#version-line").textContent = PyonRelease.versionLine(APP_BUILD) + " · a preview for grown-ups";
+  PyonRelease.start({ build: APP_BUILD, onChange: showRelease });
+})();
+</script>
+</body>
+</html>

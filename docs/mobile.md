@@ -11,7 +11,7 @@ AI System Programming Laboratory
 
 *CCN's standing decision for every app (GitHub ccn-hoshino-and-colleagues, `common/app-delivery.md`; first made for CCN Project Management, 28 November 2026). Pyon follows it.*
 
-1.1. Pyon is a progressive web app: one page, at https://lossofgenerality.github.io/ccn-pyon/, which installs on iPhones, iPads, Android phones and tablets, Windows, macOS, Linux and ChromeOS, with its own icon and window, and opens and plays offline.
+1.1. Pyon is a progressive web app: one page, at https://lossofgenerality.github.io/ccn-pyon/ (the welcome page, with simple steps for children and parents, is https://lossofgenerality.github.io/ccn-pyon/welcome.html), which installs on iPhones, iPads, Android phones and tablets, Windows, macOS, Linux and ChromeOS, with its own icon and window, and opens and plays offline.
 
 1.2. There are no store builds, because:
 
@@ -26,6 +26,8 @@ AI System Programming Laboratory
 1.3. **A store build is made only at the owner's word, as a later release:** for Google Play, a Trusted Web Activity of this page (Bubblewrap), signed with a key the owner keeps; for the App Store, a thin native shell (Capacitor) around the same files.
 
 ## 2. Installing
+
+2.0. **The Install button** is on the welcome page and on the game's top bar (⬇ Install). Where the browser can install by itself (Chrome, Edge, Android), it asks at once; elsewhere it says the steps for that device, as in the table. Installed, the button is hidden on the game and reads *✓ Installed* on the welcome page.
 
 | Device | How |
 |---|---|
@@ -51,7 +53,7 @@ AI System Programming Laboratory
 
 3.3. **The keypad** is at the bottom: twelve keys, four a row, and three tabs that swap it: tricks, the square, and the lamps.
 
-3.4. **The two small buttons on the stage:** **?** shows what every key does; **⚙**, held for a second so that a child does not open it by chance, opens the grown-ups' corner.
+3.4. **The buttons on the stage:** **?** shows what every key does; **⚙**, held for a second so that a child does not open it by chance, opens the grown-ups' corner; the top bar between them holds **👋 Welcome** (the welcome page), **⬇ Install** and **↻ Update**.
 
 3.5. Pyon is laid out for screens from 360 pixels wide, upright; the phone's notch and home bar are kept clear.
 
@@ -59,7 +61,7 @@ AI System Programming Laboratory
 
 <img src="screenshots/corner-phone.png" alt="The grown-ups' corner, with the Update button" width="260">
 
-4.1. **Where:** in the grown-ups' corner (hold ⚙), at the top, under the preview notice. Beside it are the version, the build and the date it was made, for example *Pyon 1.0a1 · build 2026.12.02-0000 · 2 December 2026, 00:00 UTC*.
+4.1. **Where:** on the game's top bar (↻ Update), on the welcome page, and in the grown-ups' corner (hold ⚙), under the preview notice. In the corner and at the foot of the welcome page are the version, the build and the date it was made, for example *Pyon 1.0a1 · build 2026.12.02-0000 · 2 December 2026, 00:00 UTC*.
 
 4.2. **What it does:** it reinstalls Pyon inside itself. It first checks the connection; **offline it changes nothing** and says *No connection: the app was not changed*. Online, it deletes Pyon's own offline copy, fetches every file afresh, reloads, and says *Updated*, with the version now running.
 
@@ -67,7 +69,7 @@ AI System Programming Laboratory
 
 4.4. **It never interrupts a story:** while a story is playing, it asks for it to be stopped first.
 
-4.5. **A new release is noticed by itself** when Pyon is opened, when it is brought back to the screen, and every half hour: the button then reads **Update now**, a small orange dot appears on ⚙, and a notice says which release is ready. Pyon never reloads by itself.
+4.5. **A new release is noticed by itself** when Pyon is opened, when it is brought back to the screen, and every half hour: the buttons then read **Update now** (orange on the top bar), a small orange dot appears on ⚙, and a notice says which release is ready. Pyon never reloads by itself.
 
 ## 5. On a computer
 

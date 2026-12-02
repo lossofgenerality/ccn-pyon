@@ -122,6 +122,10 @@
   .stamp { text-align: center; font-size: 10px; color: #b3a79a; padding: 2px 0 8px; }
 
   /* 3b. A new release: a small dot on ⚙; the status line of the Update button */
+  #relbar { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 6px; }
+  .rel { border: 0; border-radius: 999px; padding: 6px 10px; font: 700 12px/1 system-ui, sans-serif; color: #5b3f8c; background: rgba(255,255,255,.85);
+         box-shadow: 0 2px 6px rgba(90,60,140,.18); text-decoration: none; white-space: nowrap; }
+  .rel.new { background: #f59e0b; color: #fff; }
   #gear.new::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
   .upd-say { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 50; max-width: 90vw;
              margin: 0; padding: 8px 14px; border-radius: 12px; background: #3b2f2f; color: #fff; font-size: 14px; white-space: pre-line; text-align: center; }
@@ -154,6 +158,11 @@
     <div class="actor" id="onigiri"><div class="body"></div><span class="bubble"></span></div>
     <button id="gear" type="button" aria-label="Grown-ups' corner: hold">⚙</button>
     <button id="help" type="button" aria-label="What the keys do">?</button>
+    <nav id="relbar" aria-label="Pyon">
+      <a class="rel" id="to-welcome" href="welcome.html">👋 Welcome</a>
+      <button class="rel" id="ccn-install" type="button">⬇ Install</button>
+      <button class="rel" id="ccn-update-bar" type="button">↻ Update</button>
+    </nav>
   </section>
   <section id="strip" aria-label="the story strip">
     <div id="lines"></div>
@@ -236,8 +245,8 @@
 "use strict";
 // © Computational Classnotes · CC BY-NC-SA 4.0
 const APP_BUILD = 'unbuilt';
-const RELEASE = 'Pyon 1.0a1';      // the version string: a preview for grown-ups (owner, 1 December 2026)
 const SPACES_ON = false;           // program spaces wait for the path scheme (design, section 22); not in this release
+/*RELEASE-JS*/
 (() => {
   const $ = (s) => document.querySelector(s);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -972,60 +981,22 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
   showPad("tricks"); layout(); draw();
   if (!SPACES_ON) { document.querySelectorAll(".spaces-only, .tab[data-pad=spaces]").forEach((e) => { e.hidden = true; }); }
 
-  // 15. The release (common/app-delivery.md): installable, offline, and an Update button in the grown-ups' corner that
-  //     reinstalls the app inside itself on a click (7.2), keeping the settings (7.3), never while a story plays (7.4);
-  //     it also looks for a new release when opened, when brought back to the screen and every half hour (7.5).
-  const CACHE_PREFIX = "pyon-", SITE = new URL("./", location.href).href;
-  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const buildDate = (b) => { const m = /^(\d{4})\.(\d{2})\.(\d{2})-(\d{2})(\d{2})$/.exec(b); return m ? `${+m[3]} ${months[m[2] - 1]} ${m[1]}, ${m[4]}:${m[5]} UTC` : b; };
-  const versionLine = (b = APP_BUILD) => `${RELEASE} · build ${b} · ${buildDate(b)}`;
-  let sayEl = null;
-  function updSay(text, ms = 3500) {
-    if (!sayEl) { sayEl = document.createElement("p"); sayEl.className = "upd-say"; sayEl.setAttribute("role", "status"); sayEl.addEventListener("click", () => { sayEl.hidden = true; }); document.body.append(sayEl); }
-    sayEl.textContent = text; sayEl.hidden = false; clearTimeout(updSay.t); updSay.t = setTimeout(() => { sayEl.hidden = true; }, ms);
+  // 15. The release (common/app-delivery.md): Install and Update on the stage's bar and in the grown-ups' corner, by the code shared
+  //     with the welcome page (src/release.js, PyonRelease); Update never while a story plays.
+  const RELEASE = PyonRelease.RELEASE, versionLine = PyonRelease.versionLine;
+  function showRelease() {
+    const n = PyonRelease.hasNewer();
+    $("#ccn-update").textContent = PyonRelease.updateLabel();
+    $("#ccn-update-bar").textContent = n ? "↻ Update now" : "↻ Update";
+    $("#ccn-update-bar").classList.toggle("new", n);
+    $("#gear").classList.toggle("new", n);
+    $("#ccn-install").hidden = PyonRelease.installed();
   }
-  const storyPlaying = () => $("#play").classList.contains("playing");
-  const FROM = "pyon-update-from";
-  let justUpdated = null;
-  if (/[?&]reinstall=/.test(location.search)) {
-    try { justUpdated = sessionStorage.getItem(FROM) || ""; sessionStorage.removeItem(FROM); } catch (e) { justUpdated = ""; }
-    window.history.replaceState(null, "", location.pathname + location.hash);   // window.: the page's own history is the undo list
-  }
-  async function reinstall() {
-    if (location.protocol === "file:") return updSay("Updating needs the app's web address.");
-    if (storyPlaying()) return updSay("A story is playing: stop it first, then update.");
-    updSay("Updating…", 15000);
-    try { const r = await fetch(location.pathname + "?pyon-net=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(String(r.status)); }
-    catch (e) { return updSay("No connection: the app was not changed. Try again online."); }
-    const own = [...new Set(performance.getEntriesByType("resource").map((e) => e.name.split("#")[0]).filter((u) => u.startsWith(SITE)))];
-    own.push(location.href.split(/[?#]/)[0], SITE + "sw.js", SITE + "manifest.webmanifest");
-    try { for (const k of await caches.keys()) if (k.startsWith(CACHE_PREFIX)) await caches.delete(k); } catch (e) { /* no caches */ }
-    try { const regs = await navigator.serviceWorker?.getRegistrations?.(); for (const r of regs || []) if (r.scope.startsWith(SITE)) await r.unregister(); } catch (e) { /* none */ }
-    await Promise.all(own.map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
-    try { sessionStorage.setItem(FROM, APP_BUILD); } catch (e) { /* private mode */ }
-    location.replace(location.pathname + "?reinstall=" + Date.now() + location.hash);
-  }
-  let told = "";
-  async function checkForUpdate() {
-    if (location.protocol === "file:" || !navigator.onLine) return;
-    try {
-      const v = await (await fetch(SITE + "sw.js?pyon-net=" + Date.now(), { cache: "no-store" })).text();
-      const b = /const BUILD = '([^']+)'/.exec(v)?.[1] || "", newer = !!b && b !== APP_BUILD && APP_BUILD !== "unbuilt";
-      $("#ccn-update").textContent = newer ? "Update now" : "Update";
-      $("#gear").classList.toggle("new", newer);
-      if (newer && told !== b && justUpdated === null) { told = b; updSay(`A new release is ready\n${versionLine(b)}\nHold ⚙ and tap Update now.`); }
-      (await navigator.serviceWorker?.getRegistration?.(SITE))?.update().catch(() => {});
-    } catch (e) { /* offline or unreachable: nothing to say */ }
-  }
-  $("#ccn-update").addEventListener("click", reinstall);
+  $("#ccn-update").addEventListener("click", PyonRelease.reinstall);
+  $("#ccn-update-bar").addEventListener("click", PyonRelease.reinstall);
+  $("#ccn-install").addEventListener("click", PyonRelease.install);
   $("#version-line").textContent = versionLine();
-  if (justUpdated !== null) updSay(`Updated\n${versionLine()}\n${!justUpdated || justUpdated === APP_BUILD ? "Already the newest" : "Was build " + justUpdated}`);
-  if ("serviceWorker" in navigator && isSecureContext) {
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
-  }
-  checkForUpdate();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(); });
-  setInterval(checkForUpdate, 30 * 60 * 1000);
+  PyonRelease.start({ build: APP_BUILD, busy: () => $("#play").classList.contains("playing"), onChange: showRelease });
 
   $("#stamp").textContent = `${RELEASE} · preview for grown-ups · build ${APP_BUILD} · © Computational Classnotes · CC BY-NC-SA 4.0`;
   $("#foot").textContent = `${versionLine()}. Stories are read by PyonKernel in the CCN Cloud, or by this page when chosen or offline. © Computational Classnotes · CC BY-NC-SA 4.0`;

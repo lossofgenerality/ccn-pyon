@@ -17,13 +17,15 @@ AI System Programming Laboratory
 
 1.3. **What it asks and keeps:** no name, no account, no age. Nothing is stored on the device or in the CCN Cloud. Only the story is sent, to be read by PyonKernel (section 8). Details: [privacy-and-safety.md](privacy-and-safety.md).
 
-1.4. **Address:** https://lossofgenerality.github.io/ccn-pyon/
+1.4. **Address:** https://lossofgenerality.github.io/ccn-pyon/ · **the welcome page,** with simple steps for children and parents and many pictures of Mochi and Onigiri: https://lossofgenerality.github.io/ccn-pyon/welcome.html
+
+<img src="screenshots/welcome-phone.png" alt="The welcome page on a phone" width="260">
 
 ## 2. The screen
 
 <img src="screenshots/iphone.png" alt="Pyon on a phone" width="260">
 
-2.1. **The stage,** at the top: Mochi (cream, round) and Onigiri (the rice ball). **?** at the top left shows what every key does; **⚙** at the top right, held for a second, opens the grown-ups' corner.
+2.1. **The stage,** at the top: Mochi (cream, round) and Onigiri (the rice ball). **?** at the top left shows what every key does; **⚙** at the top right, held for a second, opens the grown-ups' corner; between them, **👋 Welcome**, **⬇ Install** and **↻ Update**.
 
 2.2. **The story strip,** in the middle: up to four lines, each of up to six tiles, beginning with the green ⚑. The line with a coloured edge is the current one: new tiles go there. **↺** takes back the last thing done; **▶** plays the story, and while playing it is **■**, which stops.
 
@@ -106,7 +108,7 @@ AI System Programming Laboratory
 
 7.2. **A key does nothing and the strip shakes:** the line is full (six tiles), the story is full (four lines), or the line would be done more than nine times.
 
-7.3. **An old version seems to be running:** hold ⚙ and tap **Update** (online).
+7.3. **An old version seems to be running:** tap **↻ Update** on the top bar (online).
 
 7.4. **No sound:** check *Sounds* in the corner, and the phone's silent switch; names are said by the device's own speech voice.
 

@@ -5,7 +5,7 @@
 // © Computational Classnotes · CC BY-NC-SA 4.0
 const BUILD = 'unbuilt';
 const CACHE = 'pyon-' + BUILD;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
+const SHELL = ['./', 'index.html', 'welcome.html', 'art/ccn-brand-stacked.png', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

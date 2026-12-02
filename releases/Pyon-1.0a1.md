@@ -25,7 +25,9 @@ AI System Programming Laboratory
 
 2.4. **Offline play:** when the CCN Cloud does not answer, the page reads the story itself by the same rules, and says so.
 
-2.5. **The Update button** (`common/app-delivery.md`, 7): in the grown-ups' corner; reinstalls on a click; offline changes nothing; never during a story; finds a new release by itself and offers *Update now*.
+2.4a. **The welcome page** (owner, 2 December 2026, 00:53), `welcome.html`: simple steps for children and for parents, stories to try, a parade of Mochi and Onigiri in many poses (24, drawn by `tools/poses.py` from the game's own creatures), Play, Install and Update.
+
+2.5. **Install and Update** (owner, 00:53: "needs an install and update"; `common/app-delivery.md`, 1 and 7): on the game's top bar, on the welcome page, and Update also in the grown-ups' corner; one shared code, `src/release.js`; reinstalls on a click; offline changes nothing; never during a story; finds a new release by itself and offers *Update now*.
 
 2.6. **PyonKernel for `ccn`:** `kernel/ff_pyonkernel.nb`, one cell, `(*1*)`, id `de8aca6e-345c-4326-8964-f8e6f290a2e1`, `ping` and `read` only, the account guard; nothing stored, no key needed.
 
