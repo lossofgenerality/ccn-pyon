@@ -1,7 +1,7 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 # The cells of notebooks/Pyon-Codexplained.nb, written as a Wolfram Language list of {style, content}; the kernel's code is taken line for line
 # from the deployed cell (its source, kept with the owner). The notebook was built and evaluated on the owner's Mac from this list.
-# Builds the cell list of "Pyon Explained" as Wolfram Language text (a list of {style, content}).
+# Builds the cell list of "Pyon Codexplained" as Wolfram Language text (a list of {style, content}).
 import pathlib, textwrap
 SRC = pathlib.Path("/home/claude/scratch/pyonkernel-ccn.txt").read_text().split("\n")
 L = lambda a, b: "\n".join(SRC[a-1:b])          # lines a..b of the deployed cell, verbatim
@@ -21,6 +21,7 @@ cells.append(("Subtitle", "A picture language for children in which a line is a 
 cells.append(("Author", "Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory, Computational Classnotes · 2 December 2026"))
 T("© Computational Classnotes · CC BY-NC-SA 4.0")
 T("This notebook explains Pyon (ぴょん) from the inside. Each idea of the language is stated in a text cell and then shown working in the cells that follow. The code is PyonKernel's own: the definitions below are copied line for line from the cell deployed in the CCN Cloud on 2 December 2026 at 02:40 UTC (kernel/ff_pyonkernel.nb, PyonKernel 2026-12-02 02:40). Here they are run in your own kernel, so you can try every story and change every rule. The companion paper is paper/pyon-paper.pdf in GitHub ccn-pyon; the game is at https://lossofgenerality.github.io/ccn-pyon/.")
+T("codexplain: code explain, as in explain something by its construction code.")
 T("How to use it: evaluate the cells from top to bottom (Evaluation ▸ Evaluate Notebook). Nothing in this notebook deploys anything or writes to the CCN Cloud. One section, near the end, reads the live kernel over the web (read only) and compares its answers with this notebook's; it is the only cell that needs the network. Cells in the grey Code style are shown for reading only and are never evaluated.")
 
 S("1. The idea: a line is a product")
