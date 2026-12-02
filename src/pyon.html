@@ -517,6 +517,9 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
   function keyArt() {
     const who = whoOf(Math.min(cur, lines.length - 1));
     document.querySelectorAll("#pad .key[data-id]").forEach((b) => b.querySelector("use").setAttribute("href", "#k-" + artOf(b.dataset.id, who)));
+    // the tricks tab shows the one who acts too (owner, 2 December 2026, 04:39: "you see MOCHI")
+    const tab = document.querySelector('.tab[data-pad="tricks"] use');
+    if (tab) tab.setAttribute("href", who === "mochi" ? "#tab-tricks" : "#tab-tricks-" + who);
   }
   function draw(view = lines, mark = cur, faded = []) {
     const box = $("#lines");
