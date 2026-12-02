@@ -1,5 +1,5 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
-# The cells of notebooks/Pyon-Explained.nb, written as a Wolfram Language list of {style, content}; the kernel's code is taken line for line
+# The cells of notebooks/Pyon-Codexplained.nb, written as a Wolfram Language list of {style, content}; the kernel's code is taken line for line
 # from the deployed cell (its source, kept with the owner). The notebook was built and evaluated on the owner's Mac from this list.
 # Builds the cell list of "Pyon Explained" as Wolfram Language text (a list of {style, content}).
 import pathlib, textwrap
@@ -16,7 +16,7 @@ I  = lambda s: cells.append(("Input", s.strip("\n")))
 C  = lambda s: cells.append(("Code", s.strip("\n")))   # shown, never evaluated
 IT = lambda s: cells.append(("ItemNumbered", s))
 
-cells.append(("Title", "Pyon Explained"))
+cells.append(("Title", "Pyon Codexplained"))
 cells.append(("Subtitle", "A picture language for children in which a line is a product: its ideas and its kernel's code, cell by cell"))
 cells.append(("Author", "Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory, Computational Classnotes · 2 December 2026"))
 T("© Computational Classnotes · CC BY-NC-SA 4.0")
