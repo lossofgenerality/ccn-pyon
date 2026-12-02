@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <!-- Pyon · ぴょん · the app icon: Mochi and Onigiri, as drawn in GitHub ccn-voices, web/creatures.js. © Computational Classnotes · CC BY-NC-SA 4.0 -->
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ff"/><stop offset="1" stop-color="#ece2fb"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35e"/><stop offset="1" stop-color="#fa8f2b"/></linearGradient></defs>
 <rect width="512" height="512" rx="96" fill="url(#bg)"/><g transform="translate(256 270) scale(1.0) translate(-256 -270)">
-  <ellipse cx="256" cy="400" rx="220" ry="28" fill="#e3d6f6"/>
+  <ellipse cx="256" cy="400" rx="220" ry="28" fill="#d96f12" opacity=".35"/>
   <g transform="translate(6 92) scale(1.62)">
       <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
       <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>

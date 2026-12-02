@@ -67,7 +67,7 @@ AI System Programming Laboratory
 
 4.6. **A dark lamp** (the moon) is the opposite: 1 − *c*, lit when the lamp would be dark. *Near nya* and *dark-near nap* together make an *otherwise*: one or the other happens, never both.
 
-4.7. **Who acts:** a line may begin with Mochi, Onigiri or both; a line without one keeps the one before (Mochi at first).
+4.7. **Who acts:** a line may begin with Mochi, Onigiri or both; a line without one keeps the one before (Mochi at first). **To move Onigiri:** open the grid tab, tap **Onigiri**, then the arrows. **To move both together:** tap **both**, then the arrows. To move them one after the other, use two lines: *Mochi → →* ; (new line) *Onigiri ↑ ↑*.
 
 4.8. **The square:** when a story has arrows, the stage becomes a 6 × 6 grid (8 × 8 in the corner's settings). Each arrow moves one square, leaving a paw print; at a wall the creature squishes and stays.
 
