@@ -979,6 +979,14 @@ const SPACES_ON = false;           // program spaces wait for the path scheme (d
 
   addEventListener("resize", () => { if (space) layout(); });
   showPad("tricks"); layout(); draw();
+  // a story in the link (#story=…, from the welcome page's "Try it"): put in the strip, then played, as if ▶ were pressed
+  const storyLink = /^#story=(.+)$/.exec(location.hash);
+  if (storyLink) {
+    let text = ""; try { text = decodeURIComponent(storyLink[1]); } catch (e) { text = ""; }
+    window.history.replaceState(null, "", location.pathname);
+    if (text) { lines = linesFromText(text); cur = lines.length - 1; history.length = 0;
+      draw(); setSpace(hasArrows(lines)); boardFromStrip(); setTimeout(() => $("#play").click(), 700); }
+  }
   if (!SPACES_ON) { document.querySelectorAll(".spaces-only, .tab[data-pad=spaces]").forEach((e) => { e.hidden = true; }); }
 
   // 15. The release (common/app-delivery.md): Install and Update on the stage's bar and in the grown-ups' corner, by the code shared

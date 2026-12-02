@@ -76,6 +76,9 @@
   .story .flag { width: 46px; height: 47px; border-radius: 12px; background: #22a34a; color: #fff; display: grid; place-items: center; font-size: 22px; }
   .story .says { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 700; }
   .story .says .pose { width: 76px; }
+  a.story { color: inherit; text-decoration: none; }
+  a.story:active { transform: scale(.98); }
+  .story .go { background: #22a34a; color: #fff; font-weight: 800; border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
 
   /* the poses parade */
   .parade { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
@@ -156,18 +159,18 @@
 
   <section id="try">
     <h2>Stories to try <span class="tag n2">🎬</span></h2>
-    <p class="sub">Tap these keys, then ▶.</p>
-    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-thrice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-jump"/></svg>
-      <span class="says">three jumps! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-jump"/></svg></span></div>
-    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-note"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-heart"/></svg>
-      <span class="says">a song and a heart <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-sing"/></svg></span></div>
-    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg>
+    <p class="sub">Tap a story to play it, or tap its keys yourself, then ▶.</p>
+    <a class="story" href="index.html#story=%EE%84%81%EE%84%B2%EE%84%90%3B"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-thrice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-jump"/></svg>
+      <span class="says">three jumps! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-jump"/></svg></span><span class="go">▶ Try it</span></a>
+    <a class="story" href="index.html#story=%EE%84%81%EE%84%A1%EE%84%A2%3B"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-note"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-heart"/></svg>
+      <span class="says">a song and a heart <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-sing"/></svg></span><span class="go">▶ Try it</span></a>
+    <a class="story" href="index.html#story=%EE%84%81%EE%84%97%EE%84%97%3B%EE%85%90%EE%84%A0%3B"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-right"/></svg>
       <svg class="key small" viewBox="0 0 200 204"><use href="#k-newline"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-lamp-near"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-nya"/></svg>
-      <span class="says">walk over, then にゃ if near <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-nya"/></svg></span></div>
-    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-dice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-flip"/></svg>
-      <span class="says">maybe a flip … maybe not! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-flip"/></svg></span></div>
-    <div class="story"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-zero"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-nap"/></svg>
-      <span class="says">0 makes the line vanish <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-surprise"/></svg></span></div>
+      <span class="says">walk over, then にゃ if near <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-nya"/></svg></span><span class="go">▶ Try it</span></a>
+    <a class="story" href="index.html#story=%EE%84%81%EE%85%93%EE%84%92%3B"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-dice"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-flip"/></svg>
+      <span class="says">maybe a flip … maybe not! <svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-flip"/></svg></span><span class="go">▶ Try it</span></a>
+    <a class="story" href="index.html#story=%EE%84%810%EE%84%93%3B"><span class="flag">⚑</span><svg class="key small" viewBox="0 0 200 204"><use href="#k-zero"/></svg><svg class="key small" viewBox="0 0 200 204"><use href="#k-nap"/></svg>
+      <span class="says">0 makes the line vanish <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-surprise"/></svg></span><span class="go">▶ Try it</span></a>
   </section>
 
   <section id="friends">
