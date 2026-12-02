@@ -17,6 +17,8 @@ AI System Programming Laboratory
 
 1.3a. **Your child will not be messaged by anyone in Pyon** (owner, 2 December 2026, 01:45). Pyon has no chat, no messages, no friends lists, no other players and no way for anyone to reach a child through it.
 
+1.3b. **Your child will not be shown anything other than the Pyon game** (owner, 2 December 2026, 01:45): no adverts, no videos, no other games and no links to other sites in the game. The only links to anything else are to Pyon's own guides, in the grown-ups' corner (held, not tapped) and in the parents' section of the welcome page.
+
 1.4. **No advertising, no tracking, no analytics, no third parties:** the page reaches only its own site and the CCN Cloud.
 
 1.5. **A story is its maker's own work,** not personal data (`regulatory.md`, section 2.1).
