@@ -32,6 +32,10 @@
 \newcommand{\K}[1]{\raisebox{-0.42em}{\includegraphics[height=1.75em]{keys/#1.png}}}
 \newcommand{\E}[1]{\raisebox{-0.14em}{\includegraphics[height=0.95em]{keys/emo-#1.png}}}
 \newcommand{\code}[1]{\texttt{#1}}
+% a key with its name under it, for the story lines
+\newcommand{\KL}[2]{\raisebox{-1.55em}{\shortstack{\includegraphics[height=2.5em]{keys/#1.png}\\[1pt]{\scriptsize #2}}}}
+\newcommand{\SEMI}{\,\code{;}\,}
+\newcommand{\FLAG}{\sym{⚑}}
 \newcommand{\phone}[2]{\includegraphics[width=#1\textwidth]{figures/#2.jpg}}
 
 % code: fancyvrb with ¦ « » as command characters, so that emoji and Japanese can be set as pictures and CJK
@@ -388,7 +392,7 @@ Field & Meaning\\
 Each story below was sent to the live kernel on 2 December 2026 between 05:40 and 05:59~UTC, exactly as the page sends it: the story in \code{text\_b64}, grid 6, Mochi at \((1,1)\) and Onigiri at \((4,1)\), squares counted from \((0,0)\) at the bottom left. The answers are quoted as returned, shortened only by leaving out empty or repeated fields. The phone screens were taken from the game playing those same answers.
 
 \subsection{Twice, and never}
-\noindent\textbf{Story.} \sym{⚑}\,\K{twice}\,\K{jump}\,\K{nya}\,\code{;} \K{zero}\,\K{nap}\,\code{;} \quad \emph{Mochi jumps and says \jp{にゃ}, twice; then a nap, never.}
+\noindent\textbf{Story.}\\[10pt]\FLAG\,\KL{twice}{×2}\,\KL{jump}{jump}\,\KL{nya}{\jp{にゃ}}\,\SEMI \KL{zero}{×0}\,\KL{nap}{nap}\,\SEMI\\[8pt]\emph{Mochi jumps and says \jp{にゃ}, twice; then a nap, never.}
 \begin{json}
 {"line":1, "who":"mochi", "numbers":[2], "times":2, "moves":["jump","nya"], "pyon":"⚑ Mochi ×2 ¦E«jumpa» ¦E«speech»;"}
 {"line":2, "who":"mochi", "numbers":[0], "times":0, "moves":["nap"],        "pyon":"⚑ Mochi ×0 ¦E«zzz»;"}
@@ -407,7 +411,7 @@ The number belongs to the whole line: the steps go jump, \jp{にゃ}, jump, \jp{
 \end{figure}
 
 \subsection{Who moves: Mochi, then Onigiri}
-\noindent\textbf{Story.} \sym{⚑}\,\K{mochi}\,\K{right}\,\K{right}\,\code{;} \K{onigiri}\,\K{up}\,\K{up}\,\code{;}
+\noindent\textbf{Story.}\\[10pt]\FLAG\,\KL{mochi}{Mochi}\,\KL{right}{right}\,\KL{right}{right}\,\SEMI \KL{onigiri}{Onigiri}\,\KL{up}{up}\,\KL{up}{up}\,\SEMI
 \begin{json}
 {"line":1, "who":"mochi",   "times":1, "moves":["right","right"], "pyon":"⚑ Mochi → →;"}
 {"line":2, "who":"onigiri", "times":1, "moves":["up","up"],       "pyon":"⚑ Onigiri ↑ ↑;"}
@@ -426,7 +430,7 @@ Each step moves only the one acting, and \emph{who} is remembered: a third line 
 \end{figure}
 
 \subsection{Near, or else}\label{sec:ex3}
-\noindent\textbf{Story,} played twice. \sym{⚑}\,\K{mochi}\,\K{right}\,\code{;} \K{lamp-near}\,\K{nya}\,\code{;} \K{dark-near}\,\K{nap}\,\code{;} and the same with \K{right}\,\K{right} in line~1.
+\noindent\textbf{Story,} played twice.\\[10pt]\FLAG\,\KL{mochi}{Mochi}\,\KL{right}{right}\,\SEMI \KL{lamp-near}{near}\,\KL{nya}{\jp{にゃ}}\,\SEMI \KL{dark-near}{far}\,\KL{nap}{nap}\,\SEMI and the same with \KL{right}{right}\,\KL{right}{right} in line~1.
 \begin{json}
 one step right, Mochi at (2,1):
 {"line":2, "lamps":[{"lamp":"near","lit":true, "value":0}], "times":0, "moves":["nya"]}
@@ -437,24 +441,23 @@ two steps right, Mochi at (3,1), beside Onigiri:
 \end{json}
 Since \(\ell + (1-\ell) = 1\), exactly one of the two lines happens: Pyon's \emph{if \dots otherwise}, without a word for either. One extra arrow in line~1 decided which of the later lines happened, because the lamp is read when its line's turn comes (Figure~\ref{fig:ex3}). In \code{lamps}, \code{lit} names the key and \code{value} is what it read.
 
-\begin{figure}[p]
+\begin{figure}[ht]
 \centering
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\\[8pt]
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
-
-\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken; in the strip, the line that was played zero times is faded, as in the game.}
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
+\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken.}
 \label{fig:ex3}
 \end{figure}
 
 \subsection{Sometimes}
-\noindent\textbf{Story.} \sym{⚑}\,\K{dice}\,\K{heart}\,\code{;} \quad \emph{Sometimes, Mochi shows a heart.} Sent seven times, the die came up 0, 0, 1, 1, 1, 1, 1; each answer reported its draw in \code{dice}, and \code{times} was 1 exactly when \code{dice} was \code{[1]}. Seven plays are too few to show the half, which is itself worth a child noticing. The draw is reported so that a grown-up can see why a line did not happen rather than suspect the page (Figure~\ref{fig:ex4}).
+\noindent\textbf{Story.}\\[10pt]\FLAG\,\KL{dice}{dice}\,\KL{heart}{heart}\,\SEMI\\[8pt]\emph{Sometimes, Mochi shows a heart.} Sent seven times, the die came up 0, 0, 1, 1, 1, 1, 1; each answer reported its draw in \code{dice}, and \code{times} was 1 exactly when \code{dice} was \code{[1]}. Seven plays are too few to show the half, which is itself worth a child noticing. The draw is reported so that a grown-up can see why a line did not happen rather than suspect the page (Figure~\ref{fig:ex4}).
 
 \subsection{Again: to the wall, and the dizzy ceiling}
-\noindent\textbf{Stories.} \sym{⚑}\,\K{again}\,\K{dark-wall}\,\K{right}\,\code{;} \emph{(while not at a wall, walk right)} and \sym{⚑}\,\K{again}\,\K{lamp-home}\,\K{nya}\,\code{;} \emph{(while at home, say \jp{にゃ})}.
+\noindent\textbf{Stories.}\\[10pt]\FLAG\,\KL{again}{again}\,\KL{dark-wall}{middle}\,\KL{right}{right}\,\SEMI\quad\emph{while not at a wall, walk right};\\[10pt]\FLAG\,\KL{again}{again}\,\KL{lamp-home}{home}\,\KL{nya}{\jp{にゃ}}\,\SEMI\quad\emph{while at home, say \jp{にゃ}}.
 \begin{json}
 {"lamps":[{"lamp":"wall","lit":false,"value":1}], "times":4, "again":true, "ceiling":false}
 steps: Mochi (2,1), (3,1), (4,1), (5,1)   rounds 1-4
@@ -463,15 +466,14 @@ steps: nya ×9 at (1,1); note: "Line 1: again stopped after 9 rounds, with the l
 \end{json}
 To the wall: Mochi begins away from every wall, so the dark lamp reads 1; after each round it is read again, and after round~4 Mochi stands at \((5,1)\), the right wall, and the loop stops by itself. No one wrote the number 4; the stage decided it. At home: \jp{にゃ} does not move Mochi, so \emph{home} stays lit; the loop stops at nine, \code{ceiling} is true, and Mochi is dizzy (Figure~\ref{fig:ex5}).
 
-\begin{figure}[p]
+\begin{figure}[tp]
 \centering
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\\[8pt]
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
-
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
 \caption{Sometimes (a, b), and again to the wall (c--f): the dark wall lamp is read before each round, and the walk ends at the right wall after four rounds.}
 \label{fig:ex4}
 \end{figure}
