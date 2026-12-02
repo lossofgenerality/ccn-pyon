@@ -29,7 +29,7 @@
 
 \newcommand{\jp}[1]{{\jpfont #1}}
 \newcommand{\sym}[1]{{\symfont #1}}
-\newcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=1.35em]{keys/#1.png}}}
+\newcommand{\K}[1]{\raisebox{-0.42em}{\includegraphics[height=1.75em]{keys/#1.png}}}
 \newcommand{\E}[1]{\raisebox{-0.14em}{\includegraphics[height=0.95em]{keys/emo-#1.png}}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\phone}[2]{\includegraphics[width=#1\textwidth]{figures/#2.jpg}}
@@ -114,7 +114,7 @@ Keys & Read as & What it does\\
 
 \begin{figure}[ht]
 \centering
-\renewcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=2.6em]{keys/#1.png}}}
+\renewcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=3.0em]{keys/#1.png}}}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{cccccccccc}
 \K{jump}&\K{run}&\K{flip}&\K{nap}&\K{nya}&\K{note}&\K{heart}&\K{surprise}&\K{wait}&\K{stop}\\[-2pt]
@@ -164,7 +164,7 @@ In KAT terms \cite{kozen}, a lamp is a test \(b\), the dark lamp its complement 
 
 \subsection{Again: the while loop as one more factor}\label{sec:again}
 
-The key \K{again} makes a line a loop. Before every round its lamps and dice are read again, and the round is played only while their product is 1:
+The key \K{again}, a loop arrow around a lit bulb, makes a line a loop. Before every round its lamps and dice are read again, and the round is played only while their product is 1:
 \begin{equation}
 \textit{again}\;\ell\,x \;=\; \sum_{k=0}^{K} x^{k},\qquad K=\min\{\,k : \ell \text{ reads 0 after } k \text{ rounds}\,\}\;\wedge\;N,
 \end{equation}
@@ -437,15 +437,16 @@ two steps right, Mochi at (3,1), beside Onigiri:
 \end{json}
 Since \(\ell + (1-\ell) = 1\), exactly one of the two lines happens: Pyon's \emph{if \dots otherwise}, without a word for either. One extra arrow in line~1 decided which of the later lines happened, because the lamp is read when its line's turn comes (Figure~\ref{fig:ex3}). In \code{lamps}, \code{lit} names the key and \code{value} is what it read.
 
-\begin{figure}[ht]
+\begin{figure}[p]
 \centering
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
-\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken.}
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\\[8pt]
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
+
+\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken; in the strip, the line that was played zero times is faded, as in the game.}
 \label{fig:ex3}
 \end{figure}
 
@@ -462,14 +463,15 @@ steps: nya ×9 at (1,1); note: "Line 1: again stopped after 9 rounds, with the l
 \end{json}
 To the wall: Mochi begins away from every wall, so the dark lamp reads 1; after each round it is read again, and after round~4 Mochi stands at \((5,1)\), the right wall, and the loop stops by itself. No one wrote the number 4; the stage decided it. At home: \jp{にゃ} does not move Mochi, so \emph{home} stays lit; the loop stops at nine, \code{ceiling} is true, and Mochi is dizzy (Figure~\ref{fig:ex5}).
 
-\begin{figure}[tp]
+\begin{figure}[p]
 \centering
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
-\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\\[8pt]
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
+
 \caption{Sometimes (a, b), and again to the wall (c--f): the dark wall lamp is read before each round, and the walk ends at the right wall after four rounds.}
 \label{fig:ex4}
 \end{figure}
