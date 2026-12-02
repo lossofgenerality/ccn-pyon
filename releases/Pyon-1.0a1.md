@@ -33,6 +33,8 @@ AI System Programming Laboratory
 
 2.7. **The CCN Cloud's name:** the page says *CCN Cloud* everywhere, never *Wolfram*.
 
+2.8. **The keys show who acts** (owner, 2 December 2026, 02:11 to 02:13): every key that pictures a creature is drawn by `tools/build.py` for Mochi, for Onigiri and for both, by swapping the body and keeping the key's face, pose and props; the keypad and the strip follow the line's creature.
+
 ## 3. Held back
 
 3.1. **Program spaces and saving:** their tab and settings are hidden (`SPACES_ON = false`), and PyonKernel has no saving modes, until the path scheme of design section 22 is settled.

@@ -37,7 +37,9 @@ AI System Programming Laboratory
 
 2.3.3. **the lamps** (the light-bulb tab): near, wall and home, lit, and the dice; near, wall and home, dark, and zero; wait, two times, three times and stop.
 
-2.4. **Every key answers at once:** tapped, the creature does it on the stage and its tile appears in the strip. Held, a key says its name aloud without being pressed. The full table of keys is [legend.md](legend.md), and the same is shown by **?**.
+2.4. **The keys show who acts** (owner, 2 December 2026, 02:11): on a line that belongs to Onigiri, the trick keys (jump, run, flip, nap, stop) and the line's tiles show Onigiri; on a line for both, they show the two together; on Mochi's line, Mochi. Tapping a line in the strip makes it the current one, and the keys change with it.
+
+2.4a. **Every key answers at once:** tapped, the creature does it on the stage and its tile appears in the strip. Held, a key says its name aloud without being pressed. The full table of keys is [legend.md](legend.md), and the same is shown by **?**.
 
 ## 3. A first story
 
