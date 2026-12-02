@@ -57,6 +57,8 @@ then: signed in to `ccn`, open `/Volumes/Seagate Portable Drive/noor/Pyon/ff_pyo
 
 4.5. **Legal (for you and the solicitor):** the Pyon entry of the CCN legal register (GitHub ccn-IP-legals, register section 5) is drafted only when you give the word to push there; the trademark for Pyon, Mochi and Onigiri; the licence of the code (CC BY-NC-SA 4.0, which Creative Commons advises against for software); `regulatory.md`, section 7, before children.
 
+4.6. **Done, 2 December 2026, 01:04 to 01:06:** the owner put both keys and released the kernel in `ccn`. Checked at 01:07 as a stranger: `ping` answers *PyonKernel 2026-12-01 23:50*, *Pyon 1.0a1*, both keys found; `read` of `×2 ⤴ 💬; 0 💤;` is right; `save` is refused; a browser from Pyon's site is answered and one from another site refused. The live site (the game, the welcome page, the service worker, the manifest, the poses, a screenshot) is byte for byte the repository.
+
 ## 5. Tested before release
 
 5.1. **PyonKernel** (on the Linux kernel, every cloud function blocked): in `ccn2` the guard refuses and nothing is deployed; in `ccn` it deploys; `ping` gives the release and `passkey_found`/`apikey_found` false; `read` of `×2 ⤴ 💬; 0 💤;` gives four steps and the second line done 0 times; Mochi → → then a lit near and stop gives two steps; `save` is refused as a bad mode.
