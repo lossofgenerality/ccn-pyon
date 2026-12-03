@@ -3,9 +3,9 @@
 // 4 seconds without an answer, the copy kept. The CCN Cloud is never cached: its calls always go to the network.
 // tools/build.py writes this file as sw.js with the build stamped in BUILD, so a new build replaces the old cache.
 // © Computational Classnotes · CC BY-NC-SA 4.0
-const BUILD = '2026.12.03-1631';
+const BUILD = '2026.12.03-1948';
 const CACHE = 'pyon-' + BUILD;
-const SHELL = ['./', 'index.html', 'welcome.html', 'manga.html', 'manga-img/kk-meadow.jpg', 'manga-img/kk-mochi-hop.jpg', 'manga-img/kk-onigiri-hop.jpg', 'art/ccn-brand-stacked.png', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
+const SHELL = ['./', 'index.html', 'welcome.html', 'manga.html', 'cubes.html', 'manga-img/kk-meadow.jpg', 'manga-img/kk-mochi-hop.jpg', 'manga-img/kk-onigiri-hop.jpg', 'art/ccn-brand-stacked.png', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

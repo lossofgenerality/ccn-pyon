@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kirakira Hop · Cubes: Mochi and Onigiri hop home across islands made of cubes, by lines of Pyon keys. © Computational Classnotes · CC BY-NC-SA 4.0">
+<meta name="theme-color" content="#ff9a7a">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Kirakira Hop · Cubes · キラキラホップ・キューブ</title>
+<style>
+:root{--ink:#2a1d3a;--gold:#ffd23f;--pink:#ff7aa8;--mint:#4fc98b;--sky:#7fc8ff;
+ --f:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;font-family:var(--f);color:var(--ink)}
+body{background:linear-gradient(#ffb38a,#ffd9a8 38%,#bfe3ff)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 0 #fff}
+header h1 small{font-size:12px;font-weight:700;opacity:.75;margin-left:4px}
+.chip{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:3px 10px;font-weight:900;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.sp{flex:1}
+header button,#keys button,.ov button,#lv{font-family:var(--f);font-weight:900;font-size:14px;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+header button:active,#keys button:active,.ov button:active{transform:translate(2px,2px);box-shadow:none}
+#ccn-install{background:var(--gold)}#ccn-update{background:var(--sky)}#ccn-update.new{background:var(--pink);color:#fff}
+main{flex:1;display:flex;min-height:0;gap:10px;padding:0 10px 10px}
+#sceneWrap{flex:1.25;position:relative;min-width:0;min-height:0;background:rgba(255,255,255,.25);border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+#scene{width:100%;height:100%;display:block}
+#say{position:absolute;left:12px;right:12px;top:10px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:3px 3px 0 var(--ink);pointer-events:none}
+#say:empty{display:none}
+#panel{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+#prog{flex:1;min-height:120px;overflow:auto;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px}
+.line{display:flex;align-items:center;gap:4px;min-height:48px;padding:3px 6px;border:2px dashed transparent;border-radius:12px;cursor:pointer;flex-wrap:wrap}
+.line.sel{border-color:var(--pink);background:#fff2f7}
+.line .n{width:22px;font-weight:900;font-size:13px;opacity:.6;flex:none}
+.line .times{font-weight:900;font-size:12px;background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:1px 5px;margin-left:auto}
+.line.empty .n::after{content:'  tap keys below';font-weight:700;opacity:.6;white-space:pre}
+.tok{width:38px;height:39px;display:block;border-radius:9px;transition:transform .15s}
+.tok.now{transform:translateY(-5px) scale(1.12);filter:drop-shadow(0 0 5px var(--pink))}
+#keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#keys button.k{padding:3px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:10px;line-height:1.1;min-height:62px}
+#keys button.k svg{width:40px;height:41px;display:block}
+#keys .wide{grid-column:span 2}
+#keys #go{background:var(--mint);color:#fff;font-size:17px}
+#keys #stopb{background:var(--pink);color:#fff}
+#keys button:disabled{opacity:.4}
+#help{font-size:12.5px;line-height:1.4;font-weight:700;background:rgba(255,255,255,.8);border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
+#help b{font-weight:900}
+.ov{position:fixed;inset:0;background:rgba(42,29,58,.55);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.ov[hidden]{display:none}
+.ov .card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;max-width:440px;width:100%;text-align:center;box-shadow:6px 6px 0 var(--ink);max-height:92vh;overflow:auto}
+.ov h2{margin:4px 0 6px;font-size:26px}
+.ov p{margin:6px 0;font-weight:700;line-height:1.45}
+.ov .stars{font-size:40px;letter-spacing:4px;color:var(--gold);text-shadow:0 2px 0 var(--ink)}
+.ov .who{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.ov .who button{display:flex;flex-direction:column;align-items:center;padding:6px 12px}
+.ov .who button.on{background:#fff2f7;border-color:var(--pink)}
+.ov .who svg{width:84px;height:84px}
+.ov .lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.ov .lvls button{font-size:13px;padding:6px 2px}
+.ov .lvls button:disabled{opacity:.35}
+.ov small{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:10px;line-height:1.4}
+.ov a{color:var(--ink)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+#scene .eaten{filter:brightness(.35) saturate(.3);opacity:.55;transition:filter .4s,opacity .4s}
+#scene .ghost{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:3 4;opacity:.75}
+@media (max-width:760px){main{flex-direction:column}#sceneWrap{flex:1.4}#panel{flex:1}#prog{min-height:96px}#keys button.k{min-height:54px}#keys button.k svg{width:34px;height:35px}#help{display:none}header h1 small{display:none}}
+</style>
+</head>
+<body>
+<!--KEY-ART-->
+<!--POSES-->
+<div id="app">
+ <header>
+  <h1>キラキラ Kirakira Hop · Cubes<small>Pyon edition</small></h1>
+  <span class="chip" id="lvlChip">Level 1</span>
+  <span class="chip" id="hearts">♥♥♥</span>
+  <span class="chip" id="keyCount">0 keys · par 3</span>
+  <span class="sp"></span>
+  <button id="menuB" type="button">☰ Levels</button>
+  <button id="ccn-install" type="button">⬇ Install</button>
+  <button id="ccn-update" type="button">↻ Update</button>
+ </header>
+ <main>
+  <div id="sceneWrap"><svg id="scene" aria-label="The islands of cubes"></svg><div id="say"></div></div>
+  <div id="panel">
+   <div id="prog" aria-label="Your Pyon lines"></div>
+   <div id="keys">
+    <button class="k" data-t="left" type="button" aria-label="hop left"></button>
+    <button class="k" data-t="up" type="button" aria-label="hop forward"></button>
+    <button class="k" data-t="right" type="button" aria-label="hop right"></button>
+    <button class="k" data-t="jump" type="button" aria-label="jump up and forward"></button>
+    <button class="k" data-t="twice" type="button" aria-label="times two"></button>
+    <button class="k" data-t="thrice" type="button" aria-label="times three"></button>
+    <button id="nl" type="button">↵ New line</button>
+    <button id="del" type="button">⌫ Back</button>
+    <button id="clr" type="button">🗑 Clear</button>
+    <button id="stopb" type="button" disabled>■ Stop</button>
+    <button id="go" class="wide" type="button">▶ Go!</button>
+   </div>
+   <div id="help"><b>How to play.</b> Write lines of keys, then press <b>Go</b>. ← and → hop one cube sideways, ↑ hops one row forward, and the <b>jump</b> key goes one cube up and one row forward. You may hop down onto a lower cube, but a step up needs a jump, and a step of two is a bump. Hop onto empty sky and you fall. A number repeats its whole line: ×2 ×3 is six times. Reach the meadow before the Gloom eats your row, using as few keys as you can.</div>
+  </div>
+ </main>
+</div>
+<div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
+<script>
+const APP_BUILD = 'unbuilt';
+/*RELEASE-JS*/
+// Kirakira Hop · Cubes: the islands are stacks of unit cubes on a whole-number lattice (x right, y up, z forward to the meadow);
+// a landing place is the top face of a stack. Moves are Pyon keys: → (+1,0,0), ← (−1,0,0), ↑ (0,0,+1), jump (0,+1,+1),
+// and a number repeats its whole line, as in Pyon. A new version beside Kirakira Hop (CCN Casual Games), which stays as it is.
+// © Computational Classnotes · CC BY-NC-SA 4.0
+'use strict';
+// A level, near row first: '.' is sky, 1-4 a stack of that height, a-d the same with a Shizuku flower on top. The last row is the meadow.
+const LEVELS = [
+  { name: 'Hop forward', start: 2, par: 3, gloom: 3, rows: ['..1..', '..1..', '..a..', '..1..', '..1..', '..1..', '11111'],
+    tip: 'Six hops forward. ×2 ×3 ↑ is one line, done six times.' },
+  { name: 'Step up', start: 2, par: 4, gloom: 3, rows: ['..1..', '..1..', '..2..', '..2..', '..b..', '..3..', '33333'],
+    tip: 'A step up needs the jump key. Look for a pattern that repeats.' },
+  { name: 'Side steps', start: 0, par: 7, gloom: 2, rows: ['1....', '1....', '11...', '.1...', '.a1..', '..1..', '..11.', '...1.', '...a1', '....1', '11111'],
+    tip: 'Two forward, one to the right… and again.' },
+  { name: 'Down and up', start: 2, par: 7, gloom: 2, rows: ['..3..', '..3..', '..2..', '..a..', '..2..', '..3..', '..2..', '..1..', '..2..', '..c..', '33333'],
+    tip: 'Hopping down is free. Climbing back needs jumps.' },
+  { name: 'Mind the gap', start: 2, par: 10, gloom: 2, rows: ['..1..', '..1..', '.11..', '.1...', '.11..', '..1..', '..a..', '.11..', '.1...', '.11..', '..1..', '11111'],
+    tip: 'Straight on, you fall into the sky. Step round the gaps.' },
+  { name: 'The stairs', start: 2, par: 8, gloom: 2, rows: ['..1..', '..2..', '..3..', '..d..', '..4..', '..3..', '..2..', '..1..', '..2..', '..3..', '..4..', '44444'],
+    tip: 'Three jumps up, four hops down, three jumps up again.' },
+  { name: 'Zigzag climb', start: 0, par: 9, gloom: 2, rows: ['1....', '2....', '22...', '.3...', '.c3..', '..4..', '..44.', '...3.', '...33', '....2', '....b', '22222'],
+    tip: 'Jump, hop, step right: three times over.' },
+  { name: 'The long way home', start: 2, par: 15, gloom: 1.6, rows: ['..1..', '..1..', '..1..', '..2..', '..2..', '..2..', '.22..', '.1...', '.a...', '.11..', '..1..', '..2..', '..3..', '..c..', '..3..', '33333'],
+    tip: 'The Gloom is quicker here. Plan the whole way before you go.' }
+];
+const MOVES = { right: [1, 0, 0], left: [-1, 0, 0], up: [0, 0, 1], jump: [0, 1, 1] };
+const NUMS = { twice: 2, thrice: 3 };
+const MAXL = 6, MAXT = 9;
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const kid = t => t === 'jump' && save.who === 'onigiri' ? 'jump-onigiri' : t;   // the jump key shows who jumps, as in Pyon
+let save = { who: 'mochi', done: {} };
+try { save = Object.assign(save, JSON.parse(localStorage.getItem('kirakira-cubes') || '{}')); } catch (e) {}
+const store = () => { try { localStorage.setItem('kirakira-cubes', JSON.stringify(save)); } catch (e) {} };
+let L = 0, lv, H, W, Z, flowers, lines = [[]], sel = 0, hearts = 3, running = false, stopReq = false;
+
+// ---------- the drawing: an oblique view of the cubes ----------
+const CW = 56, SK = 20, D = 32, HY = 26;   // a cube is CW wide; a row forward moves SK right and D up; a cube up moves HY up
+const P = (x, y, z) => [x * CW + z * SK, -z * D - y * HY];
+const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+const TOPS = ['#9be58f', '#8fdcc0', '#ffd36e', '#ff9ec2'];       // top faces by height: grass, mint, gold, pink
+const FRONT = ['#e8743b', '#f2a541', '#d9603a', '#f7b955'];      // the rock, in golden bands
+const RIGHT = ['#b9542a', '#c98330', '#a84528', '#cf9440'];
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+let rowsG = [], slots = {}, hero = null, gloomBand = null;
+function draw() {
+  const svg = $('scene'); svg.innerHTML = '';
+  const maxH = Math.max(...H.flat());
+  const x0 = -30, x1 = W * CW + (Z - 1) * SK + SK + 30, y0 = -(Z * D + (maxH + 3) * HY) - 40, y1 = 70;
+  svg.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + (x1 - x0) + ' ' + (y1 - y0));
+  const defs = el('defs', {}, svg);
+  const g1 = el('radialGradient', { id: 'gl', cx: '50%', cy: '100%', r: '80%' }, defs);
+  el('stop', { offset: '0', 'stop-color': '#2b1640', 'stop-opacity': '.95' }, g1); el('stop', { offset: '1', 'stop-color': '#5b2a7a', 'stop-opacity': '0' }, g1);
+  // the lattice below: every floor square of the space, island or sky
+  const floor = el('g', {}, svg);
+  for (let z = 0; z < Z; z++) for (let x = 0; x < W; x++) if (!H[z][x]) el('polygon', { class: 'ghost', points: pts([P(x, 0, z), P(x + 1, 0, z), P(x + 1, 0, z + 1), P(x, 0, z + 1)]) }, floor);
+  rowsG = []; slots = {};
+  for (let z = Z - 1; z >= 0; z--) {               // far rows first
+    const g = el('g', {}, svg); rowsG[z] = g;
+    for (let x = 0; x < W; x++) {                   // left to right
+      const h = H[z][x];
+      for (let y = 0; y < h; y++) {
+        const b = (y + x + z) % 2;
+        el('polygon', { points: pts([P(x, y, z), P(x + 1, y, z), P(x + 1, y + 1, z), P(x, y + 1, z)]), fill: FRONT[(y + b) % 4], stroke: '#7a3a1c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g);
+        el('polygon', { points: pts([P(x + 1, y, z), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x + 1, y + 1, z)]), fill: RIGHT[(y + b) % 4], stroke: '#7a3a1c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g);
+      }
+      if (h) {
+        const meadow = z === Z - 1;
+        el('polygon', { points: pts([P(x, h, z), P(x + 1, h, z), P(x + 1, h, z + 1), P(x, h, z + 1)]), fill: meadow ? '#7fd96b' : TOPS[(h - 1) % 4], stroke: '#3c6b2c', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
+        const c = P(x + .5, h, z + .5);
+        if (meadow && x % 2 === 0) { el('text', { x: c[0], y: c[1] + 5, 'font-size': 16, 'text-anchor': 'middle' }, g).textContent = '🌷'; }
+        if (flowers.has(z + ',' + x)) {
+          const f = el('g', { id: 'fl-' + z + '-' + x }, g);
+          el('polygon', { points: pts([[c[0], c[1] - 26], [c[0] + 8, c[1] - 12], [c[0], c[1] - 2], [c[0] - 8, c[1] - 12]]), fill: '#ff8fd0', stroke: '#fff', 'stroke-width': 2 }, f);
+          el('text', { x: c[0] + 10, y: c[1] - 22, 'font-size': 11, fill: '#fff' }, f).textContent = '✦';
+        }
+      }
+      slots[z + ',' + x] = el('g', {}, g);             // the creature stands here, in front of its own cube and behind the next
+    }
+  }
+  if (Z) { const m = P(W / 2, H[Z - 1][0] || 1, Z - .2); el('text', { x: m[0], y: m[1] - 30, 'font-size': 15, 'font-weight': 900, 'text-anchor': 'middle', fill: '#2a6b1f', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, svg).textContent = 'ひだまり野原 · Hidamari Meadow'; }
+  gloomBand = el('g', {}, svg);
+  hero = el('use', { href: '#pose-' + save.who + '-walk', width: 74, height: 74 }, null);
+}
+function placeHero(pos, pose, lift = 0, fade = 1) {
+  const [x, y, z] = pos, c = P(x + .5, y, z + .5);
+  const zi = Math.max(0, Math.min(Z - 1, Math.round(z))), xi = Math.max(0, Math.min(W - 1, Math.round(x)));
+  const slot = slots[zi + ',' + xi]; if (slot && hero.parentNode !== slot) slot.appendChild(hero);
+  hero.setAttribute('href', '#pose-' + save.who + '-' + pose);
+  hero.setAttribute('x', c[0] - 37); hero.setAttribute('y', c[1] - 64 - lift * HY);
+  hero.setAttribute('opacity', fade);
+}
+function drawGloom(gz) {
+  rowsG.forEach((g, z) => g.classList.toggle('eaten', z < gz));
+  gloomBand.innerHTML = '';
+  if (gz <= 0) return;
+  const a = P(-.6, 0, gz), b = P(W + .6, 0, gz);
+  el('path', { d: 'M' + (a[0] - 20) + ' ' + (a[1] + 60) + ' L' + a[0] + ' ' + (a[1] - 20) + ' Q' + ((a[0] + b[0]) / 2) + ' ' + (a[1] - 70) + ' ' + b[0] + ' ' + (b[1] - 20) + ' L' + (b[0] + 20) + ' ' + (b[1] + 60) + ' Z', fill: 'url(#gl)' }, gloomBand);
+  el('text', { x: (a[0] + b[0]) / 2, y: a[1] - 18, 'font-size': 14, 'font-weight': 900, 'text-anchor': 'middle', fill: '#fff' }, gloomBand).textContent = '☁ the Gloom';
+}
+
+// ---------- the program ----------
+function keyCount() { return lines.reduce((s, l) => s + l.length, 0); }
+function showProg(now) {
+  const p = $('prog'); p.innerHTML = '';
+  lines.forEach((l, i) => {
+    const d = document.createElement('div'); d.className = 'line' + (i === sel ? ' sel' : '') + (l.length ? '' : ' empty');
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = (i + 1) + '.'; d.appendChild(n);
+    l.forEach((t, j) => {
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'tok' + (now && now[0] === i && now[1] === j ? ' now' : ''));
+      el('use', { href: '#k-' + kid(t), width: '100%', height: '100%' }, s); d.appendChild(s);
+    });
+    const k = times(l); if (l.length && k > 1) { const b = document.createElement('span'); b.className = 'times'; b.textContent = '× ' + k; d.appendChild(b); }
+    d.onclick = () => { if (!running) { sel = i; showProg(); } };
+    p.appendChild(d);
+  });
+  $('keyCount').textContent = keyCount() + ' keys · par ' + lv.par;
+}
+const times = l => Math.min(9, l.reduce((m, t) => m * (NUMS[t] || 1), 1));   // as in Pyon: at most nine
+function add(t) { if (running) return; if (lines[sel].length >= MAXT) return say('A line holds ' + MAXT + ' keys. Start a new line.'); lines[sel].push(t); showProg(); }
+$('nl').onclick = () => { if (running) return; if (lines.length >= MAXL) return say('Six lines at most.'); lines.splice(sel + 1, 0, []); sel++; showProg(); };
+$('del').onclick = () => { if (running) return; if (lines[sel].length) lines[sel].pop(); else if (lines.length > 1) { lines.splice(sel, 1); sel = Math.max(0, sel - 1); } showProg(); };
+$('clr').onclick = () => { if (running) return; lines = [[]]; sel = 0; showProg(); };
+function keypad() { document.querySelectorAll('#keys .k').forEach(b => {
+  const t = b.dataset.t;
+  b.innerHTML = '<svg aria-hidden="true"><use href="#k-' + kid(t) + '" width="100%" height="100%"/></svg><span>' + { left: '← hop', up: '↑ hop', right: 'hop →', jump: 'jump ↗', twice: '×2', thrice: '×3' }[t] + '</span>';
+  b.onclick = () => add(t);
+}); }
+keypad();
+
+// ---------- running it ----------
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function tween(a, b, ms, arc, pose) {
+  return new Promise(res => {
+    const t0 = performance.now();
+    const f = now => {
+      const t = Math.min(1, (now - t0) / ms), e = ease(t);
+      placeHero([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e], pose, arc * Math.sin(Math.PI * t));
+      t < 1 ? requestAnimationFrame(f) : res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+function say(t) { $('say').textContent = t || ''; }
+function heartsShow() { $('hearts').textContent = '♥'.repeat(hearts) + '♡'.repeat(3 - hearts); }
+async function run() {
+  if (running) return;
+  const plan = [];
+  lines.forEach((l, i) => { const k = times(l), mv = l.map((t, j) => [t, j]).filter(([t]) => MOVES[t]); for (let r = 0; r < k; r++) mv.forEach(([t, j]) => plan.push([t, i, j])); });
+  if (!plan.length) return say('Tap some hop keys first: ← ↑ → or the jump.');
+  running = true; stopReq = false; $('stopb').disabled = false; $('go').disabled = true;
+  let pos = [lv.start, H[0][lv.start], 0], got = new Set(), moves = 0, gz = -2, outcome = 'short';
+  placeHero(pos, 'walk'); drawGloom(0); say('');
+  for (const [t, i, j] of plan) {
+    if (stopReq) { outcome = 'stopped'; break; }
+    showProg([i, j]);
+    const [dx, dy, dz] = MOVES[t], tx = pos[0] + dx, tz = pos[2] + dz;
+    const th = (tz >= 0 && tz < Z && tx >= 0 && tx < W) ? H[tz][tx] : 0, top = pos[1] + dy;
+    moves++;
+    if (!th) {                                     // sky: fall
+      await tween(pos, [tx, pos[1], tz], 320, dy ? 1.4 : .8, 'jump');
+      placeHero([tx, pos[1], tz], 'surprise'); say('ひゃっ! Into the sky…');
+      await tween([tx, pos[1], tz], [tx, pos[1] - 7, tz], 520, 0, 'surprise');
+      outcome = 'fell'; break;
+    }
+    if (th > top) {                                // too high: a bump, and stay
+      const mid = [pos[0] + dx * .28, pos[1], pos[2] + dz * .28];
+      await tween(pos, mid, 160, .3, 'surprise'); await tween(mid, pos, 160, 0, 'surprise');
+      say(dy ? 'ぷにっ! Two cubes up is too high, even for a jump.' : 'ぷにっ! A step up needs the jump key.');
+    } else {
+      const to = [tx, th, tz];
+      await tween(pos, to, dy ? 420 : 340, dy ? 1.6 : .9, 'jump');
+      pos = to; placeHero(pos, 'walk');
+      const fk = tz + ',' + tx; if (flowers.has(fk) && !got.has(fk)) { got.add(fk); const f = document.getElementById('fl-' + tz + '-' + tx); if (f) f.setAttribute('opacity', '.15'); say('キラッ! A Shizuku flower.'); }
+    }
+    gz = Math.floor(moves / lv.gloom) - 2; drawGloom(gz);
+    if (pos[2] === Z - 1) { outcome = 'home'; break; }
+    if (gz > pos[2]) { outcome = 'caught'; break; }
+    await wait(60);
+  }
+  showProg(); running = false; $('stopb').disabled = true; $('go').disabled = false;
+  if (outcome === 'home') return win(got.size, pos);
+  if (outcome === 'fell' || outcome === 'caught') {
+    hearts--; heartsShow();
+    if (outcome === 'caught') { placeHero(pos, 'surprise'); say('The Gloom caught up! Fewer bumps, and a quicker way.'); }
+    if (hearts <= 0) { hearts = 3; heartsShow(); say((outcome === 'fell' ? 'Fell again. ' : '') + 'Out of hearts: here are three new ones. Your lines are kept; try another way.'); }
+    else if (outcome === 'fell') say('ひゃっ! A fall costs a heart. Your lines are kept: change them and press Go.');
+  } else if (outcome === 'stopped') say('Stopped.');
+  else say('Not home yet! Add more keys, or a number in front of a line.');
+  await wait(900); reset(false);
+}
+$('go').onclick = run;
+$('stopb').onclick = () => { stopReq = true; };
+function reset(clearSay = true) { draw(); placeHero([lv.start, H[0][lv.start], 0], 'walk'); drawGloom(0); if (clearSay) say(''); }
+
+// ---------- levels and the cards ----------
+function load(i, keep) {
+  L = i; lv = LEVELS[i]; Z = lv.rows.length; W = lv.rows[0].length; flowers = new Set();
+  H = lv.rows.map((r, z) => [...r].map((ch, x) => { if (ch === '.') return 0; if (/[a-d]/.test(ch)) { flowers.add(z + ',' + x); return ch.charCodeAt(0) - 96; } return +ch; }));
+  if (!keep) { lines = [[]]; sel = 0; }
+  hearts = 3; heartsShow(); $('lvlChip').textContent = 'Level ' + (i + 1) + ' · ' + lv.name;
+  reset(); showProg(); say(lv.tip);
+}
+function card(html) { $('card').innerHTML = html; $('ov').hidden = false; }
+function closeCard() { $('ov').hidden = true; }
+function win(fl, pos) {
+  const k = keyCount(), st = k <= lv.par ? 3 : k <= lv.par + 2 ? 2 : 1;
+  const prev = save.done[L] || { stars: 0, flowers: 0 };
+  save.done[L] = { stars: Math.max(prev.stars, st), flowers: Math.max(prev.flowers, fl) }; store();
+  placeHero(pos, 'heart');
+  const total = [...flowers].length, last = L === LEVELS.length - 1;
+  card('<div class="stars">' + '★'.repeat(st) + '☆'.repeat(3 - st) + '</div><h2>わーい! Home!</h2>' +
+    '<p>' + k + ' keys (par ' + lv.par + ')' + (total ? ' · Shizuku ' + fl + ' / ' + total : '') + '</p>' +
+    (st < 3 ? '<p>Can you do it in ' + lv.par + ' keys? Look for a line that repeats, and give it a number.</p>' : '<p>Perfect: as short as it gets.</p>') +
+    '<p><button id="again" type="button">↺ Try again</button> ' + (last ? '<button id="menu2" type="button">☰ All levels</button>' : '<button id="next" type="button">Next level ▶</button>') + '</p>');
+  $('again').onclick = () => { closeCard(); load(L, true); };
+  if (last) $('menu2').onclick = menu; else $('next').onclick = () => { closeCard(); load(L + 1); };
+}
+function menu() {
+  const open = i => i === 0 || !!save.done[i - 1];
+  card('<h2>キラキラホップ・キューブ</h2><p>Mochi and Onigiri hop home across islands made of cubes, by lines of Pyon keys.</p>' +
+    '<div class="who"><button type="button" data-w="mochi" class="' + (save.who === 'mochi' ? 'on' : '') + '"><svg viewBox="0 0 240 240"><use href="#pose-mochi-wave"/></svg>Mochi</button>' +
+    '<button type="button" data-w="onigiri" class="' + (save.who === 'onigiri' ? 'on' : '') + '"><svg viewBox="0 0 240 240"><use href="#pose-onigiri-wave"/></svg>Onigiri</button></div>' +
+    '<div class="lvls">' + LEVELS.map((v, i) => '<button type="button" data-l="' + i + '"' + (open(i) ? '' : ' disabled') + '>' + (i + 1) + '<br>' + (save.done[i] ? '★'.repeat(save.done[i].stars) : open(i) ? '·' : '🔒') + '</button>').join('') + '</div>' +
+    '<p><button id="close" type="button">Play ▶</button></p>' +
+    '<small>A new version of <a href="https://lossofgenerality.github.io/ccn-casual-games/games/kirakirahop/" target="_blank" rel="noopener">Kirakira Hop</a> (CCN Casual Games), which stays as it is. Played with the keys of <a href="index.html">Pyon</a>; see also the <a href="manga.html">manga</a> and the <a href="library.html">library</a>. Pyon 1.0a1 is a preview for grown-ups: play it together with children.<br>© Computational Classnotes · CC BY-NC-SA 4.0</small>');
+  document.querySelectorAll('.who button').forEach(b => b.onclick = () => { save.who = b.dataset.w; store(); menu(); reset(); keypad(); showProg(); });
+  document.querySelectorAll('.lvls button').forEach(b => b.onclick = () => { closeCard(); load(+b.dataset.l); });
+  $('close').onclick = closeCard;
+}
+$('menuB').onclick = menu;
+load(0); menu();
+// Install and Update: the same code as the game, the welcome page and the manga (src/release.js)
+(() => {
+  const ins = $('ccn-install'), upd = $('ccn-update');
+  const showRelease = () => { ins.textContent = PyonRelease.installed() ? '✓ Installed' : '⬇ Install'; upd.textContent = PyonRelease.hasNewer() ? '↻ Update now' : '↻ Update'; upd.classList.toggle('new', PyonRelease.hasNewer()); };
+  ins.addEventListener('click', PyonRelease.install);
+  upd.addEventListener('click', PyonRelease.reinstall);
+  PyonRelease.start({ build: APP_BUILD, onChange: showRelease });
+})();
+</script>
+</body>
+</html>

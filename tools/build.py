@@ -145,10 +145,11 @@ def static_page(src, out):
 n3 = static_page(ROOT / "src" / "library.html", ROOT / "library.html")
 # 3c. The manga (owner, 3 December 2026): built like the welcome page, with the key pictures, the poses, Install and Update
 n4 = page(ROOT / "src" / "manga.html", ROOT / "manga.html", "'self'")   # the manga: its own site only, with Install and Update
+n5 = page(ROOT / "src" / "cubes.html", ROOT / "cubes.html", "'self'")   # Kirakira Hop · Cubes (owner, 3 December 2026)
 (ROOT / "manga-img").mkdir(exist_ok=True)
 for f in sorted((ROOT / "src" / "manga-img").glob("*.jpg")): (ROOT / "manga-img" / f.name).write_bytes(f.read_bytes())
 # 4. The service worker, with the same build, so that the Update button sees a new release (common/app-delivery.md, 7)
 sw = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 sw = re.sub(r"const BUILD = '[^']*';", f"const BUILD = '{build}';", sw, count=1)
 (ROOT / "sw.js").write_text(sw, encoding="utf-8")
-print(f"Wrote index.html ({n1:,} bytes), welcome.html ({n2:,} bytes), library.html ({n3:,} bytes), manga.html ({n4:,} bytes) and sw.js, build {build}")
+print(f"Wrote index.html ({n1:,} bytes), welcome.html ({n2:,} bytes), library.html ({n3:,} bytes), manga.html ({n4:,} bytes), cubes.html ({n5:,} bytes) and sw.js, build {build}")
