@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ぴょん！ PYON! A manga in which Mochi and Onigiri learn Pyon, the picture language with no ifs and no loops, and hop home across the Kirakira Isles. © Computational Classnotes · CC BY-NC-SA 4.0">
 <meta name="theme-color" content="#111111">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ETuQoL8FSHaNg7lsJ0M8abbuWYEizHnRVHhCgRTlGaA='; style-src 'sha256-u8BWI6nM5cd2kR7o7KIOxw1BilVZzd6BR18RpXJV/w8='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0myzeK8i5OHc6QW+Ar6F8aQHvOn4O0xPmle7uhodvUo='; style-src 'sha256-u8BWI6nM5cd2kR7o7KIOxw1BilVZzd6BR18RpXJV/w8='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ぴょん！ PYON! · The Manga · Computational Classnotes</title>
@@ -521,7 +521,7 @@ a{color:inherit}
  </div>
 </div>
 <script>
-const APP_BUILD = '2026.12.03-1618';
+const APP_BUILD = '2026.12.03-1628';
 // Pyon · the release: Install and Update, shared by the game (index.html) and the welcome page (welcome.html).
 // tools/build.py puts this file, unchanged, in place of the RELEASE-JS marker in both pages, so there is one copy of the code.
 // Install (common/app-delivery.md, 1): the browser's own install offer where there is one (Chrome, Edge, Android);
@@ -679,8 +679,8 @@ pages.push('<section class="page cover" data-label="Cover 表紙"><div class="bu
 // 2. How to read a manga
 pages.push(PAGE('How to read 読み方', 'bw', G('grid-template:"t t" 120px "b a" 1fr "d c" 1fr/1fr 1fr',
   P('t', 'blk', N('<b>STOP!</b> This is a manga. It reads from <b>right to left</b>, and so do its panels: start at the top right.<br>このマンガは右から左へ読みます。', 'left:14px;top:14px;right:14px;font-size:14px', 'inv')) +
-  P('a', 'tn', X('1', '', 'right:14px;top:10px', 'xl') + C('mochi-wave', 150, 'left:20px;bottom:4px') + B('Hello! I’m <b>Mochi</b>. Read me first!<small>はじめまして！</small>', 'right:10px;bottom:40px;width:150px;height:110px', 'tl')) +
-  P('b', '', X('2', '', 'right:14px;top:10px', 'xl') + C('onigiri-wave', 150, 'right:20px;bottom:4px', 'flipx') + B('And I’m <b>Onigiri</b>. Me second!<small>おにぎりです！</small>', 'left:10px;bottom:40px;width:150px;height:110px', 'tr')) +
+  P('a', 'tn', X('1', '', 'right:14px;top:10px', 'xl') + C('mochi-wave', 140, 'left:50%;bottom:-8px;transform:translateX(-50%)') + B('Hello! I’m <b>Mochi</b>. Read me first!<small>はじめまして！</small>', 'left:8px;top:14px;width:150px;height:105px', 'tr')) +
+  P('b', '', X('2', '', 'right:14px;top:10px', 'xl') + C('onigiri-wave', 140, 'left:50%;bottom:-8px;transform:translateX(-50%) scaleX(-1)') + B('And I’m <b>Onigiri</b>. Me second!<small>おにぎりです！</small>', 'left:8px;top:14px;width:150px;height:105px', 'tr')) +
   P('c', 'focus', X('3', '', 'right:14px;top:10px', 'xl') + CODE(['F', 'jump', 'nya'], 'left:50%;top:50%;transform:translate(-50%,-50%)', 'big') + N('Boxes like this are <b>real Pyon code</b>, always in colour. Type them in the Pyon app!', 'left:8px;bottom:8px;right:8px')) +
   P('d', 'grad', X('4', '', 'right:14px;top:10px', 'xl') + X('ぴょん', 'boing', 'left:20px;top:60px;transform:rotate(-10deg)', 'l') + N('Big letters are sounds. A small box says what they mean.', 'left:8px;bottom:8px;right:8px'))
 ), '— 1 —'));

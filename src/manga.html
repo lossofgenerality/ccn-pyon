@@ -250,8 +250,8 @@ pages.push('<section class="page cover" data-label="Cover 表紙"><div class="bu
 // 2. How to read a manga
 pages.push(PAGE('How to read 読み方', 'bw', G('grid-template:"t t" 120px "b a" 1fr "d c" 1fr/1fr 1fr',
   P('t', 'blk', N('<b>STOP!</b> This is a manga. It reads from <b>right to left</b>, and so do its panels: start at the top right.<br>このマンガは右から左へ読みます。', 'left:14px;top:14px;right:14px;font-size:14px', 'inv')) +
-  P('a', 'tn', X('1', '', 'right:14px;top:10px', 'xl') + C('mochi-wave', 150, 'left:20px;bottom:4px') + B('Hello! I’m <b>Mochi</b>. Read me first!<small>はじめまして！</small>', 'right:10px;bottom:40px;width:150px;height:110px', 'tl')) +
-  P('b', '', X('2', '', 'right:14px;top:10px', 'xl') + C('onigiri-wave', 150, 'right:20px;bottom:4px', 'flipx') + B('And I’m <b>Onigiri</b>. Me second!<small>おにぎりです！</small>', 'left:10px;bottom:40px;width:150px;height:110px', 'tr')) +
+  P('a', 'tn', X('1', '', 'right:14px;top:10px', 'xl') + C('mochi-wave', 140, 'left:50%;bottom:-8px;transform:translateX(-50%)') + B('Hello! I’m <b>Mochi</b>. Read me first!<small>はじめまして！</small>', 'left:8px;top:14px;width:150px;height:105px', 'tr')) +
+  P('b', '', X('2', '', 'right:14px;top:10px', 'xl') + C('onigiri-wave', 140, 'left:50%;bottom:-8px;transform:translateX(-50%) scaleX(-1)') + B('And I’m <b>Onigiri</b>. Me second!<small>おにぎりです！</small>', 'left:8px;top:14px;width:150px;height:105px', 'tr')) +
   P('c', 'focus', X('3', '', 'right:14px;top:10px', 'xl') + CODE(['F', 'jump', 'nya'], 'left:50%;top:50%;transform:translate(-50%,-50%)', 'big') + N('Boxes like this are <b>real Pyon code</b>, always in colour. Type them in the Pyon app!', 'left:8px;bottom:8px;right:8px')) +
   P('d', 'grad', X('4', '', 'right:14px;top:10px', 'xl') + X('ぴょん', 'boing', 'left:20px;top:60px;transform:rotate(-10deg)', 'l') + N('Big letters are sounds. A small box says what they mean.', 'left:8px;bottom:8px;right:8px'))
 ), '— 1 —'));
