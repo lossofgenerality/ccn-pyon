@@ -53,7 +53,7 @@ body{background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1
 .cr.flipx{transform:scaleX(-1)}
 
 /* bubbles */
-.bb{background:#fff;border:2.5px solid var(--ink);border-radius:50%;padding:12px 14px;text-align:center;font:700 17px/1.22 var(--en);z-index:8;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.bb{background:#fff;border:2.5px solid var(--ink);border-radius:50%;padding:18px 24px;min-height:70px;text-align:center;font:700 17px/1.22 var(--en);z-index:8;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .bb small{font:700 12.5px/1.2 var(--jp);color:#222;display:block;margin-top:3px}
 .bb .jp{font:700 13px/1.3 var(--jp)}
 .bb::before,.bb::after{content:'';position:absolute;width:20px;height:24px}
@@ -192,7 +192,7 @@ const KK = 'https://lossofgenerality.github.io/ccn-casual-games/games/kirakiraho
 const st = s => s ? ' data-s="' + s.replace(/"/g, '&quot;') + '"' : '';
 const P = (area, cls, html) => '<div class="pn ' + cls + '"' + st('grid-area:' + area) + '>' + html + '</div>';
 const G = (tpl, html) => '<div class="grid"' + st(tpl) + '>' + html + '</div>';
-const grow = pos => pos.replace(/(width|height):(\d+)px/g, (m, k, v) => k + ':' + Math.round(v * (k === 'width' ? 1.22 : 1.2)) + 'px');
+const grow = pos => pos.replace(/height:\d+px;?/g, '').replace(/width:(\d+)px/g, (m, v) => 'width:' + Math.round(v * 1.3) + 'px');
 const B = (t, pos, cls = 'tl') => '<div class="bb ' + cls + '"' + st(grow(pos)) + '><span>' + t + '</span></div>';
 const SH = (t, pos) => '<div class="shout"' + st(pos) + '><div><span>' + t + '</span></div></div>';
 const TH = (t, pos) => '<div class="think"' + st(grow(pos)) + '>' + t + '</div>';
@@ -257,7 +257,7 @@ pages.push(PAGE('How to read 読み方', 'bw', G('grid-template:"t t" 120px "b a
 ), '— 1 —'));
 
 // 3. The cast, in colour
-pages.push(PAGE('The cast 登場人物', 'col', G('grid-template:"a" 1fr "b" 1fr "c" 170px/1fr',
+pages.push(PAGE('The cast 登場人物', 'col', G('grid-template:"a" 1fr "b" 1fr "c" 205px/1fr',
   P('a', 'cast', C('mochi-heart', 220, 'right:6px;bottom:0') + '<div' + st('left:16px;top:14px;width:330px') + '><span class="tag">主人公 · THE HOPPER</span><h3>もち · Mochi</h3><p>Cream-coloured, round and bouncy. Mochi cannot stop hopping, loves to sing, and says にゃ when a friend is near. Every story begins with her: a line with no name on it is hers.</p></div>' + KIRA('left:300px;top:20px') + KIRA('left:330px;top:150px', '♡')) +
   P('b', 'cast', C('onigiri-think', 220, 'left:6px;bottom:0', 'flipx') + '<div' + st('right:16px;top:14px;width:330px') + '><span class="tag">相棒 · THE THINKER</span><h3>おにぎり · Onigiri</h3><p>A rice-ball cat wearing a strip of nori. Onigiri reads every key before it hops, and is always first to say what a line will do. It lives on its home square.</p></div>' + KIRA('left:250px;top:30px')) +
   P('c', 'cast', '<div' + st('left:16px;top:12px;right:16px') + '><span class="tag">ふしぎな道具 · THE KEYPAD</span><h3>ぴょんパッド · the Pyon keys</h3><p>Pictures you tap to make a story: tricks, arrows, numbers and lamps. No words, no <i>if</i>, no <i>loop</i>.</p></div>' +
@@ -338,8 +338,8 @@ pages.push(PAGE('Ch. 3 · 2 Lamps', 'bw', G('grid-template:"b a" 1fr "c c" 1.1fr
 // 12. Chapter 3: the dark lamp makes "otherwise"
 pages.push(PAGE('Ch. 3 · 3 Otherwise', 'bw', G('grid-template:"a a" 110px "c b" 1.3fr "d d" 1fr "l l" 96px/1fr 1fr',
   P('a', '', CODE(['lamp-near', 'nya'], 'right:14px;top:14px') + CODE(['dark-near', 'nap'], 'right:14px;top:58px;', 'sm') + B('A <b>dark lamp</b>, the moon, is the opposite: lit when the lamp would be dark.', 'left:14px;top:8px;width:270px;height:92px', 'tn0')) +
-  P('b', 'tn', N('Onigiri is near…', 'right:6px;bottom:6px') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nya', 2, 3], ['onigiri-wave', 3, 3]]) + '</div>' + X('にゃ', 'nya', 'left:14px;top:30px', '')) +
-  P('c', 'night', N('…Onigiri is far away.', 'right:6px;bottom:6px', 'inv') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nap', 1, 3], ['onigiri-wave', 5, 0]]) + '</div>' + X('すやすや', 'zzz', 'left:14px;top:30px', 'w')) +
+  P('b', 'tn', N('Onigiri is near…', 'right:6px;bottom:6px') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nya', 2, 3], ['onigiri-wave', 3, 3]]) + '</div>' + X('にゃ', 'nya', 'left:14px;top:30px', 's')) +
+  P('c', 'night', N('…Onigiri is far away.', 'right:6px;bottom:6px', 'inv') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nap', 1, 3], ['onigiri-wave', 5, 0]]) + '</div>' + X('すやすや', 'zzz', 'left:14px;top:30px', 'w s')) +
   P('d', 'flash', C('onigiri-jump', 110, 'right:20px;bottom:-4px', 'flipx') + CODE(['F', 'onigiri', 'lamp-home', 'jump-onigiri'], 'left:14px;top:14px') + B('Two more lamps: <b>wall</b>, and <b>home</b>. I jump only while I’m still on my home square!', 'left:20px;bottom:16px;width:280px;height:100px', 'tn0')) +
   P('l', 'bare', L('<b>Lesson 3.</b> A lit lamp is 1 or 0; a dark lamp is 1 − (the lamp). Put <i>near nya</i> and <i>dark-near nap</i> together, and one or the other happens, never both: that is <b>otherwise</b>.', 'inset:0'))
 ), '— 11 —'));
@@ -441,6 +441,41 @@ pages.push('<section class="page cover" data-label="Back cover 裏表紙"><div c
 const stage = document.getElementById('stage');
 stage.innerHTML = pages.join('');
 stage.querySelectorAll('[data-s]').forEach(e => { e.style.cssText += ';' + e.dataset.s; });
+// Lettering: in each panel, every bubble, caption and sound is moved to the free place nearest where it was drawn, so that none covers
+// Mochi, Onigiri, the code or another, and each bubble's tail points to the one who speaks (owner, 3 December 2026: the bubbles were off)
+(function letter() {
+  const k = stage.getBoundingClientRect().width / 640 || 1;
+  const box = (e, P) => { const r = e.getBoundingClientRect(); return { x: (r.left - P.left) / k, y: (r.top - P.top) / k, w: r.width / k, h: r.height / k }; };
+  const body = (c, P) => { const b = box(c, P), two = c.viewBox.baseVal.width > 300, fx = two ? [.05, .95] : [.13, .9], fy = two ? [.24, .96] : [.21, .94];
+    return { x: b.x + b.w * fx[0], y: b.y + b.h * fy[0], w: b.w * (fx[1] - fx[0]), h: b.h * (fy[1] - fy[0]) }; };
+  const cut = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  stage.querySelectorAll('.grid>.pn').forEach(pn => {
+    const P = pn.getBoundingClientRect(), W = pn.clientWidth, H = pn.clientHeight;
+    const people = [...pn.querySelectorAll(':scope>svg.cr')].map(c => body(c, P));
+    const fixed = [...pn.querySelectorAll(':scope>.code,:scope>.flykey,:scope>.gridw,:scope>div>svg.gridw')].map(e => box(e.closest('.pn>*'), P));
+    const grids = [...pn.querySelectorAll(':scope>div')].filter(d => d.querySelector('svg.gridw')).map(d => box(d, P));
+    const placed = [...people.map(b => ({ ...b, wt: 3 })), ...fixed.map(b => ({ ...b, wt: 4 })), ...grids.map(b => ({ ...b, wt: 1 }))];
+    const movers = [...pn.querySelectorAll(':scope>.nar,:scope>.bb,:scope>.think,:scope>.shout,:scope>.sfx')];
+    movers.forEach(e => {
+      const b = box(e, P), tail = e.classList.contains('bb') || e.classList.contains('think') ? 26 : 0, m = 6;
+      let best = null;
+      for (let y = m; y <= Math.max(m, H - b.h - m - tail); y += 6) for (let x = m; x <= Math.max(m, W - b.w - m); x += 6) {
+        const c = { x, y, w: b.w, h: b.h + tail };
+        let cost = 0; placed.forEach(o => { cost += o.wt * cut(c, o); });
+        cost += .9 * (Math.abs(x - b.x) + Math.abs(y - b.y));
+        if (!best || cost < best.cost) best = { cost, x, y };
+      }
+      e.style.left = best.x + 'px'; e.style.top = best.y + 'px'; e.style.right = 'auto'; e.style.bottom = 'auto';
+      if (!/rotate/.test(e.style.transform)) e.style.transform = 'none';
+      placed.push({ x: best.x, y: best.y, w: b.w, h: b.h + tail, wt: 3 });
+      if (e.classList.contains('bb') && !e.classList.contains('tn0') && people.length) {   // the tail, towards the nearest speaker
+        const cx = best.x + b.w / 2, cy = best.y + b.h / 2;
+        const who = people.reduce((a, q) => Math.hypot(q.x + q.w / 2 - cx, q.y - cy) < Math.hypot(a.x + a.w / 2 - cx, a.y - cy) ? q : a);
+        e.classList.remove('tl', 'tr', 'tu'); e.classList.add(who.y + who.h / 2 < best.y ? 'tu' : (who.x + who.w / 2 < cx ? 'tl' : 'tr'));
+      }
+    });
+  });
+})();
 const pg = [...stage.querySelectorAll('.page')], NP = pg.length;
 let cur = 0, hideT = null;
 const jump = document.getElementById('jump');
