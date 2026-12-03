@@ -1,0 +1,17 @@
+.TH "VRMADDMATERIALS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmAddMaterials — one toon material per colour of the creature
+.SH SYNOPSIS
+.nf
+vrmAddMaterials[g, colours]
+.fi
+.SH RETURN VALUE
+<|colour key -> material index|>.
+.SH SEE ALSO
+vrmMToon, add_materials(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 299 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,19 @@
+.TH "VRMMAIN" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMain — write art/vrm/wolfram/mochi.vrm and onigiri.vrm
+.SH SYNOPSIS
+.nf
+vrmMain[]
+.fi
+.SH DESCRIPTION
+Builds both creatures with their thumbnails from art/vrm/ and writes them beside the Python ones. The last line of the notebook.
+.SH RETURN VALUE
+{"vrm/wolfram/mochi.vrm" -> bytes, "vrm/wolfram/onigiri.vrm" -> bytes}.
+.SH SEE ALSO
+vrmBuild, main(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 373 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

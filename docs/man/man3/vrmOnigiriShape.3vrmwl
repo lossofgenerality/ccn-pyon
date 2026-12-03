@@ -1,0 +1,17 @@
+.TH "VRMONIGIRISHAPE" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmOnigiriShape — the unit sphere pressed into a rice ball
+.SH SYNOPSIS
+.nf
+vrmOnigiriShape[u, s, cy, h]
+.fi
+.SH DESCRIPTION
+Narrow at the top and wide at the bottom, a little wider still near the base and deeper at the bottom: used for both the body and the nori, so that the nori fits.
+.SH SEE ALSO
+vrmOnigiri, onigiri(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 127 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

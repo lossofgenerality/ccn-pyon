@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How Mochi and Onigiri became 3D, in the Wolfram Language · Pyon</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fffaf3;--ink:#1f2937;--muted:#64748b;--rule:#f1dcc4;--accent:#fa8f2b;--accent-ink:#c2410c;--head:#1e3a5f;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--ink:#ece6df;--muted:#a8a29e;--rule:#3b3026;--accent:#ffb35e;--accent-ink:#ffb35e;--head:#9cc3ef;--code:#1e1914}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans CJK JP",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.top nav{font-size:.92rem}
+main img[alt="Computational Classnotes"]{display:none}
+main img{max-width:100%;height:auto}
+.logo img{display:block;width:150px;height:auto;background:#fff;border-radius:10px;padding:4px}
+h1{font:800 2.2rem/1.15 system-ui,sans-serif;margin:.4rem 0 .2rem;border-bottom:4px solid var(--accent);padding-bottom:.4rem;color:var(--accent-ink)}
+h1 + p em{color:var(--muted);font-style:normal}
+h2{font:700 1.32rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--head)}
+h3{font:650 1.05rem system-ui,sans-serif;margin-top:1.6rem;color:var(--accent-ink)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.5}
+pre code{font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="../welcome.html" aria-label="Computational Classnotes"><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes"></a>
+  <nav><a href="../index.html">Play Pyon</a> · <a href="../welcome.html">Welcome</a></nav>
+</div>
+<main>
+<p><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1 id="how-mochi-and-onigiri-became-3d-in-the-wolfram-language">How
+Mochi and Onigiri became 3D, in the Wolfram Language</h1>
+<p><em>The same two VRM avatars, built again with the Python code
+replaced by Wolfram Language code, stage by stage, with figures drawn by
+Wolfram itself</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)<br />
+AI System Programming Laboratory, Computational Classnotes · 3 December
+2026</p>
+<p><em>Made at the owner’s request of 3 December 2026, 22:24 (“I like to
+know if you could repeat this in wolfram language, meaning the python
+code replaced by Wolfram and for that add .nb .pdf and .md”). The
+notebook: <a
+href="../tools/ff_makevrm.nb"><code>tools/ff_makevrm.nb</code></a>, with
+its printout <a
+href="../tools/ff_makevrm.pdf"><code>tools/ff_makevrm.pdf</code></a>.
+The avatars it writes: <a
+href="../art/vrm/wolfram/mochi.vrm"><code>art/vrm/wolfram/mochi.vrm</code></a>
+and <a
+href="../art/vrm/wolfram/onigiri.vrm"><code>art/vrm/wolfram/onigiri.vrm</code></a>.
+The Python original and its write-up: <a
+href="../tools/make-vrm.py"><code>tools/make-vrm.py</code></a>, <a
+href="how-mochi-and-onigiri-became-3d.md"><code>how-mochi-and-onigiri-became-3d.md</code></a>.
+Every function has its page in <a href="man/html/index.html">the Pyon
+manual</a>, section 3vrmwl.</em></p>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li>Why a Wolfram version, and how to run it</li>
+<li>Stage 1 · Colours</li>
+<li>Stage 2 · The building blocks</li>
+<li>Stage 3 · Parts</li>
+<li>Stage 4 · The skeleton, and Stage 5 · the skin</li>
+<li>Stage 6 · Mochi and Onigiri, part by part</li>
+<li>Stage 7 · The expressions</li>
+<li>Drawing them in Wolfram</li>
+<li>Stage 8 · Writing the file</li>
+<li>Stage 9 · Checking: Wolfram against Python</li>
+<li>Python and Wolfram side by side</li>
+</ol>
+<h2 id="figures">Figures</h2>
+<ol type="1">
+<li>Figure WL-1 · The building blocks, drawn by Wolfram</li>
+<li>Figure WL-2 · Mochi, part by part, drawn by Wolfram</li>
+<li>Figure WL-3 · Onigiri, part by part, drawn by Wolfram</li>
+<li>Figure WL-4 · The skeletons, drawn by Wolfram</li>
+<li>Figure WL-5 · The skin weights, drawn by Wolfram</li>
+<li>Figure WL-6 · The expressions, drawn by Wolfram</li>
+<li>Figure WL-7 · Both files in the real VRM loader, and their
+difference</li>
+</ol>
+<h2 id="why-a-wolfram-version-and-how-to-run-it">1. Why a Wolfram
+version, and how to run it</h2>
+<ol type="1">
+<li><strong>The same avatars, a second language.</strong> The Python of
+<code>tools/make-vrm.py</code> is rewritten here function by function in
+the Wolfram Language: the same formulas, the same order of work, the
+same file at the end. Nothing in a <code>.vrm</code> file depends on the
+language that wrote it: it is numbers in a buffer and a JSON description
+of them.</li>
+<li><strong>What Wolfram changes.</strong> Arrays are native, so NumPy
+is not needed; a part is an <code>Association</code>; a creature is an
+<code>Association</code> of parts, bones and expressions; the binary
+file is joined from <code>ByteArray</code>s made by
+<code>ExportByteArray</code>, with no <code>struct</code>; and the
+shapes can be <strong>drawn in the notebook itself</strong> with
+<code>Graphics3D</code>, at every stage, without a browser (section
+8).</li>
+<li><strong>The notebook</strong> is <code>tools/ff_makevrm.nb</code>.
+Open it fresh and evaluate it from top to bottom (<em>Evaluation ›
+Evaluate Notebook</em>). It defines every function, draws the figures,
+and writes <code>art/vrm/wolfram/mochi.vrm</code> and
+<code>onigiri.vrm</code> beside the Python ones, with the same
+thumbnails. It touches nothing in the cloud and deletes nothing.</li>
+<li><strong>Names.</strong> Every function of ours begins with
+<code>vrm</code> and a lower-case letter, so that it can never be
+confused with Wolfram’s own functions, which begin with a capital
+(<code>vrmSphere[ ]</code> is ours, <code>Sphere[ ]</code> is
+Wolfram’s). Each code cell begins with its number, <code>(*1*)</code> to
+<code>(*17*)</code>, so that a cell can be named in a request.</li>
+<li><strong>The cells below are the notebook’s cells,</strong> in order,
+word for word.</li>
+</ol>
+<h2 id="stage-1-colours">2. Stage 1 · Colours</h2>
+<ol type="1">
+<li><strong>Where the notebook is.</strong> The first cell finds the
+repository’s folder from the notebook’s own place (<code>tools/</code>),
+so that the files are written beside the Python ones wherever the
+repository is kept.</li>
+<li><strong><code>vrmLin[ ]</code></strong> turns a drawn colour
+(<code>"#f3e6d3"</code>, sRGB) into linear light, as glTF expects;
+<strong><code>vrmDarker[ ]</code></strong> makes the shade side of a
+toon material. <strong><code>vrmLinspace[ ]</code></strong> gives evenly
+spaced numbers, as NumPy’s <code>linspace</code> does, for the smile and
+the closed eyes.</li>
+</ol>
+<pre class="wolfram"><code>(*1*)
+(* How Mochi and Onigiri became 3D, in the Wolfram Language: ff_makevrm.nb. By Dara O Shayda and Hikari Noor Hoshino, AI System Programming Laboratory. *)
+(* (c) Computational Classnotes, CC BY-NC-SA 4.0. Stage 1: colours. *)
+vrmRoot = Quiet[Check[ParentDirectory[NotebookDirectory[]], Directory[]]];
+vrmLin[hex_String, a_ : 1.] := Append[Map[If[# &lt;= 0.04045, #/12.92, ((# + 0.055)/1.055)^2.4] &amp;, N[FromDigits[#, 16]/255] &amp; /@ StringPartition[StringDrop[hex, 1], 2]], a];
+vrmDarker[hex_String, f_ : 0.82] := &quot;#&quot; &lt;&gt; StringJoin[IntegerString[Floor[FromDigits[#, 16] f], 16, 2] &amp; /@ StringPartition[StringDrop[hex, 1], 2]];
+vrmLinspace[a_, b_, n_Integer] := Append[Table[a + i ((b - a)/(n - 1)), {i, 0, n - 2}], b];
+{vrmLin[&quot;#f3e6d3&quot;], vrmDarker[&quot;#f3e6d3&quot;]}</code></pre>
+<h2 id="stage-2-the-building-blocks">3. Stage 2 · The building
+blocks</h2>
+<ol type="1">
+<li><strong>Every shape is a list <code>{v, n, i}</code>:</strong> the
+vertices’ positions, their unit normals, and the triangles as triples of
+vertex numbers. The vertex numbers count from 0, as glTF counts; Wolfram
+counts list positions from 1, so <code>+ 1</code> appears wherever a
+triangle picks its corners out of a list.</li>
+<li><strong><code>vrmRotTo[ ]</code></strong> is a rotation whose local
++Z points along a direction: it lays an eye or a cheek on the curved
+body.</li>
+<li><strong><code>vrmSphere[ ]</code></strong> is a grid of slices and
+rings; <strong><code>vrmEllipsoid[ ]</code></strong> stretches, turns
+and moves it, stretching the normals by the inverse of the radii;
+<strong><code>vrmTube[ ]</code></strong> runs a tube along a path with a
+parallel-transport frame, so that it never twists;
+<strong><code>vrmLathe[ ]</code></strong> turns a profile like a
+potter’s wheel (the ears); <strong><code>vrmSmooth[ ]</code></strong>
+draws a Catmull-Rom curve through a few points (the tail);
+<strong><code>vrmVertexNormals[ ]</code></strong> sums each triangle’s
+normal into its three corners, for a surface whose normals must be
+worked out again (Onigiri’s body).</li>
+</ol>
+<pre class="wolfram"><code>(*2*)
+(* Stage 2: the building blocks. Each returns {v, n, i}: positions, unit normals, triangles (vertex numbers from 0, as glTF counts). *)
+vrmRotTo[zAxis_] := Module[{z = Normalize[N[zAxis]], up, x},
+  up = If[Abs[z[[2]]] &lt; 0.95, {0., 1., 0.}, {0., 0., 1.}];
+  x = Normalize[Cross[up, z]];
+  Transpose[{x, Cross[z, x], z}]];
+vrmSphere[nu_ : 40, nv_ : 24] := Module[{v, i},
+  v = Flatten[Table[With[{th = N[Pi] j/nv, ph = 2 N[Pi] k/nu}, {Sin[th] Sin[ph], Cos[th], Sin[th] Cos[ph]}], {j, 0, nv}, {k, 0, nu}], 1];
+  i = Reap[Do[With[{a = j (nu + 1) + k, b = j (nu + 1) + k + nu + 1},
+      If[j &gt; 0, Sow[{a, b, a + 1}]]; If[j &lt; nv - 1, Sow[{a + 1, b, b + 1}]]], {j, 0, nv - 1}, {k, 0, nu - 1}]][[2, 1]];
+  {v, v, i}];
+vrmEllipsoid[c_, r_, rot_ : IdentityMatrix[3], nu_ : 40, nv_ : 24] := Module[{v, n, i},
+  {v, n, i} = vrmSphere[nu, nv];
+  {(# + c) &amp; /@ ((r # &amp; /@ v) . Transpose[rot]), Normalize /@ ((#/r &amp; /@ n) . Transpose[rot]), i}];
+vrmTube[path0_, rad0_, sides_ : 12, caps_ : True] := Module[{path = N[path0], n, rad, t, ref, prev = None, nrm, b, d, v = {}, nr = {}, idx, e},
+  n = Length[path]; rad = If[ListQ[rad0], N[rad0], ConstantArray[N[rad0], n]];
+  t = Normalize /@ Table[Which[k == 1, path[[2]] - path[[1]], k == n, path[[n]] - path[[n - 1]], True, (path[[k + 1]] - path[[k - 1]])/2], {k, n}];
+  ref = If[Abs[t[[1, 3]]] &lt; 0.9, {0., 0., 1.}, {1., 0., 0.}];
+  Do[nrm = If[prev === None, Normalize[Cross[t[[k]], ref]], Normalize[prev - (prev . t[[k]]) t[[k]]]];
+    prev = nrm; b = Cross[t[[k]], nrm];
+    Do[d = Cos[2 N[Pi] s/sides] nrm + Sin[2 N[Pi] s/sides] b; AppendTo[v, path[[k]] + rad[[k]] d]; AppendTo[nr, d], {s, 0, sides}], {k, n}];
+  idx = Flatten[Table[With[{a = k (sides + 1) + s}, {{a, a + 1, a + sides + 1}, {a + 1, a + sides + 2, a + sides + 1}}], {k, 0, n - 2}, {s, 0, sides - 1}], 2];
+  If[caps, Do[e = vrmEllipsoid[path[[end]], ConstantArray[rad[[end]], 3], IdentityMatrix[3], sides, 8];
+      idx = Join[idx, e[[3]] + Length[v]]; v = Join[v, e[[1]]]; nr = Join[nr, e[[2]]], {end, {1, n}}]];
+  {v, nr, idx}];
+vrmLathe[profile_, origin_, axis_, segs_ : 24] := Module[{rot = vrmRotTo[axis], pr = N[profile], m, v = {}, nr = {}, dr, dh, nn, idx},
+  m = Length[pr];
+  Do[dr = pr[[Min[k + 1, m], 1]] - pr[[Max[k - 1, 1], 1]]; dh = pr[[Min[k + 1, m], 2]] - pr[[Max[k - 1, 1], 2]];
+    Do[With[{ca = Cos[2 N[Pi] s/segs], sa = Sin[2 N[Pi] s/segs]},
+      nn = {dh ca, dh sa, -dr}; nn = If[Norm[nn] &gt; 0, nn/Norm[nn], nn];
+      AppendTo[v, rot . {pr[[k, 1]] ca, pr[[k, 1]] sa, pr[[k, 2]]} + origin]; AppendTo[nr, rot . nn]], {s, 0, segs}], {k, m}];
+  idx = Flatten[Table[With[{a = k (segs + 1) + s}, {{a, a + 1, a + segs + 1}, {a + 1, a + segs + 2, a + segs + 1}}], {k, 0, m - 2}, {s, 0, segs - 1}], 2];
+  {v, nr, idx}];
+vrmSmooth[pts_, rads_, k_ : 8] := Module[{p = N[pts], r = N[rads], n, out = {}, rr = {}},
+  n = Length[p];
+  Do[With[{p0 = p[[Max[i - 1, 1]]], p1 = p[[i]], p2 = p[[i + 1]], p3 = p[[Min[i + 2, n]]]},
+    Do[AppendTo[out, 0.5 (2 p1 + (-p0 + p2) t + (2 p0 - 5 p1 + 4 p2 - p3) t^2 + (-p0 + 3 p1 - 3 p2 + p3) t^3)];
+      AppendTo[rr, r[[i]] + (r[[i + 1]] - r[[i]]) t], {t, N[Range[0, k - 1]/k]}]], {i, n - 1}];
+  {Append[out, Last[p]], Append[rr, Last[r]]}];
+vrmVertexNormals[p_, tri_] := Module[{acc = ConstantArray[0., Dimensions[p]], n},
+  Do[n = Cross[p[[t[[2]] + 1]] - p[[t[[1]] + 1]], p[[t[[3]] + 1]] - p[[t[[1]] + 1]]];
+    acc[[t[[1]] + 1]] += n; acc[[t[[2]] + 1]] += n; acc[[t[[3]] + 1]] += n, {t, tri}];
+  acc];
+Length /@ vrmSphere[]</code></pre>
+<h2 id="stage-3-parts">4. Stage 3 · Parts</h2>
+<ol type="1">
+<li><strong>A part is an <code>Association</code>:</strong> its name,
+its material (a key of the creature’s colours), which mesh it belongs to
+(<code>"body"</code> or <code>"face"</code>), its shape, the bones it
+follows, and its morph targets. <code>"bones"</code> is one bone’s name,
+or a function from the vertices to one
+<code>&lt;|bone -&gt; weight|&gt;</code> per vertex.</li>
+<li><strong><code>vrmOnSurface[ ]</code></strong> finds the point on the
+front of Mochi’s round body above a point of the drawing, and the body’s
+normal there; <strong><code>vrmSquash[ ]</code></strong> scales a part
+about a centre and lifts it: the tool of every expression.</li>
+</ol>
+<pre class="wolfram"><code>(*3*)
+(* Stage 3: parts. A part is an Association; its &quot;morphs&quot; are filled by the expressions (stage 7). *)
+vrmPart[name_, mat_, {v_, n_, i_}, bones_, mesh_ : &quot;body&quot;] := &lt;|&quot;name&quot; -&gt; name, &quot;mat&quot; -&gt; mat, &quot;mesh&quot; -&gt; mesh, &quot;V&quot; -&gt; v, &quot;N&quot; -&gt; n, &quot;I&quot; -&gt; i, &quot;bones&quot; -&gt; bones, &quot;morphs&quot; -&gt; &lt;||&gt;|&gt;;
+vrmOnSurface[cx_, cy_, rx_, ry_, rz_, x_, y_, out_ : 0.004] := Module[{u, z, n},
+  u = 1 - (x/rx)^2 - ((y - cy)/ry)^2; z = rz Sqrt[Max[u, 0.]];
+  n = Normalize[N[{x/rx^2, (y - cy)/ry^2, z/rz^2}]];
+  {N[{x, y, z}] + out n, n}];
+vrmSquash[v_, c_, {sx_, sy_, sz_}, dy_ : 0.] := (((# - c) {sx, sy, sz} + c) + {0., dy, 0.}) &amp; /@ v;
+Keys[vrmPart[&quot;Test&quot;, &quot;body&quot;, vrmSphere[8, 4], &quot;hips&quot;]]</code></pre>
+<h2 id="stage-4-the-skeleton-and-stage-5-the-skin">5. Stage 4 · The
+skeleton, and Stage 5 · the skin</h2>
+<ol type="1">
+<li><strong><code>vrmSkeleton[ ]</code></strong> lists the bones as
+<code>{name, parent, position}</code>: VRM 1.0’s 19 humanoid bones (the
+arm bones inside the body, carrying nothing; the stub feet on the foot
+bones), and with them Mochi’s tail and each ear’s bone and end. The
+avatar’s left is +X.</li>
+<li><strong><code>vrmYWeights[ ]</code></strong> skins a body by height,
+each band blending into the next by a smoothstep;
+<strong><code>vrmTailWeights[ ]</code></strong> skins Mochi’s tail along
+its length.</li>
+</ol>
+<pre class="wolfram"><code>(*4*)
+(* Stage 4: the skeleton; Stage 5: the skin. *)
+vrmSkeleton[s_, tail_ : False, ears_ : {}] := Module[{b},
+  b = {{&quot;hips&quot;, None, {0, .14, 0}}, {&quot;spine&quot;, &quot;hips&quot;, {0, .20, 0}}, {&quot;chest&quot;, &quot;spine&quot;, {0, .28, 0}}, {&quot;neck&quot;, &quot;chest&quot;, {0, .36, 0}}, {&quot;head&quot;, &quot;neck&quot;, {0, .40, 0}}};
+  Do[With[{side = sd[[1]], sx = sd[[2]]},
+    b = Join[b, {{side &lt;&gt; &quot;UpperLeg&quot;, &quot;hips&quot;, {sx .11, .12, 0}}, {side &lt;&gt; &quot;LowerLeg&quot;, side &lt;&gt; &quot;UpperLeg&quot;, {sx .11, .08, 0}},
+      {side &lt;&gt; &quot;Foot&quot;, side &lt;&gt; &quot;LowerLeg&quot;, {sx .11, .045, .015}}, {side &lt;&gt; &quot;Toes&quot;, side &lt;&gt; &quot;Foot&quot;, {sx .11, .03, .08}},
+      {side &lt;&gt; &quot;UpperArm&quot;, &quot;chest&quot;, {sx .17, .30, 0}}, {side &lt;&gt; &quot;LowerArm&quot;, side &lt;&gt; &quot;UpperArm&quot;, {sx .22, .30, 0}},
+      {side &lt;&gt; &quot;Hand&quot;, side &lt;&gt; &quot;LowerArm&quot;, {sx .26, .30, 0}}}]], {sd, {{&quot;left&quot;, 1}, {&quot;right&quot;, -1}}}];
+  If[tail, b = Join[b, {{&quot;tail1&quot;, &quot;hips&quot;, {-.20, .16, -.16}}, {&quot;tail2&quot;, &quot;tail1&quot;, {-.27, .22, -.20}}, {&quot;tail3&quot;, &quot;tail2&quot;, {-.30, .31, -.22}}, {&quot;tail_end&quot;, &quot;tail3&quot;, {-.27, .38, -.21}}}]];
+  Do[b = Join[b, {{e[[1]], &quot;head&quot;, e[[2]]}, {e[[1]] &lt;&gt; &quot;_end&quot;, e[[1]], e[[3]]}}], {e, ears}];
+  {#1, #2, N[#3] s} &amp; @@@ b];
+vrmYWeights[v_, s_] := Map[Function[y, Which[
+    y &lt;= .10, &lt;|&quot;hips&quot; -&gt; 1.|&gt;, y &gt;= .44, &lt;|&quot;head&quot; -&gt; 1.|&gt;,
+    True, Module[{keys = {{&quot;hips&quot;, .10}, {&quot;spine&quot;, .20}, {&quot;chest&quot;, .30}, {&quot;head&quot;, .44}}, k, t},
+      k = SelectFirst[Range[3], keys[[#, 2]] &lt;= y &lt;= keys[[# + 1, 2]] &amp;];
+      t = (y - keys[[k, 2]])/(keys[[k + 1, 2]] - keys[[k, 2]]); t = t t (3 - 2 t);
+      &lt;|keys[[k, 1]] -&gt; 1 - t, keys[[k + 1, 1]] -&gt; t|&gt;]]], v[[All, 2]]/s];
+vrmTailWeights[v_, s_] := Map[Which[# &lt; .18, &lt;|&quot;hips&quot; -&gt; .5, &quot;tail1&quot; -&gt; .5|&gt;, # &lt; .26, &lt;|&quot;tail1&quot; -&gt; .6, &quot;tail2&quot; -&gt; .4|&gt;, # &lt; .33, &lt;|&quot;tail2&quot; -&gt; .5, &quot;tail3&quot; -&gt; .5|&gt;, True, &lt;|&quot;tail3&quot; -&gt; 1.|&gt;] &amp;, v[[All, 2]]/s];
+Length[vrmSkeleton[1., True]]</code></pre>
+<h2 id="stage-6-mochi-and-onigiri-part-by-part">6. Stage 6 · Mochi and
+Onigiri, part by part</h2>
+<ol type="1">
+<li><strong>Mochi</strong> is a squat ellipsoid skinned by height; two
+stub feet on the foot bones; ears turned on the lathe, each with a
+smaller pink one inside; a tail of six points made smooth and wrapped in
+a thinning tube; and on the head, eyes with highlights laid on the body,
+cheeks, a smile and a mouth 2 mm tall that the expressions open.</li>
+<li><strong>Onigiri</strong> is a sphere reshaped by
+<code>vrmOnigiriShape[ ]</code> (narrow at the top, wide at the bottom),
+its normals worked out again; the nori, a clean strip made on the unit
+sphere under the bottom and given the same shape, lifted 6 mm; the
+orange dot; white ears; the stub feet; closed smiling eyes (tubes bent
+into arches), cheeks, a “w” mouth and the hidden mouth behind it.
+<strong><code>vrmFront[ ]</code></strong> finds the body’s vertex
+nearest a point of the drawing among those that face the front.</li>
+<li><strong>Each creature is an <code>Association</code>:</strong> name,
+colours, parts, bones, morph targets’ names, spring chains, the height
+of the eyes and the creature’s height. The colours are Pyon’s own, from
+<code>LOOKS</code> in <code>src/pyon.html</code>.</li>
+</ol>
+<pre class="wolfram"><code>(*5*)
+(* Stage 6: Mochi. *)
+vrmMochi[s_ : 1.] := Module[{col, cx = 0., cy = .30 s, rx = .30 s, ry = .27 s, rz = .26 s, parts = {}, ears = {}, face = {}, base, axis, prof, ib, ax, tpath, trad, p, n, e, h1, bp, bn, bl, mp, mn, smile, sm, mo},
+  col = &lt;|&quot;body&quot; -&gt; &quot;#f3e6d3&quot;, &quot;line&quot; -&gt; &quot;#c9b392&quot;, &quot;inner&quot; -&gt; &quot;#ffb3c1&quot;, &quot;eye&quot; -&gt; &quot;#1b1b2e&quot;, &quot;white&quot; -&gt; &quot;#ffffff&quot;, &quot;blush&quot; -&gt; &quot;#ff9aa8&quot;, &quot;feet&quot; -&gt; &quot;#e3d2bb&quot;, &quot;mouth&quot; -&gt; &quot;#c45a6a&quot;|&gt;;
+  (* the body, skinned from the hips to the head by height *)
+  AppendTo[parts, vrmPart[&quot;Body&quot;, &quot;body&quot;, vrmEllipsoid[{cx, cy, 0.}, {rx, ry, rz}, IdentityMatrix[3], 56, 36], Function[v, vrmYWeights[v, s]]]];
+  (* the tiny stub feet, each on its foot bone *)
+  Do[AppendTo[parts, vrmPart[&quot;Foot_&quot; &lt;&gt; sd[[1]], &quot;feet&quot;, vrmEllipsoid[{sd[[2]] .11, .035, .045} s, {.065, .036, .075} s], sd[[1]] &lt;&gt; &quot;Foot&quot;]], {sd, {{&quot;left&quot;, 1}, {&quot;right&quot;, -1}}}];
+  (* the ears: rounded cones on the lathe, each with a smaller pink cone inside, on its own bone *)
+  Do[With[{side = sd[[1]], sx = sd[[2]]},
+    base = {sx .16, .49, 0.} s; axis = {sx .45, 1., .05};
+    prof = {{.085 s, 0.}, {.08 s, .03 s}, {.06 s, .08 s}, {.035 s, .12 s}, {.012 s, .145 s}, {0., .15 s}};
+    AppendTo[parts, vrmPart[&quot;Ear_&quot; &lt;&gt; side, &quot;body&quot;, vrmLathe[prof, base, axis], &quot;ear_&quot; &lt;&gt; side]];
+    ib = base + vrmRotTo[axis] . {0., -0.012 s, .02 s} + {0., 0., .035 s};
+    AppendTo[parts, vrmPart[&quot;EarInner_&quot; &lt;&gt; side, &quot;inner&quot;, vrmLathe[{.62 #1, .85 #2} &amp; @@@ prof, ib, axis], &quot;ear_&quot; &lt;&gt; side]];
+    ax = Normalize[axis];
+    AppendTo[ears, {&quot;ear_&quot; &lt;&gt; side, base/s + ax .02, base/s + ax .15}]], {sd, {{&quot;L&quot;, 1}, {&quot;R&quot;, -1}}}];
+  (* the tail: six points curling up from the back, made smooth, then a tube thinning to its tip *)
+  {tpath, trad} = vrmSmooth[s # &amp; /@ {{-.17, .14, -.15}, {-.24, .17, -.19}, {-.29, .23, -.21}, {-.31, .30, -.22}, {-.29, .36, -.21}, {-.25, .39, -.19}}, {.038 s, .042 s, .04 s, .036 s, .032 s, .028 s}, 8];
+  AppendTo[parts, vrmPart[&quot;Tail&quot;, &quot;body&quot;, vrmTube[tpath, trad, 16], Function[v, vrmTailWeights[v, s]]]];
+  (* the face, on the head bone: eyes with highlights, cheeks, a smile, and a hidden mouth that opens *)
+  Do[With[{side = sd[[1]], sx = sd[[2]]},
+    {p, n} = vrmOnSurface[cx, cy, rx, ry, rz, sx .095 s, .325 s, .002 s];
+    e = vrmPart[&quot;Eye_&quot; &lt;&gt; side, &quot;eye&quot;, vrmEllipsoid[p, {.042, .052, .014} s, vrmRotTo[n], 32, 20], &quot;head&quot;, &quot;face&quot;];
+    h1 = vrmPart[&quot;Shine_&quot; &lt;&gt; side, &quot;white&quot;, vrmEllipsoid[p + {sx .012 + .006, .018, .012} s, {.016, .016, .006} s, vrmRotTo[n], 16, 10], &quot;head&quot;, &quot;face&quot;];
+    {bp, bn} = vrmOnSurface[cx, cy, rx, ry, rz, sx .19 s, .255 s, .001 s];
+    bl = vrmPart[&quot;Cheek_&quot; &lt;&gt; side, &quot;blush&quot;, vrmEllipsoid[bp, {.038, .022, .006} s, vrmRotTo[bn], 24, 12], &quot;head&quot;, &quot;face&quot;];
+    AppendTo[face, {side, p, e, h1}]; parts = Join[parts, {e, h1, bl}]], {sd, {{&quot;L&quot;, 1}, {&quot;R&quot;, -1}}}];
+  {mp, mn} = vrmOnSurface[cx, cy, rx, ry, rz, 0., .255 s, .003 s];
+  smile = (mp + {#, -.009 (1 - (#/.022)^2) + .002, 0.} s) &amp; /@ vrmLinspace[-.022, .022, 11];
+  sm = vrmPart[&quot;Smile&quot;, &quot;eye&quot;, vrmTube[smile, .0045 s, 8], &quot;head&quot;, &quot;face&quot;];
+  mo = vrmPart[&quot;Mouth&quot;, &quot;mouth&quot;, vrmEllipsoid[mp + {0., -.016, -.004} s, {.02, .002, .008} s, vrmRotTo[mn], 24, 12], &quot;head&quot;, &quot;face&quot;];
+  parts = Join[parts, {sm, mo}];
+  (* Stage 7: the expressions, as morph targets on the face *)
+  &lt;|&quot;name&quot; -&gt; &quot;Mochi&quot;, &quot;colours&quot; -&gt; col, &quot;parts&quot; -&gt; vrmWithMorphs[parts, vrmFaceTargets[face, sm, mo, s, False]],
+    &quot;bones&quot; -&gt; vrmSkeleton[s, True, ears], &quot;targets&quot; -&gt; vrmTargetNames,
+    &quot;springs&quot; -&gt; {{&quot;tail&quot;, {&quot;tail1&quot;, &quot;tail2&quot;, &quot;tail3&quot;, &quot;tail_end&quot;}}, {&quot;ear_L&quot;, {&quot;ear_L&quot;, &quot;ear_L_end&quot;}}, {&quot;ear_R&quot;, {&quot;ear_R&quot;, &quot;ear_R_end&quot;}}},
+    &quot;eyesY&quot; -&gt; .325 s, &quot;height&quot; -&gt; .64 s|&gt;];</code></pre>
+<pre class="wolfram"><code>(*6*)
+(* Stage 6: Onigiri. *)
+vrmOnigiriShape[u_, s_, cy_, h_] := Module[{x = u[[All, 1]], y = u[[All, 2]], z = u[[All, 3]], w, bot},
+  w = .52 + .48 (1 - (y + 1)/2)^.8;
+  bot = If[# &lt; -.55, 1 - (# + .55) .25, 1.] &amp; /@ y;
+  Transpose[{x w .32 s bot, cy + y h (If[# &lt; 0, .92, 1.] &amp; /@ y), z (.75 + .25 (1 - (y + 1)/2)) .25 s}]];
+vrmFront[p_, nn_, x_, y_, out_, s_] := Module[{k},
+  k = First[Ordering[MapThread[Norm[#1[[;; 2]] - {x, y}] + If[#2[[3]] &lt; .3, 9, 0] &amp;, {p, nn}], 1]];
+  {p[[k]] + nn[[k]] out s, nn[[k]]}];
+vrmOnigiri[s_ : 1.] := Module[{col, cy = .30 s, h = .30 s, v, n0, i, p, nn, parts, g, ni, np0, nnr, np, k, ears = {}, face = {}, base, axis, prof, ax, e, bp, bn, bl, pe, ne, arc, mp, mn, w, sm, mo},
+  col = &lt;|&quot;body&quot; -&gt; &quot;#fafafa&quot;, &quot;line&quot; -&gt; &quot;#b9b9b9&quot;, &quot;nori&quot; -&gt; &quot;#1f3b2d&quot;, &quot;dot&quot; -&gt; &quot;#ff8c1a&quot;, &quot;eye&quot; -&gt; &quot;#1b1b2e&quot;, &quot;blush&quot; -&gt; &quot;#ff9aa8&quot;, &quot;feet&quot; -&gt; &quot;#e8e8e8&quot;, &quot;mouth&quot; -&gt; &quot;#c45a6a&quot;|&gt;;
+  {v, n0, i} = vrmSphere[64, 40];
+  (* the body: the sphere reshaped into the rice ball; its normals worked out again (the sphere&#39;s own at the two poles) *)
+  p = vrmOnigiriShape[v, s, cy, h];
+  nn = MapThread[If[Norm[#1] &gt; 1*^-9, #1/Max[Norm[#1], 1*^-12], #2] &amp;, {vrmVertexNormals[p, i], v}];
+  parts = {vrmPart[&quot;Body&quot;, &quot;body&quot;, {p, nn, i}, Function[vv, vrmYWeights[vv, s]]]};
+  (* the nori: a clean strip on the unit sphere, swept under the bottom from the back to the front, given the same shape, lifted 6 mm *)
+  g = Flatten[Table[With[{phi = -1.25 + 2.5 j/40, u = -.36 + .72 k/16}, {u, -Sqrt[1 - u^2] Cos[phi], Sqrt[1 - u^2] Sin[phi]}], {j, 0, 40}, {k, 0, 16}], 1];
+  np0 = vrmOnigiriShape[g, s, cy, h];
+  ni = Flatten[Table[With[{a = j 17 + k}, {{a, a + 1, a + 17}, {a + 1, a + 18, a + 17}}], {j, 0, 39}, {k, 0, 15}], 2];
+  nnr = #/Max[Norm[#], 1*^-12] &amp; /@ vrmVertexNormals[np0, ni];
+  If[Mean[MapThread[Dot, {nnr, (# - {0, cy, 0}) &amp; /@ np0}]] &lt; 0, nnr = -nnr; ni = ni[[All, {1, 3, 2}]]];
+  np = np0 + nnr .006 s;
+  AppendTo[parts, vrmPart[&quot;Nori&quot;, &quot;nori&quot;, {np, nnr, ni}, Function[vv, vrmYWeights[vv, s]]]];
+  (* the orange dot, on the nori in front *)
+  k = First[Ordering[Norm[# - {0, -.55, .83}] &amp; /@ v, 1]];
+  AppendTo[parts, vrmPart[&quot;Dot&quot;, &quot;dot&quot;, vrmEllipsoid[p[[k]] + nn[[k]] .008 s, {.02, .02, .006} s, vrmRotTo[nn[[k]]], 20, 10], &quot;spine&quot;]];
+  (* the ears: white rounded cones, each on its own bone *)
+  Do[With[{side = sd[[1]], sx = sd[[2]]},
+    base = {sx .13, .51, -.01} s; axis = {sx .35, 1., 0.};
+    prof = {{.075 s, 0.}, {.07 s, .03 s}, {.05 s, .075 s}, {.025 s, .11 s}, {.008 s, .128 s}, {0., .132 s}};
+    AppendTo[parts, vrmPart[&quot;Ear_&quot; &lt;&gt; side, &quot;body&quot;, vrmLathe[prof, base, axis], &quot;ear_&quot; &lt;&gt; side]];
+    ax = Normalize[axis]; AppendTo[ears, {&quot;ear_&quot; &lt;&gt; side, base/s + ax .02, base/s + ax .13}]], {sd, {{&quot;L&quot;, 1}, {&quot;R&quot;, -1}}}];
+  (* the tiny stub feet *)
+  Do[AppendTo[parts, vrmPart[&quot;Foot_&quot; &lt;&gt; sd[[1]], &quot;feet&quot;, vrmEllipsoid[{sd[[2]] .10, .035, .04} s, {.06, .034, .07} s], sd[[1]] &lt;&gt; &quot;Foot&quot;]], {sd, {{&quot;left&quot;, 1}, {&quot;right&quot;, -1}}}];
+  (* the face: closed, smiling eyes (arches), cheeks, a &quot;w&quot; mouth, and a hidden mouth that opens *)
+  Do[With[{side = sd[[1]], sx = sd[[2]]},
+    {pe, ne} = vrmFront[p, nn, sx .085 s, .33 s, .003, s];
+    arc = (pe + {#, .013 Cos[#/.022 N[Pi]/2] - .013, 0.}) &amp; /@ (vrmLinspace[-.022, .022, 9] s);
+    e = vrmPart[&quot;Eye_&quot; &lt;&gt; side, &quot;eye&quot;, vrmTube[arc, .005 s, 8], &quot;head&quot;, &quot;face&quot;];
+    {bp, bn} = vrmFront[p, nn, sx .155 s, .27 s, .001, s];
+    bl = vrmPart[&quot;Cheek_&quot; &lt;&gt; side, &quot;blush&quot;, vrmEllipsoid[bp, {.032, .019, .006} s, vrmRotTo[bn], 24, 12], &quot;head&quot;, &quot;face&quot;];
+    parts = Join[parts, {e, bl}]; AppendTo[face, {side, pe, e, None}]], {sd, {{&quot;L&quot;, 1}, {&quot;R&quot;, -1}}}];
+  {mp, mn} = vrmFront[p, nn, 0., .275 s, .003, s];
+  w = (mp + {#, -.006 Abs[Sin[#/.011 N[Pi]/2]], 0.}) &amp; /@ (vrmLinspace[-.016, .016, 13] s);
+  sm = vrmPart[&quot;Smile&quot;, &quot;eye&quot;, vrmTube[w, .004 s, 8], &quot;head&quot;, &quot;face&quot;];
+  mo = vrmPart[&quot;Mouth&quot;, &quot;mouth&quot;, vrmEllipsoid[mp + {0., -.012, -.004} s, {.016, .002, .007} s, vrmRotTo[mn], 24, 12], &quot;head&quot;, &quot;face&quot;];
+  parts = Join[parts, {sm, mo}];
+  &lt;|&quot;name&quot; -&gt; &quot;Onigiri&quot;, &quot;colours&quot; -&gt; col, &quot;parts&quot; -&gt; vrmWithMorphs[parts, vrmFaceTargets[face, sm, mo, s, True]],
+    &quot;bones&quot; -&gt; vrmSkeleton[s, False, ears], &quot;targets&quot; -&gt; vrmTargetNames,
+    &quot;springs&quot; -&gt; {{&quot;ear_L&quot;, {&quot;ear_L&quot;, &quot;ear_L_end&quot;}}, {&quot;ear_R&quot;, {&quot;ear_R&quot;, &quot;ear_R_end&quot;}}}, &quot;eyesY&quot; -&gt; .33 s, &quot;height&quot; -&gt; .64 s|&gt;];</code></pre>
+<h2 id="stage-7-the-expressions">7. Stage 7 · The expressions</h2>
+<ol type="1">
+<li><strong>Seven morph targets</strong> on the face: 0
+<code>blinkL</code> and 1 <code>blinkR</code> (an eye squashed flat, its
+highlight shrunk away), 2 <code>mouthOpen</code>, 3
+<code>mouthWide</code>, 4 <code>mouthRound</code>, 5
+<code>happyEyes</code> (Mochi’s eyes squashed thin and bent up in the
+middle, ^ ^), 6 <code>wideEyes</code>. Onigiri’s eyes are always closed
+arches, so they are lowered, raised or stretched instead.</li>
+<li><strong>In Python</strong> the targets were written into each part
+as the function went; <strong>in Wolfram</strong>
+<code>vrmFaceTargets[ ]</code> returns them, keyed by the part’s name,
+and <code>vrmWithMorphs[ ]</code> puts them into the parts: a value is
+never changed behind one’s back.</li>
+</ol>
+<pre class="wolfram"><code>(*7*)
+(* Stage 7: the expressions. *)
+vrmTargetNames = {&quot;blinkL&quot;, &quot;blinkR&quot;, &quot;mouthOpen&quot;, &quot;mouthWide&quot;, &quot;mouthRound&quot;, &quot;happyEyes&quot;, &quot;wideEyes&quot;};
+vrmFaceTargets[face_, smile_, mouth_, s_, closed_] := Module[{m = &lt;||&gt;, side, c, eye, shine, ti, hv, rx, mc, sc},
+  Do[{side, c, eye, shine} = f; ti = If[side == &quot;L&quot;, 0, 1];
+    If[closed,
+      m[eye[&quot;name&quot;]] = &lt;|ti -&gt; vrmSquash[eye[&quot;V&quot;], c, {1, .35, 1}], 5 -&gt; vrmSquash[eye[&quot;V&quot;], c, {1, 1.3, 1}, .006 s], 6 -&gt; vrmSquash[eye[&quot;V&quot;], c, {1.15, 1.6, 1}, .004 s]|&gt;,
+      hv = vrmSquash[eye[&quot;V&quot;], c, {1, .22, 1}, .002 s];
+      rx = (Max[eye[&quot;V&quot;][[All, 1]]] - Min[eye[&quot;V&quot;][[All, 1]]])/2; If[rx == 0, rx = 1];
+      hv[[All, 2]] += .014 s (1 - ((eye[&quot;V&quot;][[All, 1]] - c[[1]])/rx)^2);
+      m[eye[&quot;name&quot;]] = &lt;|ti -&gt; vrmSquash[eye[&quot;V&quot;], c, {1, .08, 1}, -.012 s], 5 -&gt; hv, 6 -&gt; vrmSquash[eye[&quot;V&quot;], c, {1.15, 1.2, 1}]|&gt;;
+      If[shine =!= None, m[shine[&quot;name&quot;]] = &lt;|ti -&gt; vrmSquash[shine[&quot;V&quot;], c, {.01, .01, .01}, -.012 s], 5 -&gt; vrmSquash[shine[&quot;V&quot;], c, {.01, .01, .01}], 6 -&gt; vrmSquash[shine[&quot;V&quot;], c, {1.15, 1.2, 1}]|&gt;]],
+    {f, face}];
+  mc = Mean[mouth[&quot;V&quot;]];
+  m[mouth[&quot;name&quot;]] = &lt;|2 -&gt; vrmSquash[mouth[&quot;V&quot;], mc, {1.05, 14, 1}, -.012 s], 3 -&gt; vrmSquash[mouth[&quot;V&quot;], mc, {1.5, 6, 1}, -.005 s], 4 -&gt; vrmSquash[mouth[&quot;V&quot;], mc, {.6, 11, 1}, -.010 s]|&gt;;
+  sc = Mean[smile[&quot;V&quot;]];
+  m[smile[&quot;name&quot;]] = &lt;|3 -&gt; vrmSquash[smile[&quot;V&quot;], sc, {1.3, 1, 1}], 4 -&gt; vrmSquash[smile[&quot;V&quot;], sc, {.7, 1, 1}]|&gt;;
+  m];
+vrmWithMorphs[parts_, m_] := If[KeyExistsQ[m, #[&quot;name&quot;]], Append[#, &quot;morphs&quot; -&gt; m[#[&quot;name&quot;]]], #] &amp; /@ parts;
+mochi = vrmMochi[]; onigiri = vrmOnigiri[];
+{Length[mochi[&quot;parts&quot;]], Length[onigiri[&quot;parts&quot;]], Total[Length[#[&quot;V&quot;]] &amp; /@ mochi[&quot;parts&quot;]], Total[Length[#[&quot;V&quot;]] &amp; /@ onigiri[&quot;parts&quot;]]}</code></pre>
+<h2 id="drawing-them-in-wolfram">8. Drawing them in Wolfram</h2>
+<ol type="1">
+<li><strong>What Python could not do alone,</strong> Wolfram does in the
+notebook: every shape, stage, skeleton, skin and expression is drawn
+with <code>Graphics3D</code>, straight from the vertex lists, before any
+file is written. The Python version needed a browser, three.js and
+three-vrm to see anything (<code>tools/vrm-figures.py</code>).</li>
+<li><strong><code>vrmCamera[ ]</code></strong> sets the camera and the
+paper colour; <strong><code>vrmDraw[ ]</code></strong> draws parts in
+their colours; <strong><code>vrmDrawShape[ ]</code></strong> draws one
+building block with its edges (under three soft lights of our own,
+<code>vrmLights</code>, not the toon shading, which belongs to the
+avatar programs); <strong><code>vrmDrawSkeleton[ ]</code></strong> draws
+the bones over a see-through body;
+<strong><code>vrmDrawWeights[ ]</code></strong> colours each vertex by
+its bones mixed by their weights;
+<strong><code>vrmMorphed[ ]</code></strong> applies expression weights
+to the face; <strong><code>vrmSheet[ ]</code></strong> lays pictures
+side by side with captions, a title and the copyright line.</li>
+</ol>
+<pre class="wolfram"><code>(*8*)
+(* Drawing in Wolfram: Graphics3D straight from the parts. *)
+vrmPaper = RGBColor[&quot;#fdf6ea&quot;];
+vrmCopyright = &quot;\[Copyright] Computational Classnotes \[CenterDot] CC BY-NC-SA 4.0&quot;;
+vrmLights = {{&quot;Ambient&quot;, GrayLevel[.62]}, {&quot;Directional&quot;, GrayLevel[.42], {{-1, 2, 3}, {0, 0, 0}}}, {&quot;Directional&quot;, GrayLevel[.12], {{2, 1, -1}, {0, 0, 0}}}};
+vrmCamera[cr_] := {Boxed -&gt; False, Lighting -&gt; vrmLights, ViewVertical -&gt; {0, 1, 0}, ViewPoint -&gt; {-1.5, 0.6, 3}, ViewAngle -&gt; 0.36,
+   PlotRange -&gt; {{-.40, .40}, {-.01, .70}, {-.36, .36}}, SphericalRegion -&gt; True, Background -&gt; vrmPaper, ImageSize -&gt; 300};
+vrmMesh[p_, opts___] := GraphicsComplex[p[&quot;V&quot;], Polygon[p[&quot;I&quot;] + 1], VertexNormals -&gt; p[&quot;N&quot;], opts];
+vrmDraw[cr_, parts_, opts___] := Graphics3D[{EdgeForm[], Specularity[GrayLevel[.15], 12], {RGBColor[cr[&quot;colours&quot;][#[&quot;mat&quot;]]], vrmMesh[#]} &amp; /@ parts}, opts, Sequence @@ vrmCamera[cr]];
+vrmDrawSkeleton[cr_, opts___] := Module[{pos = AssociationThread[cr[&quot;bones&quot;][[All, 1]] -&gt; cr[&quot;bones&quot;][[All, 3]]]},
+  Graphics3D[{EdgeForm[], {Opacity[.22], RGBColor[cr[&quot;colours&quot;][#[&quot;mat&quot;]]], vrmMesh[#]} &amp; /@ cr[&quot;parts&quot;],
+    {RGBColor[&quot;#669bbc&quot;], Thickness[.006], Line[{pos[#2], pos[#1]}] &amp; @@@ Select[cr[&quot;bones&quot;], StringQ[#[[2]]] &amp;]},
+    {RGBColor[&quot;#c0392b&quot;], Sphere[#, .009] &amp; /@ Values[pos]}}, opts, Sequence @@ vrmCamera[cr]]];
+vrmBoneColours = &lt;|&quot;hips&quot; -&gt; &quot;#e4572e&quot;, &quot;spine&quot; -&gt; &quot;#f3a712&quot;, &quot;chest&quot; -&gt; &quot;#a8c686&quot;, &quot;neck&quot; -&gt; &quot;#669bbc&quot;, &quot;head&quot; -&gt; &quot;#3f88c5&quot;, &quot;leftFoot&quot; -&gt; &quot;#9b5de5&quot;, &quot;rightFoot&quot; -&gt; &quot;#f15bb5&quot;,
+   &quot;tail1&quot; -&gt; &quot;#00bbf9&quot;, &quot;tail2&quot; -&gt; &quot;#00f5d4&quot;, &quot;tail3&quot; -&gt; &quot;#8ac926&quot;, &quot;ear_L&quot; -&gt; &quot;#ff595e&quot;, &quot;ear_R&quot; -&gt; &quot;#ffca3a&quot;|&gt;;
+vrmDrawWeights[cr_, opts___] := Graphics3D[{EdgeForm[], Map[Function[p, Module[{ws = If[StringQ[p[&quot;bones&quot;]], ConstantArray[&lt;|p[&quot;bones&quot;] -&gt; 1.|&gt;, Length[p[&quot;V&quot;]]], p[&quot;bones&quot;][p[&quot;V&quot;]]]},
+      vrmMesh[p, VertexColors -&gt; (RGBColor @@ Total[KeyValueMap[Function[{b, wt}, wt List @@ RGBColor[Lookup[vrmBoneColours, b, &quot;#3f88c5&quot;]]], #]] &amp; /@ ws)]]], cr[&quot;parts&quot;]]}, opts, Sequence @@ vrmCamera[cr]];
+vrmMorphed[cr_, weights_Association] := Map[Function[p, If[p[&quot;morphs&quot;] === &lt;||&gt;, p,
+     Append[p, &quot;V&quot; -&gt; p[&quot;V&quot;] + Total[KeyValueMap[Function[{t, wt}, If[KeyExistsQ[p[&quot;morphs&quot;], t], wt (p[&quot;morphs&quot;][t] - p[&quot;V&quot;]), 0 p[&quot;V&quot;]]], weights]]]]], cr[&quot;parts&quot;]];
+vrmSheet[title_, pics_, labels_, cols_] := Framed[Column[{Style[title, 18, Bold, FontFamily -&gt; &quot;Source Sans Pro&quot;],
+    Grid[Partition[MapThread[Column[{#1, Style[#2, 13, FontFamily -&gt; &quot;Source Sans Pro&quot;]}, Alignment -&gt; Left] &amp;, {pics, labels}], UpTo[cols]], Spacings -&gt; {2, 2}, Alignment -&gt; {Left, Top}],
+    Item[Style[vrmCopyright, 11, GrayLevel[.4], FontFamily -&gt; &quot;Source Sans Pro&quot;], Alignment -&gt; Right]}, Spacings -&gt; 1.2], Background -&gt; vrmPaper, FrameStyle -&gt; None, FrameMargins -&gt; 16];
+vrmDrawShape[{v_, n_, i_}, colour_] := Graphics3D[{EdgeForm[{Thickness[.001], GrayLevel[.55]}], Specularity[GrayLevel[.15], 12], RGBColor[colour], GraphicsComplex[v, Polygon[i + 1], VertexNormals -&gt; n]},
+   Boxed -&gt; False, Lighting -&gt; vrmLights, ViewVertical -&gt; {0, 1, 0}, ViewPoint -&gt; {1.3, 0.8, 3}, Background -&gt; vrmPaper, ImageSize -&gt; 240];
+vrmByName[cr_, names_List] := Select[cr[&quot;parts&quot;], StringStartsQ[#[&quot;name&quot;], names] &amp;];
+vrmDraw[mochi, mochi[&quot;parts&quot;]]</code></pre>
+<ol type="1">
+<li><strong>Figure WL-1</strong> draws the four building blocks straight
+from their vertex lists, with their edges, so that the grids show: the
+sphere’s slices and rings, an ellipsoid turned by
+<code>vrmRotTo[ ]</code>, a tube along a smooth curve, and an ear turned
+on the lathe.</li>
+</ol>
+<pre class="wolfram"><code>(*9*)
+(*figure: wl-01-shapes · The building blocks, drawn by Wolfram*)
+vrmSheet[&quot;Stage 2 \[CenterDot] The building blocks, drawn by Wolfram&quot;, {
+   vrmDrawShape[vrmSphere[20, 12], &quot;#f3e6d3&quot;],
+   vrmDrawShape[vrmEllipsoid[{0, 0, 0}, {.30, .18, .12}, vrmRotTo[{.4, .3, 1}], 24, 14], &quot;#ffb3c1&quot;],
+   vrmDrawShape[vrmTube @@ Append[vrmSmooth[{{0, 0, 0}, {.1, .12, .05}, {.18, .3, .02}, {.12, .45, -.05}}, {.05, .045, .035, .02}, 6], 12], &quot;#e3d2bb&quot;],
+   vrmDrawShape[vrmLathe[{{.085, 0}, {.08, .03}, {.06, .08}, {.035, .12}, {.012, .145}, {0, .15}}, {0, 0, 0}, {.45, 1, .05}], &quot;#f3e6d3&quot;]},
+  {&quot;vrmSphere[20, 12]&quot;, &quot;vrmEllipsoid, turned by vrmRotTo&quot;, &quot;vrmTube along vrmSmooth&quot;, &quot;vrmLathe: an ear&quot;}, 4]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-01-shapes.png"
+alt="Figure WL-1 · The building blocks, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-1 · The building blocks, drawn
+by Wolfram</figcaption>
+</figure>
+<ol start="2" type="1">
+<li><strong>Figure WL-2</strong> builds Mochi up part by part with
+<code>vrmByName[ ]</code>, which picks the parts whose names begin with
+the given words; <strong>Figure WL-3</strong> does the same for Onigiri,
+from the bare sphere to the finished rice ball.</li>
+</ol>
+<pre class="wolfram"><code>(*10*)
+(*figure: wl-02-mochi-stages · Mochi, part by part, drawn by Wolfram*)
+vrmSheet[&quot;Mochi, part by part, drawn by Wolfram&quot;, vrmDraw[mochi, vrmByName[mochi, #]] &amp; /@ {{&quot;Body&quot;}, {&quot;Body&quot;, &quot;Foot&quot;}, {&quot;Body&quot;, &quot;Foot&quot;, &quot;Ear&quot;}, {&quot;Body&quot;, &quot;Foot&quot;, &quot;Ear&quot;, &quot;Tail&quot;}, {&quot;Body&quot;, &quot;Foot&quot;, &quot;Ear&quot;, &quot;Tail&quot;, &quot;Eye&quot;, &quot;Shine&quot;}, {&quot;&quot;}},
+  {&quot;1 \[CenterDot] the body&quot;, &quot;2 \[CenterDot] the stub feet&quot;, &quot;3 \[CenterDot] the ears, pink inside&quot;, &quot;4 \[CenterDot] the tail&quot;, &quot;5 \[CenterDot] the eyes and highlights&quot;, &quot;6 \[CenterDot] cheeks, smile and mouth: Mochi&quot;}, 3]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-02-mochi-stages.png"
+alt="Figure WL-2 · Mochi, part by part, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-2 · Mochi, part by part, drawn
+by Wolfram</figcaption>
+</figure>
+<pre class="wolfram"><code>(*11*)
+(*figure: wl-03-onigiri-stages · Onigiri, part by part, drawn by Wolfram*)
+vrmSheet[&quot;Onigiri, part by part, drawn by Wolfram&quot;, Join[{With[{sv = vrmSphere[64, 40]}, vrmDraw[onigiri, {vrmPart[&quot;Sphere&quot;, &quot;body&quot;, {(# {.32, .30, .25} + {0, .30, 0}) &amp; /@ sv[[1]], sv[[2]], sv[[3]]}, &quot;hips&quot;]}]]},
+   vrmDraw[onigiri, vrmByName[onigiri, #]] &amp; /@ {{&quot;Body&quot;}, {&quot;Body&quot;, &quot;Nori&quot;, &quot;Dot&quot;}, {&quot;Body&quot;, &quot;Nori&quot;, &quot;Dot&quot;, &quot;Ear&quot;, &quot;Foot&quot;}, {&quot;Body&quot;, &quot;Nori&quot;, &quot;Dot&quot;, &quot;Ear&quot;, &quot;Foot&quot;, &quot;Eye&quot;}, {&quot;&quot;}}],
+  {&quot;1 \[CenterDot] a sphere, 64 \[Times] 40&quot;, &quot;2 \[CenterDot] reshaped: vrmOnigiriShape&quot;, &quot;3 \[CenterDot] the nori and the orange dot&quot;, &quot;4 \[CenterDot] the ears and stub feet&quot;, &quot;5 \[CenterDot] the closed, smiling eyes&quot;, &quot;6 \[CenterDot] cheeks and the \&quot;w\&quot; mouth: Onigiri&quot;}, 3]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-03-onigiri-stages.png"
+alt="Figure WL-3 · Onigiri, part by part, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-3 · Onigiri, part by part,
+drawn by Wolfram</figcaption>
+</figure>
+<ol start="3" type="1">
+<li><strong>Figure WL-4</strong> shows each skeleton over a see-through
+body: blue lines from each bone to its parent, a red ball at each bone.
+<strong>Figure WL-5</strong> colours every vertex by the bones it
+follows, mixed by their weights, in the colours of the Python write-up’s
+Figure 4: hips red-orange, spine amber, chest green, head blue, the feet
+purple and pink, the tail’s three bones cyan to green, the ears red and
+yellow.</li>
+</ol>
+<pre class="wolfram"><code>(*12*)
+(*figure: wl-04-skeletons · The skeletons, drawn by Wolfram*)
+vrmSheet[&quot;The skeletons, drawn by Wolfram&quot;, {vrmDrawSkeleton[mochi], vrmDrawSkeleton[onigiri]},
+  {&quot;Mochi: 19 humanoid bones, the tail&#39;s 4, the ears&#39; 4&quot;, &quot;Onigiri: 19 humanoid bones, the ears&#39; 4&quot;}, 2]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-04-skeletons.png"
+alt="Figure WL-4 · The skeletons, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-4 · The skeletons, drawn by
+Wolfram</figcaption>
+</figure>
+<pre class="wolfram"><code>(*13*)
+(*figure: wl-05-weights · The skin weights, drawn by Wolfram*)
+vrmSheet[&quot;The skin: each point coloured by the bones it follows&quot;, {vrmDrawWeights[mochi], vrmDrawWeights[mochi, ViewPoint -&gt; {1.5, 0.6, -3}], vrmDrawWeights[onigiri], vrmDrawWeights[onigiri, ViewPoint -&gt; {1.5, 0.6, -3}]},
+  {&quot;Mochi, front&quot;, &quot;Mochi, back: the tail along its bones&quot;, &quot;Onigiri, front&quot;, &quot;Onigiri, back&quot;}, 4]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-05-weights.png"
+alt="Figure WL-5 · The skin weights, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-5 · The skin weights, drawn by
+Wolfram</figcaption>
+</figure>
+<ol start="4" type="1">
+<li><strong>Figure WL-6</strong> applies the expressions to the face
+with <code>vrmMorphed[ ]</code>: each preset is the mixture of morph
+targets that <code>vrmExpressions[ ]</code> writes into the file (blink:
+targets 0 and 1; aa: 2; ou: 4; happy: 5, with 3 at 0.4; surprised: 6,
+with 4 at 0.6).</li>
+</ol>
+<pre class="wolfram"><code>(*14*)
+(*figure: wl-06-expressions · The expressions, drawn by Wolfram*)
+With[{presets = {&quot;neutral&quot; -&gt; &lt;||&gt;, &quot;blink&quot; -&gt; &lt;|0 -&gt; 1, 1 -&gt; 1|&gt;, &quot;aa&quot; -&gt; &lt;|2 -&gt; 1|&gt;, &quot;ou&quot; -&gt; &lt;|4 -&gt; 1|&gt;, &quot;happy&quot; -&gt; &lt;|5 -&gt; 1, 3 -&gt; .4|&gt;, &quot;surprised&quot; -&gt; &lt;|6 -&gt; 1, 4 -&gt; .6|&gt;},
+   face = Sequence[ViewPoint -&gt; {0, 0.1, 4}, ViewAngle -&gt; 0.15, ViewCenter -&gt; {0.5, 0.45, 0.86}, ImageSize -&gt; 200]},
+  vrmSheet[&quot;The expressions, drawn by Wolfram&quot;, Join[vrmDraw[mochi, vrmMorphed[mochi, Last[#]], face] &amp; /@ presets, vrmDraw[onigiri, vrmMorphed[onigiri, Last[#]], face] &amp; /@ presets],
+   Join[&quot;Mochi \[CenterDot] &quot; &lt;&gt; First[#] &amp; /@ presets, &quot;Onigiri \[CenterDot] &quot; &lt;&gt; First[#] &amp; /@ presets], 6]]</code></pre>
+<figure>
+<img src="img/vrm-wl/wl-06-expressions.png"
+alt="Figure WL-6 · The expressions, drawn by Wolfram" />
+<figcaption aria-hidden="true">Figure WL-6 · The expressions, drawn by
+Wolfram</figcaption>
+</figure>
+<h2 id="stage-8-writing-the-file">9. Stage 8 · Writing the file</h2>
+<ol type="1">
+<li><strong>The file is built in an <code>Association</code></strong>
+held in a symbol: the JSON as nested associations and lists, and the
+binary buffer as a list of <code>ByteArray</code>s with its length. The
+functions that add to it hold their first argument
+(<code>HoldFirst</code>), so that they can change the file being built,
+as the Python class’s methods do.</li>
+<li><strong><code>vrmBufferView[ ]</code></strong> pads the buffer to 4
+bytes and appends bytes and a bufferView;
+<strong><code>vrmAccessor[ ]</code></strong> turns an array into 32-bit
+floats or unsigned integers with <code>NumericArray</code>, writes its
+bytes with <code>ExportByteArray</code>, and records its accessor, with
+the bounds glTF requires for positions;
+<strong><code>vrmImage[ ]</code></strong> embeds the thumbnail;
+<strong><code>vrmWrite[ ]</code></strong> joins the 12-byte header, the
+JSON chunk (padded with spaces) and the binary chunk (padded with
+zeros), little-endian, and writes them with
+<code>BinaryWrite</code>.</li>
+<li><strong><code>vrmMToon[ ]</code></strong> and
+<strong><code>vrmAddMaterials[ ]</code></strong> make the toon
+materials; <strong><code>vrmAddSkeleton[ ]</code></strong> the nodes and
+the skin; <strong><code>vrmAddMeshes[ ]</code></strong> the Body and
+Face meshes, every vertex with its four strongest bones (ties kept in
+their first order, as Python’s sort keeps them), the face with its seven
+targets; <strong><code>vrmExpressions[ ]</code></strong>,
+<strong><code>vrmMeta[ ]</code></strong> and
+<strong><code>vrmSprings[ ]</code></strong> the VRM extensions;
+<strong><code>vrmBuild[ ]</code></strong> the whole avatar;
+<strong><code>vrmMain[ ]</code></strong> writes both files.</li>
+</ol>
+<pre class="wolfram"><code>(*15*)
+(* Stage 8: the binary glTF file. *)
+vrmNewGLB[] := &lt;|&quot;bin&quot; -&gt; {}, &quot;len&quot; -&gt; 0, &quot;j&quot; -&gt; &lt;|&quot;asset&quot; -&gt; &lt;|&quot;version&quot; -&gt; &quot;2.0&quot;, &quot;generator&quot; -&gt; &quot;Pyon ff_makevrm.nb \[CenterDot] Computational Classnotes&quot;|&gt;,
+    &quot;buffers&quot; -&gt; {}, &quot;bufferViews&quot; -&gt; {}, &quot;accessors&quot; -&gt; {}, &quot;meshes&quot; -&gt; {}, &quot;nodes&quot; -&gt; {}, &quot;materials&quot; -&gt; {}, &quot;skins&quot; -&gt; {}, &quot;scenes&quot; -&gt; {&lt;|&quot;nodes&quot; -&gt; {}|&gt;}, &quot;scene&quot; -&gt; 0|&gt;|&gt;;
+SetAttributes[{vrmBufferView, vrmAccessor, vrmImage, vrmAddMaterials, vrmAddSkeleton, vrmAddMeshes}, HoldFirst];
+vrmBufferView[g_, data_ByteArray, target_ : None] := Module[{pad = Mod[-g[[&quot;len&quot;]], 4], v},
+  If[pad &gt; 0, AppendTo[g[[&quot;bin&quot;]], ByteArray[ConstantArray[0, pad]]]; g[[&quot;len&quot;]] += pad];
+  v = &lt;|&quot;buffer&quot; -&gt; 0, &quot;byteOffset&quot; -&gt; g[[&quot;len&quot;]], &quot;byteLength&quot; -&gt; Length[data]|&gt;;
+  If[target =!= None, v[&quot;target&quot;] = target];
+  AppendTo[g[[&quot;bin&quot;]], data]; g[[&quot;len&quot;]] += Length[data];
+  AppendTo[g[[&quot;j&quot;, &quot;bufferViews&quot;]], v]; Length[g[[&quot;j&quot;, &quot;bufferViews&quot;]]] - 1];
+vrmAccessor[g_, arr_, ctype_, type_, target_ : None, minmax_ : False] := Module[{fmt, vals, a},
+  fmt = Switch[ctype, 5126, &quot;Real32&quot;, 5125, &quot;UnsignedInteger32&quot;, 5121, &quot;UnsignedInteger8&quot;];
+  vals = Normal[NumericArray[arr, fmt]];
+  a = &lt;|&quot;bufferView&quot; -&gt; vrmBufferView[g, ExportByteArray[Flatten[vals], fmt, ByteOrdering -&gt; -1], target], &quot;componentType&quot; -&gt; ctype, &quot;count&quot; -&gt; Length[arr], &quot;type&quot; -&gt; type|&gt;;
+  If[minmax, a[&quot;min&quot;] = Min /@ Transpose[vals]; a[&quot;max&quot;] = Max /@ Transpose[vals]];
+  AppendTo[g[[&quot;j&quot;, &quot;accessors&quot;]], a]; Length[g[[&quot;j&quot;, &quot;accessors&quot;]]] - 1];
+vrmImage[g_, png_ByteArray] := (If[! KeyExistsQ[g[[&quot;j&quot;]], &quot;images&quot;], g[[&quot;j&quot;, &quot;images&quot;]] = {}];
+  AppendTo[g[[&quot;j&quot;, &quot;images&quot;]], &lt;|&quot;bufferView&quot; -&gt; vrmBufferView[g, png], &quot;mimeType&quot; -&gt; &quot;image/png&quot;, &quot;name&quot; -&gt; &quot;thumbnail&quot;|&gt;]; Length[g[[&quot;j&quot;, &quot;images&quot;]]] - 1);
+vrmWrite[g_, path_] := Module[{j, js, b, u32, out, st},
+  j = g[&quot;j&quot;]; j[&quot;buffers&quot;] = {&lt;|&quot;byteLength&quot; -&gt; g[&quot;len&quot;]|&gt;};
+  js = ExportByteArray[j, &quot;RawJSON&quot;, &quot;Compact&quot; -&gt; True];
+  If[Mod[Length[js], 4] &gt; 0, js = Join[js, ByteArray[ConstantArray[32, Mod[-Length[js], 4]]]]];
+  b = Join @@ g[&quot;bin&quot;]; If[Mod[Length[b], 4] &gt; 0, b = Join[b, ByteArray[ConstantArray[0, Mod[-Length[b], 4]]]]];
+  u32 = ExportByteArray[#, &quot;UnsignedInteger32&quot;, ByteOrdering -&gt; -1] &amp;;
+  out = Join[u32[{16^^46546C67, 2, 12 + 8 + Length[js] + 8 + Length[b]}], u32[{Length[js], 16^^4E4F534A}], js, u32[{Length[b], 16^^004E4942}], b];
+  st = OpenWrite[path, BinaryFormat -&gt; True]; BinaryWrite[st, out]; Close[st]; FileByteCount[path]];</code></pre>
+<pre class="wolfram"><code>(*16*)
+(* Stage 8: materials, the skeleton and the skin, the meshes. *)
+vrmMToon[name_, colour_, shade_, outline_, width_ : .004] := &lt;|&quot;name&quot; -&gt; name, &quot;pbrMetallicRoughness&quot; -&gt; &lt;|&quot;baseColorFactor&quot; -&gt; vrmLin[colour], &quot;metallicFactor&quot; -&gt; 0, &quot;roughnessFactor&quot; -&gt; 1|&gt;,
+   &quot;doubleSided&quot; -&gt; False, &quot;alphaMode&quot; -&gt; &quot;OPAQUE&quot;,
+   &quot;extensions&quot; -&gt; &lt;|&quot;VRMC_materials_mtoon&quot; -&gt; &lt;|&quot;specVersion&quot; -&gt; &quot;1.0&quot;, &quot;transparentWithZWrite&quot; -&gt; False, &quot;renderQueueOffsetNumber&quot; -&gt; 0,
+      &quot;shadeColorFactor&quot; -&gt; Most[vrmLin[shade]], &quot;shadingShiftFactor&quot; -&gt; -0.05, &quot;shadingToonyFactor&quot; -&gt; 0.92, &quot;giEqualizationFactor&quot; -&gt; 0.9,
+      &quot;matcapFactor&quot; -&gt; {0, 0, 0}, &quot;parametricRimColorFactor&quot; -&gt; {0, 0, 0}, &quot;parametricRimFresnelPowerFactor&quot; -&gt; 4.0, &quot;parametricRimLiftFactor&quot; -&gt; 0.0, &quot;rimLightingMixFactor&quot; -&gt; 0.0,
+      &quot;outlineWidthMode&quot; -&gt; If[width &gt; 0, &quot;worldCoordinates&quot;, &quot;none&quot;], &quot;outlineWidthFactor&quot; -&gt; width, &quot;outlineColorFactor&quot; -&gt; Most[vrmLin[outline]], &quot;outlineLightingMixFactor&quot; -&gt; 1.0|&gt;|&gt;|&gt;;
+vrmAddMaterials[g_, col_] := Module[{mats = &lt;||&gt;},
+  KeyValueMap[Function[{key, c}, If[key =!= &quot;line&quot;,
+     mats[key] = Length[g[[&quot;j&quot;, &quot;materials&quot;]]];
+     AppendTo[g[[&quot;j&quot;, &quot;materials&quot;]], vrmMToon[key, c, vrmDarker[c, If[key == &quot;eye&quot;, 1, .86]], If[MemberQ[{&quot;body&quot;, &quot;feet&quot;}, key], col[&quot;line&quot;], vrmDarker[c, .6]], If[MemberQ[{&quot;body&quot;, &quot;feet&quot;, &quot;nori&quot;}, key], .0045, 0.]]]]], col];
+  mats];
+vrmAddSkeleton[g_, cr_] := Module[{names = cr[&quot;bones&quot;][[All, 1]], pos = AssociationThread[cr[&quot;bones&quot;][[All, 1]] -&gt; cr[&quot;bones&quot;][[All, 3]]], par = AssociationThread[cr[&quot;bones&quot;][[All, 1]] -&gt; cr[&quot;bones&quot;][[All, 2]]], nid = &lt;||&gt;, ibm},
+  AppendTo[g[[&quot;j&quot;, &quot;nodes&quot;]], &lt;|&quot;name&quot; -&gt; cr[&quot;name&quot;], &quot;children&quot; -&gt; {}|&gt;];
+  Do[nid[n] = Length[g[[&quot;j&quot;, &quot;nodes&quot;]]]; AppendTo[g[[&quot;j&quot;, &quot;nodes&quot;]], &lt;|&quot;name&quot; -&gt; n, &quot;translation&quot; -&gt; pos[n] - If[StringQ[par[n]], pos[par[n]], 0]|&gt;], {n, names}];
+  Do[If[StringQ[par[n]],
+     If[! KeyExistsQ[g[[&quot;j&quot;, &quot;nodes&quot;, nid[par[n]] + 1]], &quot;children&quot;], g[[&quot;j&quot;, &quot;nodes&quot;, nid[par[n]] + 1, &quot;children&quot;]] = {}];
+     AppendTo[g[[&quot;j&quot;, &quot;nodes&quot;, nid[par[n]] + 1, &quot;children&quot;]], nid[n]],
+     AppendTo[g[[&quot;j&quot;, &quot;nodes&quot;, 1, &quot;children&quot;]], nid[n]]], {n, names}];
+  ibm = Flatten[{{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, Append[-pos[#], 1]}] &amp; /@ names;
+  AppendTo[g[[&quot;j&quot;, &quot;skins&quot;]], &lt;|&quot;joints&quot; -&gt; (nid /@ names), &quot;inverseBindMatrices&quot; -&gt; vrmAccessor[g, N[ibm], 5126, &quot;MAT4&quot;], &quot;skeleton&quot; -&gt; nid[&quot;hips&quot;], &quot;name&quot; -&gt; &quot;skin&quot;|&gt;];
+  {names, pos, nid, AssociationThread[names -&gt; Range[0, Length[names] - 1]]}];
+vrmTopFour[w_Association, jindex_] := Module[{items = Normal[w], ord, top, tot},
+  ord = SortBy[Range[Length[items]], {-items[[#, 2]] &amp;, Identity}];
+  top = Select[items[[Take[ord, UpTo[4]]]], #[[2]] &gt; 1*^-4 &amp;]; tot = Total[top[[All, 2]]];
+  {PadRight[jindex /@ top[[All, 1]], 4], PadRight[top[[All, 2]]/tot, 4, 0.]}];
+vrmAddMeshes[g_, cr_, mats_, jindex_] := Module[{faceNode = None, meshNodes = {}, ps, prims, group, v, n, i, jw, tg, off, prim, m},
+  Do[ps = Select[cr[&quot;parts&quot;], #[&quot;mesh&quot;] == mesh &amp;];
+    If[ps =!= {},
+      prims = Table[group = Select[ps, #[&quot;mat&quot;] == mkey &amp;];
+        off = 0; i = {}; Do[i = Join[i, p[&quot;I&quot;] + off]; off += Length[p[&quot;V&quot;]], {p, group}];
+        v = Join @@ group[[All, &quot;V&quot;]]; n = Join @@ group[[All, &quot;N&quot;]];
+        jw = Join @@ (Function[p, vrmTopFour[#, jindex] &amp; /@ If[StringQ[p[&quot;bones&quot;]], ConstantArray[&lt;|p[&quot;bones&quot;] -&gt; 1.|&gt;, Length[p[&quot;V&quot;]]], p[&quot;bones&quot;][p[&quot;V&quot;]]]] /@ group);
+        prim = &lt;|&quot;attributes&quot; -&gt; &lt;|&quot;POSITION&quot; -&gt; vrmAccessor[g, v, 5126, &quot;VEC3&quot;, 34962, True], &quot;NORMAL&quot; -&gt; vrmAccessor[g, n, 5126, &quot;VEC3&quot;, 34962],
+            &quot;JOINTS_0&quot; -&gt; vrmAccessor[g, jw[[All, 1]], 5121, &quot;VEC4&quot;, 34962], &quot;WEIGHTS_0&quot; -&gt; vrmAccessor[g, jw[[All, 2]], 5126, &quot;VEC4&quot;, 34962]|&gt;,
+          &quot;indices&quot; -&gt; vrmAccessor[g, Flatten[i], 5125, &quot;SCALAR&quot;, 34963], &quot;material&quot; -&gt; mats[mkey], &quot;mode&quot; -&gt; 4|&gt;;
+        If[mesh == &quot;face&quot;, prim[&quot;targets&quot;] = Table[&lt;|&quot;POSITION&quot; -&gt; vrmAccessor[g, Join @@ (If[KeyExistsQ[#[&quot;morphs&quot;], t], #[&quot;morphs&quot;][t] - #[&quot;V&quot;], 0. #[&quot;V&quot;]] &amp; /@ group), 5126, &quot;VEC3&quot;, 34962, True]|&gt;, {t, 0, Length[cr[&quot;targets&quot;]] - 1}]];
+        prim, {mkey, DeleteDuplicates[ps[[All, &quot;mat&quot;]]]}];
+      m = &lt;|&quot;name&quot; -&gt; If[mesh == &quot;face&quot;, &quot;Face&quot;, &quot;Body&quot;], &quot;primitives&quot; -&gt; prims|&gt;;
+      If[mesh == &quot;face&quot;, m[&quot;weights&quot;] = ConstantArray[0., Length[cr[&quot;targets&quot;]]]; m[&quot;extras&quot;] = &lt;|&quot;targetNames&quot; -&gt; cr[&quot;targets&quot;]|&gt;];
+      AppendTo[g[[&quot;j&quot;, &quot;meshes&quot;]], m];
+      AppendTo[g[[&quot;j&quot;, &quot;nodes&quot;]], &lt;|&quot;name&quot; -&gt; m[&quot;name&quot;], &quot;mesh&quot; -&gt; Length[g[[&quot;j&quot;, &quot;meshes&quot;]]] - 1, &quot;skin&quot; -&gt; 0|&gt;];
+      AppendTo[meshNodes, Length[g[[&quot;j&quot;, &quot;nodes&quot;]]] - 1];
+      If[mesh == &quot;face&quot;, faceNode = Length[g[[&quot;j&quot;, &quot;nodes&quot;]]] - 1]], {mesh, {&quot;body&quot;, &quot;face&quot;}}];
+  {faceNode, meshNodes}];</code></pre>
+<pre class="wolfram"><code>(*17*)
+(* Stage 8: the VRM extensions, the whole avatar, and both files. *)
+vrmExpressions[cr_, faceNode_] := Module[{t = AssociationThread[cr[&quot;targets&quot;] -&gt; Range[0, Length[cr[&quot;targets&quot;]] - 1]], binds, expr},
+  binds[pairs__] := &lt;|&quot;morphTargetBinds&quot; -&gt; (&lt;|&quot;node&quot; -&gt; faceNode, &quot;index&quot; -&gt; t[#[[1]]], &quot;weight&quot; -&gt; #[[2]]|&gt; &amp; /@ {pairs}), &quot;isBinary&quot; -&gt; False, &quot;overrideBlink&quot; -&gt; &quot;none&quot;, &quot;overrideLookAt&quot; -&gt; &quot;none&quot;, &quot;overrideMouth&quot; -&gt; &quot;none&quot;|&gt;;
+  expr = &lt;|&quot;blink&quot; -&gt; binds[{&quot;blinkL&quot;, 1}, {&quot;blinkR&quot;, 1}], &quot;blinkLeft&quot; -&gt; binds[{&quot;blinkL&quot;, 1}], &quot;blinkRight&quot; -&gt; binds[{&quot;blinkR&quot;, 1}],
+    &quot;aa&quot; -&gt; binds[{&quot;mouthOpen&quot;, 1}], &quot;ih&quot; -&gt; binds[{&quot;mouthWide&quot;, .6}], &quot;ee&quot; -&gt; binds[{&quot;mouthWide&quot;, 1}], &quot;ou&quot; -&gt; binds[{&quot;mouthRound&quot;, 1}],
+    &quot;oh&quot; -&gt; binds[{&quot;mouthRound&quot;, .7}, {&quot;mouthOpen&quot;, .4}], &quot;happy&quot; -&gt; binds[{&quot;happyEyes&quot;, 1}, {&quot;mouthWide&quot;, .4}],
+    &quot;surprised&quot; -&gt; binds[{&quot;wideEyes&quot;, 1}, {&quot;mouthRound&quot;, .6}], &quot;relaxed&quot; -&gt; binds[{&quot;blinkL&quot;, .45}, {&quot;blinkR&quot;, .45}, {&quot;mouthWide&quot;, .2}],
+    &quot;sad&quot; -&gt; binds[{&quot;blinkL&quot;, .3}, {&quot;blinkR&quot;, .3}, {&quot;mouthRound&quot;, .2}], &quot;angry&quot; -&gt; binds[{&quot;blinkL&quot;, .2}, {&quot;blinkR&quot;, .2}]|&gt;;
+  expr[[&quot;happy&quot;, &quot;overrideBlink&quot;]] = &quot;block&quot;; expr];
+vrmMeta[cr_] := &lt;|&quot;name&quot; -&gt; cr[&quot;name&quot;], &quot;version&quot; -&gt; &quot;1.0 (Pyon 1.0a1)&quot;, &quot;authors&quot; -&gt; {&quot;Dara O Shayda&quot;, &quot;Hikari Noor Hoshino (\:661f\:91ce\:30cc\:30fc\:30eb)&quot;},
+   &quot;copyrightInformation&quot; -&gt; &quot;\[Copyright] Computational Classnotes \[CenterDot] CC BY-NC-SA 4.0&quot;, &quot;contactInformation&quot; -&gt; &quot;https://lossofgenerality.github.io/ccn-pyon/library.html&quot;,
+   &quot;references&quot; -&gt; {&quot;https://lossofgenerality.github.io/ccn-pyon/&quot;}, &quot;licenseUrl&quot; -&gt; &quot;https://vrm.dev/licenses/1.0/&quot;, &quot;avatarPermission&quot; -&gt; &quot;everyone&quot;,
+   &quot;allowExcessivelyViolentUsage&quot; -&gt; False, &quot;allowExcessivelySexualUsage&quot; -&gt; False, &quot;commercialUsage&quot; -&gt; &quot;personalNonProfit&quot;, &quot;allowPoliticalOrReligiousUsage&quot; -&gt; False,
+   &quot;allowAntisocialOrHateUsage&quot; -&gt; False, &quot;creditNotation&quot; -&gt; &quot;required&quot;, &quot;allowRedistribution&quot; -&gt; True, &quot;modification&quot; -&gt; &quot;allowModificationRedistribution&quot;,
+   &quot;otherLicenseUrl&quot; -&gt; &quot;https://creativecommons.org/licenses/by-nc-sa/4.0/&quot;|&gt;;
+vrmSprings[cr_, nid_] := &lt;|&quot;specVersion&quot; -&gt; &quot;1.0&quot;, &quot;springs&quot; -&gt; Function[{nm, chain}, With[{soft = nm == &quot;tail&quot;},
+      &lt;|&quot;name&quot; -&gt; nm, &quot;joints&quot; -&gt; (&lt;|&quot;node&quot; -&gt; nid[#], &quot;hitRadius&quot; -&gt; .02, &quot;stiffness&quot; -&gt; If[soft, .9, 1.6], &quot;gravityPower&quot; -&gt; If[soft, .05, 0], &quot;gravityDir&quot; -&gt; {0, -1, 0}, &quot;dragForce&quot; -&gt; If[soft, .35, .55]|&gt; &amp; /@ chain)|&gt;]] @@@ cr[&quot;springs&quot;]|&gt;;
+vrmBuild[cr_, thumb_ : None] := Module[{g = vrmNewGLB[], mats, names, pos, nid, jindex, faceNode, meshNodes, meta, head},
+  mats = vrmAddMaterials[g, cr[&quot;colours&quot;]];
+  {names, pos, nid, jindex} = vrmAddSkeleton[g, cr];
+  {faceNode, meshNodes} = vrmAddMeshes[g, cr, mats, jindex];
+  g[[&quot;j&quot;, &quot;scenes&quot;, 1, &quot;nodes&quot;]] = Prepend[meshNodes, 0];
+  meta = vrmMeta[cr]; If[thumb =!= None, meta[&quot;thumbnailImage&quot;] = vrmImage[g, thumb]];
+  head = pos[&quot;head&quot;];
+  g[[&quot;j&quot;, &quot;extensions&quot;]] = &lt;|&quot;VRMC_vrm&quot; -&gt; &lt;|&quot;specVersion&quot; -&gt; &quot;1.0&quot;, &quot;meta&quot; -&gt; meta,
+      &quot;humanoid&quot; -&gt; &lt;|&quot;humanBones&quot; -&gt; AssociationMap[&lt;|&quot;node&quot; -&gt; nid[#]|&gt; &amp;, Select[names, ! StringStartsQ[#, {&quot;tail&quot;, &quot;ear_&quot;}] &amp;]]|&gt;,
+      &quot;firstPerson&quot; -&gt; &lt;|&quot;meshAnnotations&quot; -&gt; Join[If[faceNode =!= None, {&lt;|&quot;node&quot; -&gt; faceNode, &quot;type&quot; -&gt; &quot;thirdPersonOnly&quot;|&gt;}, {}], {&lt;|&quot;node&quot; -&gt; If[faceNode =!= None, faceNode - 1, First[meshNodes]], &quot;type&quot; -&gt; &quot;auto&quot;|&gt;}]|&gt;,
+      &quot;lookAt&quot; -&gt; &lt;|&quot;offsetFromHeadBone&quot; -&gt; {0., cr[&quot;eyesY&quot;] - head[[2]], 0.24}, &quot;type&quot; -&gt; &quot;expression&quot;,
+        &quot;rangeMapHorizontalInner&quot; -&gt; &lt;|&quot;inputMaxValue&quot; -&gt; 90, &quot;outputScale&quot; -&gt; 1|&gt;, &quot;rangeMapHorizontalOuter&quot; -&gt; &lt;|&quot;inputMaxValue&quot; -&gt; 90, &quot;outputScale&quot; -&gt; 1|&gt;,
+        &quot;rangeMapVerticalDown&quot; -&gt; &lt;|&quot;inputMaxValue&quot; -&gt; 90, &quot;outputScale&quot; -&gt; 1|&gt;, &quot;rangeMapVerticalUp&quot; -&gt; &lt;|&quot;inputMaxValue&quot; -&gt; 90, &quot;outputScale&quot; -&gt; 1|&gt;|&gt;,
+      &quot;expressions&quot; -&gt; &lt;|&quot;preset&quot; -&gt; If[faceNode =!= None, vrmExpressions[cr, faceNode], &lt;||&gt;]|&gt;|&gt;,
+    &quot;VRMC_springBone&quot; -&gt; vrmSprings[cr, nid]|&gt;;
+  g[[&quot;j&quot;, &quot;extensionsUsed&quot;]] = {&quot;VRMC_vrm&quot;, &quot;VRMC_materials_mtoon&quot;, &quot;VRMC_springBone&quot;};
+  g];
+vrmMain[] := Module[{out = FileNameJoin[{vrmRoot, &quot;art&quot;, &quot;vrm&quot;, &quot;wolfram&quot;}]},
+  Quiet[CreateDirectory[out, CreateIntermediateDirectories -&gt; True]];
+  Table[With[{cr = make[1.], png = FileNameJoin[{vrmRoot, &quot;art&quot;, &quot;vrm&quot;, ToLowerCase[make[1.][&quot;name&quot;]] &lt;&gt; &quot;.png&quot;}]},
+     FileNameTake[FileNameJoin[{out, ToLowerCase[cr[&quot;name&quot;]] &lt;&gt; &quot;.vrm&quot;}], -3] -&gt; vrmWrite[vrmBuild[cr, If[FileExistsQ[png], ReadByteArray[png], None]], FileNameJoin[{out, ToLowerCase[cr[&quot;name&quot;]] &lt;&gt; &quot;.vrm&quot;}]]],
+    {make, {vrmMochi, vrmOnigiri}}]];
+vrmMain[]</code></pre>
+<h2 id="stage-9-checking-wolfram-against-python">10. Stage 9 · Checking:
+Wolfram against Python</h2>
+<ol type="1">
+<li><strong>The glTF validator</strong> (Khronos, npm
+<code>gltf-validator</code>) finds 0 errors and 0 warnings in both
+Wolfram files, as in the Python ones.</li>
+<li><strong>The JSON is the same,</strong> key for key and in the same
+order, integers where Python wrote integers and decimals where it wrote
+decimals, except for two things: the <code>generator</code> names the
+notebook in place of the Python file; and the last one or two of the
+seventeen significant digits of 18 colour numbers in Mochi and 13 in
+Onigiri, because <code>x^2.4</code> (sRGB to linear) is computed by
+different mathematics libraries in the two languages.</li>
+<li><strong>The binary buffer has the same length,</strong> 912,404
+bytes for Mochi and 706,564 for Onigiri, with every bufferView at the
+same offset. <strong>Every integer is identical:</strong> every
+triangle, every joint number. Of the 150,928 decimal numbers in Mochi’s
+buffer, 276 differ, by at most 3.5 × 10⁻¹⁸ m; of Onigiri’s 113,738, 24
+differ, by at most 1.8 × 10⁻¹⁵ m. These are numbers that are almost zero
+(a normal’s tiny component, a target’s tiny shift), whose last bit
+depends on the order in which a sum or a division is done; a millionth
+of a millimetre is 10⁻⁹ m.</li>
+<li><strong>The real VRM loader draws them identically.</strong> Figure
+WL-7 shows each file in three.js with three-vrm, as the avatar programs
+load them, beside the Python file, and the difference between the two
+pictures, pixel by pixel: in all four views not one pixel differs.</li>
+<li><strong>So either pair can be used,</strong> in Clown Run, VRoid Hub
+or any VRM program. The published avatars remain the Python ones in
+<code>art/vrm/</code>; the Wolfram ones are in
+<code>art/vrm/wolfram/</code>.</li>
+</ol>
+<figure>
+<img src="img/vrm-wl/wl-07-check.png"
+alt="Figure WL-7 · Both files in the real VRM loader, and their difference" />
+<figcaption aria-hidden="true">Figure WL-7 · Both files in the real VRM
+loader, and their difference</figcaption>
+</figure>
+<h2 id="python-and-wolfram-side-by-side">11. Python and Wolfram side by
+side</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Python (<code>tools/make-vrm.py</code>)</th>
+<th>Wolfram (<code>tools/ff_makevrm.nb</code>)</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lin</code>, <code>darker</code></td>
+<td><code>vrmLin</code>, <code>vrmDarker</code></td>
+<td><code>FromDigits[ , 16]</code> and
+<code>IntegerString[ , 16, 2]</code> read and write hexadecimal</td>
+</tr>
+<tr class="even">
+<td><code>np.linspace</code></td>
+<td><code>vrmLinspace</code></td>
+<td>written out, as NumPy computes it</td>
+</tr>
+<tr class="odd">
+<td><code>rot_to</code>, <code>sphere</code>, <code>ellipsoid</code>,
+<code>tube</code>, <code>lathe</code>, <code>smooth</code></td>
+<td><code>vrmRotTo</code>, <code>vrmSphere</code>,
+<code>vrmEllipsoid</code>, <code>vrmTube</code>, <code>vrmLathe</code>,
+<code>vrmSmooth</code></td>
+<td>lists are arrays; <code>Cross</code>, <code>Normalize</code> and
+<code>.</code> are built in; <code>Reap</code> and <code>Sow</code>
+gather triangles</td>
+</tr>
+<tr class="even">
+<td>the loops that sum triangle normals</td>
+<td><code>vrmVertexNormals</code></td>
+<td>one function for Onigiri’s body and its nori</td>
+</tr>
+<tr class="odd">
+<td><code>class Part</code></td>
+<td><code>vrmPart</code></td>
+<td>an <code>Association</code></td>
+</tr>
+<tr class="even">
+<td><code>on_surface</code>, <code>squash</code></td>
+<td><code>vrmOnSurface</code>, <code>vrmSquash</code></td>
+<td>the same formulas</td>
+</tr>
+<tr class="odd">
+<td><code>skeleton</code>, <code>y_weights</code>,
+<code>tail_w</code></td>
+<td><code>vrmSkeleton</code>, <code>vrmYWeights</code>,
+<code>vrmTailWeights</code></td>
+<td>weights are associations,
+<code>&lt;|bone -&gt; weight|&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>mochi</code>, <code>onigiri</code>, <code>shape</code>,
+<code>front</code></td>
+<td><code>vrmMochi</code>, <code>vrmOnigiri</code>,
+<code>vrmOnigiriShape</code>, <code>vrmFront</code></td>
+<td>a creature is an <code>Association</code></td>
+</tr>
+<tr class="odd">
+<td><code>targets_for_face</code></td>
+<td><code>vrmFaceTargets</code>, <code>vrmWithMorphs</code></td>
+<td>returns the targets instead of changing the parts</td>
+</tr>
+<tr class="even">
+<td>(a browser and three.js)</td>
+<td><code>vrmDraw</code>, <code>vrmDrawSkeleton</code>,
+<code>vrmDrawWeights</code>, <code>vrmMorphed</code>,
+<code>vrmSheet</code></td>
+<td><code>Graphics3D</code> in the notebook</td>
+</tr>
+<tr class="odd">
+<td><code>class GLB</code>: <code>view</code>, <code>acc</code>,
+<code>image</code>, <code>write</code></td>
+<td><code>vrmNewGLB</code>, <code>vrmBufferView</code>,
+<code>vrmAccessor</code>, <code>vrmImage</code>,
+<code>vrmWrite</code></td>
+<td><code>NumericArray</code>, <code>ExportByteArray</code>,
+<code>BinaryWrite</code>; <code>HoldFirst</code> in place of
+<code>self</code></td>
+</tr>
+<tr class="even">
+<td><code>mtoon</code>, <code>add_materials</code>,
+<code>add_skeleton</code>, <code>add_meshes</code></td>
+<td><code>vrmMToon</code>, <code>vrmAddMaterials</code>,
+<code>vrmAddSkeleton</code>, <code>vrmTopFour</code>,
+<code>vrmAddMeshes</code></td>
+<td>the same JSON, built as associations</td>
+</tr>
+<tr class="odd">
+<td><code>expressions</code>, <code>vrm_meta</code>,
+<code>springs</code>, <code>build</code>, <code>main</code></td>
+<td><code>vrmExpressions</code>, <code>vrmMeta</code>,
+<code>vrmSprings</code>, <code>vrmBuild</code>,
+<code>vrmMain</code></td>
+<td>the same</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main>
+</body>
+</html>

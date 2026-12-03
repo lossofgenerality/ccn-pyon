@@ -37,6 +37,10 @@ Every picture of each model, from the documents and the tests, one file each wit
 
 Stage by stage, with pictures: [`docs/how-mochi-and-onigiri-became-3d.md`](../../docs/how-mochi-and-onigiri-became-3d.md) (web page and PDF beside it). Every function of the code has its manual page, sections 3vrm and 3vrmfig of [the Pyon manual](../../docs/man/html/index.html).
 
+## In the Wolfram Language
+
+The same two avatars, built by the notebook [`tools/ff_makevrm.nb`](../../tools/ff_makevrm.nb): [`wolfram/mochi.vrm`](wolfram/mochi.vrm) and [`wolfram/onigiri.vrm`](wolfram/onigiri.vrm). The same JSON (but for the generator's name and the last digits of a few colours), every integer the same, and every float the same but for a few hundred near-zero numbers that differ by less than 10⁻¹⁴ m; three-vrm draws them pixel for pixel the same. The write-up: [`docs/how-mochi-and-onigiri-became-3d-wolfram.md`](../../docs/how-mochi-and-onigiri-became-3d-wolfram.md); the manual: section 3vrmwl.
+
 ## Making them again
 
 `python3 tools/vrm-figures.py --work /tmp/vrm-figures` draws the pictures and thumbnails; `python3 tools/make-vrm.py --thumbs /tmp/vrm-figures/thumbs` builds both files from code (shapes, skeleton, skin weights, morph targets, materials, springs and metadata). Change the shapes or colours there, never in the files.

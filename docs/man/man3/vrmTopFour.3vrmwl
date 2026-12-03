@@ -1,0 +1,19 @@
+.TH "VRMTOPFOUR" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmTopFour — a vertex's four strongest bones, weights summing to 1
+.SH SYNOPSIS
+.nf
+vrmTopFour[<|bone -> weight, …|>, jindex]
+.fi
+.SH DESCRIPTION
+Sorted by weight, ties kept in their first order (as Python's sort keeps them), weights under 0.0001 left out, the rest divided by their sum, padded with zeros to four.
+.SH RETURN VALUE
+{joints, weights}.
+.SH SEE ALSO
+vrmAddMeshes
+.SH SOURCE
+tools/ff_makevrm.nb: line 314 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

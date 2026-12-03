@@ -1,0 +1,17 @@
+.TH "VRMFRONT" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmFront — the body's vertex nearest a point of the drawing, among those facing the front
+.SH SYNOPSIS
+.nf
+vrmFront[p, nn, x, y, out, s]
+.fi
+.SH RETURN VALUE
+{the vertex lifted out by out s along its normal, the normal}.
+.SH SEE ALSO
+vrmOnigiri
+.SH SOURCE
+tools/ff_makevrm.nb: line 131 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

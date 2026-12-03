@@ -1,0 +1,17 @@
+.TH "VRMMETA" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMeta — the name, the authors, the copyright and the licence
+.SH SYNOPSIS
+.nf
+vrmMeta[cr]
+.fi
+.SH DESCRIPTION
+The VRM Public License 1.0 with CC BY-NC-SA 4.0, as in Python's vrm_meta().
+.SH SEE ALSO
+vrmBuild, vrm_meta(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 348 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

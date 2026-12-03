@@ -25,6 +25,7 @@ UNITS = {   # unit: (source, the code the line numbers count in, title)
     "kernel": ("kernel/ff_pyonkernel.nb", "docs/man/src/pyonkernel-cell.txt", "PyonKernel in the CCN Cloud (Wolfram Language)"),
     "vrm": ("tools/make-vrm.py", None, "Mochi and Onigiri as VRM 1.0 avatars (tools/make-vrm.py, Python)"),
     "vrmfig": ("tools/vrm-figures.py", None, "the pictures of the VRM write-up (tools/vrm-figures.py, Python)"),
+    "vrmwl": ("tools/ff_makevrm.nb", "docs/man/src/ff_makevrm-cells.txt", "Mochi and Onigiri as VRM 1.0 avatars, in the Wolfram Language (tools/ff_makevrm.nb)"),
 }
 ORDER = ["SUMMARY", "SYNOPSIS", "DESCRIPTION", "PARAMETERS", "RETURN VALUE", "ERRORS AND MESSAGES", "NOTES", "EXAMPLE", "SEE ALSO"]
 JS = re.compile(r'^\s*(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)'
@@ -44,11 +45,12 @@ def functions(unit):
     out = {}
     for i, l in enumerate(code_of(unit), 1):
         py = UNITS[unit][0].endswith(".py")
-        m = (WL if unit == "kernel" else PY if py else JS).match(l)
+        wl = UNITS[unit][0].endswith(".nb")
+        m = (WL if wl else PY if py else JS).match(l)
         if not m: continue
         g = m.groups()
         if py: name, params = (g[0], g[1]) if g[0] else (g[2], "")
-        elif unit == "kernel": name, params = g[0], g[1]
+        elif wl: name, params = g[0], g[1]
         elif g[0]: name, params = g[0], g[1]
         elif g[2]: name, params = g[2], (g[3] if g[3] is not None else g[4])
         elif g[5]: name, params = g[5], g[6]
@@ -127,7 +129,7 @@ def write():
         names = {q["name"] for u, q in allpages if u == unit}
         syn = p.get("SYNOPSIS") or (f"{p['name']}({params})" if params is not None else p["name"])
         src, listing, title = UNITS[unit]
-        where = f"{src}, line {line}" if not listing else f"{src}: line {line} of the kernel's one cell"
+        where = f"{src}, line {line}" if not listing else f"{src}: line {line} of the kernel's one cell" if unit == "kernel" else f"{src}: line {line} of its cells one after another ({listing})"
         url = GH + src + ("" if listing else f"#L{line}")
         head = f"{p['name']}(3{unit})"
         secs = [("NAME", f"{p['name']} — {p.get('SUMMARY', '')}"), ("SYNOPSIS", syn)]
@@ -179,9 +181,9 @@ def write():
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'">
 <title>Pyon manual · man -k pyon</title><link rel="stylesheet" href="man.css"></head><body>
 <header><img src="../../../art/ccn-brand-stacked.png" alt="Computational Classnotes" class="logo"><div class="hl"><span>PYON(3)</span><span>Pyon manual</span><span>PYON(3)</span></div></header>
-<main><h2>NAME</h2><div class="sec"><p>Pyon manual — one page for each function of Pyon: the app, Install and Update, the welcome page, Kirakira Hop · Cubes, the manga, PyonKernel, and the code that made Mochi and Onigiri 3D (VRM). {len(index)} pages.</p></div>
+<main><h2>NAME</h2><div class="sec"><p>Pyon manual — one page for each function of Pyon: the app, Install and Update, the welcome page, Kirakira Hop · Cubes, the manga, PyonKernel, and the code that made Mochi and Onigiri 3D (VRM), in Python and in the Wolfram Language. {len(index)} pages.</p></div>
 <h2>SYNOPSIS</h2><div class="sec"><pre>$ man -k pyon</pre></div>{"".join(rows)}
-<h2>SEE ALSO</h2><div class="sec"><p><a href="../../../library.html">The library</a> · <a href="../Pyon-Manual.pdf">the whole manual as one PDF</a> · <a href="../../one-language-many-worlds.html">One language, many worlds</a> · <a href="../../how-mochi-and-onigiri-became-3d.html">How Mochi and Onigiri became 3D</a></p></div>
+<h2>SEE ALSO</h2><div class="sec"><p><a href="../../../library.html">The library</a> · <a href="../Pyon-Manual.pdf">the whole manual as one PDF</a> · <a href="../../one-language-many-worlds.html">One language, many worlds</a> · <a href="../../how-mochi-and-onigiri-became-3d.html">How Mochi and Onigiri became 3D</a> · <a href="../../how-mochi-and-onigiri-became-3d-wolfram.html">… in the Wolfram Language</a></p></div>
 <h2>COPYRIGHT</h2><div class="sec"><p>© Computational Classnotes · CC BY-NC-SA 4.0</p></div></main>
 <footer><div class="hl"><span>Pyon 1.0a1</span><span>3 December 2026</span><span>PYON(3)</span></div></footer></body></html>''', encoding="utf-8")
     (MAN / "html" / "man.css").write_text(CSS, encoding="utf-8")

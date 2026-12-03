@@ -1,0 +1,17 @@
+.TH "VRMCAMERA" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmCamera — the camera, lights and paper of every picture
+.SH SYNOPSIS
+.nf
+vrmCamera[cr]
+.fi
+.SH DESCRIPTION
+Graphics3D options: no box, the lights vrmLights (an ambient light and two soft directional ones), Y up, a three-quarter view from the front left, a fixed plot range for every stage, the paper colour vrmPaper.
+.SH SEE ALSO
+vrmDraw
+.SH SOURCE
+tools/ff_makevrm.nb: line 204 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

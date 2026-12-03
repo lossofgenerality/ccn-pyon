@@ -1,0 +1,19 @@
+.TH "VRMWRITE" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmWrite — write the .vrm file
+.SH SYNOPSIS
+.nf
+vrmWrite[g, path]
+.fi
+.SH DESCRIPTION
+The 12-byte header ("glTF", version 2, total length), the JSON chunk (ExportByteArray[ , "RawJSON", "Compact" -> True], padded with spaces) and the binary chunk (padded with zeros), each with its length and type, little-endian, written with BinaryWrite.
+.SH RETURN VALUE
+The file's size in bytes.
+.SH SEE ALSO
+vrmNewGLB, write(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 282 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

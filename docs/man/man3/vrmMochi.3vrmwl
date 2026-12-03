@@ -1,0 +1,19 @@
+.TH "VRMMOCHI" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMochi — Mochi, part by part
+.SH SYNOPSIS
+.nf
+vrmMochi[] · vrmMochi[s]
+.fi
+.SH DESCRIPTION
+The body, stub feet, ears with pink insides, the tail, and the face (eyes with highlights, cheeks, a smile, a hidden mouth), with the expressions put in by vrmWithMorphs[parts, vrmFaceTargets[…]]. Colours from Pyon's LOOKS.mochi.
+.SH RETURN VALUE
+<|"name", "colours", "parts", "bones", "targets", "springs", "eyesY", "height"|>.
+.SH SEE ALSO
+vrmOnigiri, vrmBuild, mochi(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 88 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

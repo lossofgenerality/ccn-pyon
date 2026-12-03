@@ -112,5 +112,11 @@ for _n in ("mochi", "onigiri"):
 check("library: the way to the 3D models", 'href="art/vrm/mochi.vrm"' in lib)
 check("vrm write-up: md, html and pdf, its 13 figures, and in the library", all((ROOT / "docs" / f"how-mochi-and-onigiri-became-3d.{e}").exists() for e in ("md", "html", "pdf"))
       and len(list((ROOT / "docs" / "img" / "vrm").glob("*.png"))) == 13 and 'href="docs/how-mochi-and-onigiri-became-3d.html"' in lib)
+_wl = (ROOT / "docs" / "how-mochi-and-onigiri-became-3d-wolfram.md").read_text(encoding="utf-8") if (ROOT / "docs" / "how-mochi-and-onigiri-became-3d-wolfram.md").exists() else ""
+_cells = re.findall(r"```wolfram\n(.*?)\n```", _wl, re.S)
+check("vrm in Wolfram: md, html, pdf, notebook and its printout, 7 figures, both avatars, in the library", all((ROOT / p).exists() for p in ("docs/how-mochi-and-onigiri-became-3d-wolfram.html", "docs/how-mochi-and-onigiri-became-3d-wolfram.pdf", "tools/ff_makevrm.nb", "tools/ff_makevrm.pdf", "art/vrm/wolfram/mochi.vrm", "art/vrm/wolfram/onigiri.vrm"))
+      and len(list((ROOT / "docs" / "img" / "vrm-wl").glob("*.png"))) == 7 and 'href="docs/how-mochi-and-onigiri-became-3d-wolfram.html"' in lib)
+check("vrm in Wolfram: the manual's cells listing is the write-up's 17 cells", len(_cells) == 17 and (ROOT / "docs" / "man" / "src" / "ff_makevrm-cells.txt").read_text(encoding="utf-8") == "\n\n".join(_cells) + "\n")
+check("no .wl or .m files anywhere", not [p for p in ROOT.rglob("*") if p.suffix in (".wl", ".m") and ".git" not in p.parts and "node_modules" not in p.parts])
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)

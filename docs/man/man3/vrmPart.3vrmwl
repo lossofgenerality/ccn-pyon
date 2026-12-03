@@ -1,0 +1,17 @@
+.TH "VRMPART" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmPart — one piece of a creature, as an Association
+.SH SYNOPSIS
+.nf
+vrmPart[name, mat, {v, n, i}, bones] · vrmPart[name, mat, {v, n, i}, bones, mesh]
+.fi
+.SH DESCRIPTION
+<|"name", "mat", "mesh", "V", "N", "I", "bones", "morphs"|>. mat is a key of the creature's colours; mesh is "body" (by default) or "face"; bones is a bone's name, or a function from the vertices to one <|bone -> weight|> per vertex; "morphs" starts empty and is filled by vrmWithMorphs.
+.SH SEE ALSO
+vrmWithMorphs, vrmAddMeshes, Part(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 57 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

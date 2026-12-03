@@ -1,0 +1,19 @@
+.TH "VRMTUBE" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmTube — a tube along a path, with round ends
+.SH SYNOPSIS
+.nf
+vrmTube[path, rad] · vrmTube[path, rad, sides, caps]
+.fi
+.SH DESCRIPTION
+A ring of sides + 1 vertices (12 sides by default) round each point of the path, square to its direction, the ring's frame carried from point to point (parallel transport) so that the tube never twists; the rings joined facing outwards; with caps (True by default) a small ball at each end. rad is one radius or one per point. Mochi's tail, both smiles and Onigiri's closed eyes are tubes.
+.SH RETURN VALUE
+{v, n, i}.
+.SH SEE ALSO
+vrmSmooth, tube(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 24 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

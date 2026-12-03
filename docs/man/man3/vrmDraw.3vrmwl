@@ -1,0 +1,21 @@
+.TH "VRMDRAW" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmDraw — draw parts in their colours
+.SH SYNOPSIS
+.nf
+vrmDraw[cr, parts] · vrmDraw[cr, parts, opts]
+.fi
+.SH DESCRIPTION
+Graphics3D of the parts, each in its colour from the creature's colours; options given here come before vrmCamera's.
+.SH EXAMPLE
+.nf
+vrmDraw[mochi, vrmByName[mochi, {"Body", "Foot"}]]
+.fi
+.SH SEE ALSO
+vrmByName, vrmMorphed, vrmSheet
+.SH SOURCE
+tools/ff_makevrm.nb: line 207 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

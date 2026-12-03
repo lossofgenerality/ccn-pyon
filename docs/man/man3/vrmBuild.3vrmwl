@@ -1,0 +1,19 @@
+.TH "VRMBUILD" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmBuild — the whole avatar
+.SH SYNOPSIS
+.nf
+vrmBuild[cr] · vrmBuild[cr, png]
+.fi
+.SH DESCRIPTION
+Materials, skeleton and skin, meshes, then VRMC_vrm (meta with the thumbnail, humanoid, first person, look-at, expressions) and VRMC_springBone.
+.SH RETURN VALUE
+The file being built, ready for vrmWrite.
+.SH SEE ALSO
+vrmMain, build(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 356 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

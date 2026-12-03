@@ -1,0 +1,21 @@
+.TH "VRMLIN" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmLin — a drawn colour, in the linear light glTF expects
+.SH SYNOPSIS
+.nf
+vrmLin["#rrggbb"] · vrmLin["#rrggbb", a]
+.fi
+.SH DESCRIPTION
+Reads the three hexadecimal pairs with FromDigits[ , 16], divides by 255 and applies the sRGB transfer function, so that the colours do not come out pale in the avatar programs.
+.SH RETURN VALUE
+{r, g, b, a}, each from 0 to 1; a is 1. by default.
+.SH NOTES
+The last one or two of the seventeen significant digits can differ from Python's lin(), because x^2.4 is computed by a different mathematics library.
+.SH SEE ALSO
+vrmDarker, vrmMToon, lin(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 5 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

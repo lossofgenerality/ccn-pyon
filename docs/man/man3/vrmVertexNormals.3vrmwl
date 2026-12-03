@@ -1,0 +1,17 @@
+.TH "VRMVERTEXNORMALS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmVertexNormals — each vertex's normal, from the triangles round it
+.SH SYNOPSIS
+.nf
+vrmVertexNormals[p, tri]
+.fi
+.SH DESCRIPTION
+Adds each triangle's cross product (its normal, weighted by its area) to its three corners, in the order the triangles are listed, as the Python loops do. The sums are returned unnormalised; vrmOnigiri normalises them, with the sphere's own normal at the poles.
+.SH SEE ALSO
+vrmOnigiri
+.SH SOURCE
+tools/ff_makevrm.nb: line 49 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,17 @@
+.TH "VRMTAILWEIGHTS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmTailWeights — Mochi's tail's skin, by height
+.SH SYNOPSIS
+.nf
+vrmTailWeights[v, s]
+.fi
+.SH DESCRIPTION
+Half on the hips and half on tail1 at the root, then tail1 and tail2, then tail2 and tail3, and wholly on tail3 at the tip.
+.SH SEE ALSO
+vrmMochi, mochi(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 83 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

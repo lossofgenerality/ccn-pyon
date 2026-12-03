@@ -1,0 +1,19 @@
+.TH "VRMDARKER" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmDarker — a colour made darker
+.SH SYNOPSIS
+.nf
+vrmDarker["#rrggbb"] · vrmDarker["#rrggbb", f]
+.fi
+.SH DESCRIPTION
+Multiplies each channel by f (0.82 by default), rounds down, and writes it back with IntegerString[ , 16, 2]: the shade side of a toon material, or an outline colour.
+.SH RETURN VALUE
+The darker colour, as "#rrggbb".
+.SH SEE ALSO
+vrmLin, vrmAddMaterials, darker(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 6 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

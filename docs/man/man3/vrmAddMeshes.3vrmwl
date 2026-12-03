@@ -1,0 +1,19 @@
+.TH "VRMADDMESHES" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmAddMeshes — the Body and Face meshes, skinned, the face with its expressions
+.SH SYNOPSIS
+.nf
+vrmAddMeshes[g, cr, mats, jindex]
+.fi
+.SH DESCRIPTION
+One primitive per material in the order the parts first use them; positions (with bounds), normals, joints, weights and triangles; for the Face, the seven morph targets as position differences (zeros for the parts a target leaves still).
+.SH RETURN VALUE
+{face node or None, mesh nodes}.
+.SH SEE ALSO
+vrmTopFour, vrmAccessor, add_meshes(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 318 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

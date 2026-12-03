@@ -1,0 +1,369 @@
+# The Pyon manual, section 3vrmwl: Mochi and Onigiri as VRM 1.0 avatars, in the Wolfram Language (tools/ff_makevrm.nb).
+# The line numbers count in docs/man/src/ff_makevrm-cells.txt, the notebook's 17 cells one after another (the same as the code blocks of the write-up).
+# The write-up: docs/how-mochi-and-onigiri-became-3d-wolfram.md. The Python original: section 3vrm.
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ vrmLin
+SUMMARY: a drawn colour, in the linear light glTF expects
+SYNOPSIS: vrmLin["#rrggbb"] · vrmLin["#rrggbb", a]
+DESCRIPTION:
+Reads the three hexadecimal pairs with FromDigits[ , 16], divides by 255 and applies the sRGB transfer function, so that the colours do not come out pale in the avatar programs.
+RETURN VALUE:
+{r, g, b, a}, each from 0 to 1; a is 1. by default.
+NOTES:
+The last one or two of the seventeen significant digits can differ from Python's lin(), because x^2.4 is computed by a different mathematics library.
+SEE ALSO: vrmDarker, vrmMToon, lin(3vrm)
+
+@@ vrmDarker
+SUMMARY: a colour made darker
+SYNOPSIS: vrmDarker["#rrggbb"] · vrmDarker["#rrggbb", f]
+DESCRIPTION:
+Multiplies each channel by f (0.82 by default), rounds down, and writes it back with IntegerString[ , 16, 2]: the shade side of a toon material, or an outline colour.
+RETURN VALUE:
+The darker colour, as "#rrggbb".
+SEE ALSO: vrmLin, vrmAddMaterials, darker(3vrm)
+
+@@ vrmLinspace
+SUMMARY: n evenly spaced numbers from a to b, as NumPy's linspace
+SYNOPSIS: vrmLinspace[a, b, n]
+DESCRIPTION:
+a + i (b − a)/(n − 1) for i from 0 to n − 2, then b itself, as NumPy computes it, so that the smile's and the closed eyes' points are the same numbers as in Python.
+EXAMPLE:
+vrmLinspace[-.022, .022, 11]    (* the eleven points of Mochi's smile *)
+SEE ALSO: vrmMochi, vrmOnigiri
+
+@@ vrmRotTo
+SUMMARY: a rotation that points local +Z along a direction
+SYNOPSIS: vrmRotTo[{x, y, z}]
+DESCRIPTION:
+A 3 × 3 matrix whose columns are the local x, y and z axes: z along the direction, y kept as upright as it can be. It lays an eye, a cheek or the orange dot on the curved body, and stands an ear's lathe on its axis.
+SEE ALSO: vrmEllipsoid, vrmLathe, rot_to(3vrm)
+
+@@ vrmSphere
+SUMMARY: a unit sphere as a grid of triangles
+SYNOPSIS: vrmSphere[] · vrmSphere[nu, nv]
+DESCRIPTION:
+nu slices round (40 by default) and nv rings from top to bottom (24); the seam's first and last column stay separate vertices; each normal is the position itself. The triangles are gathered with Reap and Sow, two per square of the grid and one at each pole.
+RETURN VALUE:
+{v, n, i}: positions, normals, triangles (vertex numbers from 0).
+SEE ALSO: vrmEllipsoid, vrmOnigiri, sphere(3vrm)
+
+@@ vrmEllipsoid | where: vrmEllipsoid[c_, r_, rot_
+SUMMARY: a sphere stretched, turned and moved
+SYNOPSIS: vrmEllipsoid[c, r] · vrmEllipsoid[c, r, rot, nu, nv]
+DESCRIPTION:
+The unit sphere scaled by the radii r, turned by rot (IdentityMatrix[3] by default) and moved to the centre c. The normals are divided by r (the rule for normals under scaling), turned, and normalised. Mochi's body, the eyes, highlights, cheeks, mouths, feet and the orange dot are ellipsoids.
+RETURN VALUE:
+{v, n, i}.
+SEE ALSO: vrmSphere, vrmRotTo, ellipsoid(3vrm)
+
+@@ vrmTube
+SUMMARY: a tube along a path, with round ends
+SYNOPSIS: vrmTube[path, rad] · vrmTube[path, rad, sides, caps]
+DESCRIPTION:
+A ring of sides + 1 vertices (12 sides by default) round each point of the path, square to its direction, the ring's frame carried from point to point (parallel transport) so that the tube never twists; the rings joined facing outwards; with caps (True by default) a small ball at each end. rad is one radius or one per point. Mochi's tail, both smiles and Onigiri's closed eyes are tubes.
+RETURN VALUE:
+{v, n, i}.
+SEE ALSO: vrmSmooth, tube(3vrm)
+
+@@ vrmLathe
+SUMMARY: a body of revolution, as a potter turns it
+SYNOPSIS: vrmLathe[profile, origin, axis] · vrmLathe[profile, origin, axis, segs]
+DESCRIPTION:
+Turns a profile of {radius, height} pairs round the axis that starts at origin, in segs slices (24 by default); the normals come from the profile's slope. Each ear is one; Mochi's has a smaller pink one inside.
+RETURN VALUE:
+{v, n, i}.
+SEE ALSO: vrmRotTo, lathe(3vrm)
+
+@@ vrmSmooth
+SUMMARY: a smooth curve through a few points
+SYNOPSIS: vrmSmooth[pts, rads] · vrmSmooth[pts, rads, k]
+DESCRIPTION:
+A Catmull-Rom curve through the points with k steps (8 by default) between each two, the radii eased the same way: six points become Mochi's tail.
+RETURN VALUE:
+{points, radii}, ready for vrmTube.
+SEE ALSO: vrmTube, smooth(3vrm)
+
+@@ vrmVertexNormals
+SUMMARY: each vertex's normal, from the triangles round it
+SYNOPSIS: vrmVertexNormals[p, tri]
+DESCRIPTION:
+Adds each triangle's cross product (its normal, weighted by its area) to its three corners, in the order the triangles are listed, as the Python loops do. The sums are returned unnormalised; vrmOnigiri normalises them, with the sphere's own normal at the poles.
+SEE ALSO: vrmOnigiri
+
+@@ vrmPart
+SUMMARY: one piece of a creature, as an Association
+SYNOPSIS: vrmPart[name, mat, {v, n, i}, bones] · vrmPart[name, mat, {v, n, i}, bones, mesh]
+DESCRIPTION:
+<|"name", "mat", "mesh", "V", "N", "I", "bones", "morphs"|>. mat is a key of the creature's colours; mesh is "body" (by default) or "face"; bones is a bone's name, or a function from the vertices to one <|bone -> weight|> per vertex; "morphs" starts empty and is filled by vrmWithMorphs.
+SEE ALSO: vrmWithMorphs, vrmAddMeshes, Part(3vrm)
+
+@@ vrmOnSurface
+SUMMARY: a point on the front of Mochi's body, and its normal
+SYNOPSIS: vrmOnSurface[cx, cy, rx, ry, rz, x, y] · vrmOnSurface[cx, cy, rx, ry, rz, x, y, out]
+DESCRIPTION:
+The point of the ellipsoid's front above (x, y), lifted out along the normal by out (4 mm by default), and the unit normal there: where an eye, a cheek or the mouth is laid.
+RETURN VALUE:
+{point, normal}.
+SEE ALSO: vrmMochi, on_surface(3vrm)
+
+@@ vrmSquash
+SUMMARY: scale and lift vertices: the tool of every expression
+SYNOPSIS: vrmSquash[v, c, {sx, sy, sz}] · vrmSquash[v, c, {sx, sy, sz}, dy]
+DESCRIPTION:
+Each vertex scaled about c and lifted by dy (0 by default).
+EXAMPLE:
+vrmSquash[eye["V"], c, {1, .08, 1}, -.012]    (* an eye squashed flat and lowered: a blink *)
+SEE ALSO: vrmFaceTargets, squash(3vrm)
+
+@@ vrmSkeleton
+SUMMARY: the bones: 19 humanoid, and the tail's and ears' own
+SYNOPSIS: vrmSkeleton[s] · vrmSkeleton[s, tail, ears]
+DESCRIPTION:
+{name, parent, position} for each bone, the parent None for the hips: hips, spine, chest, neck, head; for each side the upper and lower leg, foot, toes, upper and lower arm and hand (the arms inside the body, carrying nothing; the stub feet on the feet); with tail True, tail1 to tail_end; for each {name, base, tip} of ears, a bone and its end. s scales the whole.
+SEE ALSO: vrmAddSkeleton, skeleton(3vrm)
+
+@@ vrmYWeights
+SUMMARY: a body's skin, by height
+SYNOPSIS: vrmYWeights[v, s]
+DESCRIPTION:
+One <|bone -> weight|> per vertex: the hips below 0.10 m, the head above 0.44 m, and between them two neighbouring bones of hips, spine, chest and head blended by a smoothstep.
+SEE ALSO: vrmTailWeights, y_weights(3vrm)
+
+@@ vrmTailWeights
+SUMMARY: Mochi's tail's skin, by height
+SYNOPSIS: vrmTailWeights[v, s]
+DESCRIPTION:
+Half on the hips and half on tail1 at the root, then tail1 and tail2, then tail2 and tail3, and wholly on tail3 at the tip.
+SEE ALSO: vrmMochi, mochi(3vrm)
+
+@@ vrmMochi
+SUMMARY: Mochi, part by part
+SYNOPSIS: vrmMochi[] · vrmMochi[s]
+DESCRIPTION:
+The body, stub feet, ears with pink insides, the tail, and the face (eyes with highlights, cheeks, a smile, a hidden mouth), with the expressions put in by vrmWithMorphs[parts, vrmFaceTargets[…]]. Colours from Pyon's LOOKS.mochi.
+RETURN VALUE:
+<|"name", "colours", "parts", "bones", "targets", "springs", "eyesY", "height"|>.
+SEE ALSO: vrmOnigiri, vrmBuild, mochi(3vrm)
+
+@@ vrmOnigiriShape
+SUMMARY: the unit sphere pressed into a rice ball
+SYNOPSIS: vrmOnigiriShape[u, s, cy, h]
+DESCRIPTION:
+Narrow at the top and wide at the bottom, a little wider still near the base and deeper at the bottom: used for both the body and the nori, so that the nori fits.
+SEE ALSO: vrmOnigiri, onigiri(3vrm)
+
+@@ vrmFront
+SUMMARY: the body's vertex nearest a point of the drawing, among those facing the front
+SYNOPSIS: vrmFront[p, nn, x, y, out, s]
+RETURN VALUE:
+{the vertex lifted out by out s along its normal, the normal}.
+SEE ALSO: vrmOnigiri
+
+@@ vrmOnigiri
+SUMMARY: Onigiri, part by part
+SYNOPSIS: vrmOnigiri[] · vrmOnigiri[s]
+DESCRIPTION:
+A 64 × 40 sphere reshaped by vrmOnigiriShape, its normals from vrmVertexNormals; the nori strip, given the same shape, turned to face outwards and lifted 6 mm; the orange dot; white ears; stub feet; closed smiling eyes, cheeks, a "w" mouth and the hidden mouth. Colours from Pyon's LOOKS.onigiri.
+RETURN VALUE:
+The creature, as vrmMochi returns it.
+SEE ALSO: vrmMochi, vrmBuild, onigiri(3vrm)
+
+@@ vrmFaceTargets
+SUMMARY: the face's seven morph targets
+SYNOPSIS: vrmFaceTargets[face, smile, mouth, s, closed]
+DESCRIPTION:
+0 blinkL, 1 blinkR, 2 mouthOpen, 3 mouthWide, 4 mouthRound, 5 happyEyes, 6 wideEyes, each a part's vertex positions in that expression. face lists {side, centre, eye, highlight or None}; closed is True for Onigiri's arched eyes, which are lowered, raised or stretched instead.
+RETURN VALUE:
+<|part's name -> <|target -> vertices|>|>.
+SEE ALSO: vrmWithMorphs, vrmSquash, targets_for_face(3vrm)
+
+@@ vrmWithMorphs
+SUMMARY: put the morph targets into the parts
+SYNOPSIS: vrmWithMorphs[parts, m]
+DESCRIPTION:
+Each part named in m gets "morphs" -> m[name]; the others are returned unchanged.
+SEE ALSO: vrmFaceTargets
+
+@@ vrmCamera
+SUMMARY: the camera, lights and paper of every picture
+SYNOPSIS: vrmCamera[cr]
+DESCRIPTION:
+Graphics3D options: no box, the lights vrmLights (an ambient light and two soft directional ones), Y up, a three-quarter view from the front left, a fixed plot range for every stage, the paper colour vrmPaper.
+SEE ALSO: vrmDraw
+
+@@ vrmMesh
+SUMMARY: a part as a GraphicsComplex
+SYNOPSIS: vrmMesh[p] · vrmMesh[p, opts]
+DESCRIPTION:
+GraphicsComplex[p["V"], Polygon[p["I"] + 1], VertexNormals -> p["N"], opts]: the + 1 because Wolfram counts list positions from 1 and glTF from 0.
+SEE ALSO: vrmDraw, vrmDrawWeights
+
+@@ vrmDraw
+SUMMARY: draw parts in their colours
+SYNOPSIS: vrmDraw[cr, parts] · vrmDraw[cr, parts, opts]
+DESCRIPTION:
+Graphics3D of the parts, each in its colour from the creature's colours; options given here come before vrmCamera's.
+EXAMPLE:
+vrmDraw[mochi, vrmByName[mochi, {"Body", "Foot"}]]
+SEE ALSO: vrmByName, vrmMorphed, vrmSheet
+
+@@ vrmDrawSkeleton
+SUMMARY: the bones over a see-through body
+SYNOPSIS: vrmDrawSkeleton[cr] · vrmDrawSkeleton[cr, opts]
+DESCRIPTION:
+Every part at 22% opacity, a blue line from each bone to its parent, a red ball at each bone.
+SEE ALSO: vrmSkeleton
+
+@@ vrmDrawWeights
+SUMMARY: each vertex coloured by its bones, mixed by their weights
+SYNOPSIS: vrmDrawWeights[cr] · vrmDrawWeights[cr, opts]
+DESCRIPTION:
+VertexColors from vrmBoneColours (the colours of the Python write-up's Figure 4), each vertex the weighted sum of its bones' colours.
+SEE ALSO: vrmYWeights, vrmTailWeights
+
+@@ vrmMorphed
+SUMMARY: the parts with expression weights applied
+SYNOPSIS: vrmMorphed[cr, <|target -> weight, …|>]
+DESCRIPTION:
+Each part with morphs moves to V + Σ weight (target − V), as an avatar program mixes the morph targets.
+EXAMPLE:
+vrmDraw[mochi, vrmMorphed[mochi, <|5 -> 1, 3 -> .4|>]]    (* happy *)
+SEE ALSO: vrmFaceTargets, vrmExpressions
+
+@@ vrmSheet
+SUMMARY: pictures side by side, with captions, a title and the copyright line
+SYNOPSIS: vrmSheet[title, pics, labels, cols]
+SEE ALSO: vrmDraw
+
+@@ vrmDrawShape
+SUMMARY: one building block, with its edges
+SYNOPSIS: vrmDrawShape[{v, n, i}, colour]
+SEE ALSO: vrmSphere, vrmEllipsoid, vrmTube, vrmLathe
+
+@@ vrmByName
+SUMMARY: the parts whose names begin with the given words
+SYNOPSIS: vrmByName[cr, {"Body", "Foot", …}]
+DESCRIPTION:
+{""} picks every part. Used to draw a creature stage by stage.
+SEE ALSO: vrmDraw
+
+@@ vrmNewGLB
+SUMMARY: a new, empty binary glTF file
+SYNOPSIS: vrmNewGLB[]
+DESCRIPTION:
+<|"bin" -> {}, "len" -> 0, "j" -> the JSON's skeleton|>: the buffer as a list of ByteArrays and its length, and the JSON as associations, its keys in the order Python writes them.
+SEE ALSO: vrmBufferView, vrmWrite, GLB(3vrm)
+
+@@ vrmBufferView
+SUMMARY: append bytes and a bufferView
+SYNOPSIS: vrmBufferView[g, bytes] · vrmBufferView[g, bytes, target]
+DESCRIPTION:
+Pads the buffer with zeros to 4 bytes, appends the bytes, and adds a bufferView (target 34962 for vertex data, 34963 for indices). g is the symbol holding the file (the function holds its first argument).
+RETURN VALUE:
+The bufferView's index, from 0.
+SEE ALSO: vrmAccessor, view(3vrm)
+
+@@ vrmAccessor
+SUMMARY: append an array and its accessor
+SYNOPSIS: vrmAccessor[g, arr, ctype, type] · vrmAccessor[g, arr, ctype, type, target, minmax]
+DESCRIPTION:
+Rounds the array to 32-bit floats (ctype 5126) or unsigned integers (5125, 5121) with NumericArray, writes its bytes little-endian with ExportByteArray, and records the accessor; with minmax True, the bounds of the rounded values, as glTF requires for positions.
+RETURN VALUE:
+The accessor's index, from 0.
+SEE ALSO: vrmBufferView, vrmAddMeshes, acc(3vrm)
+
+@@ vrmImage
+SUMMARY: embed the thumbnail
+SYNOPSIS: vrmImage[g, png]
+RETURN VALUE:
+The image's index, for the meta's thumbnailImage.
+SEE ALSO: vrmBuild, image(3vrm)
+
+@@ vrmWrite
+SUMMARY: write the .vrm file
+SYNOPSIS: vrmWrite[g, path]
+DESCRIPTION:
+The 12-byte header ("glTF", version 2, total length), the JSON chunk (ExportByteArray[ , "RawJSON", "Compact" -> True], padded with spaces) and the binary chunk (padded with zeros), each with its length and type, little-endian, written with BinaryWrite.
+RETURN VALUE:
+The file's size in bytes.
+SEE ALSO: vrmNewGLB, write(3vrm)
+
+@@ vrmMToon
+SUMMARY: a toon (MToon) material
+SYNOPSIS: vrmMToon[name, colour, shade, outline] · vrmMToon[name, colour, shade, outline, width]
+DESCRIPTION:
+The same material as Python's mtoon(): two tones with a hard edge, no rim light, an outline width in metres (0: none).
+SEE ALSO: vrmAddMaterials, mtoon(3vrm)
+
+@@ vrmAddMaterials
+SUMMARY: one toon material per colour of the creature
+SYNOPSIS: vrmAddMaterials[g, colours]
+RETURN VALUE:
+<|colour key -> material index|>.
+SEE ALSO: vrmMToon, add_materials(3vrm)
+
+@@ vrmAddSkeleton
+SUMMARY: the nodes, the bones and the skin
+SYNOPSIS: vrmAddSkeleton[g, cr]
+DESCRIPTION:
+A root node named after the creature; a node per bone with its translation from its parent; children lists; the skin with every bone as a joint and its inverse bind matrix.
+RETURN VALUE:
+{names, positions, node index of each bone, joint index of each bone}.
+SEE ALSO: vrmSkeleton, add_skeleton(3vrm)
+
+@@ vrmTopFour
+SUMMARY: a vertex's four strongest bones, weights summing to 1
+SYNOPSIS: vrmTopFour[<|bone -> weight, …|>, jindex]
+DESCRIPTION:
+Sorted by weight, ties kept in their first order (as Python's sort keeps them), weights under 0.0001 left out, the rest divided by their sum, padded with zeros to four.
+RETURN VALUE:
+{joints, weights}.
+SEE ALSO: vrmAddMeshes
+
+@@ vrmAddMeshes
+SUMMARY: the Body and Face meshes, skinned, the face with its expressions
+SYNOPSIS: vrmAddMeshes[g, cr, mats, jindex]
+DESCRIPTION:
+One primitive per material in the order the parts first use them; positions (with bounds), normals, joints, weights and triangles; for the Face, the seven morph targets as position differences (zeros for the parts a target leaves still).
+RETURN VALUE:
+{face node or None, mesh nodes}.
+SEE ALSO: vrmTopFour, vrmAccessor, add_meshes(3vrm)
+
+@@ vrmExpressions
+SUMMARY: VRM's 13 preset expressions, as mixtures of the morph targets
+SYNOPSIS: vrmExpressions[cr, faceNode]
+DESCRIPTION:
+blink, blinkLeft, blinkRight, aa, ih, ee, ou, oh, happy (which blocks blinking), surprised, relaxed, sad, angry.
+INNER: binds
+SEE ALSO: vrmFaceTargets, expressions(3vrm)
+
+@@ vrmMeta
+SUMMARY: the name, the authors, the copyright and the licence
+SYNOPSIS: vrmMeta[cr]
+DESCRIPTION:
+The VRM Public License 1.0 with CC BY-NC-SA 4.0, as in Python's vrm_meta().
+SEE ALSO: vrmBuild, vrm_meta(3vrm)
+
+@@ vrmSprings
+SUMMARY: the spring bones: ears and tail that sway
+SYNOPSIS: vrmSprings[cr, nid]
+SEE ALSO: vrmBuild, springs(3vrm)
+
+@@ vrmBuild
+SUMMARY: the whole avatar
+SYNOPSIS: vrmBuild[cr] · vrmBuild[cr, png]
+DESCRIPTION:
+Materials, skeleton and skin, meshes, then VRMC_vrm (meta with the thumbnail, humanoid, first person, look-at, expressions) and VRMC_springBone.
+RETURN VALUE:
+The file being built, ready for vrmWrite.
+SEE ALSO: vrmMain, build(3vrm)
+
+@@ vrmMain
+SUMMARY: write art/vrm/wolfram/mochi.vrm and onigiri.vrm
+SYNOPSIS: vrmMain[]
+DESCRIPTION:
+Builds both creatures with their thumbnails from art/vrm/ and writes them beside the Python ones. The last line of the notebook.
+RETURN VALUE:
+{"vrm/wolfram/mochi.vrm" -> bytes, "vrm/wolfram/onigiri.vrm" -> bytes}.
+SEE ALSO: vrmBuild, main(3vrm)

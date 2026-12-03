@@ -1,0 +1,17 @@
+.TH "VRMMTOON" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMToon — a toon (MToon) material
+.SH SYNOPSIS
+.nf
+vrmMToon[name, colour, shade, outline] · vrmMToon[name, colour, shade, outline, width]
+.fi
+.SH DESCRIPTION
+The same material as Python's mtoon(): two tones with a hard edge, no rim light, an outline width in metres (0: none).
+.SH SEE ALSO
+vrmAddMaterials, mtoon(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 293 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,19 @@
+.TH "VRMEXPRESSIONS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmExpressions — VRM's 13 preset expressions, as mixtures of the morph targets
+.SH SYNOPSIS
+.nf
+vrmExpressions[cr, faceNode]
+.fi
+.SH DESCRIPTION
+blink, blinkLeft, blinkRight, aa, ih, ee, ou, oh, happy (which blocks blinking), surprised, relaxed, sad, angry.
+.SH INNER HELPERS
+Defined inside it, and documented here: binds.
+.SH SEE ALSO
+vrmFaceTargets, expressions(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 340 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

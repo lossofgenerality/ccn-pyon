@@ -1,0 +1,21 @@
+.TH "VRMMORPHED" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMorphed — the parts with expression weights applied
+.SH SYNOPSIS
+.nf
+vrmMorphed[cr, <|target -> weight, …|>]
+.fi
+.SH DESCRIPTION
+Each part with morphs moves to V + Σ weight (target − V), as an avatar program mixes the morph targets.
+.SH EXAMPLE
+.nf
+vrmDraw[mochi, vrmMorphed[mochi, <|5 -> 1, 3 -> .4|>]]    (* happy *)
+.fi
+.SH SEE ALSO
+vrmFaceTargets, vrmExpressions
+.SH SOURCE
+tools/ff_makevrm.nb: line 216 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

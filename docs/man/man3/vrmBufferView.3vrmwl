@@ -1,0 +1,19 @@
+.TH "VRMBUFFERVIEW" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmBufferView — append bytes and a bufferView
+.SH SYNOPSIS
+.nf
+vrmBufferView[g, bytes] · vrmBufferView[g, bytes, target]
+.fi
+.SH DESCRIPTION
+Pads the buffer with zeros to 4 bytes, appends the bytes, and adds a bufferView (target 34962 for vertex data, 34963 for indices). g is the symbol holding the file (the function holds its first argument).
+.SH RETURN VALUE
+The bufferView's index, from 0.
+.SH SEE ALSO
+vrmAccessor, view(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 268 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

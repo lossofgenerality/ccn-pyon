@@ -1,0 +1,17 @@
+.TH "VRMWITHMORPHS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmWithMorphs — put the morph targets into the parts
+.SH SYNOPSIS
+.nf
+vrmWithMorphs[parts, m]
+.fi
+.SH DESCRIPTION
+Each part named in m gets "morphs" -> m[name]; the others are returned unchanged.
+.SH SEE ALSO
+vrmFaceTargets
+.SH SOURCE
+tools/ff_makevrm.nb: line 195 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

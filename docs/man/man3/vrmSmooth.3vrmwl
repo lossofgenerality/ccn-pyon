@@ -1,0 +1,19 @@
+.TH "VRMSMOOTH" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmSmooth — a smooth curve through a few points
+.SH SYNOPSIS
+.nf
+vrmSmooth[pts, rads] · vrmSmooth[pts, rads, k]
+.fi
+.SH DESCRIPTION
+A Catmull-Rom curve through the points with k steps (8 by default) between each two, the radii eased the same way: six points become Mochi's tail.
+.SH RETURN VALUE
+{points, radii}, ready for vrmTube.
+.SH SEE ALSO
+vrmTube, smooth(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 43 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

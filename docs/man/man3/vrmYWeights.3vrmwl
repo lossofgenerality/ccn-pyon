@@ -1,0 +1,17 @@
+.TH "VRMYWEIGHTS" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmYWeights — a body's skin, by height
+.SH SYNOPSIS
+.nf
+vrmYWeights[v, s]
+.fi
+.SH DESCRIPTION
+One <|bone -> weight|> per vertex: the hips below 0.10 m, the head above 0.44 m, and between them two neighbouring bones of hips, spine, chest and head blended by a smoothstep.
+.SH SEE ALSO
+vrmTailWeights, y_weights(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 77 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

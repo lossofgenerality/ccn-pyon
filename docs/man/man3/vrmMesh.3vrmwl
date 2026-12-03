@@ -1,0 +1,17 @@
+.TH "VRMMESH" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmMesh — a part as a GraphicsComplex
+.SH SYNOPSIS
+.nf
+vrmMesh[p] · vrmMesh[p, opts]
+.fi
+.SH DESCRIPTION
+GraphicsComplex[p["V"], Polygon[p["I"] + 1], VertexNormals -> p["N"], opts]: the + 1 because Wolfram counts list positions from 1 and glTF from 0.
+.SH SEE ALSO
+vrmDraw, vrmDrawWeights
+.SH SOURCE
+tools/ff_makevrm.nb: line 206 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

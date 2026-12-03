@@ -1,0 +1,17 @@
+.TH "VRMNEWGLB" "3vrmwl" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+vrmNewGLB — a new, empty binary glTF file
+.SH SYNOPSIS
+.nf
+vrmNewGLB[]
+.fi
+.SH DESCRIPTION
+<|"bin" -> {}, "len" -> 0, "j" -> the JSON's skeleton|>: the buffer as a list of ByteArrays and its length, and the JSON as associations, its keys in the order Python writes them.
+.SH SEE ALSO
+vrmBufferView, vrmWrite, GLB(3vrm)
+.SH SOURCE
+tools/ff_makevrm.nb: line 265 of its cells one after another (docs/man/src/ff_makevrm-cells.txt)
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0
