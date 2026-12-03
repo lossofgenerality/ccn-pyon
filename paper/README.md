@@ -2,7 +2,7 @@
 
 # Pyon · the paper
 
-*December 2026 · DOI: [10.13140/RG.2.2.22314.25287](https://doi.org/10.13140/RG.2.2.22314.25287) · [on ResearchGate](https://www.researchgate.net/publication/418730105_Pyon_A_monoidal_picture_language) · By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes*
+*December 2026 · DOI: [10.13140/RG.2.2.22314.25287](https://doi.org/10.13140/RG.2.2.22314.25287) · [on ResearchGate](https://www.researchgate.net/publication/418730105_Pyon_A_monoidal_picture_language) · [on Wolfram Community](https://community.wolfram.com/t/pyon-a-monoidal-picture-language/28758) · By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes*
 
 1. `pyon-paper.pdf`: **Pyon: a picture language for children in which a line is a product**, 20 pages. Its parts are the language and its algebra, Pyon on the phone, PyonKernel's design and Wolfram Language code, five stories played in the live kernel, safety and privacy, verification and references.
 2. `pyon-paper.tex`: its source. Build it here with `xelatex pyon-paper.tex`, run twice. It needs Latin Modern, DejaVu Sans Mono and Noto Serif CJK JP.
