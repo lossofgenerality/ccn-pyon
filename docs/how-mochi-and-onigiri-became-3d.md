@@ -9,7 +9,7 @@ AI System Programming Laboratory, Computational Classnotes · 3 December 2026
 
 *Made at the owner's request of 3 December 2026, 21:38 ("design a 3D version of both characters with tiny feet (stubs) in .vrm format") and 21:57 ("a complete detailed, stage by stage with lots of images, and comments in the code, copyrights and placed in the library and man pages"). The avatars: [`art/vrm/mochi.vrm`](../art/vrm/mochi.vrm) and [`art/vrm/onigiri.vrm`](../art/vrm/onigiri.vrm). The code: [`tools/make-vrm.py`](../tools/make-vrm.py), which builds them, and [`tools/vrm-figures.py`](../tools/vrm-figures.py), which drew every picture here. Every function of both has its page in [the Pyon manual](man/html/index.html), sections 3vrm and 3vrmfig.*
 
-![Mochi and Onigiri in 3D](../art/vrm/turnaround.png)
+![Figure 1 · Mochi and Onigiri in 3D](../art/vrm/turnaround.png)
 
 ## Contents
 
@@ -24,6 +24,23 @@ AI System Programming Laboratory, Computational Classnotes · 3 December 2026
 9. Stage 8 · Writing the file: materials, meshes, the VRM extensions, spring bones
 10. Stage 9 · Checking
 11. Using them, and changing them
+
+## Figures
+
+1. Figure 1 · Mochi and Onigiri in 3D
+2. Figure 2 · The building blocks
+3. Figure 3 · The skeletons
+4. Figure 4 · The skin weights
+5. Figure 5 · Poses
+6. Figure 6 · Mochi, part by part
+7. Figure 7 · Onigiri's body
+8. Figure 8 · Onigiri, part by part
+9. Figure 9 · Mochi's expressions
+10. Figure 10 · Onigiri's expressions
+11. Figure 11 · Inside a .glb
+12. Figure 12 · Plain and toon
+13. Figure 13 · Spring bones
+14. Figure 14 · The thumbnails
 
 ## 1. What a VRM file is, and why code
 
@@ -54,7 +71,7 @@ def lin(hexs, a=1.0):
 
 Every shape is returned in the same form, `(V, N, I)`: the positions of its vertices, their unit normals (which way the surface faces at each), and its triangles as triples of vertex numbers.
 
-![The building blocks](img/vrm/01-shapes.png)
+![Figure 2 · The building blocks](img/vrm/01-shapes.png)
 
 1. **`sphere()`**: a unit sphere as a grid of slices and rings. The first and last column meet at the seam but stay separate vertices, so that the grid is regular; on a unit sphere each normal is the position itself.
 2. **`ellipsoid()`**: the sphere stretched by three radii, turned and moved. The normals are stretched by the inverse of the radii, the rule for normals under scaling, so the light falls correctly on a squat ball. Mochi's body is one ellipsoid, 0.60 m wide, 0.54 m tall and 0.52 m deep; the eyes, cheeks, feet and the mouth are small ones.
@@ -70,7 +87,7 @@ Every shape is returned in the same form, `(V, N, I)`: the positions of its vert
 
 ## 5. Stage 4 · The skeleton
 
-![The skeletons](img/vrm/05-skeletons.png)
+![Figure 3 · The skeletons](img/vrm/05-skeletons.png)
 
 1. **`skeleton()`** lists the bones as (name, parent, position). VRM 1.0's humanoid requires hips, spine, head, both upper and lower arms, hands, upper and lower legs and feet; we add chest, neck and toes: **19 humanoid bones**.
 2. **The tiny stub feet hang on the foot bones**, so that any program that makes the avatar walk or run moves them.
@@ -84,19 +101,19 @@ Every shape is returned in the same form, `(V, N, I)`: the positions of its vert
 2. **The bodies are skinned by height** (`y_weights()`): the bottom follows the hips, then the spine, the chest and the head, each band blended smoothly into the next by a smoothstep. So a round body bends softly when the avatar leans, rather than breaking at a seam.
 3. **The tail is skinned along its length**, from half on the hips at its root to wholly on its last bone at its tip; the ears follow their own bones; the feet follow the foot bones; the face follows the head.
 
-![The skin weights](img/vrm/06-weights.png)
+![Figure 4 · The skin weights](img/vrm/06-weights.png)
 
 *Colours: hips orange-red, spine amber, chest green, neck and head blue, the left foot violet, the right foot pink, the tail's three bones cyan, aqua and lime, the left ear red and the right ear yellow. Where two colours blend, a point follows two bones.*
 
 4. **The skin at work:** the same weights, with one leg raised and the head and spine tilted.
 
-![Poses](img/vrm/07-poses.png)
+![Figure 5 · Poses](img/vrm/07-poses.png)
 
 ## 7. Stage 6 · Mochi and Onigiri, part by part
 
 ### 7.1 Mochi
 
-![Mochi, part by part](img/vrm/02-mochi-stages.png)
+![Figure 6 · Mochi, part by part](img/vrm/02-mochi-stages.png)
 
 1. **The body:** one ellipsoid, skinned by height.
 2. **The stub feet:** two small ellipsoids, a little forward of the body, each wholly on its foot bone.
@@ -107,11 +124,11 @@ Every shape is returned in the same form, `(V, N, I)`: the positions of its vert
 
 ### 7.2 Onigiri
 
-![Onigiri's body](img/vrm/03-onigiri-shape.png)
+![Figure 7 · Onigiri's body](img/vrm/03-onigiri-shape.png)
 
 1. **The body is a sphere reshaped** by one function, `shape()`, applied to every vertex: narrow at the top (52 % of the width) and wide at the bottom, a little wider still near the base, and deeper at the bottom than at the top, as a hand-pressed onigiri. Its normals are then worked out again from the new surface: each triangle adds its normal to its three corners.
 
-![Onigiri, part by part](img/vrm/04-onigiri-stages.png)
+![Figure 8 · Onigiri, part by part](img/vrm/04-onigiri-stages.png)
 
 2. **The nori** is a clean strip made on the unit sphere (a band a little over a third of the width, swept under the bottom from the back to the front), given the same rice-ball shape, and lifted 6 mm off the body, so that it never sinks into it.
 3. **The orange dot** sits on the nori in front.
@@ -124,9 +141,9 @@ Every shape is returned in the same form, `(V, N, I)`: the positions of its vert
 1. **Seven morph targets** are made on the face by `targets_for_face()`, each a set of moved positions: *blinkL* and *blinkR* (an eye squashed flat, its highlight shrunk away); *mouthOpen*; *mouthWide*; *mouthRound*; *happyEyes* (eyes closed into upward curves); *wideEyes*. A part not named in a target stays still.
 2. **The thirteen VRM preset expressions** are mixtures of these seven (`expressions()`): *blink*, *blinkLeft*, *blinkRight*; the five mouth shapes of lip sync, *aa*, *ih*, *ee*, *ou*, *oh*; and *happy*, *surprised*, *relaxed*, *sad*, *angry*. *happy* blocks blinking while it shows. Avatar programs set these by name: when the wearer speaks, *aa* to *oh* follow the voice; when the wearer blinks, *blink*.
 
-![Mochi's expressions](img/vrm/08-mochi-expressions.png)
+![Figure 9 · Mochi's expressions](img/vrm/08-mochi-expressions.png)
 
-![Onigiri's expressions](img/vrm/09-onigiri-expressions.png)
+![Figure 10 · Onigiri's expressions](img/vrm/09-onigiri-expressions.png)
 
 3. **Mochi's happy face** shows how a target is made: the eye is first squashed thin, then its middle is lifted, more at the centre than at the ends, into an arch:
 
@@ -143,7 +160,7 @@ eye.morphs[5] = hv
 
 ### 9.1 The file's layout
 
-![Inside a .glb](img/vrm/12-glb-layout.png)
+![Figure 11 · Inside a .glb](img/vrm/12-glb-layout.png)
 
 1. **`GLB`** gathers the file as it is built: its JSON, and one binary buffer. Each array (positions, normals, bones and weights, triangles, morph deltas, matrices, the thumbnail) is appended to the buffer through a **bufferView** (a range of bytes) and an **accessor** (how to read it: component type, element type, count, and for positions their bounds).
 2. **`GLB.write()`** writes the 12-byte header, the JSON chunk padded with spaces and the binary chunk padded with zeros, each to 4 bytes, with Python's own `struct` and `json`:
@@ -156,7 +173,7 @@ out = (struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(b))   # "gl
 
 ### 9.2 Materials: the toon look
 
-![Plain and toon](img/vrm/10-toon.png)
+![Figure 12 · Plain and toon](img/vrm/10-toon.png)
 
 1. **`mtoon()`** makes each material with VRM's toon shading, `VRMC_materials_mtoon`: the lit colour, a slightly darker shade colour with a hard edge between them (two tones, as in a drawing), no rim light, and an outline.
 2. **`add_materials()`** gives the body, the feet and the nori an outline 4.5 mm wide: the body's and feet's in the drawing's line colour, the nori's a darker green. The eyes, cheeks and mouth have none.
@@ -178,14 +195,14 @@ out = (struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(b))   # "gl
 
 ### 9.5 Spring bones
 
-![Spring bones](img/vrm/11-springs.png)
+![Figure 13 · Spring bones](img/vrm/11-springs.png)
 
 1. **`springs()`** writes `VRMC_springBone`: one chain for the tail and one for each ear. The avatar program swings each chain behind the body as it moves, as a spring would. The tail is soft (stiffness 0.9) and droops a little with gravity; the ears are stiffer (1.6) and only wobble.
 2. **The pictures** show Mochi from behind, at rest, then twice during a quick quarter turn: the tail swings out and the ears catch up late.
 
 ### 9.6 The thumbnails
 
-![The thumbnails](img/vrm/13-thumbnails.png)
+![Figure 14 · The thumbnails](img/vrm/13-thumbnails.png)
 
 1. **Each file carries a 1024 × 1024 picture of itself**, which avatar programs show in their lists. `tools/vrm-figures.py` draws it with the real VRM loader; `make-vrm.py --thumbs` puts it in the file.
 

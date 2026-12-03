@@ -29,6 +29,10 @@
 2. **VRoid Hub, cluster, Unity (UniVRM 0.110 or later), Blender (the VRM add-on)**: import as VRM 1.0.
 3. **The web:** three.js with `@pixiv/three-vrm`.
 
+## Pictures for VRoid Hub
+
+Every picture of each model, from the documents and the tests, one file each with the copyright line and a list of where each comes from: [`vroid-hub/mochi/`](vroid-hub/mochi/README.md) (38 pictures) and [`vroid-hub/onigiri/`](vroid-hub/onigiri/README.md) (30). The thumbnail (01 of each) is the cover.
+
 ## How they were made
 
 Stage by stage, with pictures: [`docs/how-mochi-and-onigiri-became-3d.md`](../../docs/how-mochi-and-onigiri-became-3d.md) (web page and PDF beside it). Every function of the code has its manual page, sections 3vrm and 3vrmfig of [the Pyon manual](../../docs/man/html/index.html).

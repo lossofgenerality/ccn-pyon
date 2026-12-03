@@ -59,8 +59,10 @@ which drew every picture here. Every function of both has its page in <a
 href="man/html/index.html">the Pyon manual</a>, sections 3vrm and
 3vrmfig.</em></p>
 <figure>
-<img src="../art/vrm/turnaround.png" alt="Mochi and Onigiri in 3D" />
-<figcaption aria-hidden="true">Mochi and Onigiri in 3D</figcaption>
+<img src="../art/vrm/turnaround.png"
+alt="Figure 1 · Mochi and Onigiri in 3D" />
+<figcaption aria-hidden="true">Figure 1 · Mochi and Onigiri in
+3D</figcaption>
 </figure>
 <h2 id="contents">Contents</h2>
 <ol type="1">
@@ -76,6 +78,23 @@ href="man/html/index.html">the Pyon manual</a>, sections 3vrm and
 spring bones</li>
 <li>Stage 9 · Checking</li>
 <li>Using them, and changing them</li>
+</ol>
+<h2 id="figures">Figures</h2>
+<ol type="1">
+<li>Figure 1 · Mochi and Onigiri in 3D</li>
+<li>Figure 2 · The building blocks</li>
+<li>Figure 3 · The skeletons</li>
+<li>Figure 4 · The skin weights</li>
+<li>Figure 5 · Poses</li>
+<li>Figure 6 · Mochi, part by part</li>
+<li>Figure 7 · Onigiri’s body</li>
+<li>Figure 8 · Onigiri, part by part</li>
+<li>Figure 9 · Mochi’s expressions</li>
+<li>Figure 10 · Onigiri’s expressions</li>
+<li>Figure 11 · Inside a .glb</li>
+<li>Figure 12 · Plain and toon</li>
+<li>Figure 13 · Spring bones</li>
+<li>Figure 14 · The thumbnails</li>
 </ol>
 <h2 id="what-a-vrm-file-is-and-why-code">1. What a VRM file is, and why
 code</h2>
@@ -133,8 +152,9 @@ blocks</h2>
 positions of its vertices, their unit normals (which way the surface
 faces at each), and its triangles as triples of vertex numbers.</p>
 <figure>
-<img src="img/vrm/01-shapes.png" alt="The building blocks" />
-<figcaption aria-hidden="true">The building blocks</figcaption>
+<img src="img/vrm/01-shapes.png" alt="Figure 2 · The building blocks" />
+<figcaption aria-hidden="true">Figure 2 · The building
+blocks</figcaption>
 </figure>
 <ol type="1">
 <li><strong><code>sphere()</code></strong>: a unit sphere as a grid of
@@ -179,8 +199,8 @@ and lifts it: the single tool of every expression.</li>
 </ol>
 <h2 id="stage-4-the-skeleton">5. Stage 4 · The skeleton</h2>
 <figure>
-<img src="img/vrm/05-skeletons.png" alt="The skeletons" />
-<figcaption aria-hidden="true">The skeletons</figcaption>
+<img src="img/vrm/05-skeletons.png" alt="Figure 3 · The skeletons" />
+<figcaption aria-hidden="true">Figure 3 · The skeletons</figcaption>
 </figure>
 <ol type="1">
 <li><strong><code>skeleton()</code></strong> lists the bones as (name,
@@ -215,8 +235,8 @@ follow their own bones; the feet follow the foot bones; the face follows
 the head.</li>
 </ol>
 <figure>
-<img src="img/vrm/06-weights.png" alt="The skin weights" />
-<figcaption aria-hidden="true">The skin weights</figcaption>
+<img src="img/vrm/06-weights.png" alt="Figure 4 · The skin weights" />
+<figcaption aria-hidden="true">Figure 4 · The skin weights</figcaption>
 </figure>
 <p><em>Colours: hips orange-red, spine amber, chest green, neck and head
 blue, the left foot violet, the right foot pink, the tail’s three bones
@@ -227,15 +247,17 @@ two colours blend, a point follows two bones.</em></p>
 raised and the head and spine tilted.</li>
 </ol>
 <figure>
-<img src="img/vrm/07-poses.png" alt="Poses" />
-<figcaption aria-hidden="true">Poses</figcaption>
+<img src="img/vrm/07-poses.png" alt="Figure 5 · Poses" />
+<figcaption aria-hidden="true">Figure 5 · Poses</figcaption>
 </figure>
 <h2 id="stage-6-mochi-and-onigiri-part-by-part">7. Stage 6 · Mochi and
 Onigiri, part by part</h2>
 <h3 id="mochi">7.1 Mochi</h3>
 <figure>
-<img src="img/vrm/02-mochi-stages.png" alt="Mochi, part by part" />
-<figcaption aria-hidden="true">Mochi, part by part</figcaption>
+<img src="img/vrm/02-mochi-stages.png"
+alt="Figure 6 · Mochi, part by part" />
+<figcaption aria-hidden="true">Figure 6 · Mochi, part by
+part</figcaption>
 </figure>
 <ol type="1">
 <li><strong>The body:</strong> one ellipsoid, skinned by height.</li>
@@ -257,8 +279,9 @@ opens it.</li>
 </ol>
 <h3 id="onigiri">7.2 Onigiri</h3>
 <figure>
-<img src="img/vrm/03-onigiri-shape.png" alt="Onigiri’s body" />
-<figcaption aria-hidden="true">Onigiri’s body</figcaption>
+<img src="img/vrm/03-onigiri-shape.png"
+alt="Figure 7 · Onigiri’s body" />
+<figcaption aria-hidden="true">Figure 7 · Onigiri’s body</figcaption>
 </figure>
 <ol type="1">
 <li><strong>The body is a sphere reshaped</strong> by one function,
@@ -269,8 +292,10 @@ onigiri. Its normals are then worked out again from the new surface:
 each triangle adds its normal to its three corners.</li>
 </ol>
 <figure>
-<img src="img/vrm/04-onigiri-stages.png" alt="Onigiri, part by part" />
-<figcaption aria-hidden="true">Onigiri, part by part</figcaption>
+<img src="img/vrm/04-onigiri-stages.png"
+alt="Figure 8 · Onigiri, part by part" />
+<figcaption aria-hidden="true">Figure 8 · Onigiri, part by
+part</figcaption>
 </figure>
 <ol start="2" type="1">
 <li><strong>The nori</strong> is a clean strip made on the unit sphere
@@ -304,13 +329,16 @@ programs set these by name: when the wearer speaks, <em>aa</em> to
 <em>blink</em>.</li>
 </ol>
 <figure>
-<img src="img/vrm/08-mochi-expressions.png" alt="Mochi’s expressions" />
-<figcaption aria-hidden="true">Mochi’s expressions</figcaption>
+<img src="img/vrm/08-mochi-expressions.png"
+alt="Figure 9 · Mochi’s expressions" />
+<figcaption aria-hidden="true">Figure 9 · Mochi’s
+expressions</figcaption>
 </figure>
 <figure>
 <img src="img/vrm/09-onigiri-expressions.png"
-alt="Onigiri’s expressions" />
-<figcaption aria-hidden="true">Onigiri’s expressions</figcaption>
+alt="Figure 10 · Onigiri’s expressions" />
+<figcaption aria-hidden="true">Figure 10 · Onigiri’s
+expressions</figcaption>
 </figure>
 <ol start="3" type="1">
 <li><strong>Mochi’s happy face</strong> shows how a target is made: the
@@ -330,8 +358,8 @@ stretches them.</li>
 <h2 id="stage-8-writing-the-file">9. Stage 8 · Writing the file</h2>
 <h3 id="the-files-layout">9.1 The file’s layout</h3>
 <figure>
-<img src="img/vrm/12-glb-layout.png" alt="Inside a .glb" />
-<figcaption aria-hidden="true">Inside a .glb</figcaption>
+<img src="img/vrm/12-glb-layout.png" alt="Figure 11 · Inside a .glb" />
+<figcaption aria-hidden="true">Figure 11 · Inside a .glb</figcaption>
 </figure>
 <ol type="1">
 <li><strong><code>GLB</code></strong> gathers the file as it is built:
@@ -351,8 +379,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a hr
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>       <span class="op">+</span> struct.pack(<span class="st">&quot;&lt;II&quot;</span>, <span class="bu">len</span>(b), <span class="bn">0x004E4942</span>) <span class="op">+</span> b)                        <span class="co"># the binary chunk</span></span></code></pre></div>
 <h3 id="materials-the-toon-look">9.2 Materials: the toon look</h3>
 <figure>
-<img src="img/vrm/10-toon.png" alt="Plain and toon" />
-<figcaption aria-hidden="true">Plain and toon</figcaption>
+<img src="img/vrm/10-toon.png" alt="Figure 12 · Plain and toon" />
+<figcaption aria-hidden="true">Figure 12 · Plain and toon</figcaption>
 </figure>
 <ol type="1">
 <li><strong><code>mtoon()</code></strong> makes each material with VRM’s
@@ -398,8 +426,8 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>             <span class="dt">&quot;head&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">5</span><span class="fu">},</span> <span class="dt">&quot;leftUpperLeg&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">6</span><span class="fu">},</span> <span class="dt">&quot;leftFoot&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">},</span> <span class="er">…</span><span class="fu">}}</span></span></code></pre></div>
 <h3 id="spring-bones">9.5 Spring bones</h3>
 <figure>
-<img src="img/vrm/11-springs.png" alt="Spring bones" />
-<figcaption aria-hidden="true">Spring bones</figcaption>
+<img src="img/vrm/11-springs.png" alt="Figure 13 · Spring bones" />
+<figcaption aria-hidden="true">Figure 13 · Spring bones</figcaption>
 </figure>
 <ol type="1">
 <li><strong><code>springs()</code></strong> writes
@@ -413,8 +441,8 @@ catch up late.</li>
 </ol>
 <h3 id="the-thumbnails">9.6 The thumbnails</h3>
 <figure>
-<img src="img/vrm/13-thumbnails.png" alt="The thumbnails" />
-<figcaption aria-hidden="true">The thumbnails</figcaption>
+<img src="img/vrm/13-thumbnails.png" alt="Figure 14 · The thumbnails" />
+<figcaption aria-hidden="true">Figure 14 · The thumbnails</figcaption>
 </figure>
 <ol type="1">
 <li><strong>Each file carries a 1024 × 1024 picture of itself</strong>,
