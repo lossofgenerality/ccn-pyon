@@ -38,7 +38,7 @@
 | `docs/privacy-and-safety.md` | **privacy and safety,** in plain words: nothing asked, nothing kept, only the story sent |
 | `releases/Pyon-1.0a1.md` | **the release:** what is in it, what is held back, the owner's steps, what was tested |
 | `library.html` | **the library:** the paper, the notebook Pyon Codexplained and every guide in one place; no script; built from `src/library.html` by `tools/build.py` |
-| `manga.html`, `manga-img/` | **the manga** ぴょん！ PYON! Volume 1: 22 pages, read right to left, six chapters teaching the keys, and the Kirakira Hop adventure in colour (its pictures from GitHub ccn-casual-games, read only); the CCN Comic Kit's page engine turned for manga; built from `src/manga.html` and `src/manga-img/` by `tools/build.py` |
+| `manga.html`, `manga-img/` | **the manga** ぴょん！ PYON! Volume 1: 26 pages, read right to left, seven chapters teaching the keys, and the Kirakira Hop adventure in colour (its pictures from GitHub ccn-casual-games, read only); the CCN Comic Kit's page engine turned for manga; built from `src/manga.html` and `src/manga-img/` by `tools/build.py` |
 | `cubes.html` | **Kirakira Hop · Cubes:** a new version of Kirakira Hop (CCN Casual Games, which stays as it is). The islands are stacks of unit cubes on a whole-number lattice; moves are Pyon keys (→ ← ↑ and the jump, ×2 ×3 repeat a line); 8 levels with a par in keys, Shizuku flowers and the Gloom; Install and Update; built from `src/cubes.html` by `tools/build.py` |
 | `welcome.html` | **the welcome page:** for children and parents, with Mochi and Onigiri in many poses; built from `src/welcome.html` and `art/poses.svg` (made by `tools/poses.py`) |
 | `src/release.js` | the Install and Update code shared by the game and the welcome page |

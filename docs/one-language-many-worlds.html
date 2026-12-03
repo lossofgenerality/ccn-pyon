@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One language, many worlds · Pyon</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fffaf3;--ink:#1f2937;--muted:#64748b;--rule:#f1dcc4;--accent:#fa8f2b;--accent-ink:#c2410c;--head:#1e3a5f;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--ink:#ece6df;--muted:#a8a29e;--rule:#3b3026;--accent:#ffb35e;--accent-ink:#ffb35e;--head:#9cc3ef;--code:#1e1914}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans CJK JP",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.top nav{font-size:.92rem}
+main img[alt="Computational Classnotes"]{display:none}
+.logo img{display:block;width:150px;height:auto;background:#fff;border-radius:10px;padding:4px}
+h1{font:800 2.2rem/1.15 system-ui,sans-serif;margin:.4rem 0 .2rem;border-bottom:4px solid var(--accent);padding-bottom:.4rem;color:var(--accent-ink)}
+h1 + p em{color:var(--muted);font-style:normal}
+h2{font:700 1.32rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--head)}
+h3{font:650 1.05rem system-ui,sans-serif;margin-top:1.6rem;color:var(--accent-ink)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.5}
+pre code{font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="../welcome.html" aria-label="Computational Classnotes"><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes"></a>
+  <nav><a href="../index.html">Play Pyon</a> · <a href="../welcome.html">Welcome</a></nav>
+</div>
+<main>
+<p><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1 id="one-language-many-worlds">One language, many worlds</h1>
+<p><em>Why Pyon has no dimension, and how Kirakira Hop · Cubes came to
+be played with Pyon keys</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)<br />
+AI System Programming Laboratory, Computational Classnotes · 3 December
+2026</p>
+<p><em>A write-up of a working conversation of 3 December 2026, in which
+Kirakira Hop was rebuilt as islands of cubes and played with the keys of
+Pyon. Companion to the paper <strong>Pyon: a picture language for
+children in which a line is a product</strong> (<a
+href="../paper/pyon-paper.pdf"><code>paper/pyon-paper.pdf</code></a>,
+DOI <a
+href="https://doi.org/10.13140/RG.2.2.22314.25287">10.13140/RG.2.2.22314.25287</a>).</em></p>
+<h2 id="the-idea-landing-places-as-the-top-faces-of-cubes">1. The idea:
+landing places as the top faces of cubes</h2>
+<p><strong>Kirakira Hop</strong> is one of the CCN Casual Games: Mochi
+or Onigiri hops across floating islands to Hidamari Meadow while the
+Gloom swallows the rows behind. The islands are low polygons, and the
+game is steered by holding and dragging.</p>
+<p>The proposal was to rearrange the landing polygons so that each one
+sits as the <strong>top face of a cube</strong>, one of many cubes that
+divide a larger Euclidean space into unit cells. A level is then simply
+a <strong>height map</strong>: for each floor square <em>(x, z)</em>, a
+stack of so many cubes, or none at all where there is only sky. With
+<em>x</em> to the right, <em>y</em> upwards and <em>z</em> forward
+towards the meadow, the moves become whole-number vectors:</p>
+<table>
+<thead>
+<tr class="header">
+<th>key</th>
+<th>move</th>
+<th>vector</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>→</td>
+<td>hop to the right</td>
+<td>(+1, 0, 0)</td>
+</tr>
+<tr class="even">
+<td>←</td>
+<td>hop to the left</td>
+<td>(−1, 0, 0)</td>
+</tr>
+<tr class="odd">
+<td>↑</td>
+<td>hop one row forward</td>
+<td>(0, 0, +1)</td>
+</tr>
+<tr class="even">
+<td>jump</td>
+<td>one cube up and one row forward</td>
+<td>(0, +1, +1)</td>
+</tr>
+</tbody>
+</table>
+<p>The world adds its own rules: a hop onto a lower stack drops down
+onto it; a step up needs the jump; a step of two cubes is a
+<strong>bump</strong>, and the creature stays where it was, as at a wall
+in Pyon; a hop onto empty sky is a <strong>fall</strong>, and costs a
+heart.</p>
+<p>Then the <strong>numbers</strong>. In Pyon a number in front of a
+line repeats the whole line, at most nine times: ×2 ×3 is six. Two
+readings were possible here. Under Pyon’s own rule, ×3 → is three hops,
+landing on every cube on the way, so a repeated hop cannot cross a gap.
+Under the other reading, ×3 → would stretch the vector into one leap of
+(+3, 0, 0), clearing the gap. Pyon’s rule was chosen, so that a number
+means the same thing everywhere; the leap remains a possible key of its
+own.</p>
+<h2 id="a-new-version-beside-the-old-one">2. A new version beside the
+old one</h2>
+<p>The first Kirakira Hop was kept exactly as it is, and the cube
+version was built as a new game, <strong>Kirakira Hop · Cubes</strong>
+(<a href="../cubes.html"><code>cubes.html</code></a>), in the Pyon
+repository. It has eight levels, each with a <em>par</em>, the fewest
+keys that bring the creature home (three stars at par), Shizuku flowers
+to gather, the Gloom eating a row every few moves, and hearts. The
+player writes lines of keys and presses Go; the program is the whole
+route. A level such as <em>The stairs</em> is climbed by</p>
+<pre><code>×3 jump
+×2 ×2 ↑
+×3 jump
+↑</code></pre>
+<p>which is eight keys for twenty-two cubes of climbing and
+descending.</p>
+<p>Two things showed at once. On open ground the order of moves does not
+matter: → then ↑ lands on the same cube as ↑ then →, because the vectors
+simply add. It is the islands, with their gaps and steps, that make
+order matter, since only one of the two paths may stay on solid cubes.
+This is the paper’s ordered monoid, met with the hands. And a line that
+repeats, given a number, is the shortest program: the par of each level
+is reached by finding the pattern in the island.</p>
+<h2 id="two-dimensions-three-or-two-and-a-half">3. Two dimensions,
+three, or two and a half?</h2>
+<p>The cube game is drawn from one fixed slanted viewpoint: a
+three-dimensional world of cubes and heights, seen as a flat picture.
+Games of this kind are called <strong>2.5D</strong>. The first Kirakira
+Hop renders its islands in a three-dimensional scene; the cube version
+draws them in 2.5D; the Pyon app plays on a flat 6×6 square.</p>
+<h2 id="pyon-has-no-dimension">4. Pyon has no dimension</h2>
+<p>The question that followed was whether any of this makes a difference
+<strong>in Pyon</strong>. It does not.</p>
+<p>Pyon has no concept of dimension, just as <strong>C#</strong> has
+none. In C#, dimension comes from the libraries and the engine around
+the language, such as the <code>Vector2</code> and <code>Vector3</code>
+of Unity, its cameras and its physics; the language itself has only
+values, statements and loops. In Pyon, dimension comes from the
+<strong>world</strong> a story is played in. A key is a symbol, and a
+line is a word made of symbols. Whether → means a step along the square
+or the vector (+1, 0, 0) among the cubes is decided by the world, not by
+the language.</p>
+<p>In the language of the paper: the lines of Pyon form a monoid, and
+the numbers act on it as powers. A <strong>world</strong> is a set of
+states together with an action of that monoid on it, a rule that turns
+each key into a change of state. The flat square, the islands of cubes
+and any three-dimensional scene are different actions of one and the
+same monoid. The sentence is unchanged; only its meaning in the world
+changes.</p>
+<p>So the same Pyon program can drive a flat game, a 2.5D game or a true
+3D game, and only the world is rewritten. This is the separation every
+programming language keeps between what is said and the world it is said
+to.</p>
+<h2 id="one-caution-and-what-remains-open">5. One caution, and what
+remains open</h2>
+<p>A key should keep one meaning everywhere a child meets it. On the
+Pyon square the <strong>jump</strong> key is a trick done on the spot;
+among the cubes it moves the creature one cube up and one row forward.
+If the two worlds are used side by side, the cube game may deserve a key
+of its own, a <em>climb</em>.</p>
+<p>Still open: whether ×2 and ×3 should also be offered as a stretched
+leap over gaps; whether +hop and −hop should have keys of their own; and
+whether Pyon’s <strong>lamps</strong> and <strong>again</strong> should
+come to the cubes, as in <em>again, dark edge, +hop</em>, which would
+hop until the edge of an island.</p>
+<h2 id="where-to-find-it">Where to find it</h2>
+<ul>
+<li>Kirakira Hop · Cubes: <a
+href="https://lossofgenerality.github.io/ccn-pyon/cubes.html"
+class="uri">https://lossofgenerality.github.io/ccn-pyon/cubes.html</a></li>
+<li>The first Kirakira Hop: <a
+href="https://lossofgenerality.github.io/ccn-casual-games/games/kirakirahop/"
+class="uri">https://lossofgenerality.github.io/ccn-casual-games/games/kirakirahop/</a></li>
+<li>The manga, whose seventh chapter tells this story: <a
+href="https://lossofgenerality.github.io/ccn-pyon/manga.html"
+class="uri">https://lossofgenerality.github.io/ccn-pyon/manga.html</a></li>
+<li>The library of every Pyon paper, notebook and guide: <a
+href="https://lossofgenerality.github.io/ccn-pyon/library.html"
+class="uri">https://lossofgenerality.github.io/ccn-pyon/library.html</a></li>
+</ul>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main>
+</body>
+</html>

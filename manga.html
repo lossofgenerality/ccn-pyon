@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ぴょん！ PYON! A manga in which Mochi and Onigiri learn Pyon, the picture language with no ifs and no loops, and hop home across the Kirakira Isles. © Computational Classnotes · CC BY-NC-SA 4.0">
 <meta name="theme-color" content="#111111">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-It3wg+r8auxe3KXqp1fq3MxADdES+qo9hqeFkmRF/OA='; style-src 'sha256-OmYYbb4Ax9ouuzTa7SG8QiXmFS4SDXKTLRP9f5bHMyc='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YzUjFibMdS6WdMiEZQjVLUrhRzvEOpmcif/Ou1osBCk='; style-src 'sha256-tyAC9mi9YX3JgHqnehM3qz8cJdNRxmAuFTfhkbzQXA4='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ぴょん！ PYON! · The Manga · Computational Classnotes</title>
@@ -88,13 +88,13 @@ body{background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1
 .sfx.s{font-size:30px}.sfx.l{font-size:64px}.sfx.xl{font-size:92px}
 
 /* Pyon code: the real keys, always in colour */
-.code{display:flex;gap:3px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 6px;z-index:9;box-shadow:3px 3px 0 var(--ink)}
+.code{min-width:100px;display:flex;gap:3px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 6px;z-index:9;box-shadow:3px 3px 0 var(--ink)}
 .code .key{width:40px;height:41px;display:block;filter:none}
 .code .flag{width:34px;height:41px;border-radius:9px;background:#22a34a;color:#fff;font:900 22px var(--jp);display:flex;align-items:center;justify-content:center}
 .code .semi{font:900 22px var(--jp);margin:0 2px}
 .code.big .key{width:50px;height:51px}.code.big .flag{width:42px;height:51px}
 .code.sm .key{width:31px;height:32px}.code.sm .flag{width:26px;height:32px;font-size:16px}
-.code::after{content:'ぴょんコード';position:absolute;top:-10px;left:10px;background:var(--ink);color:#fff;font:700 8.5px var(--jp);padding:1px 5px;border-radius:3px;letter-spacing:.1em}
+.code::after{content:'ぴょんコード';white-space:nowrap;position:absolute;top:-10px;left:10px;background:var(--ink);color:#fff;font:700 8.5px var(--jp);padding:1px 5px;border-radius:3px;letter-spacing:.1em}
 
 /* chapter title pages */
 .chap{position:absolute;z-index:9;color:var(--ink)}
@@ -107,6 +107,7 @@ ruby rt{font-size:.32em;font-weight:700;letter-spacing:0}
 
 /* the square, drawn */
 .gridw{display:block}
+.pn>div>svg.gridw{width:100%;height:100%}
 .shot{object-fit:cover;width:100%;height:100%;display:block}
 
 /* cover and colour pages */
@@ -521,7 +522,7 @@ a{color:inherit}
  </div>
 </div>
 <script>
-const APP_BUILD = '2026.12.03-1948';
+const APP_BUILD = '2026.12.03-1959';
 // Pyon · the release: Install and Update, shared by the game (index.html) and the welcome page (welcome.html).
 // tools/build.py puts this file, unchanged, in place of the RELEASE-JS marker in both pages, so there is one copy of the code.
 // Install (common/app-delivery.md, 1): the browser's own install offer where there is one (Chrome, Edge, Android);
@@ -826,12 +827,71 @@ pages.push(PAGE('Ch. 6 · 3 Home', 'col', G('grid-template:"a" 1.5fr "b" 1fr/1fr
     '<a class="play gd" href="' + KK + '" target="_blank" rel="noopener"' + st('left:16px;bottom:22px') + '>▶ Kirakira Hop で遊ぶ · Play</a>')
 ), '— 17 —'));
 
-// 19. Epilogue
-pages.push(PAGE('Epilogue', 'bw', G('grid-template:"b a" 1fr "c c" 1.2fr/1fr 1fr',
-  P('a', 'tn', C('mochi-think', 130, 'left:4px;bottom:-4px') + B('Could we write Kirakira Hop <b>in Pyon</b> one day?', 'right:8px;top:10px;width:150px;height:110px', 'tl')) +
-  P('b', '', C('onigiri-think', 120, 'right:4px;bottom:-4px', 'flipx') + TH('Lines, numbers, lamps, dice, again… maybe!', 'left:10px;top:14px;width:150px')) +
-  P('c', 'focus', C('both-friends', 330, 'left:50%;bottom:-6px;transform:translateX(-50%)') + X('つづく', 'to be continued', 'right:24px;top:22px', 'v l') + X('おしまい？', '', 'left:22px;top:22px', 's'))
+// 19. Epilogue, now the way into Chapter 7
+pages.push(PAGE('Ch. 6 · 4 An idea', 'bw', G('grid-template:"b a" 1fr "c c" 1.2fr/1fr 1fr',
+  P('a', 'tn', C('mochi-think', 130, 'left:4px;bottom:-4px') + B('Could we play Kirakira Hop <b>in Pyon</b>?', 'right:8px;top:10px;width:150px;height:110px', 'tl')) +
+  P('b', '', C('onigiri-think', 120, 'right:4px;bottom:-4px', 'flipx') + TH('What if every island were made of <b>cubes</b>…', 'left:10px;top:14px;width:150px')) +
+  P('c', 'focus', C('both-friends', 330, 'left:50%;bottom:-6px;transform:translateX(-50%)') + X('ひらめいた！', 'I’ve got it!', 'right:24px;top:22px', 'l'))
 ), '— 18 —'));
+
+// The islands of cubes, drawn as in the game Kirakira Hop · Cubes: rows near first, a digit is a stack, '.' is sky
+function CUBES(rows, hero, opt = {}) {
+  const CW = 56, SK = 20, D = 32, HY = 26, Z = rows.length, W = rows[0].length;
+  const H = rows.map(r => [...r].map(c => c === '.' ? 0 : +c)), mh = Math.max(...H.flat());
+  const Pp = (x, y, z) => [x * CW + z * SK, -z * D - y * HY], q = a => a.map(v => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
+  const FR = ['#e8743b', '#f2a541', '#d9603a', '#f7b955'], RT = ['#b9542a', '#c98330', '#a84528', '#cf9440'], TP = ['#9be58f', '#8fdcc0', '#ffd36e', '#ff9ec2'];
+  const x0 = -20, x1 = W * CW + Z * SK + 20, y0 = -(Z * D + (mh + 3) * HY) - 10, y1 = 30;
+  let s = '<svg class="gridw fill" viewBox="' + x0 + ' ' + y0 + ' ' + (x1 - x0) + ' ' + (y1 - y0) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+  for (let z = 0; z < Z; z++) for (let x = 0; x < W; x++) if (!H[z][x]) s += '<polygon points="' + q([Pp(x, 0, z), Pp(x + 1, 0, z), Pp(x + 1, 0, z + 1), Pp(x, 0, z + 1)]) + '" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 4"/>';
+  for (let z = Z - 1; z >= 0; z--) for (let x = 0; x < W; x++) {
+    const h = H[z][x];
+    for (let y = 0; y < h; y++) {
+      const b = (x + y + z) % 2;
+      s += '<polygon points="' + q([Pp(x, y, z), Pp(x + 1, y, z), Pp(x + 1, y + 1, z), Pp(x, y + 1, z)]) + '" fill="' + FR[(y + b) % 4] + '" stroke="#7a3a1c" stroke-width="1.4"/>';
+      s += '<polygon points="' + q([Pp(x + 1, y, z), Pp(x + 1, y, z + 1), Pp(x + 1, y + 1, z + 1), Pp(x + 1, y + 1, z)]) + '" fill="' + RT[(y + b) % 4] + '" stroke="#7a3a1c" stroke-width="1.4"/>';
+    }
+    if (h) s += '<polygon points="' + q([Pp(x, h, z), Pp(x + 1, h, z), Pp(x + 1, h, z + 1), Pp(x, h, z + 1)]) + '" fill="' + (z === Z - 1 && opt.meadow ? '#7fd96b' : TP[(h - 1) % 4]) + '" stroke="#3c6b2c" stroke-width="1.6"/>';
+    (opt.paws || []).forEach(([px, pz]) => { if (px === x && pz === z && h) { const c = Pp(x + .5, h, z + .5); s += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="9" ry="5" fill="#ff7aa8" opacity=".8"/>'; } });
+    if (hero && hero[0] === x && hero[1] === z) { const c = Pp(x + .5, (h || 0) + (hero[3] || 0), z + .5); s += '<use href="#pose-' + hero[2] + '" x="' + (c[0] - 42) + '" y="' + (c[1] - 74) + '" width="84" height="84"/>'; }
+  }
+  return s + '</svg>';
+}
+
+// 20. Chapter 7, title page: the islands of cubes
+pages.push(PAGE('Ch. 7 The islands of cubes', 'col', G('grid-template:"a" 1fr/1fr',
+  P('a', 'tn', '<div class="chap v"' + st('right:22px;top:24px') + '><div class="no">第七話</div><h2>キューブの<ruby>島<rt>しま</rt></ruby></h2></div>' +
+    '<div class="chap"' + st('left:22px;top:28px') + '><div class="en">Chapter 7 · The Islands of Cubes</div></div>' +
+    '<div' + st('left:10px;top:90px;width:470px;height:560px') + '>' + CUBES(['..1..', '..2..', '..3..', '..4..', '..3..', '.22..', '.1...', '.11..', '..2..', '33333'], [2, 2, 'mochi-jump', .5], { meadow: true }) + '</div>' +
+    N('Every island, a stack of cubes. Every landing place, the top face of a cube.<br>島はキューブのつみかさね。', 'left:22px;bottom:22px;width:330px'))
+), '— 19 —'));
+
+// 21. Chapter 7: the keys among the cubes
+pages.push(PAGE('Ch. 7 · 2 Hops and jumps', 'col', G('grid-template:"b a" 1fr "c c" 1fr "e d" 1fr/1fr 1fr',
+  P('a', '', '<div' + st('left:4px;top:30px;right:4px;bottom:4px') + '>' + CUBES(['111', '111', '111'], [2, 1, 'mochi-jump'], { paws: [[0, 1], [1, 1]] }) + '</div>' + CODE(['F', '>', '>'], 'right:8px;top:8px', 'sm')) +
+  P('b', 'tn', C('onigiri-think', 110, 'right:4px;bottom:-4px', 'flipx') + B('Here → is one cube to the right: <b>+1</b> along <i>x</i>. ← is one to the left.', 'left:8px;top:10px;width:160px')) +
+  P('c', 'flash', '<div' + st('left:4px;top:4px;width:330px;bottom:4px') + '>' + CUBES(['..1..', '..1..', '..2..', '..2..', '..3..'], [2, 4, 'mochi-jump'], { paws: [[2, 0], [2, 1], [2, 2], [2, 3]] }) + '</div>' +
+    CODE(['F', 'x2', 'up', 'jump', 'up'], 'right:10px;top:10px') + N('↑ hops a row forward. The <b>jump</b> goes one cube <b>up</b> and one row forward. ×2 repeats the line: up the stairs!', 'right:10px;bottom:10px;width:220px')) +
+  P('d', 'night', '<div' + st('left:4px;top:4px;right:4px;bottom:4px') + '>' + CUBES(['1.1', '1.1'], [0, 1, 'mochi-surprise']) + '</div>' + X('ひゃっ', 'whoa!', 'right:12px;top:10px', 'w')) +
+  P('e', 'tn', C('mochi-surprise', 110, 'right:4px;bottom:-4px', 'flipx') + B('×3 → is three hops, one after another. Over a gap, I fall into the sky!', 'left:8px;top:10px;width:165px'))
+), '— 20 —'));
+
+// 22. Chapter 7: Pyon has no dimension
+pages.push(PAGE('Ch. 7 · 3 No dimension', 'col', G('grid-template:"b a" 1fr "c c" 1fr "l l" 112px/1fr 1fr',
+  P('a', 'tn', C('mochi-think', 120, 'left:4px;bottom:-4px') + B('Wait. Does Pyon know about squares <b>and</b> cubes?', 'right:8px;top:10px;width:160px')) +
+  P('b', '', C('onigiri-wave', 120, 'right:4px;bottom:-4px', 'flipx') + B('Pyon knows <b>neither</b>! A key is only a picture.', 'left:8px;top:10px;width:150px')) +
+  P('c', 'focus', '<div' + st('left:10px;top:30px;width:210px;height:210px') + '>' + SQ([['mochi-walk', 3, 3]], [[1, 3], [2, 3]]) + '</div>' +
+    '<div' + st('right:10px;top:30px;width:230px;height:210px') + '>' + CUBES(['1111', '1222', '1233'], [3, 2, 'mochi-walk']) + '</div>' +
+    CODE(['F', '>', '>'], 'left:50%;top:6px;transform:translateX(-50%)', 'sm') + X('おなじ！', 'the same!', 'left:44%;bottom:12px', 's')) +
+  P('l', 'bare', L('<b>Lesson 7.</b> Pyon has no dimension, just as C# has none. The <b>world</b> decides what a key means: a square on the flat grid, a cube among the islands, flat, 2.5D or 3D. Same language, new world.', 'inset:0'))
+), '— 21 —'));
+
+// 23. Chapter 7: play it
+pages.push(PAGE('Ch. 7 · 4 Play', 'col', G('grid-template:"a" 1.3fr "b" 1fr/1fr',
+  P('a', 'flash', '<div' + st('left:4px;top:4px;right:4px;bottom:4px') + '>' + CUBES(['..1..', '..2..', '..3..', '..4..', '..4..', '..3..', '..2..', '..1..', '..2..', '..3..', '..4..', '44444'], [2, 11, 'both-hop'], { meadow: true }) + '</div>' + X('わーい！', 'yay!', 'left:16px;top:14px', 'l')) +
+  P('b', 'tn', CODE(['F', 'x3', 'jump'], 'right:12px;top:14px', 'sm') + CODE(['x2', 'x2', 'up'], 'right:12px;top:66px', 'sm') + CODE(['x3', 'jump'], 'right:12px;top:118px', 'sm') + CODE(['up'], 'right:12px;top:170px', 'sm') +
+    '<div' + st('left:16px;top:14px;width:300px') + '><div class="nar">Eight keys for the whole staircase. Play it yourself: <b>Kirakira Hop · Cubes</b>, written with Pyon’s keys. The first Kirakira Hop stays as it is.</div></div>' +
+    '<a class="play gd" href="cubes.html"' + st('left:16px;bottom:22px') + '>▶ Kirakira Hop · Cubes</a>' + X('つづく', 'to be continued', 'left:200px;bottom:70px', 's'))
+), '— 22 —'));
 
 // 20. The cheat sheet
 const row = (k, t) => '<div class="row">' + (k === 'F' ? '<span class="flag">⚑</span>' : K(k)) + '<span>' + t + '</span></div>';
@@ -843,19 +903,19 @@ pages.push(PAGE('Pyon at a glance 早見表', 'bw', G('grid-template:"t" 64px "s
     '<h4>かず · numbers</h4>' + row('twice', '×2: the whole line twice') + row('thrice', '×3: three times') + row('zero', '0: the line vanishes') + row('wait', 'wait a moment') +
     '<h4>ランプ · lamps</h4>' + row('lamp-near', 'near: 1 if side by side') + row('dark-near', 'dark near: 1 − near') + row('lamp-wall', 'wall: at a wall') + row('lamp-home', 'home: on its home square') + row('dice', 'dice: 1 or 0 by chance') + row('again', 'again, while the lamps are lit') +
     '</div>') +
-  P('u', 'tn', N('<b>For grown-ups:</b> a line is done (numbers × dice × lamps) times. <i>near x ; dark-near y</i> is <i>bx + b̄y</i>, the if; <i>again b x</i> is <i>(bx)*b̄</i>, the while, capped at nine. The paper “Pyon: a monoidal picture language” tells the rest.', 'left:8px;top:8px;right:180px') +
+  P('u', 'tn', N('<b>For grown-ups:</b> a line is done (numbers × dice × lamps) times. <i>near x ; dark-near y</i> is <i>bx + b̄y</i>, the if; <i>again b x</i> is <i>(bx)*b̄</i>, the while, capped at nine. The keys have no dimension: the world gives them one.', 'left:8px;top:8px;width:440px') +
     '<a class="play"' + st('right:12px;top:24px') + ' href="index.html">▶ Pyon</a><a class="play gd"' + st('right:12px;bottom:6px;font-size:12px;padding:5px 10px') + ' href="library.html">📚 Library</a>')
-), '— 19 —'));
+), '— 23 —'));
 
 // 21. Credits
 pages.push('<section class="page staff" data-label="Staff 制作スタッフ"><div class="jp">制作スタッフ</div><h2>STAFF</h2>' +
   '<div class="role">Story, code and pictures</div><div class="name">Dara O Shayda<br>Hikari Noor Hoshino <span>星野ヌール</span></div>' +
   '<div class="role">Starring</div><div class="name">Mochi <span>もち</span> &amp; Onigiri <span>おにぎり</span></div>' +
-  '<div class="role">Guest world</div><div class="name">Kirakira Hop <span>キラキラホップ</span><br><small>CCN Casual Games</small></div>' +
+  '<div class="role">Guest worlds</div><div class="name">Kirakira Hop <span>キラキラホップ</span><br><small>CCN Casual Games</small><br>Kirakira Hop · Cubes <span>キューブ</span></div>' +
   '<img class="logo" src="art/ccn-brand-stacked.png" alt="Computational Classnotes">' + '<svg class="cr" viewBox="0 0 440 260"' + st('width:330px;margin:14px auto 0') + ' aria-hidden="true"><use href="#pose-both-friends"/></svg>' +
   '<div class="cc"><b>' + CR + '</b><br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-sa/4.0</a></div>' +
   '<div class="note">Pyon 1.0a1 is a preview for grown-ups: parents and teachers are welcome to read this book with children and try its code together in the Pyon app. Kirakira Hop is a separate game, not written in Pyon.</div>' +
-  foot('— 20 —') + '</section>');
+  foot('— 24 —') + '</section>');
 
 // 22. The back cover
 pages.push('<section class="page cover" data-label="Back cover 裏表紙"><div class="burst"></div><div class="dots"></div>' +
@@ -863,7 +923,7 @@ pages.push('<section class="page cover" data-label="Back cover 裏表紙"><div c
   SH('No ifs!<br>No loops!<br>Just ぴょん!', 'left:30px;top:40px;width:250px;height:230px') +
   ['lamp-home', 'run', 'zero', 'surprise', 'left', 'thrice'].map((k, i) => BK(k, 66, 'position:absolute;left:' + [60, 470, 40, 500, 300, 200][i] + 'px;top:' + [600, 560, 300, 330, 250, 650][i] + 'px;transform:rotate(' + [-12, 14, 8, -18, 10, -6][i] + 'deg)')).join('') +
   X('つづく！', 'to be continued', 'right:30px;top:60px;transform:rotate(8deg)', 'w l') +
-  '<div class="obi"><div class="a">次巻：たまごとむれ？</div><div class="b">Mochi and Onigiri learn to read lines, numbers, lamps, the dice and again, and hop home across the Kirakira Isles.</div><div class="c">ぴょん！第1巻</div><div class="lic">' + CR + '</div></div>' +
+  '<div class="obi"><div class="a">次巻：たまごとむれ？</div><div class="b">Mochi and Onigiri learn to read lines, numbers, lamps, the dice and again, and hop home across the Kirakira Isles, then rebuild them out of cubes.</div><div class="c">ぴょん！第1巻</div><div class="lic">' + CR + '</div></div>' +
   '<div class="foot"><span></span><b></b></div></section>');
 
 // ---------- the engine: the CCN Comic Kit, turned for manga (spine on the right) ----------
@@ -881,7 +941,7 @@ stage.querySelectorAll('[data-s]').forEach(e => { e.style.cssText += ';' + e.dat
   stage.querySelectorAll('.grid>.pn').forEach(pn => {
     const P = pn.getBoundingClientRect(), W = pn.clientWidth, H = pn.clientHeight;
     const people = [...pn.querySelectorAll(':scope>svg.cr')].map(c => body(c, P));
-    const fixed = [...pn.querySelectorAll(':scope>.code,:scope>.flykey,:scope>.gridw,:scope>div>svg.gridw')].map(e => box(e.closest('.pn>*'), P));
+    const fixed = [...pn.querySelectorAll(':scope>.code,:scope>.flykey,:scope>.play,:scope>.gridw,:scope>div>svg.gridw')].map(e => box(e.closest('.pn>*'), P));
     const grids = [...pn.querySelectorAll(':scope>div')].filter(d => d.querySelector('svg.gridw')).map(d => box(d, P));
     const placed = [...people.map(b => ({ ...b, wt: 3 })), ...fixed.map(b => ({ ...b, wt: 4 })), ...grids.map(b => ({ ...b, wt: 1 }))];
     const movers = [...pn.querySelectorAll(':scope>.nar,:scope>.bb,:scope>.think,:scope>.shout,:scope>.sfx')];
