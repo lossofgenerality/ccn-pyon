@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ぴょん！ PYON! A manga in which Mochi and Onigiri learn Pyon, the picture language with no ifs and no loops, and hop home across the Kirakira Isles. © Computational Classnotes · CC BY-NC-SA 4.0">
+<meta name="theme-color" content="#111111">
+<meta name="referrer" content="no-referrer">
+<title>ぴょん！ PYON! · The Manga · Computational Classnotes</title>
+<style>
+:root{--ink:#111;--paper:#fdfcf8;--pink:#ff7aa8;--gold:#ffd23f;--mint:#4fc98b;--sky:#7fc8ff;--W:640px;--H:960px;
+ --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP","Meiryo",sans-serif;
+ --jpm:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP","MS Mincho",serif;
+ --en:"Comic Sans MS","Chalkboard SE","Comic Neue","Segoe Print",var(--jp)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;background:#1a1a1a;color:var(--ink);font-family:var(--en)}
+body{background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.5px) 0 0/8px 8px,#1a1a1a}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#stageWrap{flex:1;position:relative;min-height:0}
+#stage{width:var(--W);height:var(--H);position:absolute;left:50%;top:50%;transform-origin:center;perspective:2400px;touch-action:manipulation}
+.page{position:absolute;inset:0;background:var(--paper);transform-origin:right center;transition:transform .8s cubic-bezier(.45,.05,.3,1);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6);padding:30px 26px 44px;display:flex;flex-direction:column;overflow:hidden;border-radius:6px 2px 2px 6px;contain:layout paint}
+.page::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:20;background:linear-gradient(270deg,rgba(0,0,0,.2),rgba(0,0,0,0) 4%,rgba(0,0,0,0) 96%,rgba(0,0,0,.07))}
+.page.flipped{transform:rotateY(178deg);box-shadow:none}
+.page.flipping::after{content:'';position:absolute;inset:0;z-index:21;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.25))}
+.foot{position:absolute;left:26px;right:26px;bottom:14px;display:flex;justify-content:space-between;align-items:baseline;font:600 10px var(--jp);color:#555;z-index:15}
+.foot b{font:900 13px var(--jpm);color:var(--ink);letter-spacing:.1em}
+
+/* panels: manga frames, white gutters, wide margins */
+.grid{flex:1;display:grid;gap:10px;min-height:0}
+.pn{position:relative;border:3px solid var(--ink);background:#fff;overflow:hidden;min-height:0}
+.pn.open{overflow:visible;z-index:6}
+.pn.bare{border:0;background:transparent}
+.pn.blk{background:var(--ink);color:#fff}
+.tn::before,.tn2::before,.grad::before,.night::before,.focus::before,.spd::before,.spdv::before,.flash::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0}
+.tn::before{background:radial-gradient(circle,rgba(0,0,0,.28) 1.05px,transparent 1.35px) 0 0/6px 6px}
+.tn2::before{background:radial-gradient(circle,rgba(0,0,0,.5) 1.5px,transparent 1.8px) 0 0/6px 6px}
+.grad::before{background:radial-gradient(circle,rgba(0,0,0,.42) 1.4px,transparent 1.7px) 0 0/6px 6px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+.night{background:#1d1d24;color:#fff}
+.night::before{background:radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1.3px) 0 0/6px 6px}
+.focus::before{background:repeating-conic-gradient(from 0deg at 50% 52%,#111 0 .7deg,transparent .7deg 4.6deg);-webkit-mask-image:radial-gradient(ellipse at 50% 52%,transparent 32%,#000 78%);mask-image:radial-gradient(ellipse at 50% 52%,transparent 32%,#000 78%)}
+.spd::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.75) 0 1.2px,transparent 1.2px 7px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000);mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000)}
+.spdv::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.7) 0 1.2px,transparent 1.2px 8px);-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.flash::before{background:repeating-conic-gradient(from 3deg at 50% 50%,rgba(0,0,0,.12) 0 3deg,transparent 3deg 9deg)}
+.pn>*{position:absolute;z-index:2}
+.pn>.fill{inset:0}
+.kira{color:#fff;text-shadow:0 0 2px #111,0 0 2px #111;font-size:22px;z-index:3}
+.night .kira{color:var(--gold);text-shadow:none}
+
+/* the two creatures: grey ink on the black-and-white pages, in colour on the colour pages */
+.cr{display:block;overflow:visible}
+.bw .cr,.bw .gridw{filter:grayscale(1) contrast(1.12)}
+.cr.flipx{transform:scaleX(-1)}
+
+/* bubbles */
+.bb{background:#fff;border:2.5px solid var(--ink);border-radius:50%;padding:14px 16px;text-align:center;font:700 14px/1.25 var(--en);z-index:8;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.bb small{font:600 10.5px/1.2 var(--jp);color:#333;display:block;margin-top:3px}
+.bb .jp{font:700 13px/1.3 var(--jp)}
+.bb::before,.bb::after{content:'';position:absolute;width:20px;height:24px}
+.bb::before{background:var(--ink);clip-path:polygon(0 0,100% 0,20% 100%)}
+.bb::after{background:#fff;clip-path:polygon(0 0,100% 0,20% 100%);width:13px;height:15px}
+.tl::before{bottom:-21px;left:30%}.tl::after{bottom:-12px;left:calc(30% + 3.5px)}
+.tr::before{bottom:-21px;right:30%;transform:scaleX(-1)}.tr::after{bottom:-12px;right:calc(30% + 3.5px);transform:scaleX(-1)}
+.tu::before{top:-21px;left:40%;transform:scaleY(-1)}.tu::after{top:-12px;left:calc(40% + 3.5px);transform:scaleY(-1)}
+.tn0::before,.tn0::after{display:none}
+.bb.v{writing-mode:vertical-rl;padding:16px 10px;font:700 15px/1.35 var(--jp);letter-spacing:.08em}
+.shout{background:var(--ink);z-index:8;clip-path:polygon(50% 0,58% 14%,72% 3%,73% 20%,90% 12%,85% 30%,100% 32%,90% 46%,100% 58%,86% 64%,94% 82%,76% 78%,72% 97%,60% 84%,50% 100%,40% 84%,28% 97%,24% 78%,6% 82%,14% 64%,0 58%,10% 46%,0 32%,15% 30%,10% 12%,27% 20%,28% 3%,42% 14%)}
+.shout>div{position:absolute;inset:4px;background:#fff;clip-path:inherit;display:flex;align-items:center;justify-content:center;text-align:center;font:900 15px/1.15 var(--en);padding:16% 18%}
+.think{background:#fff;border:2px solid var(--ink);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;padding:12px 14px;text-align:center;font:700 13px/1.25 var(--en);z-index:8;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--ink)}
+.think::after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink);bottom:-24px;left:24%;box-shadow:-14px 12px 0 -3px #fff,-14px 12px 0 -1px var(--ink)}
+.nar{background:#fff;border:2px solid var(--ink);padding:6px 9px;font:600 12px/1.35 var(--jpm);z-index:9;max-width:92%}
+.nar b{font-family:var(--jp)}
+.bb,.think,.nar,.lesson,.shout>div{color:var(--ink)}
+.nar.inv{background:var(--ink);color:#fff;border-color:#fff}
+.nar.v{writing-mode:vertical-rl;font:700 13px/1.6 var(--jpm);letter-spacing:.12em;padding:10px 7px}
+.lesson{background:#fff;border:3px double var(--ink);padding:8px 12px 8px 50px;font:600 12.5px/1.4 var(--en);z-index:9}
+.lesson::before{content:'まとめ';position:absolute;left:6px;top:0;bottom:0;margin:auto 0;height:max-content;line-height:1;writing-mode:vertical-rl;font:900 13px var(--jp);background:var(--ink);color:#fff;padding:6px 3px;letter-spacing:.15em}
+
+/* sound effects */
+.sfx{font:900 46px/1 var(--jp);color:var(--ink);z-index:7;white-space:nowrap;pointer-events:none;letter-spacing:-.02em;
+ text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px -2px #fff,2px -2px #fff,-2px 2px #fff,5px 5px 0 rgba(0,0,0,.18)}
+.sfx.v{writing-mode:vertical-rl}
+.sfx i{color:var(--ink);display:block;font:700 11px var(--en);font-style:normal;letter-spacing:0;text-shadow:none;background:#fff;border:1.5px solid var(--ink);padding:0 4px;margin-top:2px;writing-mode:horizontal-tb;width:max-content}
+.sfx.w{color:#fff;text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),2px 2px var(--ink),-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink)}
+.sfx.pk{color:var(--pink)}.sfx.gd{color:var(--gold)}
+.sfx.s{font-size:30px}.sfx.l{font-size:64px}.sfx.xl{font-size:92px}
+
+/* Pyon code: the real keys, always in colour */
+.code{display:flex;gap:3px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 6px;z-index:9;box-shadow:3px 3px 0 var(--ink)}
+.code .key{width:40px;height:41px;display:block;filter:none}
+.code .flag{width:34px;height:41px;border-radius:9px;background:#22a34a;color:#fff;font:900 22px var(--jp);display:flex;align-items:center;justify-content:center}
+.code .semi{font:900 22px var(--jp);margin:0 2px}
+.code.big .key{width:50px;height:51px}.code.big .flag{width:42px;height:51px}
+.code.sm .key{width:31px;height:32px}.code.sm .flag{width:26px;height:32px;font-size:16px}
+.code::after{content:'ぴょんコード';position:absolute;top:-10px;left:10px;background:var(--ink);color:#fff;font:700 8.5px var(--jp);padding:1px 5px;border-radius:3px;letter-spacing:.1em}
+
+/* chapter title pages */
+.chap{position:absolute;z-index:9;color:var(--ink)}
+.chap .no{font:900 15px var(--jpm);letter-spacing:.3em;background:var(--ink);color:#fff;padding:4px 10px;display:inline-block}
+.chap h2{margin:6px 0 0;font:900 52px/1.05 var(--jpm);letter-spacing:.04em;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff}
+.chap .en{font:700 18px var(--en);background:#fff;border:2px solid var(--ink);padding:2px 10px;display:inline-block;margin-top:6px}
+.chap.v h2{writing-mode:vertical-rl;font-size:58px;letter-spacing:.12em}
+.chap.w h2{color:#fff;text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink)}
+ruby rt{font-size:.32em;font-weight:700;letter-spacing:0}
+
+/* the square, drawn */
+.gridw{display:block}
+.shot{object-fit:cover;width:100%;height:100%;display:block}
+
+/* cover and colour pages */
+.col{background:#ffe9f2}
+.cover{padding:0;background:#ff5fa0}
+.cover>.cr,.cover>.sfx,.cover>.shout{position:absolute}
+.cover .burst{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 46%,#ffd23f 0 9deg,#ff5fa0 9deg 18deg,#7fc8ff 18deg 27deg,#ff5fa0 27deg 36deg,#4fc98b 36deg 45deg,#ff5fa0 45deg 54deg)}
+.cover .dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.35) 2px,transparent 2.4px) 0 0/12px 12px}
+.cover .title{position:absolute;right:22px;top:20px;writing-mode:vertical-rl;font:900 150px/1 var(--jp);color:#fff;letter-spacing:-.04em;z-index:5;
+ text-shadow:6px 0 var(--ink),-6px 0 var(--ink),0 6px var(--ink),0 -6px var(--ink),4px 4px var(--ink),-4px -4px var(--ink),4px -4px var(--ink),-4px 4px var(--ink),12px 12px 0 #ffd23f}
+.cover .entitle{position:absolute;left:24px;top:24px;font:900 76px/.9 var(--en);color:var(--gold);z-index:5;letter-spacing:.02em;
+ text-shadow:4px 0 var(--ink),-4px 0 var(--ink),0 4px var(--ink),0 -4px var(--ink),3px 3px var(--ink),-3px -3px var(--ink),3px -3px var(--ink),-3px 3px var(--ink),8px 8px 0 #fff}
+.cover .sub{position:absolute;left:26px;top:112px;width:330px;background:#fff;border:3px solid var(--ink);padding:6px 10px;font:700 16px/1.25 var(--en);z-index:5;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
+.cover .vol{position:absolute;left:26px;top:200px;width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 13px var(--jp);z-index:5;border:4px solid #fff}
+.cover .vol b{font-size:38px;line-height:1}
+.obi{position:absolute;left:0;right:0;bottom:0;height:206px;background:var(--gold);border-top:6px solid var(--ink);z-index:10;padding:16px 22px}
+.obi .a{font:900 30px/1.15 var(--jp)}
+.obi .b{font:700 15px/1.3 var(--en);margin-top:6px;max-width:360px}
+.obi .c{position:absolute;right:18px;bottom:44px;background:var(--ink);color:#fff;font:900 14px var(--jp);padding:6px 10px;transform:rotate(3deg);border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.obi .lic{position:absolute;left:22px;bottom:12px;font:700 10px var(--jp)}
+.flykey{width:62px;height:63px;z-index:4;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
+.cast h3{margin:0;font:900 26px var(--jp)}
+.cast p{margin:4px 0 0;font:600 12.5px/1.4 var(--en)}
+.cast .tag{font:700 10px var(--jp);background:var(--ink);color:#fff;padding:1px 6px;display:inline-block;letter-spacing:.1em}
+
+/* the cheat sheet */
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;padding:10px 12px;font:600 11.5px/1.3 var(--en)}
+.sheet .row{display:flex;gap:6px;align-items:center;position:static}
+.sheet .key{width:34px;height:35px;flex:none}
+.sheet .flag{width:30px;height:35px;flex:none;border-radius:8px;background:#22a34a;color:#fff;font:900 18px var(--jp);display:flex;align-items:center;justify-content:center}
+.sheet h4{grid-column:1/3;margin:6px 0 0;font:900 13px var(--jp);border-bottom:2px solid var(--ink);position:static}
+.play{display:inline-block;background:var(--ink);color:#fff;font:900 15px var(--jp);padding:9px 14px;border-radius:30px;text-decoration:none;border:3px solid #fff;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--ink);z-index:12}
+.play.gd{background:var(--gold);color:var(--ink)}
+.staff{background:var(--ink);color:#fff;text-align:center;align-items:center}
+.staff .jp{font:900 15px var(--jpm);letter-spacing:.4em;margin-top:18px;color:var(--gold)}
+.staff h2{margin:2px 0 22px;font:900 48px var(--en);letter-spacing:.06em}
+.staff .role{font:700 11px var(--jp);letter-spacing:.25em;color:#9fc2ff;text-transform:uppercase}
+.staff .name{font:900 23px/1.3 var(--en);margin-bottom:20px}
+.staff .name span{font-family:var(--jpm);color:var(--gold);font-size:17px}
+.staff .logo{width:240px;margin:4px auto 10px;display:block;background:#fff;border-radius:12px;padding:10px}
+.staff .cc{font:700 12px/1.5 var(--jp)}
+.staff .cc a{color:var(--gold)}
+.staff .note{font:600 11px/1.45 var(--en);color:#ccc;max-width:470px;margin:8px auto 0}
+a{color:inherit}
+
+/* the bar */
+#bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+#bar button,#bar select{font:900 16px var(--jp);background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 #000;padding:5px 14px;cursor:pointer;color:var(--ink);border-radius:4px}
+#bar button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar select{font-size:13px;padding:6px 8px;max-width:190px}
+#count{font:900 17px var(--jp);color:#fff;min-width:70px;text-align:center}
+.hint{color:#bbb;font:600 11.5px var(--jp);width:100%;text-align:center;margin-top:-4px}
+@media (max-width:560px){#bar{gap:6px;padding-top:6px}#bar button{font-size:14px;padding:6px 10px;min-height:40px}#bar select{max-width:120px;min-height:40px}.hint{display:none}}
+@media (max-height:560px) and (orientation:landscape){.hint{display:none}}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+<!--KEY-ART-->
+<!--POSES-->
+<div id="app">
+ <div id="stageWrap"><div id="stage" aria-live="polite"></div></div>
+ <div id="bar">
+  <button id="next" aria-label="Next page">◀ つぎ NEXT</button>
+  <span id="count">1 / 1</span>
+  <button id="prev" aria-label="Previous page">BACK まえ ▶</button>
+  <select id="jump" aria-label="Go to a page"></select>
+  <div class="hint">This is a manga: it reads from right to left. Tap the left side of the page, swipe to the right, or press ← for the next page.</div>
+ </div>
+</div>
+<script>
+// ぴょん！ PYON! The manga. Mochi and Onigiri learn Pyon, and hop home across the Kirakira Isles.
+// The book engine follows the CCN Comic Kit (GitHub cartels-comics), turned for manga: the spine on the right, pages read right to left.
+// © Computational Classnotes · CC BY-NC-SA 4.0
+const CR = '© Computational Classnotes · CC BY-NC-SA 4.0';
+const KK = 'https://lossofgenerality.github.io/ccn-casual-games/games/kirakirahop/';
+const st = s => s ? ' data-s="' + s.replace(/"/g, '&quot;') + '"' : '';
+const P = (area, cls, html) => '<div class="pn ' + cls + '"' + st('grid-area:' + area) + '>' + html + '</div>';
+const G = (tpl, html) => '<div class="grid"' + st(tpl) + '>' + html + '</div>';
+const B = (t, pos, cls = 'tl') => '<div class="bb ' + cls + '"' + st(pos) + '><span>' + t + '</span></div>';
+const SH = (t, pos) => '<div class="shout"' + st(pos) + '><div><span>' + t + '</span></div></div>';
+const TH = (t, pos) => '<div class="think"' + st(pos) + '>' + t + '</div>';
+const N = (t, pos, cls = '') => '<div class="nar ' + cls + '"' + st(pos) + '>' + t + '</div>';
+const L = (t, pos) => '<div class="lesson"' + st(pos) + '>' + t + '</div>';
+const X = (jp, en, pos, cls = '') => '<div class="sfx ' + cls + '"' + st(pos) + '>' + jp + (en ? '<i>' + en + '</i>' : '') + '</div>';
+const C = (pose, w, pos, cls = '') => {
+  const both = pose.startsWith('both');
+  return '<svg class="cr ' + cls + '" viewBox="0 0 ' + (both ? '440 260' : '240 240') + '"' + st('width:' + Math.round(w * (both ? 1.25 : 1.45)) + 'px;' + pos) + ' aria-hidden="true"><use href="#pose-' + pose + '"/></svg>';
+};
+const K = id => '<svg class="key" aria-hidden="true"><use href="#k-' + id + '" width="100%" height="100%"/></svg>';
+const TOK = { 'x2': 'twice', 'x3': 'thrice', '0': 'zero', '>': 'right', '<': 'left', '^': 'up', 'v': 'down' };
+const CODE = (toks, pos, cls = '') => '<div class="code ' + cls + '"' + st(pos) + ' role="img" aria-label="Pyon code: ' + toks.join(' ') + '">' +
+  toks.map(t => t === 'F' ? '<span class="flag">⚑</span>' : t === ';' ? '<span class="semi">;</span>' : K(TOK[t] || t)).join('') + '</div>';
+const BK = (id, w, pos) => '<svg class="flykey"' + st('width:' + w + 'px;height:' + w + 'px;' + pos) + ' aria-hidden="true"><use href="#k-' + id + '" width="100%" height="100%"/></svg>';
+const KIRA = (pos, ch = '✦') => '<div class="kira"' + st(pos) + '>' + ch + '</div>';
+const foot = n => '<div class="foot"><span>' + CR + '</span><b>' + n + '</b></div>';
+const PAGE = (label, cls, html, n) => '<section class="page ' + cls + '" data-label="' + label + '">' + html + foot(n) + '</section>';
+
+// The square: a 6 by 6 grid with paw prints and the creatures on it (columns and rows from 0, top left)
+function SQ(actors, paws = [], opt = {}) {
+  const n = opt.n || 6, c = 100, W = n * c;
+  let s = '<svg class="gridw fill" viewBox="-20 -20 ' + (W + 40) + ' ' + (W + 40) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + W + '" rx="14" fill="#fff8e8" stroke="#111" stroke-width="7"/>';
+  for (let i = 1; i < n; i++) s += '<path d="M' + i * c + ' 0V' + W + 'M0 ' + i * c + 'H' + W + '" stroke="#111" stroke-width="2.5" opacity=".55"/>';
+  (opt.home || []).forEach(([x, y]) => { s += '<rect x="' + (x * c + 6) + '" y="' + (y * c + 6) + '" width="88" height="88" rx="10" fill="#bfe9cf"/><text x="' + (x * c + 50) + '" y="' + (y * c + 92) + '" font-size="15" text-anchor="middle" font-weight="900">いえ home</text>'; });
+  paws.forEach(([x, y, col]) => {
+    const cx = x * c + 50, cy = y * c + 54, f = col || '#ff9ab8';
+    s += '<g fill="' + f + '" opacity=".9"><ellipse cx="' + cx + '" cy="' + (cy + 8) + '" rx="15" ry="12"/><circle cx="' + (cx - 16) + '" cy="' + (cy - 10) + '" r="6"/><circle cx="' + (cx - 5) + '" cy="' + (cy - 19) + '" r="6"/><circle cx="' + (cx + 7) + '" cy="' + (cy - 19) + '" r="6"/><circle cx="' + (cx + 17) + '" cy="' + (cy - 9) + '" r="6"/></g>';
+  });
+  (opt.wall || []).forEach(([x, y, side]) => {
+    const X0 = side === 'r' ? (x + 1) * c : x * c;
+    s += '<path d="M' + X0 + ' ' + (y * c - 8) + 'V' + ((y + 1) * c + 8) + '" stroke="#111" stroke-width="16" stroke-linecap="round"/>';
+  });
+  actors.forEach(([pose, x, y, sc]) => { const z = 205 * (sc || 1); s += '<use href="#pose-' + pose + '" x="' + (x * c + 50 - z / 2) + '" y="' + (y * c + 66 - z * .78) + '" width="' + z + '" height="' + z + '"/>'; });
+  return s + '</svg>';
+}
+
+// ---------- the pages ----------
+const pages = [];
+
+// 1. The cover, in colour, with the obi band
+pages.push('<section class="page cover" data-label="Cover 表紙"><div class="burst"></div><div class="dots"></div>' +
+  '<div class="title">ぴょん！</div><div class="entitle">PYON!</div>' +
+  '<div class="sub">Mochi &amp; Onigiri’s picture-code adventures<br><span class="jp">もちとおにぎりの ぴょんコード大冒険</span></div>' +
+  '<div class="vol">第<b>1</b>巻</div>' +
+  C('both-hop', 470, 'left:-6px;bottom:200px;z-index:6') +
+  ['jump', 'right', 'lamp-near', 'dice', 'again', 'twice', 'heart', 'dark-wall', 'nya', 'up'].map((k, i) =>
+    '<svg class="flykey"' + st('left:' + [40, 150, 300, 30, 250, 128, 330, 20, 210, 360][i] + 'px;top:' + [312, 300, 290, 410, 370, 430, 400, 520, 470, 470][i] + 'px;transform:rotate(' + [-14, 9, -6, 18, -20, 12, 22, -9, 6, -16][i] + 'deg);position:absolute') + '><use href="#k-' + k + '" width="100%" height="100%"/></svg>').join('') +
+  X('ぴょん', '', 'left:250px;top:600px;transform:rotate(14deg)', 'w l') +
+  '<div class="obi"><div class="a">ifもloopもない、<br>絵だけのプログラミング！</div><div class="b">A programming language with no ifs and no loops: only pictures, numbers and lamps.</div>' +
+  '<div class="c">キラキラ島 特別編つき！<br><small>with the Kirakira Hop adventure</small></div><div class="lic">' + CR + '</div></div>' +
+  '<div class="foot"><span></span><b></b></div></section>');
+
+// 2. How to read a manga
+pages.push(PAGE('How to read 読み方', 'bw', G('grid-template:"t t" 120px "b a" 1fr "d c" 1fr/1fr 1fr',
+  P('t', 'blk', N('<b>STOP!</b> This is a manga. It reads from <b>right to left</b>, and so do its panels: start at the top right.<br>このマンガは右から左へ読みます。', 'left:14px;top:14px;right:14px;font-size:14px', 'inv')) +
+  P('a', 'tn', X('1', '', 'right:14px;top:10px', 'xl') + C('mochi-wave', 150, 'left:20px;bottom:4px') + B('Hello! I’m <b>Mochi</b>. Read me first!<small>はじめまして！</small>', 'right:10px;bottom:40px;width:150px;height:110px', 'tl')) +
+  P('b', '', X('2', '', 'right:14px;top:10px', 'xl') + C('onigiri-wave', 150, 'right:20px;bottom:4px', 'flipx') + B('And I’m <b>Onigiri</b>. Me second!<small>おにぎりです！</small>', 'left:10px;bottom:40px;width:150px;height:110px', 'tr')) +
+  P('c', 'focus', X('3', '', 'right:14px;top:10px', 'xl') + CODE(['F', 'jump', 'nya'], 'left:50%;top:50%;transform:translate(-50%,-50%)', 'big') + N('Boxes like this are <b>real Pyon code</b>, always in colour. Type them in the Pyon app!', 'left:8px;bottom:8px;right:8px')) +
+  P('d', 'grad', X('4', '', 'right:14px;top:10px', 'xl') + X('ぴょん', 'boing', 'left:20px;top:60px;transform:rotate(-10deg)', 'l') + N('Big letters are sounds. A small box says what they mean.', 'left:8px;bottom:8px;right:8px'))
+), '— 1 —'));
+
+// 3. The cast, in colour
+pages.push(PAGE('The cast 登場人物', 'col', G('grid-template:"a" 1fr "b" 1fr "c" 170px/1fr',
+  P('a', 'cast', C('mochi-heart', 220, 'right:6px;bottom:0') + '<div' + st('left:16px;top:14px;width:330px') + '><span class="tag">主人公 · THE HOPPER</span><h3>もち · Mochi</h3><p>Cream-coloured, round and bouncy. Mochi cannot stop hopping, loves to sing, and says にゃ when a friend is near. Every story begins with her: a line with no name on it is hers.</p></div>' + KIRA('left:300px;top:20px') + KIRA('left:330px;top:150px', '♡')) +
+  P('b', 'cast', C('onigiri-think', 220, 'left:6px;bottom:0', 'flipx') + '<div' + st('right:16px;top:14px;width:330px') + '><span class="tag">相棒 · THE THINKER</span><h3>おにぎり · Onigiri</h3><p>A rice-ball cat wearing a strip of nori. Onigiri reads every key before it hops, and is always first to say what a line will do. It lives on its home square.</p></div>' + KIRA('left:250px;top:30px')) +
+  P('c', 'cast', '<div' + st('left:16px;top:12px;right:16px') + '><span class="tag">ふしぎな道具 · THE KEYPAD</span><h3>ぴょんパッド · the Pyon keys</h3><p>Pictures you tap to make a story: tricks, arrows, numbers and lamps. No words, no <i>if</i>, no <i>loop</i>.</p></div>' +
+    CODE(['jump', 'run', 'flip', 'nap', 'nya', 'note', 'heart', 'surprise'], 'left:16px;bottom:12px', 'sm') + CODE(['x2', 'lamp-near', 'dark-near', 'dice', 'again'], 'right:16px;bottom:12px', 'sm'))
+), '— 2 —'));
+
+// 4. Chapter 1, title page
+pages.push(PAGE('Ch. 1 The first hop', 'bw', G('grid-template:"a" 1fr/1fr',
+  P('a', 'focus', '<div class="chap v"' + st('right:22px;top:24px') + '><div class="no">第一話</div><h2>はじめの<br>ぴょん</h2></div>' +
+    '<div class="chap"' + st('left:22px;top:28px') + '><div class="en">Chapter 1 · The First Hop</div></div>' +
+    C('mochi-jump', 300, 'left:50px;top:120px') + X('ぴょーん', 'boooing!', 'left:26px;top:600px;transform:rotate(-12deg)', 'xl') +
+    N('Hidamari Meadow, where the sun always naps.<br>ひだまり野原。', 'left:22px;bottom:22px;font-size:14px') + KIRA('left:420px;top:300px') + KIRA('left:120px;top:520px', '✧'))
+), '— 3 —'));
+
+// 5. Chapter 1: the keypad in the grass
+pages.push(PAGE('Ch. 1 · 2', 'bw', G('grid-template:"b a" 1fr "c c" 1.15fr "e d" 1fr/1fr 1.25fr',
+  P('a', 'tn', C('onigiri-surprise', 150, 'left:8px;bottom:-6px') + B('Mochi! There are <b>pictures</b> growing in the grass!<small>草の中に絵が！</small>', 'right:10px;top:12px;width:180px;height:120px', 'tl') + X('キラッ', 'twinkle', 'right:14px;bottom:10px', 's')) +
+  P('b', 'spd', C('mochi-run', 140, 'right:0;bottom:-4px', 'flipx') + X('タタタ', 'tap tap tap', 'left:10px;top:12px', 's')) +
+  P('c', 'flash', N('A keypad of pictures, lying in the grass.', 'right:10px;top:10px') + CODE(['jump', 'run', 'flip', 'nap'], 'left:50%;top:44%;transform:translate(-50%,-50%)', 'big') + CODE(['nya', 'note', 'heart', 'surprise'], 'left:50%;top:76%;transform:translate(-50%,-50%)', 'big') + KIRA('left:30px;top:40px') + KIRA('right:40px;bottom:30px')) +
+  P('d', '', CODE(['F', 'jump'], 'right:12px;top:14px', 'big') + C('mochi-jump', 130, 'left:30px;bottom:0') + X('ぴょん', 'boing', 'right:16px;bottom:16px;transform:rotate(8deg)', 'l')) +
+  P('e', 'tn', C('onigiri-think', 120, 'right:0;bottom:-4px', 'flipx') + B('The green flag ⚑ <b>starts</b> the story. Then each picture says what to do.', 'left:8px;top:10px;width:170px;height:130px', 'tr'))
+), '— 4 —'));
+
+// 6. Chapter 1: lines and numbers
+pages.push(PAGE('Ch. 1 · 3 Numbers', 'bw', G('grid-template:"a a" 1fr "c b" 1.1fr "d d" 1fr "l l" 86px/1fr 1fr',
+  P('a', '', CODE(['F', 'jump', 'nya'], 'right:14px;top:14px') + C('mochi-jump', 110, 'right:220px;bottom:0') + X('ぴょん', '', 'right:200px;top:12px', 's') + C('mochi-nya', 120, 'left:70px;bottom:0') + X('にゃ', 'nya', 'left:24px;top:16px', 'l') + N('Left to right: first the jump, then the nya.', 'left:8px;bottom:8px;width:200px')) +
+  P('b', 'tn', CODE(['F', 'x2', 'jump', 'nya'], 'right:10px;top:12px', 'sm') + C('onigiri-wave', 110, 'left:6px;bottom:-4px') + B('A number in front does the <b>whole line</b> that many times.', 'right:10px;bottom:20px;width:150px;height:120px', 'tl')) +
+  P('c', '', C('onigiri-think', 100, 'right:6px;bottom:-4px', 'flipx') + CODE(['F', 'x2', 'x3', 'jump'], 'left:10px;top:12px', 'sm') + TH('Two times three is… <b>six!</b>', 'left:14px;bottom:40px;width:140px')) +
+  P('d', 'focus', C('mochi-jump', 120, 'left:50%;top:6px;transform:translateX(-50%)') + X('ぴょん ぴょん ぴょん', '', 'left:14px;top:10px;transform:rotate(-6deg)', 's') + X('ぴょん ぴょん ぴょん！', 'boing ×6', 'right:14px;bottom:12px;transform:rotate(4deg)', 's')) +
+  P('l', 'bare', L('<b>Lesson 1.</b> A line is read left to right, and done as many times as its numbers say: no number is once; ×2 ×3 is six. At most nine, so nobody gets too dizzy.', 'inset:0'))
+), '— 5 —'));
+
+// 7. Chapter 2, title page: the land of squares
+pages.push(PAGE('Ch. 2 The land of squares', 'bw', G('grid-template:"a" 1fr/1fr',
+  P('a', 'tn', '<div class="chap v"' + st('right:22px;top:24px') + '><div class="no">第二話</div><h2>マスめの<ruby>国<rt>くに</rt></ruby></h2></div>' +
+    '<div class="chap"' + st('left:22px;top:28px') + '><div class="en">Chapter 2 · The Land of Squares</div></div>' +
+    '<div' + st('left:30px;top:120px;width:420px;height:420px') + '>' + SQ([['mochi-walk', 1, 4], ['onigiri-wave', 4, 1]], [[0, 4], [0, 3]], { home: [[4, 1]] }) + '</div>' +
+    N('Tap an arrow, and the meadow turns into a square of six by six.<br>矢印をおすと、野原がマスめになる。', 'left:22px;bottom:22px;font-size:14px') + X('シュン', 'whoosh', 'right:40px;bottom:140px;transform:rotate(-8deg)', 'l'))
+), '— 6 —'));
+
+// 8. Chapter 2: arrows and the wall
+pages.push(PAGE('Ch. 2 · 2 Arrows', 'bw', G('grid-template:"a a" 1.2fr "c b" 1fr "d d" 1fr/1fr 1fr',
+  P('a', '', '<div' + st('left:8px;top:8px;width:330px;height:330px') + '>' + SQ([['mochi-walk', 3, 3]], [[1, 3], [2, 3]]) + '</div>' + CODE(['F', 'mochi', '>', '>'], 'right:12px;top:16px') + B('Each arrow is <b>one square</b>. I leave paw prints!<small>一歩ずつ！</small>', 'right:24px;bottom:40px;width:170px;height:120px', 'tl')) +
+  P('b', 'spd', CODE(['F', '>', '>', '>', '>', '>', '>'], 'right:8px;top:10px', 'sm') + C('mochi-run', 130, 'left:20px;bottom:-4px') + X('ダダダッ', 'dash!', 'right:16px;bottom:18px', 's')) +
+  P('c', 'focus', C('mochi-surprise', 130, 'left:30px;bottom:0') + X('ぷにっ', 'squish!', 'right:10px;top:12px;transform:rotate(10deg)', 'l')) +
+  P('d', 'tn', C('mochi-think', 110, 'right:10px;bottom:-4px', 'flipx') + B('At a wall I <b>squish and stay</b>. The extra arrows do nothing at all.', 'right:140px;top:14px;width:200px;height:110px', 'tr') + C('onigiri-nya', 100, 'left:14px;bottom:-4px') + X('くすっ', 'giggle', 'left:20px;top:10px', 's'))
+), '— 7 —'));
+
+// 9. Chapter 2: who acts
+pages.push(PAGE('Ch. 2 · 3 Who acts', 'bw', G('grid-template:"b a" 1fr "c c" 1fr "d d" 1fr "l l" 80px/1fr 1fr',
+  P('a', 'tn', C('onigiri-jump', 120, 'left:6px;bottom:-4px') + B('My turn! Put my name at the front of a line.', 'right:8px;top:10px;width:150px;height:110px', 'tl') + CODE(['F', 'onigiri', '^', '^'], 'right:8px;bottom:10px', 'sm')) +
+  P('b', '', '<div' + st('left:4px;top:4px;right:4px;bottom:4px') + '>' + SQ([['onigiri-walk', 3, 1]], [[3, 3, '#6fcf97'], [3, 2, '#6fcf97']]) + '</div>') +
+  P('c', '', CODE(['F', 'mochi', '>', '>'], 'right:12px;top:12px', 'sm') + CODE(['onigiri', '^', '^'], 'right:12px;top:66px', 'sm') + '<div' + st('left:8px;top:6px;width:200px;height:200px') + '>' + SQ([['mochi-walk', 2, 4], ['onigiri-walk', 4, 2]], [[0, 4], [1, 4], [4, 4, '#6fcf97'], [4, 3, '#6fcf97']]) + '</div>' + N('Two lines: Mochi first, then Onigiri. A line with no name keeps the one before.', 'right:12px;bottom:10px;width:220px')) +
+  P('d', 'flash', CODE(['F', 'both', 'v', 'v'], 'right:12px;top:12px') + C('both-hop', 250, 'left:16px;bottom:-6px') + X('いっしょに！', 'together!', 'right:20px;bottom:16px;transform:rotate(-5deg)', 'l')) +
+  P('l', 'bare', L('<b>Lesson 2.</b> Arrows move one square, and a wall stops you. A name at the front says <b>who acts</b>: Mochi, Onigiri, or both.', 'inset:0'))
+), '— 8 —'));
+
+// 10. Chapter 3, title page: the secret of the lamps
+pages.push(PAGE('Ch. 3 The secret of the lamps', 'bw', G('grid-template:"a" 1fr/1fr',
+  P('a', 'night', '<div class="chap v w"' + st('right:22px;top:24px') + '><div class="no">第三話</div><h2>ランプの<br>ひみつ</h2></div>' +
+    '<div class="chap"' + st('left:22px;top:28px') + '><div class="en">Chapter 3 · The Secret of the Lamps</div></div>' +
+    '<div' + st('left:70px;top:170px;width:300px;height:300px') + '>' + '<svg class="fill" viewBox="0 0 200 204"><use href="#k-lamp-near" width="200" height="204"/></svg></div>' +
+    C('mochi-think', 160, 'left:30px;bottom:30px') + C('onigiri-wave', 160, 'left:240px;bottom:30px', 'flipx') +
+    KIRA('left:60px;top:150px') + KIRA('left:380px;top:200px') + KIRA('left:300px;top:520px', '✧') + KIRA('left:120px;top:480px', '✦'))
+), '— 9 —'));
+
+// 11. Chapter 3: lamps and zero
+pages.push(PAGE('Ch. 3 · 2 Lamps', 'bw', G('grid-template:"b a" 1fr "c c" 1.1fr "e d" 1fr/1fr 1fr',
+  P('a', 'tn', C('mochi-think', 120, 'left:4px;bottom:-4px') + B('Can Pyon ask? Like, <b>if</b> Onigiri is near, say nya?', 'right:8px;top:10px;width:150px;height:120px', 'tl')) +
+  P('b', '', C('onigiri-think', 110, 'right:4px;bottom:-4px', 'flipx') + B('Pyon has no <b>if</b>.<br>It has <b>lamps</b>.<small>ランプがあるよ。</small>', 'left:8px;top:10px;width:140px;height:110px', 'tr')) +
+  P('c', 'flash', CODE(['F', 'mochi', '>', '>'], 'right:12px;top:12px', 'sm') + CODE(['lamp-near', 'nya'], 'right:12px;top:64px', 'sm') +
+    '<div' + st('left:8px;top:6px;width:210px;height:210px') + '>' + SQ([['mochi-nya', 2, 2], ['onigiri-wave', 3, 2]], [[0, 2], [1, 2]]) + '</div>' +
+    N('A lit lamp counts <b>1</b> when it is true and <b>0</b> when it is not, and the line is multiplied by it. Onigiri is beside her: 1 × nya.', 'right:12px;bottom:10px;width:250px') + X('にゃ', '', 'left:190px;top:20px', 's')) +
+  P('d', '', CODE(['F', '0', 'jump'], 'right:10px;top:12px') + C('mochi-nap', 110, 'left:20px;bottom:0') + X('シーン', 'silence…', 'right:14px;bottom:20px', 'l')) +
+  P('e', 'tn', C('onigiri-nya', 100, 'right:4px;bottom:-4px', 'flipx') + B('Times <b>zero</b>, a line just vanishes. That is Pyon’s only <i>if</i>!', 'left:8px;top:10px;width:150px;height:120px', 'tr'))
+), '— 10 —'));
+
+// 12. Chapter 3: the dark lamp makes "otherwise"
+pages.push(PAGE('Ch. 3 · 3 Otherwise', 'bw', G('grid-template:"a a" 110px "c b" 1.3fr "d d" 1fr "l l" 96px/1fr 1fr',
+  P('a', '', CODE(['lamp-near', 'nya'], 'right:14px;top:14px') + CODE(['dark-near', 'nap'], 'right:14px;top:58px;', 'sm') + B('A <b>dark lamp</b>, the moon, is the opposite: lit when the lamp would be dark.', 'left:14px;top:8px;width:270px;height:92px', 'tn0')) +
+  P('b', 'tn', N('Onigiri is near…', 'right:6px;bottom:6px') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nya', 2, 3], ['onigiri-wave', 3, 3]]) + '</div>' + X('にゃ', 'nya', 'left:14px;top:30px', '')) +
+  P('c', 'night', N('…Onigiri is far away.', 'right:6px;bottom:6px', 'inv') + '<div' + st('left:6px;top:36px;right:6px;bottom:6px') + '>' + SQ([['mochi-nap', 1, 3], ['onigiri-wave', 5, 0]]) + '</div>' + X('すやすや', 'zzz', 'left:14px;top:30px', 'w')) +
+  P('d', 'flash', C('onigiri-jump', 110, 'right:20px;bottom:-4px', 'flipx') + CODE(['F', 'onigiri', 'lamp-home', 'jump-onigiri'], 'left:14px;top:14px') + B('Two more lamps: <b>wall</b>, and <b>home</b>. I jump only while I’m still on my home square!', 'left:20px;bottom:16px;width:280px;height:100px', 'tn0')) +
+  P('l', 'bare', L('<b>Lesson 3.</b> A lit lamp is 1 or 0; a dark lamp is 1 − (the lamp). Put <i>near nya</i> and <i>dark-near nap</i> together, and one or the other happens, never both: that is <b>otherwise</b>.', 'inset:0'))
+), '— 11 —'));
+
+// 13. Chapter 4: the dice festival
+pages.push(PAGE('Ch. 4 The dice festival', 'bw', G('grid-template:"a a" 230px "c b" 1fr "d d" 1fr/1fr 1fr',
+  P('a', 'night', '<div class="chap"' + st('right:16px;top:14px;text-align:right') + '><div class="no">第四話</div><h2' + st('font-size:40px') + '>サイコロまつり</h2><div class="en">Chapter 4 · The Dice Festival</div></div>' +
+    C('both-friends', 270, 'left:10px;bottom:-6px') + KIRA('left:300px;top:150px', '🏮') + KIRA('left:360px;top:170px', '🏮') + KIRA('left:420px;top:150px', '🏮') + KIRA('left:480px;top:175px', '🏮') + X('ドーン', 'fireworks', 'left:20px;top:14px', 'w')) +
+  P('b', '', CODE(['F', 'dice', 'heart'], 'right:12px;top:12px') + B('The dice is <b>1 or 0</b>, by chance, when the line’s turn comes.', 'left:10px;bottom:30px;width:180px;height:110px', 'tn0') + BK('dice', 110, 'left:14px;top:12px;transform:rotate(-12deg)')) +
+  P('c', 'tn', C('mochi-heart', 120, 'right:20px;bottom:-4px', 'flipx') + N('Try 1: a 1!', 'left:8px;top:8px') + X('ドキッ', 'ba-dump', 'left:14px;bottom:20px', 'l')) +
+  P('d', 'flash', N('Try 2: a 0. Nothing at all.', 'right:8px;top:8px') + C('mochi-surprise', 110, 'right:170px;bottom:-4px') + C('onigiri-nya', 110, 'left:30px;bottom:-4px') + B('Played many times, the heart comes about <b>half</b> the time.<small>だいたい半分！</small>', 'right:14px;bottom:24px;width:160px;height:120px', 'tn0'))
+), '— 12 —'));
+
+// 14. Chapter 5: again!
+pages.push(PAGE('Ch. 5 Again!', 'bw', G('grid-template:"a a" 200px "c b" 1.1fr "d d" 1fr/1fr 1fr',
+  P('a', 'focus', '<div class="chap"' + st('right:16px;top:14px;text-align:right') + '><div class="no">第五話</div><h2>もういっかい！</h2><div class="en">Chapter 5 · Again!</div></div>' + C('mochi-run', 150, 'left:20px;bottom:-4px') + BK('again', 70, 'left:150px;top:14px;transform:rotate(-10deg)')) +
+  P('b', '', CODE(['F', 'again', 'dark-wall', '>'], 'right:10px;top:10px', 'sm') + '<div' + st('left:6px;top:58px;right:6px;bottom:6px') + '>' + SQ([['mochi-walk', 5, 2]], [[0, 2], [1, 2], [2, 2], [3, 2], [4, 2]], { wall: [[5, 2, 'r']] }) + '</div>') +
+  P('c', 'tn', C('onigiri-think', 110, 'right:4px;bottom:-4px', 'flipx') + B('<b>Again</b> does the line again and again <b>while</b> its lamps are lit. No wall yet? Walk on!', 'left:8px;top:10px;width:170px;height:140px', 'tr')) +
+  P('d', 'spd', CODE(['F', 'again', 'lamp-home', 'flip'], 'right:12px;top:12px', 'sm') + C('mochi-flip', 120, 'left:50%;top:30px;transform:translateX(-50%)') + X('ぐるぐる', 'spin spin', 'left:16px;top:16px', 'l') + B('Nine rounds at most. If the lamp is still lit then: dizzy! 💫 9!', 'right:14px;bottom:14px;width:190px;height:96px', 'tn0'))
+), '— 13 —'));
+
+// 15. Chapter 5: Onigiri comes to find her
+pages.push(PAGE('Ch. 5 · 2 Until near', 'bw', G('grid-template:"a a" 1.3fr "c b" 1fr "l l" 96px/1fr 1fr',
+  P('a', '', CODE(['F', 'onigiri', 'again', 'dark-near', '<'], 'right:12px;top:12px') + '<div' + st('left:8px;top:8px;width:330px;height:330px') + '>' + SQ([['mochi-nya', 0, 3], ['onigiri-walk', 1, 3]], [[5, 3, '#6fcf97'], [4, 3, '#6fcf97'], [3, 3, '#6fcf97'], [2, 3, '#6fcf97']]) + '</div>' +
+    B('I walk left <b>until</b> I’m beside Mochi. Then the dark lamp goes out, and I stop.', 'right:14px;bottom:30px;width:190px;height:140px', 'tl')) +
+  P('b', 'flash', C('both-friends', 220, 'left:50%;bottom:-6px;transform:translateX(-50%)') + X('みーつけた', 'found you!', 'right:10px;top:10px', 's')) +
+  P('c', 'tn', C('mochi-heart', 110, 'right:10px;bottom:-4px', 'flipx') + B('That’s a loop with no loop!<small>ループなしのループ！</small>', 'left:8px;top:14px;width:150px;height:100px', 'tr')) +
+  P('l', 'bare', L('<b>Lesson 5.</b> <i>Again</i> repeats a line while its lamps are lit, reading them after each round: <i>again dark-wall →</i> walks until a wall. A number caps the rounds; otherwise nine.', 'inset:0'))
+), '— 14 —'));
+
+// 16. Chapter 6, colour: to the Kirakira Isles
+pages.push(PAGE('Ch. 6 To the Kirakira Isles', 'col', G('grid-template:"a a" 1.4fr "c b" 1fr/1fr 1fr',
+  P('a', '', '<img class="shot fill" src="manga-img/kk-mochi-hop.jpg" alt="Mochi hopping across the Kirakira Isles, a picture from the game Kirakira Hop">' +
+    '<div class="chap v w"' + st('right:16px;top:16px') + '><div class="no">第六話 カラー</div><h2>キラキラ<ruby>島<rt>じま</rt></ruby>へ！</h2></div>' +
+    '<div class="chap"' + st('left:16px;top:18px') + '><div class="en">Chapter 6 · To the Kirakira Isles</div></div>' +
+    N('After the festival, a paper lantern lifted them high above the clouds, to islands of red and golden rock…<br>ちょうちんにのって、雲の上へ。', 'left:14px;bottom:14px;width:300px')) +
+  P('b', 'night', C('mochi-surprise', 120, 'left:10px;bottom:-4px') + B('The keypad is gone! How do we get home?', 'right:8px;top:10px;width:150px;height:110px', 'tl') + X('えっ', 'eh?', 'right:14px;bottom:14px', 'w l')) +
+  P('c', 'tn', C('onigiri-think', 110, 'right:4px;bottom:-4px', 'flipx') + B('No keys here: this world is a <b>game</b>, not a Pyon story. We just <b>hop</b>!', 'left:8px;top:10px;width:160px;height:130px', 'tr'))
+), '— 15 —'));
+
+// 17. Chapter 6: the hop
+pages.push(PAGE('Ch. 6 · 2 Kirakira Hop', 'col', G('grid-template:"b a" 1.5fr "c c" 1fr/1fr 1fr',
+  P('a', '', '<img class="shot fill" src="manga-img/kk-onigiri-hop.jpg" alt="Onigiri hopping between floating islands, a picture from the game Kirakira Hop">' + X('ひゃっ', 'whoa!', 'right:12px;top:12px', 'w l') + N('Hold to hop forward; drag to steer.', 'left:8px;bottom:8px')) +
+  P('b', 'night', X('にげろ！', 'run away!', 'right:10px;top:12px', 'w') + C('mochi-run', 120, 'left:10px;top:120px') + C('onigiri-run', 110, 'left:80px;top:250px') +
+    N('Behind them, <b>the Gloom</b> swallows the rows of islands one by one.', 'left:8px;bottom:8px', 'inv') + KIRA('right:30px;top:120px', '☁')) +
+  P('c', 'flash', N('Watch out for the <b>Yamikaze</b>, shadow kites sweeping across a row. Gather the <b>Shizuku</b> crystal flowers. Three hearts; a fall costs one.', 'right:10px;top:10px;width:300px') +
+    C('onigiri-surprise', 110, 'left:14px;bottom:-4px') + X('きゃー！', 'eek!', 'left:150px;bottom:40px', 'l') + X('ぴょん', 'boing', 'right:30px;bottom:14px', 's'))
+), '— 16 —'));
+
+// 18. Chapter 6: Hidamari Meadow
+pages.push(PAGE('Ch. 6 · 3 Home', 'col', G('grid-template:"a" 1.5fr "b" 1fr/1fr',
+  P('a', '', '<img class="shot fill" src="manga-img/kk-meadow.jpg" alt="Mochi and Onigiri safe in Hidamari Meadow under a rainbow, a picture from the game Kirakira Hop">' + X('わーい！', 'yay!', 'left:20px;top:16px;transform:rotate(-8deg)', 'w xl') + N('Safe in Hidamari Meadow, home at last.<br>ひだまり野原に、ただいま。', 'right:12px;bottom:12px')) +
+  P('b', 'tn', C('both-hop', 230, 'right:10px;bottom:-6px') +
+    '<div' + st('left:16px;top:14px;width:310px') + '><div class="nar">This adventure is a game you can play: <b>Kirakira Hop</b>, one of the CCN Casual Games. It is a game of its own, <b>not written in Pyon</b>. Twenty levels; Mochi or Onigiri.</div></div>' +
+    '<a class="play gd" href="' + KK + '" target="_blank" rel="noopener"' + st('left:16px;bottom:22px') + '>▶ Kirakira Hop で遊ぶ · Play</a>')
+), '— 17 —'));
+
+// 19. Epilogue
+pages.push(PAGE('Epilogue', 'bw', G('grid-template:"b a" 1fr "c c" 1.2fr/1fr 1fr',
+  P('a', 'tn', C('mochi-think', 130, 'left:4px;bottom:-4px') + B('Could we write Kirakira Hop <b>in Pyon</b> one day?', 'right:8px;top:10px;width:150px;height:110px', 'tl')) +
+  P('b', '', C('onigiri-think', 120, 'right:4px;bottom:-4px', 'flipx') + TH('Lines, numbers, lamps, dice, again… maybe!', 'left:10px;top:14px;width:150px')) +
+  P('c', 'focus', C('both-friends', 330, 'left:50%;bottom:-6px;transform:translateX(-50%)') + X('つづく', 'to be continued', 'right:24px;top:22px', 'v l') + X('おしまい？', '', 'left:22px;top:22px', 's'))
+), '— 18 —'));
+
+// 20. The cheat sheet
+const row = (k, t) => '<div class="row">' + (k === 'F' ? '<span class="flag">⚑</span>' : K(k)) + '<span>' + t + '</span></div>';
+pages.push(PAGE('Pyon at a glance 早見表', 'bw', G('grid-template:"t" 70px "s" 1fr "u" 100px/1fr',
+  P('t', 'blk', '<div class="chap"' + st('left:14px;top:8px') + '><h2' + st('font-size:30px;color:#fff;text-shadow:none') + '>ぴょん早見表 · Pyon at a glance</h2></div>') +
+  P('s', '', '<div class="sheet fill">' +
+    '<h4>うごき · tricks</h4>' + row('jump', 'jump') + row('run', 'run') + row('flip', 'flip') + row('nap', 'nap') + row('nya', 'nya') + row('note', 'sing') + row('heart', 'heart') + row('surprise', 'surprise') +
+    '<h4>マスめ · the square</h4>' + row('right', 'one square right (←↑↓ too)') + row('mochi', 'Mochi acts') + row('onigiri', 'Onigiri acts') + row('both', 'both act') +
+    '<h4>かず · numbers</h4>' + row('twice', '×2: the whole line twice') + row('thrice', '×3: three times') + row('zero', '0: the line vanishes') + row('wait', 'wait a moment') +
+    '<h4>ランプ · lamps</h4>' + row('lamp-near', 'near: 1 if side by side') + row('dark-near', 'dark near: 1 − near') + row('lamp-wall', 'wall: at a wall') + row('lamp-home', 'home: on its home square') + row('dice', 'dice: 1 or 0 by chance') + row('again', 'again, while the lamps are lit') +
+    '</div>') +
+  P('u', 'tn', N('<b>For grown-ups:</b> a line is done (numbers × dice × lamps) times. <i>near x ; dark-near y</i> is <i>bx + b̄y</i>, the if; <i>again b x</i> is <i>(bx)*b̄</i>, the while, capped at nine. The paper “Pyon: a monoidal picture language” tells the rest.', 'left:8px;top:8px;right:180px') +
+    '<a class="play"' + st('right:12px;top:24px') + ' href="index.html">▶ Pyon</a><a class="play gd"' + st('right:12px;bottom:6px;font-size:12px;padding:5px 10px') + ' href="library.html">📚 Library</a>')
+), '— 19 —'));
+
+// 21. Credits
+pages.push('<section class="page staff" data-label="Staff 制作スタッフ"><div class="jp">制作スタッフ</div><h2>STAFF</h2>' +
+  '<div class="role">Story, code and pictures</div><div class="name">Dara O Shayda<br>Hikari Noor Hoshino <span>星野ヌール</span></div>' +
+  '<div class="role">Starring</div><div class="name">Mochi <span>もち</span> &amp; Onigiri <span>おにぎり</span></div>' +
+  '<div class="role">Guest world</div><div class="name">Kirakira Hop <span>キラキラホップ</span><br><small>CCN Casual Games</small></div>' +
+  '<img class="logo" src="art/ccn-brand-stacked.png" alt="Computational Classnotes">' + '<svg class="cr" viewBox="0 0 440 260"' + st('width:330px;margin:14px auto 0') + ' aria-hidden="true"><use href="#pose-both-friends"/></svg>' +
+  '<div class="cc"><b>' + CR + '</b><br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-sa/4.0</a></div>' +
+  '<div class="note">Pyon 1.0a1 is a preview for grown-ups: parents and teachers are welcome to read this book with children and try its code together in the Pyon app. Kirakira Hop is a separate game, not written in Pyon.</div>' +
+  foot('— 20 —') + '</section>');
+
+// 22. The back cover
+pages.push('<section class="page cover" data-label="Back cover 裏表紙"><div class="burst"></div><div class="dots"></div>' +
+  C('both-friends', 440, 'left:50%;top:300px;transform:translateX(-50%);z-index:6') +
+  SH('No ifs!<br>No loops!<br>Just ぴょん!', 'left:30px;top:40px;width:250px;height:230px') +
+  ['lamp-home', 'run', 'zero', 'surprise', 'left', 'thrice'].map((k, i) => BK(k, 66, 'position:absolute;left:' + [60, 470, 40, 500, 300, 200][i] + 'px;top:' + [600, 560, 300, 330, 250, 650][i] + 'px;transform:rotate(' + [-12, 14, 8, -18, 10, -6][i] + 'deg)')).join('') +
+  X('つづく！', 'to be continued', 'right:30px;top:60px;transform:rotate(8deg)', 'w l') +
+  '<div class="obi"><div class="a">次巻：たまごとむれ？</div><div class="b">Mochi and Onigiri learn to read lines, numbers, lamps, the dice and again, and hop home across the Kirakira Isles.</div><div class="c">ぴょん！第1巻</div><div class="lic">' + CR + '</div></div>' +
+  '<div class="foot"><span></span><b></b></div></section>');
+
+// ---------- the engine: the CCN Comic Kit, turned for manga (spine on the right) ----------
+const stage = document.getElementById('stage');
+stage.innerHTML = pages.join('');
+stage.querySelectorAll('[data-s]').forEach(e => { e.style.cssText += ';' + e.dataset.s; });
+const pg = [...stage.querySelectorAll('.page')], NP = pg.length;
+let cur = 0, hideT = null;
+const jump = document.getElementById('jump');
+pg.forEach((p, i) => { p.style.zIndex = NP - i; const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + p.dataset.label; jump.appendChild(o); });
+function hideFar() { pg.forEach((p, i) => { if (Math.abs(i - cur) > 1) p.style.display = 'none'; }); }
+function show(n) {
+  n = Math.max(0, Math.min(NP - 1, n));
+  [n - 1, n, n + 1, cur].forEach(i => { const p = pg[i]; if (p) p.style.display = ''; });
+  void stage.offsetWidth;
+  pg.forEach((p, i) => {
+    const f = i < n;
+    if (f !== p.classList.contains('flipped')) { p.classList.add('flipping'); setTimeout(() => p.classList.remove('flipping'), 850); }
+    p.classList.toggle('flipped', f);
+    p.style.zIndex = f ? (i + 1) : (NP - i + NP);
+  });
+  cur = n; clearTimeout(hideT); hideT = setTimeout(hideFar, 850);
+  document.getElementById('count').textContent = (n + 1) + ' / ' + NP;
+  document.getElementById('prev').disabled = n === 0;
+  document.getElementById('next').disabled = n === NP - 1;
+  jump.value = n;
+  try { history.replaceState(null, '', '#p' + (n + 1)); } catch (e) {}
+}
+document.getElementById('next').onclick = () => show(cur + 1);
+document.getElementById('prev').onclick = () => show(cur - 1);
+jump.onchange = () => show(+jump.value);
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); show(cur + 1); } if (e.key === 'ArrowRight') show(cur - 1); });
+const vv = window.visualViewport, zoomed = () => !!vv && vv.scale > 1.05;
+stage.addEventListener('click', e => {
+  if (e.target.closest('a') || zoomed() || stage.dataset.swiped) return;
+  const b = stage.getBoundingClientRect();
+  (e.clientX - b.left < b.width / 2) ? show(cur + 1) : show(cur - 1);   // manga: the left side is the next page
+});
+let sx = null, sy = null, edgeL = true, edgeR = true;
+stage.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) { sx = null; return; }
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  if (zoomed()) { const W = document.documentElement.clientWidth; edgeL = vv.offsetLeft <= 4; edgeR = vv.offsetLeft + vv.width >= W - 4; } else { edgeL = edgeR = true; }
+}, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < 1.3 * Math.abs(dy)) return;
+  if (dx > 0 && edgeL) show(cur + 1); else if (dx < 0 && edgeR) show(cur - 1); else return;   // a swipe to the right turns to the next page
+  stage.dataset.swiped = 1; setTimeout(() => delete stage.dataset.swiped, 350);
+}, { passive: true });
+function fit() {
+  const w = document.getElementById('stageWrap'), pad = innerWidth < 560 ? 4 : 16;
+  const s = Math.min((w.clientWidth - pad) / 640, (w.clientHeight - pad) / 960);
+  stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+}
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200)); fit();
+const h = /^#p(\d+)$/.exec(location.hash);
+show(h ? (+h[1] - 1) : 0); hideFar();
+</script>
+</body>
+</html>
