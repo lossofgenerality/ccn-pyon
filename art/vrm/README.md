@@ -31,7 +31,7 @@
 
 ## Pictures for VRoid Hub
 
-Every picture of each model, from the documents and the tests (all on one page: [`vroid-hub/index.html`](vroid-hub/index.html); zips beside it), one file each with its caption and the copyright line under the picture, and a list of where each comes from: [`vroid-hub/mochi/`](vroid-hub/mochi/README.md) (38 pictures) and [`vroid-hub/onigiri/`](vroid-hub/onigiri/README.md) (30). The thumbnail (01 of each) is the cover.
+Every picture of each model, from the documents and the tests (all on one page: [`vroid-hub/index.html`](vroid-hub/index.html); zips beside it), one file each with its caption and the copyright line under the picture, and a list of where each comes from: [`vroid-hub/mochi/`](vroid-hub/mochi/README.md) (38 pictures) and [`vroid-hub/onigiri/`](vroid-hub/onigiri/README.md) (30). The thumbnail (01 of each) is the cover. The VRoid Hub descriptions and tags: [`vroid-hub/descriptions.md`](vroid-hub/descriptions.md).
 
 ## How they were made
 
