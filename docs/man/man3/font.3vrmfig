@@ -1,0 +1,21 @@
+.TH "FONT" "3vrmfig" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+font — the font of the sheets
+.SH SYNOPSIS
+.nf
+font(size, bold=False)
+.fi
+.SH DESCRIPTION
+Noto Sans CJK, which draws English and Japanese alike; Pillow's own font when it is missing.
+.SH PARAMETERS
+size: in pixels; bold: True for bold.
+.SH RETURN VALUE
+A Pillow font.
+.SH SEE ALSO
+sheet
+.SH SOURCE
+tools/vrm-figures.py, line 149
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

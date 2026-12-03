@@ -1,0 +1,17 @@
+.TH "SHEET" "3vrmfig" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+sheet — pictures side by side, with captions, a title and the copyright line
+.SH SYNOPSIS
+.nf
+sheet(files, labels, cols, out, title, tw=420)
+.fi
+.SH PARAMETERS
+files: the pictures; labels: their captions; cols: pictures in a row; out: the sheet's file; title: on top; tw: each picture's width.
+.SH SEE ALSO
+main
+.SH SOURCE
+tools/vrm-figures.py, line 156
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

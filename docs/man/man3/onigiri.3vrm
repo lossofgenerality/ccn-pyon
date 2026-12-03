@@ -1,0 +1,23 @@
+.TH "ONIGIRI" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+onigiri — Onigiri, part by part
+.SH SYNOPSIS
+.nf
+onigiri(s=1.0)
+.fi
+.SH DESCRIPTION
+The body: a 64 × 40 sphere reshaped by shape(), narrow at the top and wide at the bottom, its normals worked out again from the new surface; the nori, a clean strip made on the unit sphere under the bottom, given the same shape and lifted 6 mm; the orange dot; white ears; the two stub feet; the face: closed smiling eyes (tubes), cheeks, a "w" mouth and the hidden mouth behind it. Colours from Pyon's LOOKS.onigiri.
+.SH PARAMETERS
+s: the scale.
+.SH RETURN VALUE
+The creature, a dict, as mochi().
+.SH INNER HELPERS
+Defined inside it, and documented here: shape, front.
+.SH SEE ALSO
+mochi, build
+.SH SOURCE
+tools/make-vrm.py, line 292
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

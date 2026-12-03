@@ -29,9 +29,13 @@
 2. **VRoid Hub, cluster, Unity (UniVRM 0.110 or later), Blender (the VRM add-on)**: import as VRM 1.0.
 3. **The web:** three.js with `@pixiv/three-vrm`.
 
+## How they were made
+
+Stage by stage, with pictures: [`docs/how-mochi-and-onigiri-became-3d.md`](../../docs/how-mochi-and-onigiri-became-3d.md) (web page and PDF beside it). Every function of the code has its manual page, sections 3vrm and 3vrmfig of [the Pyon manual](../../docs/man/html/index.html).
+
 ## Making them again
 
-`python3 tools/make-vrm.py --thumbs <folder of mochi.png and onigiri.png>` builds both files from code (shapes, skeleton, skin weights, morph targets, materials, springs and metadata). Change the shapes or colours there, never in the files.
+`python3 tools/vrm-figures.py --work /tmp/vrm-figures` draws the pictures and thumbnails; `python3 tools/make-vrm.py --thumbs /tmp/vrm-figures/thumbs` builds both files from code (shapes, skeleton, skin weights, morph targets, materials, springs and metadata). Change the shapes or colours there, never in the files.
 
 ---
 © Computational Classnotes · CC BY-NC-SA 4.0

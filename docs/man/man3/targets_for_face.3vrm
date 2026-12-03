@@ -1,0 +1,24 @@
+.TH "TARGETS_FOR_FACE" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+targets_for_face — the face's seven morph targets
+.SH SYNOPSIS
+.nf
+targets_for_face(face, smile, mouth, s, closed)
+.fi
+.SH DESCRIPTION
+Fills each face part's morphs: 0 blinkL and 1 blinkR (an eye squashed flat, its highlight shrunk away); 2 mouthOpen; 3 mouthWide; 4 mouthRound; 5 happyEyes (Mochi's eyes squashed thin and bent up in the middle, ^ ^); 6 wideEyes. Onigiri's eyes are always closed arches, so with closed=True they are lowered, raised or stretched instead.
+.SH PARAMETERS
+face: [(side, centre, eye part, highlight part or None), …].
+smile, mouth: the smile and mouth parts.
+s: the scale.
+closed: True for Onigiri.
+.SH RETURN VALUE
+The targets' names, TARGET_NAMES.
+.SH SEE ALSO
+expressions, squash, add_meshes
+.SH SOURCE
+tools/make-vrm.py, line 377
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

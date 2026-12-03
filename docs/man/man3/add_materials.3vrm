@@ -1,0 +1,22 @@
+.TH "ADD_MATERIALS" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+add_materials — one toon material per colour of the creature
+.SH SYNOPSIS
+.nf
+add_materials(g, C)
+.fi
+.SH DESCRIPTION
+The body, feet and nori get a 4.5 mm outline: the body's and feet's in the drawing's line colour, the nori's a darker tone of its own; the eyes, cheeks and mouth none.
+.SH PARAMETERS
+g: the GLB.
+C: the creature's colours.
+.SH RETURN VALUE
+{colour key: material index}.
+.SH SEE ALSO
+mtoon, build
+.SH SOURCE
+tools/make-vrm.py, line 476
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How Mochi and Onigiri became 3D · Pyon</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fffaf3;--ink:#1f2937;--muted:#64748b;--rule:#f1dcc4;--accent:#fa8f2b;--accent-ink:#c2410c;--head:#1e3a5f;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--ink:#ece6df;--muted:#a8a29e;--rule:#3b3026;--accent:#ffb35e;--accent-ink:#ffb35e;--head:#9cc3ef;--code:#1e1914}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans CJK JP",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.top nav{font-size:.92rem}
+main img[alt="Computational Classnotes"]{display:none}
+main img{max-width:100%;height:auto}
+.logo img{display:block;width:150px;height:auto;background:#fff;border-radius:10px;padding:4px}
+h1{font:800 2.2rem/1.15 system-ui,sans-serif;margin:.4rem 0 .2rem;border-bottom:4px solid var(--accent);padding-bottom:.4rem;color:var(--accent-ink)}
+h1 + p em{color:var(--muted);font-style:normal}
+h2{font:700 1.32rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--head)}
+h3{font:650 1.05rem system-ui,sans-serif;margin-top:1.6rem;color:var(--accent-ink)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.5}
+pre code{font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="../welcome.html" aria-label="Computational Classnotes"><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes"></a>
+  <nav><a href="../index.html">Play Pyon</a> · <a href="../welcome.html">Welcome</a></nav>
+</div>
+<main>
+<p><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1 id="how-mochi-and-onigiri-became-3d">How Mochi and Onigiri became
+3D</h1>
+<p><em>Two VRM avatars built from code, stage by stage: shapes, parts,
+skeleton, skin, expressions, toon shading, spring bones and the file
+itself</em></p>
+<p>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)<br />
+AI System Programming Laboratory, Computational Classnotes · 3 December
+2026</p>
+<p><em>Made at the owner’s request of 3 December 2026, 21:38 (“design a
+3D version of both characters with tiny feet (stubs) in .vrm format”)
+and 21:57 (“a complete detailed, stage by stage with lots of images, and
+comments in the code, copyrights and placed in the library and man
+pages”). The avatars: <a
+href="../art/vrm/mochi.vrm"><code>art/vrm/mochi.vrm</code></a> and <a
+href="../art/vrm/onigiri.vrm"><code>art/vrm/onigiri.vrm</code></a>. The
+code: <a href="../tools/make-vrm.py"><code>tools/make-vrm.py</code></a>,
+which builds them, and <a
+href="../tools/vrm-figures.py"><code>tools/vrm-figures.py</code></a>,
+which drew every picture here. Every function of both has its page in <a
+href="man/html/index.html">the Pyon manual</a>, sections 3vrm and
+3vrmfig.</em></p>
+<figure>
+<img src="../art/vrm/turnaround.png" alt="Mochi and Onigiri in 3D" />
+<figcaption aria-hidden="true">Mochi and Onigiri in 3D</figcaption>
+</figure>
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li>What a VRM file is, and why code</li>
+<li>Stage 1 · Colours</li>
+<li>Stage 2 · The building blocks</li>
+<li>Stage 3 · Parts</li>
+<li>Stage 4 · The skeleton</li>
+<li>Stage 5 · The skin</li>
+<li>Stage 6 · Mochi and Onigiri, part by part</li>
+<li>Stage 7 · The expressions</li>
+<li>Stage 8 · Writing the file: materials, meshes, the VRM extensions,
+spring bones</li>
+<li>Stage 9 · Checking</li>
+<li>Using them, and changing them</li>
+</ol>
+<h2 id="what-a-vrm-file-is-and-why-code">1. What a VRM file is, and why
+code</h2>
+<ol type="1">
+<li><strong>VRM</strong> is the file format of 3D avatars: the format of
+VTubing programs, of VRoid Studio, cluster and many games. A
+<code>.vrm</code> file is a <strong>binary glTF 2.0 file</strong> (a
+<code>.glb</code>) with extra sections, the <strong>VRM
+extensions</strong>, which tell an avatar program what a plain 3D model
+cannot say for itself: 1.1. which of its bones is the head, the hips,
+the left foot (the <strong>humanoid</strong>), so that any program can
+make any avatar walk, wave or nod; 1.2. how its face <strong>blinks,
+smiles and speaks</strong> (the <strong>expressions</strong>); 1.3. how
+its hair, ears or tail <strong>sway</strong> (the <strong>spring
+bones</strong>); 1.4. how it is <strong>drawn</strong> (the
+<strong>MToon</strong> toon shading of anime avatars, with outlines);
+1.5. who made it and how it <strong>may be used</strong> (the
+<strong>meta data and licence</strong>).</li>
+<li><strong>We wrote both avatars in Python, with NumPy, and nothing
+else.</strong> No modelling program (no Blender, no VRoid Studio, no
+Unity) was used. Every shape is a formula, every bone a line in a list,
+every expression a small change of shape, and the file is written byte
+by byte. So every curve and colour can be changed in a line and the
+avatars rebuilt in a second, and the code is kept with everything else,
+under the same licence.</li>
+<li><strong>Units and axes:</strong> metres; Y up; the avatar faces +Z,
+so its left is +X (the rule of VRM 1.0). Both creatures stand 0.64 m
+tall.</li>
+<li><strong>The stages</strong> below follow the code from top to
+bottom; each names the functions that do the work.</li>
+</ol>
+<h2 id="stage-1-colours">2. Stage 1 · Colours</h2>
+<ol type="1">
+<li><strong>The colours are the drawings’ own</strong>, from Pyon’s
+<code>LOOKS</code> in <code>src/pyon.html</code>: Mochi’s cream body
+<code>#f3e6d3</code>, the pink inside of her ears <code>#ffb3c1</code>,
+the eyes <code>#1b1b2e</code>, the cheeks <code>#ff9aa8</code>;
+Onigiri’s white <code>#fafafa</code>, its nori <code>#1f3b2d</code> and
+the orange dot <code>#ff8c1a</code>.</li>
+<li><strong>They are turned into linear light</strong> by
+<code>lin()</code>, because glTF’s colours are linear while drawings are
+in sRGB; without this step every colour would come out pale.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lin(hexs, a<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> [<span class="bu">int</span>(hexs[i:i <span class="op">+</span> <span class="dv">2</span>], <span class="dv">16</span>) <span class="op">/</span> <span class="dv">255</span> <span class="cf">for</span> i <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>)]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [((v <span class="op">/</span> <span class="fl">12.92</span>) <span class="cf">if</span> v <span class="op">&lt;=</span> <span class="fl">0.04045</span> <span class="cf">else</span> ((v <span class="op">+</span> <span class="fl">0.055</span>) <span class="op">/</span> <span class="fl">1.055</span>) <span class="op">**</span> <span class="fl">2.4</span>) <span class="cf">for</span> v <span class="kw">in</span> c] <span class="op">+</span> [a]</span></code></pre></div>
+<ol start="3" type="1">
+<li><strong>The shade side</strong> of each toon material is the same
+colour a little darker, made by <code>darker()</code>.</li>
+</ol>
+<h2 id="stage-2-the-building-blocks">3. Stage 2 · The building
+blocks</h2>
+<p>Every shape is returned in the same form, <code>(V, N, I)</code>: the
+positions of its vertices, their unit normals (which way the surface
+faces at each), and its triangles as triples of vertex numbers.</p>
+<figure>
+<img src="img/vrm/01-shapes.png" alt="The building blocks" />
+<figcaption aria-hidden="true">The building blocks</figcaption>
+</figure>
+<ol type="1">
+<li><strong><code>sphere()</code></strong>: a unit sphere as a grid of
+slices and rings. The first and last column meet at the seam but stay
+separate vertices, so that the grid is regular; on a unit sphere each
+normal is the position itself.</li>
+<li><strong><code>ellipsoid()</code></strong>: the sphere stretched by
+three radii, turned and moved. The normals are stretched by the inverse
+of the radii, the rule for normals under scaling, so the light falls
+correctly on a squat ball. Mochi’s body is one ellipsoid, 0.60 m wide,
+0.54 m tall and 0.52 m deep; the eyes, cheeks, feet and the mouth are
+small ones.</li>
+<li><strong><code>lathe()</code></strong>: a body of revolution, as a
+potter turns it: a profile of (radius, height) pairs turned round an
+axis. Each ear is one, a rounded cone leaning out.</li>
+<li><strong><code>smooth()</code> and <code>tube()</code></strong>: six
+hand-placed points are passed through a Catmull-Rom curve, which makes
+them a smooth path; <code>tube()</code> then wraps a tube round it. Each
+ring of the tube is kept square to the path, and its orientation is
+carried from ring to ring (a <em>parallel transport frame</em>), so the
+tube never twists. Mochi’s tail is one; so are Onigiri’s closed eyes and
+both smiles, which are tiny curved tubes.</li>
+<li><strong><code>rot_to()</code></strong> turns a flat shape so that it
+faces along a given direction, for laying an eye or a cheek on a curved
+body.</li>
+</ol>
+<h2 id="stage-3-parts">4. Stage 3 · Parts</h2>
+<ol type="1">
+<li><strong>A <code>Part</code></strong> is one piece of a creature: its
+name; its material (a key of its colours); its shape; <strong>which
+bones it follows</strong> (one bone’s name, or a rule giving each vertex
+its bones and weights); <strong>which mesh it belongs to</strong>:
+<em>body</em> (body, ears, tail, feet) or <em>face</em> (eyes, cheeks,
+mouth: the mesh that carries the expressions); and its
+<strong>morphs</strong>, its shape in each expression.</li>
+<li><strong><code>on_surface()</code></strong> finds the point on the
+front of Mochi’s ellipsoid above a given (x, y), and the surface’s
+normal there, so that each eye and cheek sits on the body and faces
+out.</li>
+<li><strong><code>squash()</code></strong> scales a part about a point
+and lifts it: the single tool of every expression.</li>
+</ol>
+<h2 id="stage-4-the-skeleton">5. Stage 4 · The skeleton</h2>
+<figure>
+<img src="img/vrm/05-skeletons.png" alt="The skeletons" />
+<figcaption aria-hidden="true">The skeletons</figcaption>
+</figure>
+<ol type="1">
+<li><strong><code>skeleton()</code></strong> lists the bones as (name,
+parent, position). VRM 1.0’s humanoid requires hips, spine, head, both
+upper and lower arms, hands, upper and lower legs and feet; we add
+chest, neck and toes: <strong>19 humanoid bones</strong>.</li>
+<li><strong>The tiny stub feet hang on the foot bones</strong>, so that
+any program that makes the avatar walk or run moves them.</li>
+<li><strong>The arm bones sit inside the body and carry
+nothing.</strong> Mochi and Onigiri have no arms in their drawings, but
+VRM requires the bones, so they are there for the programs and hidden
+from sight.</li>
+<li><strong>Bones of their own</strong>, outside the humanoid: Mochi’s
+tail has three bones and an end; each ear has a bone and an end. These
+are the spring bones’ chains (section 9.5).</li>
+<li><strong>The rest pose</strong> is the bones’ translations alone,
+with no rotation, as VRM 1.0 asks.</li>
+</ol>
+<h2 id="stage-5-the-skin">6. Stage 5 · The skin</h2>
+<ol type="1">
+<li><strong>Skinning</strong> ties each vertex of the surface to up to
+four bones, each with a weight; the weights sum to 1. When a bone moves,
+the vertex moves with it in proportion.</li>
+<li><strong>The bodies are skinned by height</strong>
+(<code>y_weights()</code>): the bottom follows the hips, then the spine,
+the chest and the head, each band blended smoothly into the next by a
+smoothstep. So a round body bends softly when the avatar leans, rather
+than breaking at a seam.</li>
+<li><strong>The tail is skinned along its length</strong>, from half on
+the hips at its root to wholly on its last bone at its tip; the ears
+follow their own bones; the feet follow the foot bones; the face follows
+the head.</li>
+</ol>
+<figure>
+<img src="img/vrm/06-weights.png" alt="The skin weights" />
+<figcaption aria-hidden="true">The skin weights</figcaption>
+</figure>
+<p><em>Colours: hips orange-red, spine amber, chest green, neck and head
+blue, the left foot violet, the right foot pink, the tail’s three bones
+cyan, aqua and lime, the left ear red and the right ear yellow. Where
+two colours blend, a point follows two bones.</em></p>
+<ol start="4" type="1">
+<li><strong>The skin at work:</strong> the same weights, with one leg
+raised and the head and spine tilted.</li>
+</ol>
+<figure>
+<img src="img/vrm/07-poses.png" alt="Poses" />
+<figcaption aria-hidden="true">Poses</figcaption>
+</figure>
+<h2 id="stage-6-mochi-and-onigiri-part-by-part">7. Stage 6 · Mochi and
+Onigiri, part by part</h2>
+<h3 id="mochi">7.1 Mochi</h3>
+<figure>
+<img src="img/vrm/02-mochi-stages.png" alt="Mochi, part by part" />
+<figcaption aria-hidden="true">Mochi, part by part</figcaption>
+</figure>
+<ol type="1">
+<li><strong>The body:</strong> one ellipsoid, skinned by height.</li>
+<li><strong>The stub feet:</strong> two small ellipsoids, a little
+forward of the body, each wholly on its foot bone.</li>
+<li><strong>The ears:</strong> two rounded cones turned on a lathe,
+leaning out by about 24°, each with a smaller pink cone set inside
+it.</li>
+<li><strong>The tail:</strong> six points from the lower back, curling
+up; made smooth (8 steps between each two points), then a tube about 4
+cm thick at its root, thinning to 2.8 cm at its tip.</li>
+<li><strong>The eyes:</strong> flattened ellipsoids laid on the body by
+<code>on_surface()</code>, each with a white highlight up and to one
+side.</li>
+<li><strong>The cheeks, the smile and the mouth:</strong> pink ellipses
+on the cheeks; the smile is a shallow U made of a tiny tube; the mouth
+behind it is an ellipsoid only 2 mm tall, hidden until an expression
+opens it.</li>
+</ol>
+<h3 id="onigiri">7.2 Onigiri</h3>
+<figure>
+<img src="img/vrm/03-onigiri-shape.png" alt="Onigiri’s body" />
+<figcaption aria-hidden="true">Onigiri’s body</figcaption>
+</figure>
+<ol type="1">
+<li><strong>The body is a sphere reshaped</strong> by one function,
+<code>shape()</code>, applied to every vertex: narrow at the top (52 %
+of the width) and wide at the bottom, a little wider still near the
+base, and deeper at the bottom than at the top, as a hand-pressed
+onigiri. Its normals are then worked out again from the new surface:
+each triangle adds its normal to its three corners.</li>
+</ol>
+<figure>
+<img src="img/vrm/04-onigiri-stages.png" alt="Onigiri, part by part" />
+<figcaption aria-hidden="true">Onigiri, part by part</figcaption>
+</figure>
+<ol start="2" type="1">
+<li><strong>The nori</strong> is a clean strip made on the unit sphere
+(a band a little over a third of the width, swept under the bottom from
+the back to the front), given the same rice-ball shape, and lifted 6 mm
+off the body, so that it never sinks into it.</li>
+<li><strong>The orange dot</strong> sits on the nori in front.</li>
+<li><strong>The ears:</strong> white rounded cones, as Mochi’s but
+plainer.</li>
+<li><strong>The stub feet</strong>, as Mochi’s.</li>
+<li><strong>The face:</strong> closed, smiling eyes (curved tubes, ^ ^),
+pink cheeks, a small “w” mouth, and the hidden mouth behind it.</li>
+</ol>
+<h2 id="stage-7-the-expressions">8. Stage 7 · The expressions</h2>
+<ol type="1">
+<li><strong>Seven morph targets</strong> are made on the face by
+<code>targets_for_face()</code>, each a set of moved positions:
+<em>blinkL</em> and <em>blinkR</em> (an eye squashed flat, its highlight
+shrunk away); <em>mouthOpen</em>; <em>mouthWide</em>;
+<em>mouthRound</em>; <em>happyEyes</em> (eyes closed into upward
+curves); <em>wideEyes</em>. A part not named in a target stays
+still.</li>
+<li><strong>The thirteen VRM preset expressions</strong> are mixtures of
+these seven (<code>expressions()</code>): <em>blink</em>,
+<em>blinkLeft</em>, <em>blinkRight</em>; the five mouth shapes of lip
+sync, <em>aa</em>, <em>ih</em>, <em>ee</em>, <em>ou</em>, <em>oh</em>;
+and <em>happy</em>, <em>surprised</em>, <em>relaxed</em>, <em>sad</em>,
+<em>angry</em>. <em>happy</em> blocks blinking while it shows. Avatar
+programs set these by name: when the wearer speaks, <em>aa</em> to
+<em>oh</em> follow the voice; when the wearer blinks,
+<em>blink</em>.</li>
+</ol>
+<figure>
+<img src="img/vrm/08-mochi-expressions.png" alt="Mochi’s expressions" />
+<figcaption aria-hidden="true">Mochi’s expressions</figcaption>
+</figure>
+<figure>
+<img src="img/vrm/09-onigiri-expressions.png"
+alt="Onigiri’s expressions" />
+<figcaption aria-hidden="true">Onigiri’s expressions</figcaption>
+</figure>
+<ol start="3" type="1">
+<li><strong>Mochi’s happy face</strong> shows how a target is made: the
+eye is first squashed thin, then its middle is lifted, more at the
+centre than at the ends, into an arch:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hv <span class="op">=</span> squash(eye.V, c, sy<span class="op">=</span><span class="fl">.22</span>, dy<span class="op">=</span><span class="fl">.002</span> <span class="op">*</span> s)              <span class="co"># a thin eye…</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rx_ <span class="op">=</span> np.ptp(eye.V[:, <span class="dv">0</span>]) <span class="op">/</span> <span class="dv">2</span> <span class="kw">or</span> <span class="dv">1</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>hv[:, <span class="dv">1</span>] <span class="op">+=</span> <span class="fl">.014</span> <span class="op">*</span> s <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> ((eye.V[:, <span class="dv">0</span>] <span class="op">-</span> c[<span class="dv">0</span>]) <span class="op">/</span> rx_) <span class="op">**</span> <span class="dv">2</span>)   <span class="co"># …bent upwards in the middle: ^</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>eye.morphs[<span class="dv">5</span>] <span class="op">=</span> hv</span></code></pre></div>
+<ol start="4" type="1">
+<li><strong>Onigiri’s eyes are always closed</strong>, so its blink
+lowers them a little, its happy face raises them, and its surprised face
+stretches them.</li>
+</ol>
+<h2 id="stage-8-writing-the-file">9. Stage 8 · Writing the file</h2>
+<h3 id="the-files-layout">9.1 The file’s layout</h3>
+<figure>
+<img src="img/vrm/12-glb-layout.png" alt="Inside a .glb" />
+<figcaption aria-hidden="true">Inside a .glb</figcaption>
+</figure>
+<ol type="1">
+<li><strong><code>GLB</code></strong> gathers the file as it is built:
+its JSON, and one binary buffer. Each array (positions, normals, bones
+and weights, triangles, morph deltas, matrices, the thumbnail) is
+appended to the buffer through a <strong>bufferView</strong> (a range of
+bytes) and an <strong>accessor</strong> (how to read it: component type,
+element type, count, and for positions their bounds).</li>
+<li><strong><code>GLB.write()</code></strong> writes the 12-byte header,
+the JSON chunk padded with spaces and the binary chunk padded with
+zeros, each to 4 bytes, with Python’s own <code>struct</code> and
+<code>json</code>:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> (struct.pack(<span class="st">&quot;&lt;III&quot;</span>, <span class="bn">0x46546C67</span>, <span class="dv">2</span>, <span class="dv">12</span> <span class="op">+</span> <span class="dv">8</span> <span class="op">+</span> <span class="bu">len</span>(js) <span class="op">+</span> <span class="dv">8</span> <span class="op">+</span> <span class="bu">len</span>(b))   <span class="co"># &quot;glTF&quot;, version 2, length</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>       <span class="op">+</span> struct.pack(<span class="st">&quot;&lt;II&quot;</span>, <span class="bu">len</span>(js), <span class="bn">0x4E4F534A</span>) <span class="op">+</span> js                       <span class="co"># the JSON chunk</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>       <span class="op">+</span> struct.pack(<span class="st">&quot;&lt;II&quot;</span>, <span class="bu">len</span>(b), <span class="bn">0x004E4942</span>) <span class="op">+</span> b)                        <span class="co"># the binary chunk</span></span></code></pre></div>
+<h3 id="materials-the-toon-look">9.2 Materials: the toon look</h3>
+<figure>
+<img src="img/vrm/10-toon.png" alt="Plain and toon" />
+<figcaption aria-hidden="true">Plain and toon</figcaption>
+</figure>
+<ol type="1">
+<li><strong><code>mtoon()</code></strong> makes each material with VRM’s
+toon shading, <code>VRMC_materials_mtoon</code>: the lit colour, a
+slightly darker shade colour with a hard edge between them (two tones,
+as in a drawing), no rim light, and an outline.</li>
+<li><strong><code>add_materials()</code></strong> gives the body, the
+feet and the nori an outline 4.5 mm wide: the body’s and feet’s in the
+drawing’s line colour, the nori’s a darker green. The eyes, cheeks and
+mouth have none.</li>
+</ol>
+<h3 id="nodes-skeleton-and-skin">9.3 Nodes, skeleton and skin</h3>
+<ol type="1">
+<li><strong><code>add_skeleton()</code></strong> writes a root node
+named after the creature, one node per bone with its translation from
+its parent, and the <strong>skin</strong>: every bone as a joint, with
+its <em>inverse bind matrix</em>. Since no bone is rotated at rest, that
+matrix is simply a move by minus the bone’s position.</li>
+<li><strong><code>add_meshes()</code></strong> writes two skinned
+meshes, <strong>Body</strong> and <strong>Face</strong>, each with one
+primitive per material. Every vertex gets its four bones and weights
+(<code>JOINTS_0</code>, <code>WEIGHTS_0</code>). The Face mesh also gets
+the seven morph targets as position deltas. The mesh nodes stand at the
+scene’s root, as glTF asks for skinned meshes.</li>
+</ol>
+<h3 id="the-vrm-extension">9.4 The VRM extension</h3>
+<ol type="1">
+<li><strong><code>vrm_meta()</code></strong>: the name, the authors,
+<em>© Computational Classnotes · CC BY-NC-SA 4.0</em>, and the licence:
+the <strong>VRM Public License 1.0</strong> with <strong>CC BY-NC-SA
+4.0</strong>. Anyone may use the avatars, personally and
+non-commercially, with credit; redistribution and changes are allowed
+under the same terms; no violent, sexual, political, religious,
+antisocial or hateful use. The 1024-pixel thumbnail is embedded beside
+it.</li>
+<li><strong>The humanoid</strong> names the 19 bones; <strong>first
+person</strong> hides the face from the wearer’s own camera;
+<strong>look-at</strong> starts from between the eyes; <strong>the
+expressions</strong> are those of section 8.</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="er">&quot;humanoid&quot;:</span> <span class="fu">{</span><span class="dt">&quot;humanBones&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;hips&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">},</span> <span class="dt">&quot;spine&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">},</span> <span class="dt">&quot;chest&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">},</span> <span class="dt">&quot;neck&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">4</span><span class="fu">},</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>             <span class="dt">&quot;head&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">5</span><span class="fu">},</span> <span class="dt">&quot;leftUpperLeg&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">6</span><span class="fu">},</span> <span class="dt">&quot;leftFoot&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;node&quot;</span><span class="fu">:</span> <span class="dv">8</span><span class="fu">},</span> <span class="er">…</span><span class="fu">}}</span></span></code></pre></div>
+<h3 id="spring-bones">9.5 Spring bones</h3>
+<figure>
+<img src="img/vrm/11-springs.png" alt="Spring bones" />
+<figcaption aria-hidden="true">Spring bones</figcaption>
+</figure>
+<ol type="1">
+<li><strong><code>springs()</code></strong> writes
+<code>VRMC_springBone</code>: one chain for the tail and one for each
+ear. The avatar program swings each chain behind the body as it moves,
+as a spring would. The tail is soft (stiffness 0.9) and droops a little
+with gravity; the ears are stiffer (1.6) and only wobble.</li>
+<li><strong>The pictures</strong> show Mochi from behind, at rest, then
+twice during a quick quarter turn: the tail swings out and the ears
+catch up late.</li>
+</ol>
+<h3 id="the-thumbnails">9.6 The thumbnails</h3>
+<figure>
+<img src="img/vrm/13-thumbnails.png" alt="The thumbnails" />
+<figcaption aria-hidden="true">The thumbnails</figcaption>
+</figure>
+<ol type="1">
+<li><strong>Each file carries a 1024 × 1024 picture of itself</strong>,
+which avatar programs show in their lists.
+<code>tools/vrm-figures.py</code> draws it with the real VRM loader;
+<code>make-vrm.py --thumbs</code> puts it in the file.</li>
+</ol>
+<h2 id="stage-9-checking">10. Stage 9 · Checking</h2>
+<ol type="1">
+<li><strong>The Khronos glTF validator</strong> (the format’s own
+checker, run with Node.js): <strong>0 errors and 0 warnings</strong> for
+both files. Its first report found three things, all mended: the meshes’
+nodes were inside the root rather than at the scene’s root; some
+vertices named a bone with a weight of 0; and Onigiri’s two poles had
+normals of length 0.</li>
+<li><strong>pixiv’s three-vrm 3.6</strong>, the reference VRM loader for
+the web, in a headless Chrome: both files load; it reads the meta and
+licence, the 19 humanoid bones, the 13 expressions, the spring joints
+and the MToon materials. Every picture in this paper is its drawing of
+the files.</li>
+<li><strong>Mistakes seen in the pictures and mended:</strong> the first
+tubes faced inwards, so the smiles and Onigiri’s eyes showed only their
+round ends (the triangles’ order was reversed); the rim light washed the
+bodies out (turned off); Onigiri’s first nori, cut from the body’s own
+triangles, had a ragged edge (replaced by the clean strip of section
+7.2); the tail was faceted (smoothed through a Catmull-Rom curve);
+Mochi’s happy eyes were only flattened (bent into an arch).</li>
+<li><strong>In a game:</strong> the owner ran both as the runner of
+Clown Run (CCN Casual Games), through the Humanoid Laboratory’s <em>Use
+in the games</em>, on 3 December 2026: “both worked great”, with one
+very minor issue to be reported.</li>
+</ol>
+<h2 id="using-them-and-changing-them">11. Using them, and changing
+them</h2>
+<ol type="1">
+<li><strong>To use them:</strong> load either file as an avatar in a
+VTubing program that reads VRM 1.0 (such as VSeeFace, Warudo or VNyan),
+import it into Unity with UniVRM or into Blender with its VRM add-on, or
+show it on the web with three.js and <code>@pixiv/three-vrm</code>.</li>
+<li><strong>To change them:</strong> change
+<code>tools/make-vrm.py</code> (a colour, a radius, a curve, an
+expression), never the files, then run:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/vrm-figures.py <span class="at">--work</span> /tmp/vrm-figures      <span class="co"># the pictures and the thumbnails</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/make-vrm.py <span class="at">--thumbs</span> /tmp/vrm-figures/thumbs  <span class="co"># the two avatars</span></span></code></pre></div>
+<ol start="3" type="1">
+<li><strong>The manual</strong> has a page for every function of both
+tools: <a href="man/html/index.html">section 3vrm</a>
+(<code>make-vrm.py</code>) and section 3vrmfig
+(<code>vrm-figures.py</code>).</li>
+</ol>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main>
+</body>
+</html>

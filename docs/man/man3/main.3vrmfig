@@ -1,0 +1,17 @@
+.TH "MAIN" "3vrmfig" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+main — every stage, every view, every sheet
+.SH SYNOPSIS
+.nf
+python3 tools/vrm-figures.py [--work DIR]
+.fi
+.SH DESCRIPTION
+Builds a .vrm for each building block and each stage of both creatures, photographs every view (shapes, stages, skeletons, skin weights, poses, expressions, plain and toon, the springs mid-turn, the 1024-pixel thumbnails) and lays out the thirteen sheets in docs/img/vrm/. The thumbnails go to DIR/thumbs, for make-vrm.py --thumbs. It takes about four minutes.
+.SH SEE ALSO
+main(3vrm), shoot, sheet
+.SH SOURCE
+tools/vrm-figures.py, line 188
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

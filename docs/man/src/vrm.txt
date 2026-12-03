@@ -1,0 +1,348 @@
+# The Pyon manual, section 3vrm: Mochi and Onigiri as VRM 1.0 avatars (tools/make-vrm.py, Python with NumPy).
+# The write-up, stage by stage with pictures: docs/how-mochi-and-onigiri-became-3d.md.
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ lin
+SUMMARY: a drawn colour, in the linear light glTF expects
+DESCRIPTION:
+Turns '#rrggbb', as drawn in sRGB, into [r, g, b, a] in linear light, by the sRGB transfer function. glTF's colour factors are linear; without this step every colour would come out too pale in the avatar programs.
+PARAMETERS:
+hexs: a colour such as "#f3e6d3".
+a: its opacity; 1 by default.
+RETURN VALUE:
+[r, g, b, a], each from 0 to 1.
+SEE ALSO: darker, mtoon
+
+@@ darker
+SUMMARY: a colour made darker
+DESCRIPTION:
+Multiplies each channel of '#rrggbb' by f: the shade side of a toon material, or an outline colour.
+PARAMETERS:
+h: the colour.
+f: the factor; 0.82 by default.
+RETURN VALUE:
+The darker colour, as '#rrggbb'.
+SEE ALSO: lin, add_materials
+
+@@ rot_to
+SUMMARY: a rotation that points local +Z along a direction
+DESCRIPTION:
+Builds a 3 × 3 rotation whose local +Z is the given direction and whose local +Y stays as upright as it can. Used to lay a flat shape (an eye, a cheek, the orange dot) on a curved body, facing out along the surface's normal, and to stand an ear's lathe on its axis.
+PARAMETERS:
+z_axis: the direction, any length.
+RETURN VALUE:
+A 3 × 3 NumPy array whose columns are the local x, y and z axes.
+SEE ALSO: ellipsoid, lathe, on_surface
+
+@@ sphere
+SUMMARY: a unit sphere as a grid of triangles
+DESCRIPTION:
+nu slices around and nv rings from top to bottom. The first and last column meet at the seam but stay separate vertices, so that the grid is regular; on a unit sphere each normal is the position itself. Onigiri's body starts as one, 64 by 40.
+PARAMETERS:
+nu: slices round; 40 by default.
+nv: rings top to bottom; 24 by default.
+RETURN VALUE:
+(V, N, I): positions, normals and triangles.
+SEE ALSO: ellipsoid, onigiri
+
+@@ ellipsoid
+SUMMARY: a sphere stretched, turned and moved
+SYNOPSIS: ellipsoid(c, r, R=np.eye(3), nu=40, nv=24)
+DESCRIPTION:
+The unit sphere scaled by the radii r, turned by R and moved to the centre c. The normals are scaled by 1/r (the rule for normals under scaling), turned, and made unit length, so the light falls correctly on a squat ball. Mochi's body, the eyes, highlights, cheeks, mouths, feet and the orange dot are ellipsoids.
+PARAMETERS:
+c: the centre, (x, y, z) in metres.
+r: the radii (rx, ry, rz).
+R: a rotation, such as rot_to(normal); none by default.
+nu, nv: the grid, as for sphere().
+RETURN VALUE:
+(V, N, I).
+SEE ALSO: sphere, rot_to
+
+@@ tube
+SUMMARY: a tube along a path, with round ends
+DESCRIPTION:
+Wraps a tube round a polyline: a ring of `sides` vertices at each point, square to the path's direction. Each ring's orientation is carried from the one before (a parallel transport frame), so the tube never twists. The triangles face outwards (the first version had them reversed, and only the round ends showed). Mochi's tail, both smiles and Onigiri's closed eyes are tubes.
+PARAMETERS:
+path: the points, at least two.
+rad: one radius, or one per point.
+sides: vertices round each ring; 12 by default.
+caps: True for round ends (small balls); True by default.
+RETURN VALUE:
+(V, N, I).
+SEE ALSO: smooth, mochi, onigiri
+
+@@ lathe
+SUMMARY: a body of revolution, as a potter turns it
+DESCRIPTION:
+Turns a profile of (radius, height) pairs round an axis. The normals come from the profile's slope. Each ear is a lathe: a rounded cone, wide at its base and pointed at its tip; Mochi's has a smaller pink one inside it.
+PARAMETERS:
+profile: [(radius, height), …] from the base up, in metres.
+axis_origin: where the axis starts.
+axis_dir: which way it points.
+segs: slices round; 24 by default.
+RETURN VALUE:
+(V, N, I).
+SEE ALSO: rot_to, mochi, onigiri
+
+@@ smooth
+SUMMARY: a smooth curve through a few points
+DESCRIPTION:
+A Catmull-Rom curve through the points, with k steps between each two, and the radii eased between them the same way: six hand-placed points become Mochi's round, curling tail.
+PARAMETERS:
+pts: the points.
+rads: one radius per point.
+k: steps between each two points; 8 by default.
+RETURN VALUE:
+(points, radii), ready for tube().
+SEE ALSO: tube
+
+@@ Part
+SUMMARY: one piece of a creature
+SYNOPSIS: Part(name, mat, geo, bones, mesh="body")
+DESCRIPTION:
+Holds a piece's name, its material (a key of the creature's colours), its shape (V, N, I), the bones it follows, the mesh it belongs to, and its expressions. The body, ears, tail and feet belong to the "body" mesh; the eyes, highlights, cheeks, smile and mouth to the "face" mesh, which carries the morph targets.
+PARAMETERS:
+name: such as "Ear_L"; the figures pick stages by these names.
+mat: the material's key, such as "body" or "eye".
+geo: (V, N, I).
+bones: one bone's name (the whole part follows it), or a function V -> [{bone: weight}, …], one per vertex.
+mesh: "body" or "face".
+NOTES:
+part.morphs maps a target's index to the part's vertex positions in that target; targets_for_face() fills it.
+INNER: __init__
+SEE ALSO: targets_for_face, add_meshes
+
+@@ on_surface
+SUMMARY: a point on the front of Mochi's body, and its normal
+DESCRIPTION:
+The point on the front of the ellipsoid (centre (cx, cy, 0), radii rx, ry, rz) above (x, y), lifted out along the normal by `out`, and the unit normal there (the ellipsoid's gradient). Where an eye, a cheek or the mouth is laid.
+PARAMETERS:
+cx, cy, rx, ry, rz: the body.
+x, y: where, seen from the front.
+out: how far out; 4 mm by default.
+RETURN VALUE:
+(point, normal).
+SEE ALSO: rot_to, mochi
+
+@@ squash
+SUMMARY: scale and lift a part's vertices: the tool of every expression
+PARAMETERS:
+V: the vertices.
+c: the point to scale about.
+sy, sx, sz: the scales; 1 by default.
+dy: a lift, in metres; 0 by default.
+RETURN VALUE:
+The new vertices.
+EXAMPLE:
+squash(eye.V, centre, sy=.08, dy=-.012)    # an eye squashed flat and lowered: a blink
+SEE ALSO: targets_for_face
+
+@@ skeleton
+SUMMARY: the bones: 19 humanoid, and the tail's and ears' own
+SYNOPSIS: skeleton(s, tail=False, ears=())
+DESCRIPTION:
+The bones as (name, parent, world position). VRM 1.0 requires hips, spine, head, both upper and lower arms, hands, upper and lower legs and feet; chest, neck and toes are added. The tiny stub feet hang on the foot bones. The creatures have no arms in their drawings, so the arm bones sit inside the body and carry nothing. With tail, Mochi's tail1, tail2, tail3 and tail_end; for each ear, a bone and an end. The avatar's left is +X.
+PARAMETERS:
+s: the scale; 1 for 0.64 m tall.
+tail: True for Mochi's tail bones.
+ears: [(name, base, tip), …], from the creature's ears.
+RETURN VALUE:
+[(name, parent, (x, y, z)), …].
+SEE ALSO: add_skeleton, y_weights
+
+@@ y_weights
+SUMMARY: the body's skin, by height
+DESCRIPTION:
+Each vertex follows the hips at the bottom, then the spine, the chest and the head, each band blended into the next by a smoothstep, so that a round body bends softly when the avatar leans.
+PARAMETERS:
+V: the vertices.
+s: the scale.
+RETURN VALUE:
+[{bone: weight}, …], one per vertex, the weights summing to 1.
+SEE ALSO: skeleton, add_meshes
+
+@@ mochi
+SUMMARY: Mochi, part by part
+SYNOPSIS: mochi(s=1.0)
+DESCRIPTION:
+The body (an ellipsoid skinned by height); the two stub feet on the foot bones; the ears (lathes leaning out, with pink insides) on their own bones; the tail (six points made smooth, a tube thinning to its tip) on its three bones; the face on the head: eyes with highlights laid on the body, cheeks, a smile, and a mouth 2 mm tall that the expressions open. Colours from Pyon's LOOKS.mochi.
+PARAMETERS:
+s: the scale; 1 for 0.64 m tall.
+RETURN VALUE:
+The creature, a dict: name, colours, parts, bones, targets, springs, eyes_y, height.
+INNER: tail_w
+SEE ALSO: onigiri, build, targets_for_face
+
+@@ onigiri
+SUMMARY: Onigiri, part by part
+SYNOPSIS: onigiri(s=1.0)
+DESCRIPTION:
+The body: a 64 × 40 sphere reshaped by shape(), narrow at the top and wide at the bottom, its normals worked out again from the new surface; the nori, a clean strip made on the unit sphere under the bottom, given the same shape and lifted 6 mm; the orange dot; white ears; the two stub feet; the face: closed smiling eyes (tubes), cheeks, a "w" mouth and the hidden mouth behind it. Colours from Pyon's LOOKS.onigiri.
+PARAMETERS:
+s: the scale.
+RETURN VALUE:
+The creature, a dict, as mochi().
+INNER: shape, front
+SEE ALSO: mochi, build
+
+@@ targets_for_face
+SUMMARY: the face's seven morph targets
+DESCRIPTION:
+Fills each face part's morphs: 0 blinkL and 1 blinkR (an eye squashed flat, its highlight shrunk away); 2 mouthOpen; 3 mouthWide; 4 mouthRound; 5 happyEyes (Mochi's eyes squashed thin and bent up in the middle, ^ ^); 6 wideEyes. Onigiri's eyes are always closed arches, so with closed=True they are lowered, raised or stretched instead.
+PARAMETERS:
+face: [(side, centre, eye part, highlight part or None), …].
+smile, mouth: the smile and mouth parts.
+s: the scale.
+closed: True for Onigiri.
+RETURN VALUE:
+The targets' names, TARGET_NAMES.
+SEE ALSO: expressions, squash, add_meshes
+
+@@ GLB
+SUMMARY: a binary glTF 2.0 file being built
+DESCRIPTION:
+Holds the file's JSON (j) and its one binary buffer (bin). Arrays go into the buffer through view() and acc(); the thumbnail through image(); write() puts it all on disk.
+INNER: __init__
+SEE ALSO: view, acc, image, write
+
+@@ view
+SUMMARY: append bytes and a bufferView
+SYNOPSIS: g.view(data, target=None)
+DESCRIPTION:
+Pads the buffer to 4 bytes, appends the data, and adds a bufferView over it.
+PARAMETERS:
+data: bytes.
+target: 34962 for vertex data, 34963 for triangle indices, or none.
+RETURN VALUE:
+The bufferView's index.
+SEE ALSO: acc, GLB
+
+@@ acc
+SUMMARY: append an array and its accessor
+SYNOPSIS: g.acc(arr, ctype, typ, target=None, minmax=False)
+PARAMETERS:
+arr: a NumPy array.
+ctype: 5121 (unsigned byte), 5125 (unsigned int) or 5126 (float).
+typ: "SCALAR", "VEC3", "VEC4" or "MAT4".
+target: as for view().
+minmax: True to write the bounds, which glTF requires for positions and morph-target positions.
+RETURN VALUE:
+The accessor's index.
+SEE ALSO: view, add_meshes
+
+@@ image
+SUMMARY: embed a PNG
+SYNOPSIS: g.image(png)
+DESCRIPTION:
+Puts the thumbnail's bytes in the buffer and lists it as an image.
+RETURN VALUE:
+The image's index, for the meta's thumbnailImage.
+SEE ALSO: build
+
+@@ write
+SUMMARY: write the .glb (.vrm) file
+SYNOPSIS: g.write(path)
+DESCRIPTION:
+A 12-byte header ("glTF", version 2, total length), the JSON chunk padded with spaces to 4 bytes, and the binary chunk padded with zeros to 4 bytes, each chunk with its length and type, written with Python's struct and json.
+PARAMETERS:
+path: the file.
+SEE ALSO: GLB
+
+@@ mtoon
+SUMMARY: a toon (MToon) material
+SYNOPSIS: mtoon(name, colour, shade, outline, width=.004)
+DESCRIPTION:
+A glTF material with VRMC_materials_mtoon 1.0: the lit colour, a slightly darker shade with a hard edge between them (shadingToonyFactor 0.92: two tones, as in a drawing), no rim light (it washed the bodies out), and an outline width in metres (0: none).
+PARAMETERS:
+name: the material's name.
+colour, shade, outline: '#rrggbb'.
+width: the outline's width; 4 mm by default.
+RETURN VALUE:
+The material, a dict.
+SEE ALSO: add_materials, lin
+
+@@ add_materials
+SUMMARY: one toon material per colour of the creature
+DESCRIPTION:
+The body, feet and nori get a 4.5 mm outline: the body's and feet's in the drawing's line colour, the nori's a darker tone of its own; the eyes, cheeks and mouth none.
+PARAMETERS:
+g: the GLB.
+C: the creature's colours.
+RETURN VALUE:
+{colour key: material index}.
+SEE ALSO: mtoon, build
+
+@@ add_skeleton
+SUMMARY: the nodes, the bones and the skin
+DESCRIPTION:
+A root node named after the creature; one node per bone with its translation from its parent and no rotation; the skin, with every bone as a joint and its inverse bind matrix (a move by minus the bone's world position, since nothing is rotated at rest).
+PARAMETERS:
+g: the GLB.
+cr: the creature.
+RETURN VALUE:
+(bone names, world positions, node index of each bone, joint index of each bone).
+SEE ALSO: skeleton, add_meshes
+
+@@ add_meshes
+SUMMARY: the Body and Face meshes, skinned, the face with its expressions
+DESCRIPTION:
+Two skinned meshes, each one primitive per material. Every vertex gets its four strongest bones and weights summing to 1 (bones with no weight are left out, as the glTF validator asked). The Face mesh also gets the seven morph targets as position deltas (zeros for parts a target leaves still). The mesh nodes stand at the scene's root, as glTF asks for skinned meshes. A creature without face parts (a stage of the figures) gets no Face mesh.
+PARAMETERS:
+g: the GLB; cr: the creature; mats: from add_materials(); jindex: from add_skeleton().
+RETURN VALUE:
+(face node or None, [mesh nodes]).
+SEE ALSO: Part, targets_for_face, build
+
+@@ expressions
+SUMMARY: VRM's 13 preset expressions, as mixtures of the morph targets
+DESCRIPTION:
+blink, blinkLeft, blinkRight; the five mouth shapes of lip sync, aa, ih, ee, ou, oh; happy (which blocks blinking while it shows), surprised, relaxed, sad, angry. Each lists the face's targets and their weights.
+PARAMETERS:
+cr: the creature; face_node: the Face mesh's node.
+RETURN VALUE:
+The expressions' preset dict, for VRMC_vrm.
+INNER: binds
+SEE ALSO: targets_for_face, build
+
+@@ vrm_meta
+SUMMARY: the name, the authors, the copyright and the licence
+DESCRIPTION:
+VRM 1.0's meta: "© Computational Classnotes · CC BY-NC-SA 4.0"; the VRM Public License 1.0 with CC BY-NC-SA 4.0: anyone may use the avatar, personally and non-commercially, with credit; redistribution and changes allowed under the same terms; no violent, sexual, political, religious, antisocial or hateful use.
+PARAMETERS:
+cr: the creature.
+RETURN VALUE:
+The meta dict.
+SEE ALSO: build
+
+@@ springs
+SUMMARY: the spring bones: ears and tail that sway
+DESCRIPTION:
+VRMC_springBone 1.0: one chain for Mochi's tail (soft: stiffness 0.9, a little gravity) and one for each ear (stiffer: 1.6, no gravity).
+PARAMETERS:
+cr: the creature; nid: the bones' node indices.
+RETURN VALUE:
+The VRMC_springBone dict.
+SEE ALSO: skeleton, build
+
+@@ build
+SUMMARY: the whole avatar
+SYNOPSIS: build(cr, thumb=None)
+DESCRIPTION:
+Materials, skeleton and skin, meshes; then VRMC_vrm (meta and licence with the thumbnail, the humanoid bones, first person with the face hidden from the wearer's own camera, look-at from between the eyes, the expressions) and VRMC_springBone. The output is byte for byte the same each time for the same input.
+PARAMETERS:
+cr: the creature, from mochi() or onigiri() (or a stage of one).
+thumb: the thumbnail's PNG bytes; none by default.
+RETURN VALUE:
+A GLB, ready to write().
+SEE ALSO: main, add_meshes, expressions
+
+@@ main
+SUMMARY: build mochi.vrm and onigiri.vrm
+SYNOPSIS: python3 tools/make-vrm.py [--thumbs DIR]
+DESCRIPTION:
+Writes art/vrm/mochi.vrm and art/vrm/onigiri.vrm, each with its thumbnail from DIR/mochi.png and DIR/onigiri.png when --thumbs is given (tools/vrm-figures.py draws them).
+EXAMPLE:
+python3 tools/vrm-figures.py --work /tmp/vrm-figures
+python3 tools/make-vrm.py --thumbs /tmp/vrm-figures/thumbs
+SEE ALSO: build, main(3vrmfig)

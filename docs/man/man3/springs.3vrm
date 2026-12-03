@@ -1,0 +1,21 @@
+.TH "SPRINGS" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+springs — the spring bones: ears and tail that sway
+.SH SYNOPSIS
+.nf
+springs(cr, nid)
+.fi
+.SH DESCRIPTION
+VRMC_springBone 1.0: one chain for Mochi's tail (soft: stiffness 0.9, a little gravity) and one for each ear (stiffer: 1.6, no gravity).
+.SH PARAMETERS
+cr: the creature; nid: the bones' node indices.
+.SH RETURN VALUE
+The VRMC_springBone dict.
+.SH SEE ALSO
+skeleton, build
+.SH SOURCE
+tools/make-vrm.py, line 577
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

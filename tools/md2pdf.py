@@ -24,6 +24,7 @@ pre { background: #f3f4f6; padding: 6pt 8pt; border-radius: 4pt; }
 pre code { padding: 0; }
 blockquote { border-left: 3px solid #fdba74; margin: 6pt 0; padding: 0 0 0 10pt; color: #374151; }
 ol, ul { padding-left: 18pt; }
+img { max-width: 100%; height: auto; }
 """
 
 async def pdf(html, out):

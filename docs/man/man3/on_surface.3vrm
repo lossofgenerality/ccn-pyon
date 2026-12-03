@@ -1,0 +1,23 @@
+.TH "ON_SURFACE" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+on_surface — a point on the front of Mochi's body, and its normal
+.SH SYNOPSIS
+.nf
+on_surface(cx, cy, rx, ry, rz, x, y, out=0.004)
+.fi
+.SH DESCRIPTION
+The point on the front of the ellipsoid (centre (cx, cy, 0), radii rx, ry, rz) above (x, y), lifted out along the normal by `out`, and the unit normal there (the ellipsoid's gradient). Where an eye, a cheek or the mouth is laid.
+.SH PARAMETERS
+cx, cy, rx, ry, rz: the body.
+x, y: where, seen from the front.
+out: how far out; 4 mm by default.
+.SH RETURN VALUE
+(point, normal).
+.SH SEE ALSO
+rot_to, mochi
+.SH SOURCE
+tools/make-vrm.py, line 173
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

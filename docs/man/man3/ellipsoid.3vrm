@@ -1,0 +1,24 @@
+.TH "ELLIPSOID" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+ellipsoid — a sphere stretched, turned and moved
+.SH SYNOPSIS
+.nf
+ellipsoid(c, r, R=np.eye(3), nu=40, nv=24)
+.fi
+.SH DESCRIPTION
+The unit sphere scaled by the radii r, turned by R and moved to the centre c. The normals are scaled by 1/r (the rule for normals under scaling), turned, and made unit length, so the light falls correctly on a squat ball. Mochi's body, the eyes, highlights, cheeks, mouths, feet and the orange dot are ellipsoids.
+.SH PARAMETERS
+c: the centre, (x, y, z) in metres.
+r: the radii (rx, ry, rz).
+R: a rotation, such as rot_to(normal); none by default.
+nu, nv: the grid, as for sphere().
+.SH RETURN VALUE
+(V, N, I).
+.SH SEE ALSO
+sphere, rot_to
+.SH SOURCE
+tools/make-vrm.py, line 84
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

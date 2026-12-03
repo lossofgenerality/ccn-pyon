@@ -1,0 +1,90 @@
+# The Pyon manual, section 3vrmfig: the pictures of the VRM write-up (tools/vrm-figures.py, Python, with three.js and three-vrm).
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ VIEWER | where: VIEWER = r"""
+SUMMARY: the viewer page that draws a .vrm with the real VRM loader
+SYNOPSIS: view.html?f=FILE.vrm&w=800&h=800&yaw=0&d=1.9&ty=.3&cy=.08&ex=blink:1&pose=legs&wire=1&skel=1&weights=1&plain=1&turn=80&at=7
+DESCRIPTION:
+A page, written into the work folder, that loads one .vrm with three.js and pixiv's three-vrm and draws it as its address says: the camera's turn (yaw, degrees), distance (d), the height looked at (ty) and the camera's height above it (cy); expressions (ex) by name and weight; a pose (legs: a stub foot up, the head and spine tilted); a wireframe over the model (wire); the skeleton with a red dot at each bone (skel); each vertex coloured by its bones mixed by their weights (weights); plain materials instead of toon (plain); or a quick turn of the model, photographed mid-turn at frame `at`, so that the spring bones show their lag (turn). It sets window.done when the picture is ready.
+NOTES:
+The bones' colours in the weights view: hips #e4572e, spine #f3a712, chest #a8c686, neck #669bbc, head #3f88c5, leftFoot #9b5de5, rightFoot #f15bb5, tail1 #00bbf9, tail2 #00f5d4, tail3 #8ac926, ear_L #ff595e, ear_R #ffca3a.
+SEE ALSO: shoot, setup
+
+@@ setup
+SUMMARY: the work folder, three.js and three-vrm, and the viewer
+DESCRIPTION:
+Makes the work folder, installs three and @pixiv/three-vrm there with npm (once), and writes the viewer page.
+PARAMETERS:
+work: the folder.
+SEE ALSO: VIEWER, serve
+
+@@ serve
+SUMMARY: serve the work folder on localhost
+PARAMETERS:
+work: the folder.
+port: 8791 by default.
+RETURN VALUE:
+The server, running in a background thread; shut it down when done.
+SEE ALSO: shoot
+
+@@ stage
+SUMMARY: a .vrm of one stage of a creature
+DESCRIPTION:
+Writes the creature with only the parts whose names begin with one of `keep`, such as ["Body", "Foot", "Ear"]: the pictures of Mochi and Onigiri part by part.
+PARAMETERS:
+cr: the creature; keep: name beginnings; name: the file's name; work: the folder.
+RETURN VALUE:
+The file's name.
+SEE ALSO: single, build(3vrm)
+
+@@ single
+SUMMARY: a .vrm holding one shape alone
+DESCRIPTION:
+One shape, on the hips, in one colour, with the full skeleton so that the VRM loader accepts it: the pictures of the building blocks.
+PARAMETERS:
+geo: (V, N, I); colour: '#rrggbb'; name: the file's name; work: the folder; mat: the material's key.
+RETURN VALUE:
+The file's name.
+SEE ALSO: stage
+
+@@ shoot
+SUMMARY: photograph each view in headless Chrome
+SYNOPSIS: await shoot(views, work, port=8791)
+DESCRIPTION:
+Opens the viewer for each (picture, address) in a headless Chrome (Playwright, with WebGL by SwiftShader), waits for window.done, and saves the picture. Stops with the loader's error if a file does not load.
+PARAMETERS:
+views: [(path of the picture, viewer address), …].
+work, port: as for serve().
+SEE ALSO: VIEWER, main
+
+@@ font
+SUMMARY: the font of the sheets
+DESCRIPTION:
+Noto Sans CJK, which draws English and Japanese alike; Pillow's own font when it is missing.
+PARAMETERS:
+size: in pixels; bold: True for bold.
+RETURN VALUE:
+A Pillow font.
+SEE ALSO: sheet
+
+@@ sheet
+SUMMARY: pictures side by side, with captions, a title and the copyright line
+SYNOPSIS: sheet(files, labels, cols, out, title, tw=420)
+PARAMETERS:
+files: the pictures; labels: their captions; cols: pictures in a row; out: the sheet's file; title: on top; tw: each picture's width.
+SEE ALSO: main
+
+@@ glb_diagram
+SUMMARY: a picture of a .glb file's layout, with its real sizes
+DESCRIPTION:
+Reads the file's chunk lengths and draws the header, the JSON chunk and the binary chunk, with what each holds.
+PARAMETERS:
+out: the picture; vrm_path: the .vrm to measure.
+SEE ALSO: write(3vrm)
+
+@@ main
+SUMMARY: every stage, every view, every sheet
+SYNOPSIS: python3 tools/vrm-figures.py [--work DIR]
+DESCRIPTION:
+Builds a .vrm for each building block and each stage of both creatures, photographs every view (shapes, stages, skeletons, skin weights, poses, expressions, plain and toon, the springs mid-turn, the 1024-pixel thumbnails) and lays out the thirteen sheets in docs/img/vrm/. The thumbnails go to DIR/thumbs, for make-vrm.py --thumbs. It takes about four minutes.
+SEE ALSO: main(3vrm), shoot, sheet

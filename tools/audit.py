@@ -110,5 +110,7 @@ for _n in ("mochi", "onigiri"):
           and "blink" in _js["extensions"]["VRMC_vrm"]["expressions"]["preset"] and "VRMC_springBone" in _js["extensions"]
           and "CC BY-NC-SA 4.0" in _js["extensions"]["VRMC_vrm"]["meta"]["copyrightInformation"])
 check("library: the way to the 3D models", 'href="art/vrm/mochi.vrm"' in lib)
+check("vrm write-up: md, html and pdf, its 13 figures, and in the library", all((ROOT / "docs" / f"how-mochi-and-onigiri-became-3d.{e}").exists() for e in ("md", "html", "pdf"))
+      and len(list((ROOT / "docs" / "img" / "vrm").glob("*.png"))) == 13 and 'href="docs/how-mochi-and-onigiri-became-3d.html"' in lib)
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)

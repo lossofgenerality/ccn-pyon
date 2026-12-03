@@ -1,0 +1,20 @@
+.TH "SHOOT" "3vrmfig" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+shoot — photograph each view in headless Chrome
+.SH SYNOPSIS
+.nf
+await shoot(views, work, port=8791)
+.fi
+.SH DESCRIPTION
+Opens the viewer for each (picture, address) in a headless Chrome (Playwright, with WebGL by SwiftShader), waits for window.done, and saves the picture. Stops with the loader's error if a file does not load.
+.SH PARAMETERS
+views: [(path of the picture, viewer address), …].
+work, port: as for serve().
+.SH SEE ALSO
+VIEWER, main
+.SH SOURCE
+tools/vrm-figures.py, line 134
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

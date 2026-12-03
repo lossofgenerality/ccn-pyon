@@ -1,0 +1,19 @@
+.TH "SETUP" "3vrmfig" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+setup — the work folder, three.js and three-vrm, and the viewer
+.SH SYNOPSIS
+.nf
+setup(work)
+.fi
+.SH DESCRIPTION
+Makes the work folder, installs three and @pixiv/three-vrm there with npm (once), and writes the viewer page.
+.SH PARAMETERS
+work: the folder.
+.SH SEE ALSO
+VIEWER, serve
+.SH SOURCE
+tools/vrm-figures.py, line 101
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,22 @@
+.TH "SPHERE" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+sphere — a unit sphere as a grid of triangles
+.SH SYNOPSIS
+.nf
+sphere(nu=40, nv=24)
+.fi
+.SH DESCRIPTION
+nu slices around and nv rings from top to bottom. The first and last column meet at the seam but stay separate vertices, so that the grid is regular; on a unit sphere each normal is the position itself. Onigiri's body starts as one, 64 by 40.
+.SH PARAMETERS
+nu: slices round; 40 by default.
+nv: rings top to bottom; 24 by default.
+.SH RETURN VALUE
+(V, N, I): positions, normals and triangles.
+.SH SEE ALSO
+ellipsoid, onigiri
+.SH SOURCE
+tools/make-vrm.py, line 66
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

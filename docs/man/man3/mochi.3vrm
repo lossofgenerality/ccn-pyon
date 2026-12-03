@@ -1,0 +1,23 @@
+.TH "MOCHI" "3vrm" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+mochi — Mochi, part by part
+.SH SYNOPSIS
+.nf
+mochi(s=1.0)
+.fi
+.SH DESCRIPTION
+The body (an ellipsoid skinned by height); the two stub feet on the foot bones; the ears (lathes leaning out, with pink insides) on their own bones; the tail (six points made smooth, a tube thinning to its tip) on its three bones; the face on the head: eyes with highlights laid on the body, cheeks, a smile, and a mouth 2 mm tall that the expressions open. Colours from Pyon's LOOKS.mochi.
+.SH PARAMETERS
+s: the scale; 1 for 0.64 m tall.
+.SH RETURN VALUE
+The creature, a dict: name, colours, parts, bones, targets, springs, eyes_y, height.
+.SH INNER HELPERS
+Defined inside it, and documented here: tail_w.
+.SH SEE ALSO
+onigiri, build, targets_for_face
+.SH SOURCE
+tools/make-vrm.py, line 229
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0
