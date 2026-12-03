@@ -11,6 +11,7 @@
 \newfontfamily\symfont{DejaVu Sans}[Scale=0.9]
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx}
+\usepackage[export]{adjustbox}
 \usepackage{booktabs,tabularx,array}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{subcaption}
@@ -22,6 +23,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{placeins}
+\usepackage{needspace}
 
 \definecolor{pyon}{HTML}{FA8F2B}
 \definecolor{ink}{HTML}{1E3A5F}
@@ -68,13 +70,13 @@ Draft of 2 December 2026
 \vspace{0.4em}
 \begin{abstract}
 \noindent
-Children of five or six can say what they want a character to do long before they can spell it, and most programming environments for them still ask for reading, nesting or both. We present Pyon (\jp{ぴょん}, ``the hop''), a picture language in which a child programs two friends, Mochi and Onigiri, by pressing keys. A story is a list of lines; a line is read left to right as \emph{who} acts, then numbers and lamps, then moves. The language has one rule: \emph{a line is done (numbers~\(\times\)~dice~\(\times\)~lamps) times}. Repetition is multiplication by 2 or 3; choice is multiplication by a lamp, a canned Boolean that reads the stage and is 1 when lit and 0 when dark; ``otherwise'' is the dark lamp \(1-c\); chance is a die that is 1 or 0. There is no \emph{if}, no bracket and no nesting, and the lines form an ordered monoid on which the numbers act as powers. A single further key, \emph{again}, turns a line into a guarded loop, the Kleene star of the line cut to one term by its lamps and to at most nine rounds by a ceiling, so that every program ends. Stories are read by PyonKernel, a public, stateless, read-only kernel of about two hundred lines of Wolfram Language in the CCN Cloud, which returns the lines it understood and every step to play; the phone page plays the steps on a stage or a \(6\times6\) square and reads the story itself, by the same rules, when offline. We describe the language, the interface on the phone, the kernel's design and code, five stories played in the live kernel and verified independently, and the safety design of a release that sends no messages, keeps nothing about the child and shows nothing but Pyon. Pyon~1.0a1 is released as a preview for grown-ups.
+Children of five or six can say what they want a character to do long before they can spell it, and most programming environments for them still ask for reading, nesting or both. We present Pyon (\jp{ぴょん}, ``the hop''), a picture language in which a child programs two friends, Mochi and Onigiri, by pressing keys. A story is a list of lines; a line is read left to right as \emph{who} acts, then numbers and lamps, then moves. The language has one rule: \emph{a line is done (numbers~\(\times\)~dice~\(\times\)~lamps) times}. Repetition is multiplication by 2 or 3; choice is multiplication by a lamp, a canned Boolean that reads the stage and is 1 when lit and 0 when dark; ``otherwise'' is the dark lamp \(1-c\); chance is a die that is 1 or 0. There is no \emph{if}, no bracket and no nesting, and the lines form an ordered monoid on which the numbers act as powers. A single further key, \emph{again}, turns a line into a guarded loop, the Kleene star of the line cut to one term by its lamps and to at most nine rounds by a ceiling, so that every program ends. Stories are read by PyonKernel, a public, stateless, read-only kernel of about two hundred lines of Wolfram Language in the CCN Cloud, which returns the lines it understood and every step to play; the phone page plays the steps on a stage or a \(6\times6\) square and reads the story itself, by the same rules, when offline. We describe the language, the interface on the phone, the kernel's design and code, five stories played in the live kernel and verified independently, and the safety design of a release that sends no messages, keeps nothing about the child and shows nothing but Pyon. Pyon~1.0a1 is released as a preview for grown-ups. A companion notebook, \emph{Pyon Codexplained}, runs the kernel's own code cell by cell beside the ideas it implements.
 \end{abstract}
 
 \noindent\textbf{Keywords:} programming for young children; visual programming languages; pictographic keypads; conditionals without \emph{if}; monoid actions; guarded loops; Kleene algebra with tests; progressive web applications; privacy by design; Wolfram Language.
 
 \medskip
-\noindent\textbf{Availability.} The game runs at \url{https://lossofgenerality.github.io/ccn-pyon/}, with a welcome page for children and parents at \url{https://lossofgenerality.github.io/ccn-pyon/welcome.html}. The page, the kernel notebook, the documents and this paper's sources are at \url{https://github.com/lossofgenerality/ccn-pyon}. The kernel answers at \url{https://www.wolframcloud.com/obj/ccn/PyonKernel}.
+\noindent\textbf{Availability.} The game runs at \url{https://lossofgenerality.github.io/ccn-pyon/}, with a welcome page for children and parents at \url{https://lossofgenerality.github.io/ccn-pyon/welcome.html}. The notebook \emph{Pyon Codexplained} is at \url{https://lossofgenerality.github.io/ccn-pyon/notebooks/Pyon-Codexplained.nb}, and every paper, notebook and guide is listed at \url{https://lossofgenerality.github.io/ccn-pyon/library.html}. The page, the kernel notebook, the documents and this paper's sources are at \url{https://github.com/lossofgenerality/ccn-pyon}. The kernel answers at \url{https://www.wolframcloud.com/obj/ccn/PyonKernel}.
 
 \section{Background}
 
@@ -91,6 +93,7 @@ Children of five or six can say what they want a character to do long before the
 \item PyonKernel, the reader in the CCN Cloud, whose whole grammar is a table of keys and one reading loop; its design and its code (Section~\ref{sec:kernel}).
 \item Five stories played in the live kernel and checked by an independent replay (Section~\ref{sec:stories}), and the release's verification (Section~\ref{sec:verification}).
 \item A safety design for a children's product that sends no messages, keeps nothing and shows nothing but itself (Section~\ref{sec:safety}).
+\item \emph{Pyon Codexplained}, a notebook that explains the language by running the kernel's own construction code, cell by cell (Section~\ref{sec:codexplained}).
 \end{enumerate}
 
 \section{The language}\label{sec:language}
@@ -507,11 +510,12 @@ A release audit, run before every publication, checks these properties in the bu
 \toprule
 What is checked & Result\\
 \midrule
-Release audit of the built page and welcome page (\code{tools/audit.py}): the security policy, connections only to the kernel's account \code{ccn}, no external resources, no storage, the build stamped alike in page and service worker, Install, Update and the promises present & 42 of 42\\
+Release audit of the built page and welcome page (\code{tools/audit.py}): the security policy, connections only to the kernel's account \code{ccn}, no external resources, no storage, the build stamped alike in page and service worker, Install, Update and the promises present, the library's links, and no public page linking the private operations papers & 48 of 48\\
 Kernel, as a stranger, read only: \code{ping} and the stories of Section~\ref{sec:stories}, including again's four rounds and the ceiling & as quoted\\
 Independent replay, written from the user guide's rules alone, of every deterministic story of Section~\ref{sec:stories} (six plays) & identical steps\\
 Dice: \code{times} = 1 exactly when \code{dice} = \code{[1]}, seven plays & 7 of 7\\
 Every code line quoted in Section~\ref{sec:kernel}, compared with the deployed cell & all found\\
+Pyon Codexplained's reader against the live kernel, the six deterministic plays of Section~\ref{sec:stories} & 6 of 6 agree\\
 Live site and the owner's archive, compared byte for byte with the repository after each publication & by SHA-256\\
 \bottomrule
 \end{tabularx}
@@ -522,6 +526,41 @@ Live site and the owner's archive, compared byte for byte with the repository af
 Table~\ref{tab:checks} gathers the checks. The independent replay is the strongest of them: a separate program written from the user guide's statement of the rules, not from either reader's code, reproduced the kernel's steps, rounds and positions for every play except the dice, whose answers were checked against their own reported draws. Writing the paper also found two faults, both now recorded. The kernel's \code{pyon} field, which writes each line back in stand-ins, leaves out the die: \code{⚑ Mochi ❤;} for a line with \E{dice}. The reading and the draw are correct; only the echo omits it, because the \code{StringRiffle} that builds it has no term for the dice, and the correction is one term in the next deployment. And taking the phone screens for Figure~\ref{fig:corner} showed that the corner's version line was written before the build was known and read ``build unbuilt''; it was corrected in the page before this draft.
 
 \FloatBarrier
+\needspace{14\baselineskip}
+\section{Pyon Codexplained: the notebook}\label{sec:codexplained}
+
+\begin{center}
+\fcolorbox{pyon}{pyon!8}{\parbox{0.86\textwidth}{\centering\emph{\textbf{codexplain}: code explain, as in explain something by its construction code.}}}
+\end{center}
+
+This paper explains Pyon in prose and quotes its kernel. Its companion, the Wolfram notebook \emph{Pyon Codexplained} (\code{notebooks/Pyon-Codexplained.nb}, 135 cells, with a printed copy as a PDF), explains Pyon the other way round: by its construction code. Each idea of the language is stated in a text cell and then shown working in the cells that follow. The definitions in those cells are PyonKernel's own, copied line for line from the cell deployed in the CCN Cloud on 2 December 2026 at 02:40~UTC. They are run in the reader's own kernel, so every story can be tried and every rule changed (Figure~\ref{fig:codexplained}).
+
+The notebook has ten sections:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The idea}: the one rule, a line is a product, as a two-line function.
+\item \textbf{The keys}: the kernel's tables of keys, who acts and lamps, with every code point, stand-in and word.
+\item \textbf{Reading a line}: the lookup tables, and \code{readLine} reading the longest key first.
+\item \textbf{The stage and the lamps}: \code{square}, \code{place} and \code{lampValue}, with a table of readings.
+\item \textbf{Reading a story}: \code{pyonRead}, and the five stories of Section~\ref{sec:stories}, together with again~\(\times3\) and the dice over two thousand plays.
+\item \textbf{Watching a story}: Mochi and Onigiri drawn on the square at every step, a slider, and a box in which a reader writes a story of their own.
+\item \textbf{The algebra, checked}: the monoid laws, the \emph{otherwise} that always totals one, and again as a star cut at nine.
+\item \textbf{The kernel around the reader}: the account guard, the web API, the door and the two modes, shown for reading and never evaluated.
+\item \textbf{The live kernel, read only}: the six deterministic plays compared with the CCN Cloud's answers; all six agree.
+\item \textbf{Where to go next}.
+\end{enumerate}
+Nothing in the notebook deploys anything or writes to the CCN Cloud; the one cell that reaches the network only reads.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-01.jpg}\caption{The opening, with \emph{codexplain}.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-08.jpg}\caption{\code{lampValue} and its readings.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-15.jpg}\caption{Your own story, step by step.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-18.jpg}\caption{The live kernel compared.}\end{subfigure}
+\caption{Four pages of \emph{Pyon Codexplained}, printed from the notebook.}
+\label{fig:codexplained}
+\end{figure}
+
+\FloatBarrier
 \section{Discussion and limitations}
 
 The claim of this paper is a design claim: that sequence, choice and repetition can be given to young children with one rule and no nesting, and that the rule can be read by a kernel small enough to be checked line by line. We have not yet measured what children learn from Pyon. The release is a preview for grown-ups precisely so that such a study, and the regulatory review, come before children use it alone.
@@ -530,7 +569,7 @@ The product rule has costs. A child cannot write \emph{if near, jump twice, othe
 
 \section{Conclusion}
 
-Pyon teaches three ideas, sequence, choice and repetition, through one rule, a line is a product, in one alphabet of pictures. Making the condition a number removed the \emph{if} and the brackets together; making the loop one more factor kept the rule whole; and the ceiling on every loop kept every program finite. The rule made the kernel small: a table of keys and one reading loop, which a reader of this paper can check against the stories it plays. Two friends on a phone, a lamp that lights when they stand side by side, and a loop that ends when Mochi reaches the wall are enough to carry the algebra of programs to a child who cannot yet read.
+Pyon teaches three ideas, sequence, choice and repetition, through one rule, a line is a product, in one alphabet of pictures. Making the condition a number removed the \emph{if} and the brackets together; making the loop one more factor kept the rule whole; and the ceiling on every loop kept every program finite. The rule made the kernel small: a table of keys and one reading loop, which a reader of this paper can check against the stories it plays. The notebook \emph{Pyon Codexplained} lets a reader check this by running the kernel's own code. Two friends on a phone, a lamp that lights when they stand side by side, and a loop that ends when Mochi reaches the wall are enough to carry the algebra of programs to a child who cannot yet read.
 
 \vspace{1em}
 \noindent{\small © Computational Classnotes · CC BY-NC-SA 4.0}

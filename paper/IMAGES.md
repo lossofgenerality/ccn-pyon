@@ -6,9 +6,9 @@
 
 **Pyon** (ぴょん) is a picture language for children. A child presses picture keys to write a story, and two friends play it: **Mochi** (もち), a soft round rice cake with cat ears, and **Onigiri** (おにぎり), a rice ball in a seaweed coat. The game is at https://lossofgenerality.github.io/ccn-pyon/.
 
-This folder holds 87 images:
+This folder holds 91 images:
 
-1. **`figures/`**: 40 phone screens.
+1. **`figures/`**: 40 phone screens, and 4 pages of the notebook Pyon Codexplained (`nb-…`).
 2. **`keys/`**: 46 pictures, 29 of them the game's keys and 17 emoji.
 3. **`ccn-brand-stacked.png`**: the Computational Classnotes logo.
 
@@ -74,6 +74,17 @@ This folder holds 87 images:
 | `ex5b-00900.jpg` | ⚑ again home にゃ ; (while at home, say にゃ) | 💡 = 1: Mochi is at home. | Figure 11a |
 | `ex5b-02700.jpg` | the same | Round "two": にゃ does not move Mochi, so home stays lit. | Figure 11b |
 | `ex5b-15000.jpg` | the same | The ceiling: after nine rounds the loop stops and Mochi is dizzy (💫 9!). | Figure 11c |
+
+## 3b. The notebook (`figures/nb-…`)
+
+These are pages printed from the notebook *Pyon Codexplained* (`notebooks/Pyon-Codexplained.pdf`), added on 3 December 2026.
+
+| File | What it shows | In the paper |
+|---|---|---|
+| `nb-01.jpg` | The notebook's opening: the CCN logo, the title, and the line "codexplain: code explain, as in explain something by its construction code." | Figure 12a |
+| `nb-08.jpg` | `lampValue`, the kernel's own code, and the table of lamp readings it gives. | Figure 12b |
+| `nb-15.jpg` | Writing your own story and playing it step by step on the square. | Figure 12c |
+| `nb-18.jpg` | The live kernel compared, read only: all six stories agree. | Figure 12d |
 
 ## 4. The keys (`keys/`)
 
