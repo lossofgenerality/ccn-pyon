@@ -1,0 +1,17 @@
+.TH "NOSPACE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+noSpace — say that no program space is open
+.SH SYNOPSIS
+.nf
+noSpace()
+.fi
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+openSpace
+.SH SOURCE
+src/pyon.html, line 943
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

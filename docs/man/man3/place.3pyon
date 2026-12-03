@@ -1,0 +1,22 @@
+.TH "PLACE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+place — stand a creature on a square
+.SH SYNOPSIS
+.nf
+place(c, sq)
+.fi
+.SH DESCRIPTION
+Moves the creature's element onto the square. When the other creature stands on the same square, the two stand side by side, Mochi a little to the left and Onigiri a little to the right.
+.SH PARAMETERS
+c: the creature.
+sq: the square, [x, y].
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+centre, walk, layout
+.SH SOURCE
+src/pyon.html, line 434
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

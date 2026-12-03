@@ -1,0 +1,17 @@
+.TH "ONPLAY" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+onPlay — ▶: read the story and play it; ■: stop
+.SH SYNOPSIS
+.nf
+(the click on ▶)
+.fi
+.SH DESCRIPTION
+When playing, a tap stops. Otherwise, with at least one move in the strip, it stops anything still going, shows ■, and queues a job: read the story, play the reading, show dizzy if again hit its ceiling, let Onigiri cheer, and put ▶ back.
+.SH SEE ALSO
+read, playResult, dizzy, cheer, stopAll
+.SH SOURCE
+src/pyon.html, line 816
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

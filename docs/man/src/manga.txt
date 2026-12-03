@@ -1,0 +1,265 @@
+# The Pyon manual, section 3manga: the manga ぴょん！ PYON! (src/manga.html, built into manga.html).
+# The pages of the book are written with the small functions below; each returns HTML as a string.
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ st
+SUMMARY: a position, carried in a data-s attribute
+DESCRIPTION:
+The page's security policy refuses style attributes in the markup, so each position is written as data-s="…" and copied into the element's style by the script when the book opens. Quotation marks are escaped.
+PARAMETERS:
+s: CSS declarations, such as "left:8px;top:10px"; empty for none.
+RETURN VALUE:
+' data-s="…"', or "".
+SEE ALSO: P, B, letter
+
+@@ P
+SUMMARY: a panel
+PARAMETERS:
+area: its grid area on the page, such as "a".
+cls: its look: "tn" (dots), "focus" (focus lines), "spd" (speed lines), "flash", "night", "grad", "blk", "bare" (no frame) or none.
+html: what is in it.
+RETURN VALUE:
+The panel's HTML.
+SEE ALSO: G, PAGE
+
+@@ G
+SUMMARY: a page's grid of panels
+DESCRIPTION:
+The panels are read from right to left, so the first is at the top right.
+PARAMETERS:
+tpl: the CSS grid template, such as 'grid-template:"b a" 1fr "c c" 1fr/1fr 1fr'.
+html: the panels.
+RETURN VALUE:
+The grid's HTML.
+SEE ALSO: P, PAGE
+
+@@ grow
+SUMMARY: size a bubble for its words
+DESCRIPTION:
+Drops the height of a bubble's position, so that the bubble is as tall as its words need, and widens it by 30 %, for the larger lettering.
+PARAMETERS:
+pos: the position.
+RETURN VALUE:
+The new position.
+SEE ALSO: B, TH
+
+@@ B
+SUMMARY: a speech bubble
+PARAMETERS:
+t: the words, in HTML; <small> for the Japanese under the English.
+pos: where it is drawn first (letter() then moves it to the nearest free place).
+cls: its tail: "tl", "tr" or "tu"; "tn0" for none. letter() points it at the speaker.
+RETURN VALUE:
+The bubble's HTML.
+SEE ALSO: TH, SH, grow, letter
+
+@@ SH
+SUMMARY: a shout: a spiky bubble
+PARAMETERS:
+t: the words.
+pos: its position and size.
+RETURN VALUE:
+The HTML.
+SEE ALSO: B
+
+@@ TH
+SUMMARY: a thought: a cloud with a trail of little bubbles
+PARAMETERS:
+t: the words.
+pos: its position.
+RETURN VALUE:
+The HTML.
+SEE ALSO: B
+
+@@ N
+SUMMARY: a caption box
+PARAMETERS:
+t: the words.
+pos: its position.
+cls: "inv" for white on black, "v" for vertical; none by default.
+RETURN VALUE:
+The HTML.
+SEE ALSO: L
+
+@@ L
+SUMMARY: a lesson box, marked まとめ
+PARAMETERS:
+t: the lesson.
+pos: its position.
+RETURN VALUE:
+The HTML.
+SEE ALSO: N
+
+@@ X
+SUMMARY: a sound effect in kana, with its meaning beneath
+PARAMETERS:
+jp: the sound, such as ぴょん.
+en: its meaning in English, shown small; none for no gloss.
+pos: its position (a rotation may be added).
+cls: "s", "l" or "xl" for its size; "w" for blue on black; "v" for vertical.
+RETURN VALUE:
+The HTML.
+SEE ALSO: letter
+
+@@ C
+SUMMARY: Mochi, Onigiri or both, in a pose
+DESCRIPTION:
+Draws a pose of art/poses.svg; a single creature is drawn 1.45 times the given width, the two together 1.25 times.
+PARAMETERS:
+pose: such as "mochi-jump" or "both-friends".
+w: its width before the enlargement, in pixels.
+pos: its position.
+cls: "flipx" to face the other way; none by default.
+RETURN VALUE:
+The SVG.
+SEE ALSO: letter
+
+@@ K
+SUMMARY: one Pyon key picture
+PARAMETERS:
+id: the key, such as "jump".
+RETURN VALUE:
+The SVG, using the game's own key picture.
+SEE ALSO: CODE, BK
+
+@@ CODE
+SUMMARY: a box of real Pyon code, in colour
+DESCRIPTION:
+Draws a line of keys with the game's own pictures, marked ぴょんコード. "F" is the green flag ⚑; "x2", "x3" and "0" are numbers; ">", "<", "^" and "v" are the arrows; ";" ends a line.
+PARAMETERS:
+toks: the keys, such as ['F', 'x2', 'up', 'jump', 'up'].
+pos: its position.
+cls: "big" or "sm" for its size; none by default.
+RETURN VALUE:
+The HTML, readable aloud as "Pyon code: …".
+SEE ALSO: K
+
+@@ BK
+SUMMARY: one large key, as a picture on the page
+PARAMETERS:
+id: the key.
+w: its width and height.
+pos: its position (a rotation may be added).
+RETURN VALUE:
+The SVG.
+SEE ALSO: K
+
+@@ KIRA
+SUMMARY: a sparkle
+PARAMETERS:
+pos: its position.
+ch: the sparkle; ✦ by default.
+RETURN VALUE:
+The HTML.
+
+@@ foot
+SUMMARY: a page's footer: the copyright line and the page number
+PARAMETERS:
+n: the page number, such as "— 7 —".
+RETURN VALUE:
+The HTML.
+SEE ALSO: PAGE
+
+@@ PAGE
+SUMMARY: one page of the book
+PARAMETERS:
+label: its name in the page list.
+cls: "bw" or "col" for its paper.
+html: its grid.
+n: its page number.
+RETURN VALUE:
+The page's HTML.
+SEE ALSO: G, foot, show
+
+@@ SQ
+SUMMARY: the square of six by six, drawn
+DESCRIPTION:
+The Pyon square with the creatures on it, paw prints, home squares and walls; columns and rows count from 0 at the top left.
+PARAMETERS:
+actors: [pose, column, row, size?] for each creature.
+paws: [column, row, colour?] for each paw print.
+opt.home: the home squares; opt.wall: walls, [column, row, "r" or "l"]; opt.n: the size; 6 by default.
+RETURN VALUE:
+The SVG.
+SEE ALSO: CUBES
+
+@@ CUBES
+SUMMARY: islands of cubes, drawn as in Kirakira Hop · Cubes
+DESCRIPTION:
+The same oblique view as the game: rows from the nearest, each a string in which '.' is sky and a digit a stack of that height. Empty floor squares are dashed; a creature stands on a top face.
+PARAMETERS:
+rows: such as ['..1..', '..2..', '33333'].
+hero: [x, z, pose, lift?], or none.
+opt.meadow: true to draw the last row as the meadow; opt.paws: [x, z] for each paw print.
+RETURN VALUE:
+The SVG.
+INNER: Pp
+SEE ALSO: SQ, draw(3cubes)
+
+@@ letter | where: (function letter()
+SUMMARY: place every bubble, caption and sound in its panel
+SYNOPSIS: (runs once, when the book opens)
+DESCRIPTION:
+For each panel it finds Mochi and Onigiri (the drawn part of each pose, not its empty margins), the code boxes, the buttons and the squares, and then moves each bubble, caption and sound to the free place nearest where it was drawn, trying every place six pixels apart: the cost of a place is how much it covers the creatures and code (weighted heavily), the squares (lightly) and the lettering already placed, plus how far it moved. Each speech bubble's tail is then pointed at the nearest creature: up when the creature is above, otherwise down to its left or right. This is why no bubble covers a speaker, whatever the size of the lettering.
+INNER: box, body, cut
+SEE ALSO: B, st
+
+@@ row
+SUMMARY: one row of the cheat sheet: a key and what it does
+PARAMETERS:
+k: the key; "F" for the flag.
+t: what it does.
+RETURN VALUE:
+The HTML.
+SEE ALSO: K
+
+@@ hideFar
+SUMMARY: hide the pages far from the open one
+DESCRIPTION:
+Only the open page and its two neighbours are shown, so that a phone has little to draw.
+RETURN VALUE:
+Nothing.
+SEE ALSO: show
+
+@@ show
+SUMMARY: open a page
+DESCRIPTION:
+Turns the pages before it over to the right (the spine is on the right, as in a Japanese book), with the page-turn shadow; updates the count, the buttons, the page list and the address (#pN).
+PARAMETERS:
+n: the page, from 0.
+RETURN VALUE:
+Nothing.
+SEE ALSO: hideFar, turnByTap, turnBySwipe, turnByKey
+
+@@ turnByTap | where: stage.addEventListener('click'
+SUMMARY: a tap turns the page: the left half is next
+SYNOPSIS: (a click on the page)
+DESCRIPTION:
+A manga reads from right to left: a tap on the left half opens the next page and one on the right half the page before. Links are not taken for turns, and nothing turns while the page is zoomed or just after a swipe.
+SEE ALSO: show, turnBySwipe
+
+@@ turnBySwipe | where: stage.addEventListener('touchstart'
+SUMMARY: a swipe to the right turns to the next page
+SYNOPSIS: (a swipe across the page)
+DESCRIPTION:
+A swipe of at least 45 pixels, more across than down: to the right for the next page, to the left for the one before. When the page is zoomed, a swipe turns only at the edge of the zoomed view.
+SEE ALSO: show, turnByTap
+
+@@ turnByKey | where: addEventListener('keydown'
+SUMMARY: the keyboard turns the pages
+SYNOPSIS: (← or the space bar: next; →: back)
+SEE ALSO: show
+
+@@ fit
+SUMMARY: scale the book to the screen
+DESCRIPTION:
+The page is 640 by 960; it is scaled to fit the space above the bar, keeping its shape.
+RETURN VALUE:
+Nothing.
+SEE ALSO: show
+
+@@ showRelease
+SUMMARY: show Install and Update under the book
+RETURN VALUE:
+Nothing.
+SEE ALSO: start(3release), hasNewer(3release)

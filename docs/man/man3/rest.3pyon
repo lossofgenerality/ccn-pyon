@@ -1,0 +1,21 @@
+.TH "REST" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+rest — bring a creature back to rest
+.SH SYNOPSIS
+.nf
+rest(c)
+.fi
+.SH DESCRIPTION
+Hides its bubble and takes off every passing look: running, sleeping and dizzy.
+.SH PARAMETERS
+c: the creature, as made by actor().
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+say, stopAll
+.SH SOURCE
+src/pyon.html, line 410
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

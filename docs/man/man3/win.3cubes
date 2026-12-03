@@ -1,0 +1,22 @@
+.TH "WIN" "3cubes" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+win — home: count the stars
+.SH SYNOPSIS
+.nf
+win(fl, pos)
+.fi
+.SH DESCRIPTION
+Three stars at par or fewer keys, two within two more, otherwise one; keeps the best stars and flowers of the level, and shows them with Try again and Next level (or All levels after the last).
+.SH PARAMETERS
+fl: the Shizuku flowers gathered.
+pos: where the creature stands, to show it happy there.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+keyCount, store, load
+.SH SOURCE
+src/cubes.html, line 314
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

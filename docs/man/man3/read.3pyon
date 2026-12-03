@@ -1,0 +1,22 @@
+.TH "READ" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+read — read a story, in the CCN Cloud or in the page
+.SH SYNOPSIS
+.nf
+read(text, tok)
+.fi
+.SH DESCRIPTION
+When the CCN Cloud is chosen, Mochi shows ☁ … while PyonKernel reads. When it does not answer, Mochi shows 📱 and the page reads the story itself by the same rules, so that play goes on offline; the notes say so.
+.SH PARAMETERS
+text: the story.
+tok: the play's token; a newer play (or ■) makes this one stop showing things.
+.SH RETURN VALUE
+A promise of the reading.
+.SH SEE ALSO
+readInCloud, readInPage, then
+.SH SOURCE
+src/pyon.html, line 642
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

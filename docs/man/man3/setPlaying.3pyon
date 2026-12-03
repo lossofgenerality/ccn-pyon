@@ -1,0 +1,19 @@
+.TH "SETPLAYING" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+setPlaying — show ▶ or ■
+.SH SYNOPSIS
+.nf
+setPlaying(on)
+.fi
+.SH PARAMETERS
+on: true while a story plays; the button is then ■ and stops it.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+onPlay, stopAll
+.SH SOURCE
+src/pyon.html, line 723
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

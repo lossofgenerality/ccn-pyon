@@ -1,0 +1,21 @@
+.TH "TILE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+tile — make one tile of the strip
+.SH SYNOPSIS
+.nf
+tile(id, cls = "", who = "mochi")
+.fi
+.SH PARAMETERS
+id: the key.
+cls: more class names; none by default.
+who: who acts in the line, for the key's picture.
+.SH RETURN VALUE
+A new div holding the key's picture.
+.SH SEE ALSO
+draw, artOf
+.SH SOURCE
+src/pyon.html, line 511
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

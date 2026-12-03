@@ -1,0 +1,19 @@
+.TH "SOUNDSON" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+soundsOn — whether the grown-ups' corner has Sounds switched on
+.SH SYNOPSIS
+.nf
+soundsOn()
+.fi
+.SH DESCRIPTION
+Reads the Sounds box in the grown-ups' corner. Every sound and every spoken word asks it first, so that the app is silent unless a grown-up has chosen otherwise.
+.SH RETURN VALUE
+true or false.
+.SH SEE ALSO
+tone, speak
+.SH SOURCE
+src/pyon.html, line 329
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,19 @@
+.TH "GOHOME" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+goHome — walk both creatures home before a story plays
+.SH SYNOPSIS
+.nf
+goHome()
+.fi
+.SH DESCRIPTION
+Wipes the paw prints, walks each creature that is away back to its home square, and wipes the prints of that walk, so that every story starts from the same squares.
+.SH RETURN VALUE
+A promise that settles when both are home.
+.SH SEE ALSO
+home, walk, playResult
+.SH SOURCE
+src/pyon.html, line 487
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

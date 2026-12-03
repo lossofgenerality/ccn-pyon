@@ -1,0 +1,17 @@
+.TH "PYONACCOUNTOF" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+pyonAccountOf — where PyonKernel would be deployed
+.SH SYNOPSIS
+.nf
+pyonAccountOf()
+.fi
+.SH RETURN VALUE
+The address of the cloud object PyonKernel in the account signed in, or "" when there is none.
+.SH SEE ALSO
+pyonWrongAccount, PyonKernel
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 38 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

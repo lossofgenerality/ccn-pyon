@@ -1,0 +1,19 @@
+.TH "WAKE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+wake — start the sound engine on the first touch
+.SH SYNOPSIS
+.nf
+wake()
+.fi
+.SH DESCRIPTION
+Browsers allow sound only after a person touches the page. wake() makes the Web Audio context on the first touch, or resumes it if the browser suspended it, so that the creatures' voices can play. It is called by every key, tab and control.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+tone, press
+.SH SOURCE
+src/pyon.html, line 330
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

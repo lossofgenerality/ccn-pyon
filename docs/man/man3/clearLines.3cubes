@@ -1,0 +1,15 @@
+.TH "CLEARLINES" "3cubes" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+clearLines — 🗑 Clear: start the program again
+.SH SYNOPSIS
+.nf
+(the click on 🗑 Clear)
+.fi
+.SH SEE ALSO
+backKey
+.SH SOURCE
+src/cubes.html, line 230
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

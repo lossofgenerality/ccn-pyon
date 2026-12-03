@@ -1,0 +1,19 @@
+.TH "KEYART" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+keyArt — make the keypad show who acts in the current line
+.SH SYNOPSIS
+.nf
+keyArt()
+.fi
+.SH DESCRIPTION
+Changes every key's picture, and the tricks tab, to the creature who acts in the line being written.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+artOf, draw, whoOf
+.SH SOURCE
+src/pyon.html, line 518
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

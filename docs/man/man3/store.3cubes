@@ -1,0 +1,19 @@
+.TH "STORE" "3cubes" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+store — keep the player's progress on the device
+.SH SYNOPSIS
+.nf
+store()
+.fi
+.SH DESCRIPTION
+Writes who plays and each level's best stars and flowers to the device's storage, under kirakira-cubes. Nothing leaves the device; where storage is refused, play goes on without it.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+win, menu
+.SH SOURCE
+src/cubes.html, line 141
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

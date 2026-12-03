@@ -1,0 +1,21 @@
+.TH "READLINE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+readLine — read one line of Pyon text
+.SH SYNOPSIS
+.nf
+readLine(text)
+.fi
+.SH DESCRIPTION
+Reads from left to right: numbers (2, ×2 and 2x are twice; none is once), then the longest key, stand-in or word that fits (so "jump" before "j"), then a loose word. It collects who, numbers, moves, lamps, dice and again; filler words such as "please" and "then" are passed over, and any other word is kept as unknown. The same rules as the kernel's readLine.
+.SH PARAMETERS
+text: one line, without its ;.
+.SH RETURN VALUE
+{ who, nums, acts, lamps, dice, again, unknown }.
+.SH SEE ALSO
+readInPage, readLine(3kernel)
+.SH SOURCE
+src/pyon.html, line 580
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

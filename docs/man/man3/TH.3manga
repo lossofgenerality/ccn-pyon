@@ -1,0 +1,20 @@
+.TH "TH" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+TH — a thought: a cloud with a trail of little bubbles
+.SH SYNOPSIS
+.nf
+TH(t, pos)
+.fi
+.SH PARAMETERS
+t: the words.
+pos: its position.
+.SH RETURN VALUE
+The HTML.
+.SH SEE ALSO
+B
+.SH SOURCE
+src/manga.html, line 199
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

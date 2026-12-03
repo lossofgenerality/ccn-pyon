@@ -1,0 +1,21 @@
+.TH "STEPSWITHLAMPS" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+stepsWithLamps — the steps, with an empty step for each line that did not happen
+.SH SYNOPSIS
+.nf
+stepsWithLamps(res)
+.fi
+.SH DESCRIPTION
+A line whose lamps or dice read 0 has no steps; an empty step is put in its place, so that its lamps are still shown reading 0.
+.SH PARAMETERS
+res: the reading.
+.SH RETURN VALUE
+An array of steps.
+.SH SEE ALSO
+playResult
+.SH SOURCE
+src/pyon.html, line 693
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

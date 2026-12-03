@@ -1,0 +1,23 @@
+.TH "PLACE" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+place — where one arrow takes a creature
+.SH SYNOPSIS
+.nf
+place(at_List, move_String, g_Integer)
+.fi
+.SH DESCRIPTION
+One square up, down, left or right, clipped to the grid: at a wall the creature stays, and pyonRead() marks it as bumped.
+.SH PARAMETERS
+at: {x, y}.
+move: "up", "down", "left" or "right".
+g: the size of the grid.
+.SH RETURN VALUE
+The new square.
+.SH SEE ALSO
+pyonRead
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 131 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

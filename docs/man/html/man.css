@@ -1,0 +1,19 @@
+/* the Pyon manual, in the style of a Linux man page. © Computational Classnotes · CC BY-NC-SA 4.0 */
+:root{color-scheme:light dark;--fg:#1d1b20;--bg:#fdfcf8;--dim:#6c6470;--a:#5b3fb3}
+@media (prefers-color-scheme:dark){:root{--fg:#e9e4ee;--bg:#17151a;--dim:#a49cab;--a:#b9a4ff}.logo{background:#fff;border-radius:8px;padding:4px}}
+html{background:var(--bg);color:var(--fg)}
+body{margin:0 auto;max-width:860px;padding:18px 20px 40px;font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace}
+.logo{width:160px;display:block;margin-bottom:10px}
+.hl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.hl span:nth-child(2){font-weight:400;color:var(--dim)}
+h2{font-size:15px;margin:22px 0 4px;font-weight:800;letter-spacing:.02em}
+.sec{margin-left:7ch}
+.sec p{margin:0 0 10px;white-space:pre-line}
+pre{margin:0 0 10px;white-space:pre-wrap;font:inherit;font-weight:700}
+a{color:var(--a)}
+code{font:inherit;font-weight:700}
+table{border-collapse:collapse}td{padding:1px 10px 1px 0;vertical-align:top}td:first-child{white-space:nowrap}
+footer{margin-top:28px;border-top:1px solid var(--dim);padding-top:8px}
+nav{display:flex;justify-content:space-between;margin-top:10px}
+@media (max-width:600px){.sec{margin-left:3ch}body{font-size:14px}}
+@media print{body{max-width:none}a{color:inherit}nav{display:none}}

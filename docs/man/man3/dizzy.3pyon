@@ -1,0 +1,22 @@
+.TH "DIZZY" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+dizzy — show that again reached its ceiling
+.SH SYNOPSIS
+.nf
+dizzy(res, tok)
+.fi
+.SH DESCRIPTION
+When a line's again stopped after nine rounds with its lamps still lit, the one who acted is dizzy for a moment and says 💫 9!.
+.SH PARAMETERS
+res: the reading.
+tok: the play's token.
+.SH RETURN VALUE
+A promise.
+.SH SEE ALSO
+readInPage, playResult
+.SH SOURCE
+src/pyon.html, line 655
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

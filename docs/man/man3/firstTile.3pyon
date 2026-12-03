@@ -1,0 +1,19 @@
+.TH "FIRSTTILE" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+firstTile — the first move of a program, for its slot's picture
+.SH SYNOPSIS
+.nf
+firstTile(text)
+.fi
+.SH PARAMETERS
+text: Pyon text.
+.SH RETURN VALUE
+The id of its first move, else of its first lamp, else null.
+.SH SEE ALSO
+spaceKeys
+.SH SOURCE
+src/pyon.html, line 922
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

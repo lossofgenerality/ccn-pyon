@@ -1,0 +1,22 @@
+.TH "X" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+X — a sound effect in kana, with its meaning beneath
+.SH SYNOPSIS
+.nf
+X(jp, en, pos, cls = '')
+.fi
+.SH PARAMETERS
+jp: the sound, such as ぴょん.
+en: its meaning in English, shown small; none for no gloss.
+pos: its position (a rotation may be added).
+cls: "s", "l" or "xl" for its size; "w" for blue on black; "v" for vertical.
+.SH RETURN VALUE
+The HTML.
+.SH SEE ALSO
+letter
+.SH SOURCE
+src/manga.html, line 202
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,21 @@
+.TH "BK" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+BK — one large key, as a picture on the page
+.SH SYNOPSIS
+.nf
+BK(id, w, pos)
+.fi
+.SH PARAMETERS
+id: the key.
+w: its width and height.
+pos: its position (a rotation may be added).
+.SH RETURN VALUE
+The SVG.
+.SH SEE ALSO
+K
+.SH SOURCE
+src/manga.html, line 211
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

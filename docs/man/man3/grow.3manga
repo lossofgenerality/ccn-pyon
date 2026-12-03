@@ -1,0 +1,21 @@
+.TH "GROW" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+grow — size a bubble for its words
+.SH SYNOPSIS
+.nf
+grow(pos)
+.fi
+.SH DESCRIPTION
+Drops the height of a bubble's position, so that the bubble is as tall as its words need, and widens it by 30 %, for the larger lettering.
+.SH PARAMETERS
+pos: the position.
+.SH RETURN VALUE
+The new position.
+.SH SEE ALSO
+B, TH
+.SH SOURCE
+src/manga.html, line 196
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

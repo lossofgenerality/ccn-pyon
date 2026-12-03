@@ -1,0 +1,21 @@
+.TH "CLEAN" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+clean — tidy a key read from a key object
+.SH SYNOPSIS
+.nf
+clean(k_String)
+.fi
+.SH DESCRIPTION
+Drops every space and every kind of quotation mark, as in every CCN Cloud kernel.
+.SH PARAMETERS
+k: the text read.
+.SH RETURN VALUE
+The text without them.
+.SH SEE ALSO
+keyOf
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 184 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

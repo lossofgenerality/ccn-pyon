@@ -1,0 +1,23 @@
+.TH "KEYBUTTON" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+keyButton — make one key of the keypad
+.SH SYNOPSIS
+.nf
+keyButton(k)
+.fi
+.SH DESCRIPTION
+A button with the key's picture for whoever acts. A tap presses it; held for more than half a second it only says the key's name aloud, without pressing it. Enter and the space bar press it too.
+.SH PARAMETERS
+k: the key.
+.SH RETURN VALUE
+The button.
+.SH INNER HELPERS
+Defined inside it, and documented here: up.
+.SH SEE ALSO
+press, speak, showPad
+.SH SOURCE
+src/pyon.html, line 794
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

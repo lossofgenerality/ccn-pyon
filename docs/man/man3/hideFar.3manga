@@ -1,0 +1,19 @@
+.TH "HIDEFAR" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+hideFar — hide the pages far from the open one
+.SH SYNOPSIS
+.nf
+hideFar()
+.fi
+.SH DESCRIPTION
+Only the open page and its two neighbours are shown, so that a phone has little to draw.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+show
+.SH SOURCE
+src/manga.html, line 543
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

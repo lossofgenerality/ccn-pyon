@@ -1,0 +1,17 @@
+.TH "INSTALLED" "3release" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+installed — whether the page runs as the installed app
+.SH SYNOPSIS
+.nf
+installed()
+.fi
+.SH RETURN VALUE
+true when the display mode is standalone, or on iPhone and iPad when navigator.standalone is true.
+.SH SEE ALSO
+install, installLabel
+.SH SOURCE
+src/release.js, line 27
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

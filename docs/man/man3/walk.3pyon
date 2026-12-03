@@ -1,0 +1,23 @@
+.TH "WALK" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+walk — move a creature one square, or squish it at a wall
+.SH SYNOPSIS
+.nf
+walk(c, to, bumped)
+.fi
+.SH DESCRIPTION
+When bumped is true the creature stays where it is, says ぷに! and squashes against the wall. Otherwise it glides to the new square in 0.38 s, looking as if it runs, and leaves a paw print there.
+.SH PARAMETERS
+c: the creature.
+to: the square it moves to.
+bumped: true when the move would leave the square.
+.SH RETURN VALUE
+A promise that settles when it arrives.
+.SH SEE ALSO
+place, paw, playResult, press
+.SH SOURCE
+src/pyon.html, line 469
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

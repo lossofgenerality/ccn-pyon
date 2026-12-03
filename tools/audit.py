@@ -92,5 +92,14 @@ check("cubes: Install and Update, the same code and build as the game", all(x in
 check("cubes: the Pyon keys it uses, the poses and the copyright line", all(f'id="k-{k}"' in cb for k in ["left", "right", "up", "jump", "jump-onigiri", "twice", "thrice"]) and 'id="pose-mochi-walk"' in cb and "© Computational Classnotes · CC BY-NC-SA 4.0" in cb)
 check("cubes: no inline style attributes and nothing from outside", 'style="' not in re.sub(r"<style>.*?</style>", "", cb, flags=re.S) and not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', cb))
 check("the service worker keeps the cubes game; the library links it", "'cubes.html'" in sw and 'href="cubes.html"' in lib)
+# the manual: one page for each function (owner, 3 December 2026: "document each function in the manpages")
+import subprocess as _sp
+_mm = _sp.run([sys.executable, str(ROOT / "tools" / "make-man.py"), "--check"], capture_output=True, text=True)
+check("manual: every function of the code has its page (tools/make-man.py --check)", _mm.returncode == 0)
+_mh = ROOT / "docs" / "man" / "html"
+_n = int(re.search(r"(\d+) manual pages", _mm.stdout).group(1)) if _mm.returncode == 0 else -1
+check("manual: the pages are written (html, md, man3, pdf) and the whole manual's PDF", _n > 0 and all(len(list((ROOT / "docs" / "man" / d).glob("*"))) >= _n for d in ("md", "man3", "pdf")) and len(list(_mh.glob("*.3*.html"))) == _n and (ROOT / "docs" / "man" / "Pyon-Manual.pdf").exists())
+check("manual: no broken link among its pages", all((h.parent / x).resolve().exists() for h in _mh.glob("*.html") for x in re.findall(r'href="([^"#]+)', h.read_text(encoding="utf-8")) if "://" not in x))
+check("library: the way to the manual", 'href="docs/man/html/index.html"' in lib)
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)

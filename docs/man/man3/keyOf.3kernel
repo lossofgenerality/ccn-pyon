@@ -1,0 +1,21 @@
+.TH "KEYOF" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+keyOf — read a key object, whatever it holds
+.SH SYNOPSIS
+.nf
+keyOf(path_String)
+.fi
+.SH DESCRIPTION
+Reads the cloud object; a string is taken as it is, and from an association or a list the longest string is taken. Pyon 1.0a1 uses no keys: ping only says whether the objects exist.
+.SH PARAMETERS
+path: the object's name, such as "Pyon/passkey".
+.SH RETURN VALUE
+The key, cleaned, or "".
+.SH SEE ALSO
+clean, PyonKernel
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 185 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

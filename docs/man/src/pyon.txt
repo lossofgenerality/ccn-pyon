@@ -1,0 +1,696 @@
+# The Pyon manual, section 3pyon: the Pyon app (src/pyon.html, built into index.html).
+# Each page begins with "@@ name"; see tools/make-man.py. © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ $
+SUMMARY: find one element of the page by a CSS selector
+DESCRIPTION:
+A short name for document.querySelector, used throughout the app's script, which lives in one closure so that nothing leaks into the page's global names.
+PARAMETERS:
+s: a CSS selector, such as "#play" or "#lines .line".
+RETURN VALUE:
+The first element that matches, or null.
+SEE ALSO: actor, layout
+
+@@ actor
+SUMMARY: make one of the two creatures on the stage
+DESCRIPTION:
+Fills the element with the given id with that creature's drawing (LOOKS.mochi or LOOKS.onigiri, as drawn in GitHub ccn-voices) and returns the record every action works on: the element, its body, its speech bubble, the way it faces and the pitch of its voice. The app makes two: Mochi (facing right, pitch 1.15) and Onigiri (facing left, pitch 0.85).
+PARAMETERS:
+id: "mochi" or "onigiri", the id of its element in the page.
+dir: 1 when it faces right, −1 when it faces left; runs and somersaults go that way.
+pitch: a factor for every sound it makes, so that the two voices differ.
+RETURN VALUE:
+{ id, el, body, bubble, dir, pitch }.
+SEE ALSO: movers, say, rest, ACT
+
+@@ movers
+SUMMARY: the creatures that act for a who
+DESCRIPTION:
+Turns a who, as written at the front of a line, into the creatures that do the line.
+PARAMETERS:
+who: "mochi", "onigiri" or "both"; anything else means Mochi.
+RETURN VALUE:
+An array of one or two creature records, as made by actor().
+SEE ALSO: whoOf, actor, press, playResult
+
+@@ soundsOn
+SUMMARY: whether the grown-ups' corner has Sounds switched on
+DESCRIPTION:
+Reads the Sounds box in the grown-ups' corner. Every sound and every spoken word asks it first, so that the app is silent unless a grown-up has chosen otherwise.
+RETURN VALUE:
+true or false.
+SEE ALSO: tone, speak
+
+@@ wake
+SUMMARY: start the sound engine on the first touch
+DESCRIPTION:
+Browsers allow sound only after a person touches the page. wake() makes the Web Audio context on the first touch, or resumes it if the browser suspended it, so that the creatures' voices can play. It is called by every key, tab and control.
+RETURN VALUE:
+Nothing.
+SEE ALSO: tone, press
+
+@@ tone
+SUMMARY: play one small synthesised sound
+DESCRIPTION:
+Makes one short sound on the device with Web Audio: an oscillator whose pitch glides from f0 to f1 and then to f2, through a soft band-pass filter, with a quick rise and a gentle fade. Every voice in VOICE is built from it. Nothing is played when Sounds is off or the sound engine has not been woken.
+PARAMETERS:
+shape: the oscillator's wave: "sine", "triangle", "square" or "sawtooth".
+f0, f1, f2: the pitch at the start, a little before the middle, and at the end, in hertz.
+dur: how long it lasts, in seconds.
+vol: how loud, from 0 to 1 (the voices use 0.02 to 0.08).
+at: how many seconds from now it begins; 0 by default.
+RETURN VALUE:
+Nothing.
+SEE ALSO: VOICE, wake, soundsOn
+
+@@ VOICE | where: const VOICE = {
+SUMMARY: the creatures' little voices
+SYNOPSIS: VOICE.nya(p)  VOICE.squeak(p)  VOICE.boing(p)  VOICE.pop(p)  VOICE.yawn(p)  VOICE.purr(p)  VOICE.tune(p)  VOICE.cheer(p)
+DESCRIPTION:
+Eight sounds made from tone(), as in ccn-voices' creatures.js: nya, a rising and falling triangle; squeak, two quick high chirps; boing, the sound of a jump; pop, a short square-wave pop (a bump or a dizzy landing); yawn, a long falling sigh (a nap, or a lamp that reads 0); purr, six low buzzes (a heart); tune, three notes of a major chord (singing, or a lamp that reads 1); cheer, two rising calls (the end of a story).
+PARAMETERS:
+p: the pitch factor of the creature that makes the sound (its actor record's pitch).
+RETURN VALUE:
+Nothing.
+INNER: nya, squeak, boing, pop, yawn, purr, tune
+SEE ALSO: tone, ACT, cheer
+
+@@ lang
+SUMMARY: the language chosen in the grown-ups' corner
+DESCRIPTION:
+Reads the language buttons: the keys' names when a key is held, and the counting while a line repeats, are said in this language.
+RETURN VALUE:
+"en" or "ja".
+SEE ALSO: speak, playResult, keyButton
+
+@@ speak
+SUMMARY: say a word aloud with the device's own voice
+DESCRIPTION:
+Uses the browser's speech synthesis, with a British English or a Japanese voice according to lang(), a little slower and higher than usual. Anything still being said is cut off first. Nothing is said when Sounds is off or the browser has no speech. Nothing leaves the device.
+PARAMETERS:
+text: what to say: a key's name, or a number while counting.
+RETURN VALUE:
+Nothing.
+SEE ALSO: lang, soundsOn, keyButton
+
+@@ sleep
+SUMMARY: wait for a while
+DESCRIPTION:
+A promise that settles after the given time, used between the steps of a story.
+PARAMETERS:
+ms: how long, in milliseconds.
+RETURN VALUE:
+A promise that resolves with nothing.
+SEE ALSO: anim
+
+@@ anim
+SUMMARY: animate an element, so that ■ can stop it
+DESCRIPTION:
+Runs a Web Animation on an element and keeps it in the set of live animations, so that stopAll() can cancel every one at once. On a browser without Web Animations it simply waits for the same time.
+PARAMETERS:
+el: the element to animate.
+frames: the keyframes, as for Element.animate.
+ms: the duration, in milliseconds.
+easing: the easing; "ease-in-out" by default.
+RETURN VALUE:
+A promise that settles when the animation ends or is cancelled; it never rejects.
+SEE ALSO: sleep, stopAll, ACT
+
+@@ scale
+SUMMARY: how big the creatures' movements are
+DESCRIPTION:
+On the open stage the movements are full size; on the square they shrink with the squares (never below 0.35), so that a jump fits its square.
+RETURN VALUE:
+A number from 0.35 to 1.
+SEE ALSO: ty, layout
+
+@@ ty
+SUMMARY: a vertical move for an animation frame
+DESCRIPTION:
+Builds a CSS translateY for a jump, a somersault or a hop, scaled by scale() and by the reduced-motion setting of the device (a quarter of the height when the device asks for less motion).
+PARAMETERS:
+px: the height on the open stage, in pixels; negative is upwards.
+RETURN VALUE:
+A string such as "translateY(-95px)".
+SEE ALSO: scale, ACT
+
+@@ say
+SUMMARY: show a few words in a creature's speech bubble
+DESCRIPTION:
+Puts the text in the creature's bubble and shows it; an empty text hides the bubble. The pink bubble is used for feelings and songs (にゃ!, ♪, ❤) and for what a lamp reads.
+PARAMETERS:
+c: the creature, as made by actor().
+text: what it says; "" hides the bubble.
+pink: true for a pink bubble; false by default.
+RETURN VALUE:
+Nothing.
+SEE ALSO: rest, ACT
+
+@@ ACT | where: const ACT = {
+SUMMARY: what each trick key does on the stage
+SYNOPSIS: await ACT.jump(c)  ACT.run(c)  ACT.flip(c)  ACT.nap(c)  ACT.nya(c)  ACT.note(c)  ACT.heart(c)  ACT.surprise(c)  ACT.wait(c)
+DESCRIPTION:
+One asynchronous action for each trick: jump (ぴょん!, a hop and a squash on landing); run (たたた, a little way and back, turning round); flip (わぁ!, a somersault, then dizzy @_@); nap (z z z, breathing slowly); nya (にゃ!, a squeeze); note (♪ ♫, swaying); heart (❤, two beats); surprise (!, a small start); wait (…, one second). Each makes its sound from VOICE, speaks in its bubble and moves by anim(), so that ■ can stop it.
+PARAMETERS:
+c: the creature that does it, as made by actor().
+RETURN VALUE:
+A promise that settles when the action ends.
+INNER: jump, run, flip, nap, note, heart, surprise, wait
+SEE ALSO: press, playResult, VOICE, anim, walk
+
+@@ rest
+SUMMARY: bring a creature back to rest
+DESCRIPTION:
+Hides its bubble and takes off every passing look: running, sleeping and dizzy.
+PARAMETERS:
+c: the creature, as made by actor().
+RETURN VALUE:
+Nothing.
+SEE ALSO: say, stopAll
+
+@@ home
+SUMMARY: the home squares of the two creatures
+DESCRIPTION:
+On the square, (0, 0) is the bottom left. Mochi's home is (1, 1) and Onigiri's is (4, 1), or the last column when the square is smaller than five. Every story starts from home, and the home lamp reads it.
+RETURN VALUE:
+{ mochi: [1, 1], onigiri: [x, 1] }, a new object each time.
+SEE ALSO: goHome, lampValue, boardFromStrip
+
+@@ layout
+SUMMARY: fit the square to the stage and put the creatures in place
+DESCRIPTION:
+Works out the size of a square cell from the stage, draws the g × g checkerboard when its size has changed, and places both creatures: on their squares when the square is shown, or at a quarter and three quarters of the open stage when it is not. Called on every resize.
+RETURN VALUE:
+Nothing.
+SEE ALSO: setSpace, place, centre
+
+@@ centre
+SUMMARY: the centre of a square, in pixels on the stage
+PARAMETERS:
+[x, y]: the square, (0, 0) at the bottom left.
+RETURN VALUE:
+[left, top], in pixels from the stage's top left corner.
+SEE ALSO: place, paw, layout
+
+@@ place
+SUMMARY: stand a creature on a square
+DESCRIPTION:
+Moves the creature's element onto the square. When the other creature stands on the same square, the two stand side by side, Mochi a little to the left and Onigiri a little to the right.
+PARAMETERS:
+c: the creature.
+sq: the square, [x, y].
+RETURN VALUE:
+Nothing.
+SEE ALSO: centre, walk, layout
+
+@@ paw
+SUMMARY: leave a paw print on a square
+DESCRIPTION:
+Adds a small paw print under the creatures, Mochi's on the left of the square's centre and Onigiri's on the right, each in its own colour.
+PARAMETERS:
+c: the creature that walked there.
+sq: the square, [x, y].
+RETURN VALUE:
+Nothing.
+SEE ALSO: clearPaws, walk, boardFromStrip
+
+@@ clearPaws
+SUMMARY: wipe every paw print off the square
+RETURN VALUE:
+Nothing.
+SEE ALSO: paw, goHome, boardFromStrip
+
+@@ lampValue
+SUMMARY: what a lamp reads where the creatures stand
+DESCRIPTION:
+A lamp is a canned Boolean c: near is true when Mochi and Onigiri are side by side or on one square (at most one square apart, not diagonally); wall is true when any of the ones acting stands on the edge of the square; home is true when all of them stand on their home squares. A lit lamp reads c as 1 or 0; a dark lamp reads 1 − c. The line is then done that many more times: multiplying by a lamp is Pyon's if.
+PARAMETERS:
+[name, lit]: the lamp: "near", "wall" or "home", and 1 for a lit lamp or 0 for a dark one.
+pos: where both creatures stand, { mochi: [x, y], onigiri: [x, y] }.
+ids: the ones acting, such as ["mochi"].
+RETURN VALUE:
+1 or 0.
+SEE ALSO: readInPage, press, lampValue(3kernel)
+
+@@ boardFromStrip
+SUMMARY: make the square follow the strip
+DESCRIPTION:
+Starts both creatures from home and walks every arrow of every line in the strip once, as the keys did, with its paw prints, stopping at walls. An empty strip leaves an empty board. Used after ↺, after a program comes back from a slot, and when the size of the square changes.
+RETURN VALUE:
+Nothing.
+SEE ALSO: home, paw, layout
+
+@@ walk
+SUMMARY: move a creature one square, or squish it at a wall
+DESCRIPTION:
+When bumped is true the creature stays where it is, says ぷに! and squashes against the wall. Otherwise it glides to the new square in 0.38 s, looking as if it runs, and leaves a paw print there.
+PARAMETERS:
+c: the creature.
+to: the square it moves to.
+bumped: true when the move would leave the square.
+RETURN VALUE:
+A promise that settles when it arrives.
+SEE ALSO: place, paw, playResult, press
+
+@@ setSpace
+SUMMARY: show or hide the square
+DESCRIPTION:
+The open stage is for tricks; the square appears as soon as an arrow is used. Changing it lays the stage out again.
+PARAMETERS:
+on: true to show the square.
+RETURN VALUE:
+Nothing.
+SEE ALSO: layout, showPad
+
+@@ goHome
+SUMMARY: walk both creatures home before a story plays
+DESCRIPTION:
+Wipes the paw prints, walks each creature that is away back to its home square, and wipes the prints of that walk, so that every story starts from the same squares.
+RETURN VALUE:
+A promise that settles when both are home.
+SEE ALSO: home, walk, playResult
+
+@@ times
+SUMMARY: multiply a line's numbers
+PARAMETERS:
+nums: the numbers of the line, such as [2, 3].
+RETURN VALUE:
+Their product: 1 for none, 6 for ×2 ×3, 0 when a 0 is among them.
+SEE ALSO: press, readInPage
+
+@@ numId
+SUMMARY: the key that shows a number
+PARAMETERS:
+n: 0, 2 or 3.
+RETURN VALUE:
+"zero", "twice" or "thrice".
+SEE ALSO: draw, lineCodes
+
+@@ tileCount
+SUMMARY: how many tiles a line holds, not counting who
+DESCRIPTION:
+Lamps, numbers and moves together; a line holds at most six tiles.
+PARAMETERS:
+l: a line of the strip.
+RETURN VALUE:
+A number from 0 to 6.
+SEE ALSO: press, draw
+
+@@ whoOf
+SUMMARY: who acts in a line
+DESCRIPTION:
+A line acts for the who at its front, or for the nearest who on a line above it; with none, Mochi.
+PARAMETERS:
+i: the index of the line.
+ls: the lines to look in; the strip by default.
+RETURN VALUE:
+"mochi", "onigiri" or "both".
+SEE ALSO: movers, keyArt
+
+@@ hasArrows
+SUMMARY: whether any line holds an arrow
+PARAMETERS:
+ls: lines.
+RETURN VALUE:
+true when at least one move is ↑, ↓, ← or →; then the square is shown.
+SEE ALSO: setSpace, playResult
+
+@@ artOf
+SUMMARY: the picture of a key for whoever acts
+DESCRIPTION:
+Keys that show a creature (filled into KEY_FORMS by tools/build.py) come in a form for Mochi, one for Onigiri and one for both; the others are the same for all. The keys therefore show who acts.
+PARAMETERS:
+id: the key, such as "jump".
+who: "mochi", "onigiri" or "both"; Mochi by default.
+RETURN VALUE:
+The id of the picture to use, such as "jump-onigiri".
+SEE ALSO: tile, keyArt, keyButton
+
+@@ tile
+SUMMARY: make one tile of the strip
+PARAMETERS:
+id: the key.
+cls: more class names; none by default.
+who: who acts in the line, for the key's picture.
+RETURN VALUE:
+A new div holding the key's picture.
+SEE ALSO: draw, artOf
+
+@@ keyArt
+SUMMARY: make the keypad show who acts in the current line
+DESCRIPTION:
+Changes every key's picture, and the tricks tab, to the creature who acts in the line being written.
+RETURN VALUE:
+Nothing.
+SEE ALSO: artOf, draw, whoOf
+
+@@ draw
+SUMMARY: draw the strip
+DESCRIPTION:
+Draws the lines one under another: ⚑ at the start of the first line, then who, lamps, numbers and moves, then empty places up to six. The current line is marked; lines that will not happen are faded. When the strip itself is drawn, the Pyon text and the keypad follow it.
+PARAMETERS:
+view: the lines to draw; the strip by default (a story read from phrases draws its own).
+mark: the line to mark as current.
+faded: the indices of the lines to fade.
+RETURN VALUE:
+Nothing.
+SEE ALSO: tile, showText, keyArt
+
+@@ actTile
+SUMMARY: the tile of one move in the strip
+PARAMETERS:
+li: the line.
+i: the move's place among the line's moves.
+RETURN VALUE:
+The tile's element, or null.
+SEE ALSO: playResult, press
+
+@@ lineCodes
+SUMMARY: a line as Pyon's code points
+DESCRIPTION:
+⚑ (U+E101) at the start of the first line, then who, lamps, numbers and moves, each as its code point in Pyon's block of the Private Use Area.
+PARAMETERS:
+l: the line.
+li: its index.
+RETURN VALUE:
+An array of code points.
+SEE ALSO: storyText, showText
+
+@@ storyText
+SUMMARY: the whole strip as Pyon text, as sent to the CCN Cloud
+DESCRIPTION:
+Every line that holds something, as its code points separated by spaces and ended by ;, one line under another.
+RETURN VALUE:
+A string.
+SEE ALSO: lineCodes, read, readInCloud
+
+@@ showText
+SUMMARY: show the story's text in the grown-ups' corner
+DESCRIPTION:
+Writes the story with its stand-ins (⚑ ⤴ 💬 ×2 …), then exactly what ▶ sends: the code points, their numbers (U+E110 …) and the size of the square with the home squares.
+RETURN VALUE:
+Nothing.
+SEE ALSO: storyText, draw
+
+@@ full
+SUMMARY: shake the strip: there is no room, or nothing to do
+DESCRIPTION:
+Restarts the strip's small shake, the app's way of saying no without words: a line already holds six tiles, there are already four lines, or ↺ has nothing to take back.
+RETURN VALUE:
+Nothing.
+SEE ALSO: press
+
+@@ b64
+SUMMARY: encode text as UTF-8 in base 64
+PARAMETERS:
+t: the text.
+RETURN VALUE:
+The base-64 string, as sent in text_b64.
+SEE ALSO: readInCloud, slotPressed
+
+@@ inCloud
+SUMMARY: whether the CCN Cloud reads the story
+DESCRIPTION:
+The grown-ups' corner chooses who reads: the CCN Cloud (PyonKernel) or this page.
+RETURN VALUE:
+true for the CCN Cloud.
+SEE ALSO: read
+
+@@ readInCloud
+SUMMARY: ask PyonKernel to read a story
+DESCRIPTION:
+Posts mode=read, the text in base 64, the size of the square and the home squares to https://www.wolframcloud.com/obj/ccn/PyonKernel, and turns the answer into the same shape readInPage() gives.
+PARAMETERS:
+text: the story, as Pyon text.
+RETURN VALUE:
+A promise of { by, notes, steps, lines }.
+ERRORS AND MESSAGES:
+It throws when the answer is not JSON, not 200, or has no lines; read() then reads in the page.
+NOTES:
+The kernel stores nothing and keeps nothing about the child.
+SEE ALSO: read, readInPage, PyonKernel(3kernel)
+
+@@ readLine
+SUMMARY: read one line of Pyon text
+DESCRIPTION:
+Reads from left to right: numbers (2, ×2 and 2x are twice; none is once), then the longest key, stand-in or word that fits (so "jump" before "j"), then a loose word. It collects who, numbers, moves, lamps, dice and again; filler words such as "please" and "then" are passed over, and any other word is kept as unknown. The same rules as the kernel's readLine.
+PARAMETERS:
+text: one line, without its ;.
+RETURN VALUE:
+{ who, nums, acts, lamps, dice, again, unknown }.
+SEE ALSO: readInPage, readLine(3kernel)
+
+@@ readInPage
+SUMMARY: read a story in the page, by PyonKernel's rules
+DESCRIPTION:
+Splits the text at ; (at most twelve lines), reads each line, and works out how many times it is done: numbers × dice × lamps, at most nine, with a note when more was asked. A line with again repeats while its lamps and dice read 1, reading them before each round, at most nine rounds or the line's number; at the ceiling with the lamps still lit, the line is marked and a note says the one acting is dizzy. Every step records where both creatures stand, and who bumped a wall; at most eighty steps.
+PARAMETERS:
+text: the whole story as Pyon text.
+RETURN VALUE:
+{ by: "this page", notes, lines, steps }.
+INNER: readLamps, drawDice, round
+SEE ALSO: readLine, read, pyonRead(3kernel)
+
+@@ read
+SUMMARY: read a story, in the CCN Cloud or in the page
+DESCRIPTION:
+When the CCN Cloud is chosen, Mochi shows ☁ … while PyonKernel reads. When it does not answer, Mochi shows 📱 and the page reads the story itself by the same rules, so that play goes on offline; the notes say so.
+PARAMETERS:
+text: the story.
+tok: the play's token; a newer play (or ■) makes this one stop showing things.
+RETURN VALUE:
+A promise of the reading.
+SEE ALSO: readInCloud, readInPage, then
+
+@@ dizzy
+SUMMARY: show that again reached its ceiling
+DESCRIPTION:
+When a line's again stopped after nine rounds with its lamps still lit, the one who acted is dizzy for a moment and says 💫 9!.
+PARAMETERS:
+res: the reading.
+tok: the play's token.
+RETURN VALUE:
+A promise.
+SEE ALSO: readInPage, playResult
+
+@@ playResult
+SUMMARY: play every step of a reading
+DESCRIPTION:
+Shows the square when the story uses arrows and walks the creatures home; draws the lines read, fading those that will not happen; then plays each step in order. When a line has lamps or dice, they glow first and the creature shows what each read (💡 = 1, 🌑 = 0). When a line repeats, the creature counts each round aloud. The move's tile glows while it is done; arrows walk, or squish at a wall; tricks play their action.
+PARAMETERS:
+res: the reading, from read().
+view: the lines to draw.
+tok: the play's token; playing stops as soon as it is no longer current.
+RETURN VALUE:
+A promise that settles at the end.
+SEE ALSO: stepsWithLamps, walk, ACT, onPlay
+
+@@ stepsWithLamps
+SUMMARY: the steps, with an empty step for each line that did not happen
+DESCRIPTION:
+A line whose lamps or dice read 0 has no steps; an empty step is put in its place, so that its lamps are still shown reading 0.
+PARAMETERS:
+res: the reading.
+RETURN VALUE:
+An array of steps.
+SEE ALSO: playResult
+
+@@ cheer | where: async function cheer(tok)
+SUMMARY: Onigiri cheers at the end of a story
+DESCRIPTION:
+わーい!, with a little hop and VOICE.cheer, unless the play was stopped.
+PARAMETERS:
+tok: the play's token.
+RETURN VALUE:
+A promise.
+SEE ALSO: playResult, VOICE
+
+@@ then
+SUMMARY: queue a job, at most two waiting
+DESCRIPTION:
+Every action of the creatures goes through this queue, one after another, so that quick taps never pile up: when two are already waiting, a new one is dropped. A job runs only if its token is still current, so ■ cancels everything queued.
+PARAMETERS:
+job: an asynchronous function of the token.
+RETURN VALUE:
+Nothing.
+SEE ALSO: stopAll, press
+
+@@ stopAll
+SUMMARY: stop everything at once
+DESCRIPTION:
+■ and 🛑: makes a new token (so queued jobs and playing stories stop), cancels every live animation, takes the glow off the tiles, brings both creatures to rest, puts ▶ back, lays the square out again and stops speaking.
+RETURN VALUE:
+Nothing.
+SEE ALSO: then, anim, setPlaying
+
+@@ setPlaying
+SUMMARY: show ▶ or ■
+PARAMETERS:
+on: true while a story plays; the button is then ■ and stops it.
+RETURN VALUE:
+Nothing.
+SEE ALSO: onPlay, stopAll
+
+@@ press
+SUMMARY: what a tap on a key does
+DESCRIPTION:
+The creature does it at once, and its tile goes into the current line. 🛑 stops everything. ; starts a new line (at most four, and not after an empty one). Who sets the line's who and both creatures squeak. Again goes with the lamps, once a line. A lamp or the dice shows at once what it reads now (1 or 0). A number multiplies the line, as long as the line stays at most nine times, and the creature counts. A move goes into the line (at most six tiles) and is done: an arrow walks on the square, a trick plays its action. Every change is kept for ↺.
+PARAMETERS:
+k: the key, from the table of keys.
+RETURN VALUE:
+Nothing.
+SEE ALSO: keyButton, then, walk, ACT, lampValue, full
+
+@@ showPad
+SUMMARY: show one keypad
+DESCRIPTION:
+Swaps the keypad to tricks, the square or the lamps (twelve keys each) and marks its tab. The square is shown for the second and third keypads, and for tricks when the strip has arrows.
+PARAMETERS:
+name: "tricks", "space", "lamps", or "spaces" for program spaces (not in this release).
+RETURN VALUE:
+Nothing.
+SEE ALSO: keyButton, spaceKeys, setSpace
+
+@@ keyButton
+SUMMARY: make one key of the keypad
+DESCRIPTION:
+A button with the key's picture for whoever acts. A tap presses it; held for more than half a second it only says the key's name aloud, without pressing it. Enter and the space bar press it too.
+PARAMETERS:
+k: the key.
+RETURN VALUE:
+The button.
+INNER: up
+SEE ALSO: press, speak, showPad
+
+@@ sentLines
+SUMMARY: the lines that ▶ sends
+DESCRIPTION:
+The first line, and every other line that holds a tile or a who.
+RETURN VALUE:
+An array of lines.
+SEE ALSO: storyText, onPlay
+
+@@ onPlay | where: $("#play").addEventListener("click"
+SUMMARY: ▶: read the story and play it; ■: stop
+SYNOPSIS: (the click on ▶)
+DESCRIPTION:
+When playing, a tap stops. Otherwise, with at least one move in the strip, it stops anything still going, shows ■, and queues a job: read the story, play the reading, show dizzy if again hit its ceiling, let Onigiri cheer, and put ▶ back.
+SEE ALSO: read, playResult, dizzy, cheer, stopAll
+
+@@ onUndo | where: $("#undo").addEventListener("click"
+SUMMARY: ↺: take back the last thing done
+SYNOPSIS: (the click on ↺)
+DESCRIPTION:
+Takes back the last move, number, lamp, who or new line, stops anything playing, redraws the strip and makes the square follow it again.
+SEE ALSO: press, boardFromStrip, full
+
+@@ onLineTap | where: $("#lines").addEventListener("click"
+SUMMARY: a tap on the strip
+SYNOPSIS: (a click in the strip)
+DESCRIPTION:
+A tap on another line makes it the current one. A tap on a move's tile in the current line does that trick once.
+SEE ALSO: draw, ACT
+
+@@ onGearHold | where: gear.addEventListener("pointerdown"
+SUMMARY: ⚙: open the grown-ups' corner when held
+SYNOPSIS: (holding ⚙ for 0.8 s)
+DESCRIPTION:
+The corner opens only after ⚙ is held for 0.8 seconds, so that a child does not open it by chance. It stops anything playing, shows the story's text, and tells why the CCN Cloud last failed to answer, if it did.
+SEE ALSO: showText
+
+@@ onRunPhrases | where: $("#run-phrases").addEventListener("click"
+SUMMARY: the corner's phrases: read typed Pyon text and play it
+SYNOPSIS: (the click on Read and play)
+DESCRIPTION:
+Reads the phrases written in the corner, in the CCN Cloud or in the page, lists the notes (who read it, unknown words, ceilings), then closes the corner and plays the reading, drawing its lines with their lamps, dice and again as tiles.
+INNER: note, lampId
+SEE ALSO: readInCloud, readInPage, playResult
+
+@@ kernel
+SUMMARY: call PyonKernel with any mode
+DESCRIPTION:
+Posts the parameters and returns the JSON answer. Used by program spaces, which are not in this release.
+PARAMETERS:
+params: the form fields, such as { mode: "list", space }.
+RETURN VALUE:
+A promise of the answer.
+ERRORS AND MESSAGES:
+Throws with the kernel's own message when the answer is not 200 or is a Failure.
+SEE ALSO: openSpace, slotPressed, readInCloud
+
+@@ linesFromText
+SUMMARY: Pyon text back into the strip
+DESCRIPTION:
+Turns Pyon's code points, line by line, into lines of the strip (at most four, each at most six tiles); ⚑, 🛑 and ; are passed over. Used for a story in the link (#story=…) and, later, for programs kept in slots.
+PARAMETERS:
+text: Pyon text.
+RETURN VALUE:
+An array of lines, never empty.
+SEE ALSO: storyText, storyLink
+
+@@ firstTile
+SUMMARY: the first move of a program, for its slot's picture
+PARAMETERS:
+text: Pyon text.
+RETURN VALUE:
+The id of its first move, else of its first lamp, else null.
+SEE ALSO: spaceKeys
+
+@@ spaceKeys
+SUMMARY: the program-space keypad: nine slots and two tools
+DESCRIPTION:
+Nine slots, each showing the first move of the program it keeps; a tool to put the strip away in a slot and one to clear a slot; and 🛑. Not in this release (SPACES_ON is false).
+RETURN VALUE:
+An array of buttons.
+INNER: slot, tool
+SEE ALSO: slotPressed, openSpace, showPad
+
+@@ noSpace
+SUMMARY: say that no program space is open
+RETURN VALUE:
+Nothing.
+SEE ALSO: openSpace
+
+@@ openSpace
+SUMMARY: open a program space by its code
+DESCRIPTION:
+A code is eight letters and digits, given by a grown-up. The space's slots are listed from the CCN Cloud; nothing is kept on the device. Not in this release.
+PARAMETERS:
+code: the space's code.
+RETURN VALUE:
+A promise.
+SEE ALSO: kernel, slotPressed
+
+@@ slotPressed
+SUMMARY: a tap on a slot: load, put away or clear
+DESCRIPTION:
+With no tool armed, the slot's program comes back into the strip; with put away armed, the strip is saved in the slot; with clear armed, the slot is emptied. Not in this release.
+PARAMETERS:
+i: the slot, 1 to 9.
+RETURN VALUE:
+A promise.
+SEE ALSO: spaceKeys, kernel, linesFromText
+
+@@ legend
+SUMMARY: fill the legend: every key and every control
+DESCRIPTION:
+Builds the ? window from the table of keys: each keypad's keys with their names in English and Japanese, their stand-ins, their code points and what they do; then the controls of the strip (⚑ ▶ ↺ ? ⚙, holding a key, tapping a line or a tile).
+RETURN VALUE:
+Nothing.
+INNER: esc
+SEE ALSO: press, showPad
+
+@@ storyLink | where: const storyLink =
+SUMMARY: a story in the link: #story=…
+SYNOPSIS: index.html#story=<Pyon text, URI-encoded>
+DESCRIPTION:
+The welcome page's "Try it" opens the app with a story in the link. The story is put in the strip, the link is cleaned, and the story plays as if ▶ were pressed.
+SEE ALSO: linesFromText, onPlay
+
+@@ showRelease
+SUMMARY: show Install and Update as they now stand
+DESCRIPTION:
+Called by PyonRelease whenever something changes: Update reads "Update now" and the update button and ⚙ glow when a newer release is ready; Install is hidden once Pyon runs installed.
+RETURN VALUE:
+Nothing.
+SEE ALSO: start(3release), hasNewer(3release), install(3release)

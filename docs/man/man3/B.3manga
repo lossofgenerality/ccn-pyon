@@ -1,0 +1,21 @@
+.TH "B" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+B — a speech bubble
+.SH SYNOPSIS
+.nf
+B(t, pos, cls = 'tl')
+.fi
+.SH PARAMETERS
+t: the words, in HTML; <small> for the Japanese under the English.
+pos: where it is drawn first (letter() then moves it to the nearest free place).
+cls: its tail: "tl", "tr" or "tu"; "tn0" for none. letter() points it at the speaker.
+.SH RETURN VALUE
+The bubble's HTML.
+.SH SEE ALSO
+TH, SH, grow, letter
+.SH SOURCE
+src/manga.html, line 197
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

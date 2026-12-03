@@ -1,0 +1,122 @@
+# The Pyon manual, section 3kernel: PyonKernel, Pyon's reader in the CCN Cloud (kernel/ff_pyonkernel.nb, one cell of Wolfram Language).
+# The line numbers count in that cell, as listed in docs/man/src/pyonkernel-cell.txt and in the paper.
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ PyonKernel | where: CloudDeploy[
+SUMMARY: Pyon's reader in the CCN Cloud
+SYNOPSIS: POST https://www.wolframcloud.com/obj/ccn/PyonKernel   mode=ping | mode=read&text_b64=…&grid=6&mochi_at=1,1&onigiri_at=4,1
+DESCRIPTION:
+A public API function, deployed in the account ccn, that reads a Pyon text and answers with JSON. It stores nothing, writes nothing, deletes nothing and holds no AI key. Mode ping needs nothing and answers with the deployment (kernel, release), whether its key objects are found (true or false only) and the limits: 2000 characters, 12 lines, 9 times, 12 moves a line, 80 steps. Mode read takes the text (or text_b64, UTF-8 in base 64), the size of the square (3 to 12, 6 by default) and the home squares, and answers with the lines it understood, every step to play and its notes. Browsers may call it only from Pyon's own pages (the Origin https://lossofgenerality.github.io, or none).
+RETURN VALUE:
+JSON: for read, { kernel, grid, start, lines, steps, notes }.
+ERRORS AND MESSAGES:
+BadMode: "mode is read or ping". Forbidden: "Pyon is read only for its own pages".
+EXAMPLE:
+curl -s -X POST https://www.wolframcloud.com/obj/ccn/PyonKernel -d mode=read --data-urlencode 'text=×2 ⤴ 💬; 0 💤;'
+NOTES:
+The cell refuses to deploy unless PyonKernel resolves to the account ccn (pyonAccountOf, pyonWrongAccount). The live build is "PyonKernel 2026-12-02 02:40".
+SEE ALSO: pyonRead, readLine, origin, readInCloud(3pyon)
+
+@@ pyonAccountOf
+SUMMARY: where PyonKernel would be deployed
+RETURN VALUE:
+The address of the cloud object PyonKernel in the account signed in, or "" when there is none.
+SEE ALSO: pyonWrongAccount, PyonKernel
+
+@@ pyonWrongAccount
+SUMMARY: the refusal to deploy outside the account ccn
+RETURN VALUE:
+Failure["WrongAccount", …]: "Refused: PyonKernel is released only in the account ccn; here it would go to … Nothing was written."
+SEE ALSO: pyonAccountOf
+
+@@ latinQ
+SUMMARY: whether a text begins with a Latin letter
+DESCRIPTION:
+Used so that a word key is taken only when it is a whole word: "jump" in "jumping" is not a key.
+PARAMETERS:
+s: a text, in lower case.
+RETURN VALUE:
+True or False.
+SEE ALSO: readLine
+
+@@ readLine
+SUMMARY: read one line of Pyon text
+DESCRIPTION:
+Reads from left to right: spaces are passed over; a number (2, ×2 or 2x) is taken whole; then the longest key, stand-in, code point or word that fits (again, dice, a lamp, ×2 and ×3, who, or a move; 🛑 is passed over); then a loose word: one, two, three and once are numbers, filler such as "please" and "then" is passed over, and anything else is kept as unknown.
+PARAMETERS:
+line: one line, without its ;.
+RETURN VALUE:
+<| "nums", "moves", "dice", "again", "lamps", "unknown", "who" |>.
+SEE ALSO: pyonRead, latinQ, readLine(3pyon)
+
+@@ square
+SUMMARY: a square given as "x,y", kept on the grid
+PARAMETERS:
+s: such as "1,1".
+g: the size of the grid.
+d: the square to use when s holds no two numbers.
+RETURN VALUE:
+{x, y}, each clipped to 0 … g − 1.
+SEE ALSO: PyonKernel
+
+@@ place
+SUMMARY: where one arrow takes a creature
+DESCRIPTION:
+One square up, down, left or right, clipped to the grid: at a wall the creature stays, and pyonRead() marks it as bumped.
+PARAMETERS:
+at: {x, y}.
+move: "up", "down", "left" or "right".
+g: the size of the grid.
+RETURN VALUE:
+The new square.
+SEE ALSO: pyonRead
+
+@@ lampValue
+SUMMARY: what a lamp reads where the creatures stand
+DESCRIPTION:
+near: Mochi and Onigiri at most one square apart; wall: any of the ones acting on the edge; home: all of them on their start squares. A lit lamp reads Boole of that; a dark lamp reads 1 − it.
+PARAMETERS:
+{name, lit}: the lamp, and 1 for lit or 0 for dark.
+at: where both stand; movers: the ones acting; g: the grid; start: the home squares.
+RETURN VALUE:
+1 or 0.
+SEE ALSO: pyonRead, lampValue(3pyon)
+
+@@ pyonRead
+SUMMARY: read a whole text: lines, steps and notes
+DESCRIPTION:
+Splits the text at ; (at most 2000 characters and 12 lines), reads each line, keeps who acts from line to line, draws each 🎲 as 1 or 0 and reads the lamps where the creatures stand. A line is done numbers × dice × lamps times, at most 9, with a note when more was asked; a line with again goes on round after round while its lamps and dice read 1, read before each round, at most 9 rounds or the line's number, and is marked with ceiling when it stops at 9 with its lamps still lit. Each round adds one step for each move, with where both creatures stand and who bumped; at most 80 steps. Unknown words and lines without moves are noted.
+PARAMETERS:
+t: the text; g: the size of the grid; start: the home squares.
+RETURN VALUE:
+<| "kernel", "grid", "start", "lines", "steps", "notes" |>; each line gives its text, who, numbers, dice, lamps (with their values), times, moves, unknown words, again, ceiling and its "pyon" echo.
+INNER: doRound
+NOTES:
+Known fault: the "pyon" echo leaves out 🎲. The steps are right.
+SEE ALSO: readLine, lampValue, place, readInPage(3pyon)
+
+@@ clean
+SUMMARY: tidy a key read from a key object
+DESCRIPTION:
+Drops every space and every kind of quotation mark, as in every CCN Cloud kernel.
+PARAMETERS:
+k: the text read.
+RETURN VALUE:
+The text without them.
+SEE ALSO: keyOf
+
+@@ keyOf
+SUMMARY: read a key object, whatever it holds
+DESCRIPTION:
+Reads the cloud object; a string is taken as it is, and from an association or a list the longest string is taken. Pyon 1.0a1 uses no keys: ping only says whether the objects exist.
+PARAMETERS:
+path: the object's name, such as "Pyon/passkey".
+RETURN VALUE:
+The key, cleaned, or "".
+SEE ALSO: clean, PyonKernel
+
+@@ origin
+SUMMARY: the page that called
+RETURN VALUE:
+The Origin header the browser sent, in lower case, or "" when there is none (curl, a notebook).
+SEE ALSO: PyonKernel

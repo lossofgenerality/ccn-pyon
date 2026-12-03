@@ -1,0 +1,19 @@
+.TH "BUILDDATE" "3release" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+buildDate — a build stamp as a date in words
+.SH SYNOPSIS
+.nf
+buildDate(b)
+.fi
+.SH PARAMETERS
+b: a build stamp, such as "2026.12.03-1945".
+.SH RETURN VALUE
+"3 December 2026, 19:45 UTC"; anything else is returned unchanged.
+.SH SEE ALSO
+versionLine
+.SH SOURCE
+src/release.js, line 13
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

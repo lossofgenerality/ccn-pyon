@@ -1,0 +1,21 @@
+.TH "SHOW" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+show — open a page
+.SH SYNOPSIS
+.nf
+show(n)
+.fi
+.SH DESCRIPTION
+Turns the pages before it over to the right (the spine is on the right, as in a Japanese book), with the page-turn shadow; updates the count, the buttons, the page list and the address (#pN).
+.SH PARAMETERS
+n: the page, from 0.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+hideFar, turnByTap, turnBySwipe, turnByKey
+.SH SOURCE
+src/manga.html, line 544
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

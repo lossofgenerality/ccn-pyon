@@ -1,0 +1,21 @@
+.TH "SQUARE" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+square — a square given as "x,y", kept on the grid
+.SH SYNOPSIS
+.nf
+square(s_String, g_Integer, d_List)
+.fi
+.SH PARAMETERS
+s: such as "1,1".
+g: the size of the grid.
+d: the square to use when s holds no two numbers.
+.SH RETURN VALUE
+{x, y}, each clipped to 0 … g − 1.
+.SH SEE ALSO
+PyonKernel
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 129 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

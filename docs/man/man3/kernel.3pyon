@@ -1,0 +1,23 @@
+.TH "KERNEL" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+kernel — call PyonKernel with any mode
+.SH SYNOPSIS
+.nf
+kernel(params)
+.fi
+.SH DESCRIPTION
+Posts the parameters and returns the JSON answer. Used by program spaces, which are not in this release.
+.SH PARAMETERS
+params: the form fields, such as { mode: "list", space }.
+.SH RETURN VALUE
+A promise of the answer.
+.SH ERRORS AND MESSAGES
+Throws with the kernel's own message when the answer is not 200 or is a Failure.
+.SH SEE ALSO
+openSpace, slotPressed, readInCloud
+.SH SOURCE
+src/pyon.html, line 900
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

@@ -1,0 +1,21 @@
+.TH "LINESFROMTEXT" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+linesFromText — Pyon text back into the strip
+.SH SYNOPSIS
+.nf
+linesFromText(text)
+.fi
+.SH DESCRIPTION
+Turns Pyon's code points, line by line, into lines of the strip (at most four, each at most six tiles); ⚑, 🛑 and ; are passed over. Used for a story in the link (#story=…) and, later, for programs kept in slots.
+.SH PARAMETERS
+text: Pyon text.
+.SH RETURN VALUE
+An array of lines, never empty.
+.SH SEE ALSO
+storyText, storyLink
+.SH SOURCE
+src/pyon.html, line 907
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

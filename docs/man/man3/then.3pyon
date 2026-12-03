@@ -1,0 +1,21 @@
+.TH "THEN" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+then — queue a job, at most two waiting
+.SH SYNOPSIS
+.nf
+then(job)
+.fi
+.SH DESCRIPTION
+Every action of the creatures goes through this queue, one after another, so that quick taps never pile up: when two are already waiting, a new one is dropped. A job runs only if its token is still current, so ■ cancels everything queued.
+.SH PARAMETERS
+job: an asynchronous function of the token.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+stopAll, press
+.SH SOURCE
+src/pyon.html, line 709
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

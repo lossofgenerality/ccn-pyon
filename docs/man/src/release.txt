@@ -1,0 +1,108 @@
+# The Pyon manual, section 3release: Install and Update (src/release.js), the one copy of the code that every page gets.
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ PyonRelease
+SUMMARY: Install and Update, shared by every Pyon page
+SYNOPSIS: const PyonRelease = (() => { … return { RELEASE, versionLine, say, install, installed, installLabel, reinstall, updateLabel, hasNewer, start }; })();
+DESCRIPTION:
+tools/build.py puts src/release.js, unchanged, in place of the /*RELEASE-JS*/ marker in the app, the welcome page, the manga and Kirakira Hop · Cubes, so that there is one copy of this code. Install uses the browser's own install offer where there is one (Chrome, Edge, Android) and otherwise shows the steps for the device. Update reinstalls the app inside itself on a tap; it changes nothing offline and never while a story plays; it also looks for a new release when the page opens, when it comes back to the screen and every half hour, and then offers "Update now". It never reloads by itself.
+RETURN VALUE:
+An object with the functions on the other pages of this section, and RELEASE, the name of the release ("Pyon 1.0a1").
+SEE ALSO: start, install, reinstall, check, versionLine
+
+@@ buildDate
+SUMMARY: a build stamp as a date in words
+PARAMETERS:
+b: a build stamp, such as "2026.12.03-1945".
+RETURN VALUE:
+"3 December 2026, 19:45 UTC"; anything else is returned unchanged.
+SEE ALSO: versionLine
+
+@@ versionLine
+SUMMARY: the release, the build and its date, in one line
+PARAMETERS:
+b: a build stamp; the page's own build by default.
+RETURN VALUE:
+Such as "Pyon 1.0a1 · build 2026.12.03-1945 · 3 December 2026, 19:45 UTC".
+SEE ALSO: buildDate, start
+
+@@ say
+SUMMARY: a small notice at the top of the page
+DESCRIPTION:
+Shows the text in the status line (made the first time it is needed), for a few seconds; a tap takes it away. Screen readers read it politely.
+PARAMETERS:
+text: the notice; line breaks are kept.
+ms: how long it stays; 4000 by default.
+RETURN VALUE:
+Nothing.
+SEE ALSO: install, reinstall, check
+
+@@ installed
+SUMMARY: whether the page runs as the installed app
+RETURN VALUE:
+true when the display mode is standalone, or on iPhone and iPad when navigator.standalone is true.
+SEE ALSO: install, installLabel
+
+@@ installHelp
+SUMMARY: the steps to install on this device
+DESCRIPTION:
+Used when the browser makes no install offer of its own: iPhone and iPad (Share, then Add to Home Screen), Samsung Internet, Firefox on Android, Safari on a Mac (File, then Add to Dock), Chrome on Android, and Chrome or Edge on a computer.
+RETURN VALUE:
+One sentence for this browser.
+SEE ALSO: install
+
+@@ install
+SUMMARY: Install: add Pyon to the device
+DESCRIPTION:
+When the page already runs installed, it says so. When the browser has made its install offer, the offer is shown and the answer awaited. Otherwise the steps for this device are shown for twelve seconds.
+RETURN VALUE:
+A promise.
+SEE ALSO: installHelp, installed, start
+
+@@ installLabel
+SUMMARY: the label of the Install button
+RETURN VALUE:
+"Installed ✓" or "Install".
+SEE ALSO: installed
+
+@@ reinstall
+SUMMARY: Update: reinstall the app inside itself
+DESCRIPTION:
+Refuses from a file: address and while a story plays. First it asks the site for the page with the cache bypassed; when that fails, nothing is changed and it says so. Then it deletes Pyon's caches (those whose names begin pyon-), unregisters Pyon's service workers, fetches afresh every file of the site the page has used, notes the build it came from, and reloads the page with ?reinstall=…, after which start() says "Updated", with the release and whether it was already the newest.
+RETURN VALUE:
+A promise.
+SEE ALSO: check, start, updateLabel
+
+@@ check
+SUMMARY: look for a new release
+DESCRIPTION:
+Online and not from a file, it reads the build stamped in sw.js on the site, bypassing every cache. When it differs from the page's own build, a new release is ready: the page is told (onChange), the notice "A new release is ready … Tap Update now" is shown once for that build, and the service worker is asked to update. Offline or unreachable, it says nothing.
+RETURN VALUE:
+A promise.
+SEE ALSO: start, reinstall, hasNewer
+
+@@ updateLabel
+SUMMARY: the label of the Update button
+RETURN VALUE:
+"Update now" when a new release is ready, otherwise "Update".
+SEE ALSO: check, hasNewer
+
+@@ hasNewer | where: hasNewer: () =>
+SUMMARY: whether a new release is ready
+RETURN VALUE:
+true when check() found a build on the site newer than the page's.
+SEE ALSO: check, updateLabel
+
+@@ start
+SUMMARY: start Install and Update on a page
+DESCRIPTION:
+Takes the page's build and its callbacks; after an update, says "Updated" with the release and build; registers the service worker sw.js (on a secure address); calls onChange once and looks for a new release, then again whenever the page comes back to the screen and every half hour.
+PARAMETERS:
+opts.build: the page's build, stamped by tools/build.py in APP_BUILD.
+opts.busy: a function that returns true while a story plays, so that Update waits; optional.
+opts.onChange: called whenever Install or Update should be shown afresh.
+RETURN VALUE:
+Nothing.
+EXAMPLE:
+PyonRelease.start({ build: APP_BUILD, onChange: showRelease });
+SEE ALSO: check, reinstall, install, showRelease(3pyon)

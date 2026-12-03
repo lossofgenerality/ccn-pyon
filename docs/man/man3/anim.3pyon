@@ -1,0 +1,24 @@
+.TH "ANIM" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+anim — animate an element, so that ■ can stop it
+.SH SYNOPSIS
+.nf
+anim(el, frames, ms, easing = "ease-in-out")
+.fi
+.SH DESCRIPTION
+Runs a Web Animation on an element and keeps it in the set of live animations, so that stopAll() can cancel every one at once. On a browser without Web Animations it simply waits for the same time.
+.SH PARAMETERS
+el: the element to animate.
+frames: the keyframes, as for Element.animate.
+ms: the duration, in milliseconds.
+easing: the easing; "ease-in-out" by default.
+.SH RETURN VALUE
+A promise that settles when the animation ends or is cancelled; it never rejects.
+.SH SEE ALSO
+sleep, stopAll, ACT
+.SH SOURCE
+src/pyon.html, line 363
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

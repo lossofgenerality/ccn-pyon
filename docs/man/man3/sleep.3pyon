@@ -1,0 +1,21 @@
+.TH "SLEEP" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+sleep — wait for a while
+.SH SYNOPSIS
+.nf
+sleep(ms)
+.fi
+.SH DESCRIPTION
+A promise that settles after the given time, used between the steps of a story.
+.SH PARAMETERS
+ms: how long, in milliseconds.
+.SH RETURN VALUE
+A promise that resolves with nothing.
+.SH SEE ALSO
+anim
+.SH SOURCE
+src/pyon.html, line 362
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

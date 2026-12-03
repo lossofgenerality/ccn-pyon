@@ -1,0 +1,17 @@
+.TH "ORIGIN" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+origin — the page that called
+.SH SYNOPSIS
+.nf
+origin()
+.fi
+.SH RETURN VALUE
+The Origin header the browser sent, in lower case, or "" when there is none (curl, a notebook).
+.SH SEE ALSO
+PyonKernel
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 194 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

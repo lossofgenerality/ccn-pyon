@@ -1,0 +1,23 @@
+.TH "SAY" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+say — show a few words in a creature's speech bubble
+.SH SYNOPSIS
+.nf
+say(c, text, pink = false)
+.fi
+.SH DESCRIPTION
+Puts the text in the creature's bubble and shows it; an empty text hides the bubble. The pink bubble is used for feelings and songs (にゃ!, ♪, ❤) and for what a lamp reads.
+.SH PARAMETERS
+c: the creature, as made by actor().
+text: what it says; "" hides the bubble.
+pink: true for a pink bubble; false by default.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+rest, ACT
+.SH SOURCE
+src/pyon.html, line 371
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

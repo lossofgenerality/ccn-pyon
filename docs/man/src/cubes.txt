@@ -1,0 +1,266 @@
+# The Pyon manual, section 3cubes: Kirakira Hop · Cubes (src/cubes.html, built into cubes.html).
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ $
+SUMMARY: find one element of the game by its id
+PARAMETERS:
+id: the element's id, without #.
+RETURN VALUE:
+The element, or null.
+SEE ALSO: showProg, say
+
+@@ kid
+SUMMARY: the picture of a key for whoever plays
+DESCRIPTION:
+The jump key shows who jumps, as in Pyon: Onigiri's jump when Onigiri plays. Every other key is the same for both.
+PARAMETERS:
+t: a key: "left", "up", "right", "jump", "twice" or "thrice".
+RETURN VALUE:
+The id of its picture, such as "jump-onigiri".
+SEE ALSO: keypad, showProg
+
+@@ store
+SUMMARY: keep the player's progress on the device
+DESCRIPTION:
+Writes who plays and each level's best stars and flowers to the device's storage, under kirakira-cubes. Nothing leaves the device; where storage is refused, play goes on without it.
+RETURN VALUE:
+Nothing.
+SEE ALSO: win, menu
+
+@@ P
+SUMMARY: a point of the lattice, on the screen
+DESCRIPTION:
+The oblique view of the game: a cube is 56 units wide; one row forward moves 20 to the right and 32 up; one cube up moves 26 up. So the top, the front and the right face of every cube can be seen.
+PARAMETERS:
+x: across, from the left; y: up, in cubes; z: forward, towards the meadow.
+RETURN VALUE:
+[sx, sy] in the scene's coordinates.
+SEE ALSO: draw, placeHero
+
+@@ pts
+SUMMARY: points as an SVG points attribute
+PARAMETERS:
+a: an array of [x, y].
+RETURN VALUE:
+Such as "0.0,0.0 56.0,0.0 …".
+SEE ALSO: draw
+
+@@ el
+SUMMARY: make an SVG element
+PARAMETERS:
+tag: the element's name, such as "polygon".
+attrs: its attributes.
+parent: the element to put it in; none to leave it loose.
+RETURN VALUE:
+The new element.
+SEE ALSO: draw, drawGloom
+
+@@ draw
+SUMMARY: draw the level, cube by cube
+DESCRIPTION:
+Sets the scene's view to fit the level; dashes the outline of every empty floor square, so that the whole lattice shows; then draws the rows from the farthest to the nearest and, in each, the stacks from left to right: for every cube its front and right faces, in golden bands, and for every stack its top face, coloured by height (grass, mint, gold, pink), the meadow's in green with tulips. A Shizuku flower stands on its top face. After each stack an empty group is left for the creature, so that it stands in front of its own cube and behind the next. The meadow's name, the Gloom's layer and the creature are made last.
+RETURN VALUE:
+Nothing.
+SEE ALSO: P, placeHero, drawGloom, load
+
+@@ placeHero
+SUMMARY: put the creature at a point of the lattice
+DESCRIPTION:
+Moves the creature into the group of the stack nearest to it, so that the cubes in front hide it rightly, and draws it in the given pose, lifted for a hop.
+PARAMETERS:
+pos: [x, y, z]; fractions while it hops.
+pose: a pose of art/poses.svg without the creature's name, such as "walk", "jump", "surprise" or "heart".
+lift: how many cubes above the point; 0 by default.
+fade: its opacity; 1 by default.
+RETURN VALUE:
+Nothing.
+SEE ALSO: tween, draw
+
+@@ drawGloom
+SUMMARY: show the rows the Gloom has eaten
+DESCRIPTION:
+Darkens every row behind the Gloom's edge and draws a purple cloud along that edge, named ☁ the Gloom.
+PARAMETERS:
+gz: the first row not yet eaten; 0 or less shows nothing.
+RETURN VALUE:
+Nothing.
+SEE ALSO: run
+
+@@ keyCount
+SUMMARY: how many keys the program has
+RETURN VALUE:
+The number of keys in all the lines, numbers included; compared with the level's par for the stars.
+SEE ALSO: win, showProg
+
+@@ showProg
+SUMMARY: draw the lines of the program
+DESCRIPTION:
+Draws each line with its keys; the line being written is marked, and a line that repeats shows its count (× 6). While the program runs, the key being done is lifted and glows. The counter at the top shows the keys used and the par.
+PARAMETERS:
+now: [line, key] of the key being done, while running; none otherwise.
+RETURN VALUE:
+Nothing.
+SEE ALSO: run, add, times
+
+@@ times
+SUMMARY: how many times a line is done
+DESCRIPTION:
+As in Pyon: the product of the line's numbers, ×2 and ×3, at most nine.
+PARAMETERS:
+l: a line, an array of keys.
+RETURN VALUE:
+A number from 1 to 9.
+SEE ALSO: run, times(3pyon)
+
+@@ add
+SUMMARY: put a key at the end of the line being written
+DESCRIPTION:
+Refused while the program runs, and when the line already holds nine keys.
+PARAMETERS:
+t: the key.
+RETURN VALUE:
+Nothing.
+SEE ALSO: keypad, showProg
+
+@@ keypad
+SUMMARY: draw the six keys
+DESCRIPTION:
+Gives each key button its picture (the jump for whoever plays) and its label (← hop, ↑ hop, hop →, jump ↗, ×2, ×3), and makes a tap add the key.
+RETURN VALUE:
+Nothing.
+SEE ALSO: add, kid
+
+@@ newLine | where: $('nl').onclick
+SUMMARY: ↵ New line: start a line under the current one
+SYNOPSIS: (the click on ↵ New line)
+DESCRIPTION:
+At most six lines; refused while the program runs.
+SEE ALSO: add, backKey
+
+@@ backKey | where: $('del').onclick
+SUMMARY: ⌫ Back: take back the last key
+SYNOPSIS: (the click on ⌫ Back)
+DESCRIPTION:
+Takes the last key off the current line; an empty line is taken away instead, unless it is the only one.
+SEE ALSO: add, clearLines
+
+@@ clearLines | where: $('clr').onclick
+SUMMARY: 🗑 Clear: start the program again
+SYNOPSIS: (the click on 🗑 Clear)
+SEE ALSO: backKey
+
+@@ wait
+SUMMARY: wait for a while
+PARAMETERS:
+ms: milliseconds.
+RETURN VALUE:
+A promise.
+SEE ALSO: run
+
+@@ ease
+SUMMARY: ease in and out
+PARAMETERS:
+t: the time, from 0 to 1.
+RETURN VALUE:
+The eased time, from 0 to 1, slow at both ends.
+SEE ALSO: tween
+
+@@ tween
+SUMMARY: move the creature from one point to another, hopping
+DESCRIPTION:
+Moves it along the straight line between the two points, eased, and lifts it on an arc that is highest half-way, one frame at a time.
+PARAMETERS:
+a, b: the points [x, y, z].
+ms: how long, in milliseconds.
+arc: the arc's height, in cubes (0.9 for a hop, 1.6 for a jump).
+pose: the pose on the way.
+RETURN VALUE:
+A promise that settles on arrival.
+INNER: f
+SEE ALSO: placeHero, ease, run
+
+@@ say
+SUMMARY: show a line in the speech box over the scene
+PARAMETERS:
+t: the words; none hides the box.
+RETURN VALUE:
+Nothing.
+SEE ALSO: run
+
+@@ heartsShow
+SUMMARY: show the hearts left
+RETURN VALUE:
+Nothing.
+SEE ALSO: run
+
+@@ run
+SUMMARY: ▶ Go!: play the program
+DESCRIPTION:
+Unrolls the program: each line's moves, repeated as its numbers say. Then plays the moves one by one from the start. For each: onto sky, the creature hops over the edge and falls (ひゃっ!); onto a stack higher than its jump reaches (more than one cube for the jump, any for a hop), it bumps and stays (ぷにっ!); otherwise it hops or jumps onto the stack's top face, dropping down when lower, and gathers a Shizuku flower there. After every move the Gloom eats a row every few moves (the level's pace). The run ends at the meadow (home), at a fall, when the Gloom reaches the creature's row, at ■, or when the moves run out. A fall or the Gloom costs a heart; with none left, three new ones are given. The lines are always kept.
+RETURN VALUE:
+A promise.
+SEE ALSO: win, tween, drawGloom, times, stopRun
+
+@@ stopRun | where: $('stopb').onclick
+SUMMARY: ■ Stop: stop the program after the move under way
+SYNOPSIS: (the click on ■ Stop)
+SEE ALSO: run
+
+@@ reset
+SUMMARY: draw the level afresh, with the creature at the start
+PARAMETERS:
+clearSay: true to clear the speech box; true by default.
+RETURN VALUE:
+Nothing.
+SEE ALSO: draw, load
+
+@@ load
+SUMMARY: open a level
+DESCRIPTION:
+Reads the level's rows: '.' is sky, 1 to 4 a stack of that height, a to d the same with a Shizuku flower; the last row is the meadow. Gives three hearts, names the level, draws it and shows its tip.
+PARAMETERS:
+i: the level, from 0.
+keep: true to keep the lines written (Try again); false for a new level.
+RETURN VALUE:
+Nothing.
+SEE ALSO: draw, reset, menu
+
+@@ card
+SUMMARY: show a card over the game
+PARAMETERS:
+html: the card's contents.
+RETURN VALUE:
+Nothing.
+SEE ALSO: closeCard, win, menu
+
+@@ closeCard
+SUMMARY: take the card away
+RETURN VALUE:
+Nothing.
+SEE ALSO: card
+
+@@ win
+SUMMARY: home: count the stars
+DESCRIPTION:
+Three stars at par or fewer keys, two within two more, otherwise one; keeps the best stars and flowers of the level, and shows them with Try again and Next level (or All levels after the last).
+PARAMETERS:
+fl: the Shizuku flowers gathered.
+pos: where the creature stands, to show it happy there.
+RETURN VALUE:
+Nothing.
+SEE ALSO: keyCount, store, load
+
+@@ menu
+SUMMARY: the levels card: who plays, and which level
+DESCRIPTION:
+Mochi or Onigiri; the eight levels with the stars won (a level opens when the one before it is done); and where the game comes from, with links to the first Kirakira Hop, Pyon, the manga and the library.
+RETURN VALUE:
+Nothing.
+INNER: open
+SEE ALSO: load, store, card
+
+@@ showRelease
+SUMMARY: show Install and Update in the game
+RETURN VALUE:
+Nothing.
+SEE ALSO: start(3release), hasNewer(3release)

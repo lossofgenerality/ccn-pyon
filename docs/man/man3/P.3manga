@@ -1,0 +1,21 @@
+.TH "P" "3manga" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+P — a panel
+.SH SYNOPSIS
+.nf
+P(area, cls, html)
+.fi
+.SH PARAMETERS
+area: its grid area on the page, such as "a".
+cls: its look: "tn" (dots), "focus" (focus lines), "spd" (speed lines), "flash", "night", "grad", "blk", "bare" (no frame) or none.
+html: what is in it.
+.SH RETURN VALUE
+The panel's HTML.
+.SH SEE ALSO
+G, PAGE
+.SH SOURCE
+src/manga.html, line 194
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

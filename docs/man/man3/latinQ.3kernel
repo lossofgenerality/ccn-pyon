@@ -1,0 +1,21 @@
+.TH "LATINQ" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+latinQ — whether a text begins with a Latin letter
+.SH SYNOPSIS
+.nf
+latinQ(s_String)
+.fi
+.SH DESCRIPTION
+Used so that a word key is taken only when it is a whole word: "jump" in "jumping" is not a key.
+.SH PARAMETERS
+s: a text, in lower case.
+.SH RETURN VALUE
+True or False.
+.SH SEE ALSO
+readLine
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 98 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

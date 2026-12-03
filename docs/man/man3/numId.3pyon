@@ -1,0 +1,19 @@
+.TH "NUMID" "3pyon" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+numId — the key that shows a number
+.SH SYNOPSIS
+.nf
+numId(n)
+.fi
+.SH PARAMETERS
+n: 0, 2 or 3.
+.SH RETURN VALUE
+"zero", "twice" or "thrice".
+.SH SEE ALSO
+draw, lineCodes
+.SH SOURCE
+src/pyon.html, line 499
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

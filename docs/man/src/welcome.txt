@@ -1,0 +1,18 @@
+# The Pyon manual, section 3welcome: the welcome page (src/welcome.html, built into welcome.html).
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ $
+SUMMARY: find one element of the welcome page by a CSS selector
+PARAMETERS:
+q: a CSS selector.
+RETURN VALUE:
+The first element that matches, or null.
+SEE ALSO: showRelease
+
+@@ showRelease
+SUMMARY: show Install and Update on the welcome page
+DESCRIPTION:
+Install reads "✓ Installed" once Pyon runs installed; Update reads "↻ Update now" and turns pink when a new release is ready. Called by PyonRelease whenever something changes.
+RETURN VALUE:
+Nothing.
+SEE ALSO: start(3release), hasNewer(3release)

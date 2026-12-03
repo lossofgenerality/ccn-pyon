@@ -1,0 +1,19 @@
+.TH "$" "3welcome" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+$ — find one element of the welcome page by a CSS selector
+.SH SYNOPSIS
+.nf
+$(q)
+.fi
+.SH PARAMETERS
+q: a CSS selector.
+.SH RETURN VALUE
+The first element that matches, or null.
+.SH SEE ALSO
+showRelease
+.SH SOURCE
+src/welcome.html, line 268
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

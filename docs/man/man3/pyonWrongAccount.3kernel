@@ -1,0 +1,17 @@
+.TH "PYONWRONGACCOUNT" "3kernel" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+pyonWrongAccount — the refusal to deploy outside the account ccn
+.SH SYNOPSIS
+.nf
+pyonWrongAccount()
+.fi
+.SH RETURN VALUE
+Failure["WrongAccount", …]: "Refused: PyonKernel is released only in the account ccn; here it would go to … Nothing was written."
+.SH SEE ALSO
+pyonAccountOf
+.SH SOURCE
+kernel/ff_pyonkernel.nb: line 39 of the kernel's one cell
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

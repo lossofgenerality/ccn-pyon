@@ -1,0 +1,21 @@
+.TH "SHOWPROG" "3cubes" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+showProg — draw the lines of the program
+.SH SYNOPSIS
+.nf
+showProg(now)
+.fi
+.SH DESCRIPTION
+Draws each line with its keys; the line being written is marked, and a line that repeats shows its count (× 6). While the program runs, the key being done is lifted and glows. The counter at the top shows the keys used and the par.
+.SH PARAMETERS
+now: [line, key] of the key being done, while running; none otherwise.
+.SH RETURN VALUE
+Nothing.
+.SH SEE ALSO
+run, add, times
+.SH SOURCE
+src/cubes.html, line 211
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

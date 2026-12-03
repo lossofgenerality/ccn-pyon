@@ -1,0 +1,210 @@
+(*1*)
+(* id: de8aca6e-345c-4326-8964-f8e6f290a2e1 · ff_pyonkernel · cell 1 of 1 · updated 2026-12-02 02:40 UTC *)
+(* PyonKernel: the CCN Cloud grammar of Pyon, ぴょん, one grammar of the free-form language; release Pyon 1.0a1 (a preview for grown-ups).
+   © Computational Classnotes · CC BY-NC-SA 4.0
+   By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory
+
+   What it does (GitHub ccn-pyon, design sections 15, 16, 19 and 20; patterns P1 to P5, P10, P11; every mode: docs/api.md)
+     The page sends a Pyon text; this kernel reads it and sends back JSON. It stores nothing, writes nothing,
+     deletes nothing and holds no AI key. A text is lines, each ending with ;. In a line the moves are done in order,
+     and every number multiplies the whole line: none or 1 once, 2, ×2 or 2x twice, 0 never (the if), 🎲 1 or 0 by chance.
+     Each line c · x becomes the moves of x repeated c times (the steps), as the page plays them.
+     Symbols may be Pyon's code points (U+E100 to U+E1FF), their stand-ins (⤴ 💬 ×2 …) or loose words
+     (jump, hop, ぴょん, nap, にゃ …). Unknown words are named in the notes and left out.
+     The square: ↑ ↓ ← → move a creature one square on a grid of grid × grid squares, (0, 0) at the bottom left;
+     at a wall it stays (a bump). A line may begin with who acts: Mochi, Onigiri or both.
+     The lamps: near, wall, home are 1 when lit and 0 when dark, read when the line's turn comes; a dark lamp is 1 − c.
+     Again 🔁 (design, section 23; owner, 2 December 2026, 02:38): the line goes on, round after round, while its lamps and dice read 1,
+     read before each round; at most 9 rounds, or the line's number (again ×3: at most 3). At the ceiling with the lamps still lit,
+     the line says ceiling -> True and a note says so. In the monoid: one term of 1 + x + x² + … , chosen by the lamps.
+     Saving programs (program spaces) is not in this release: it waits for the path scheme (design, section 22).
+
+   Modes
+     "ping": needs nothing; the deployment (kernel, release, build), passkey_found and apikey_found (true or false only), the limits.
+     "read": text (or text_b64, UTF-8 in base 64), grid, mochi_at and onigiri_at ("x,y") -> lines, steps and notes.
+     Public, since anyone may try Pyon without a key: "read" needs no CCN Key, and browsers may call it only from the
+     pages in publicOrigins. The pass key object is named for the saving of later releases; it is not used here.
+
+   The release (the owner; nothing here writes to the CCN Cloud until you evaluate it); the account is ccn
+     1. Keys: none for this release (no chat service, no saving).
+     2. Signed in to ccn (mode = ccn): open this notebook fresh, evaluate its one cell, quit; then sign back in to ccn2.
+        The cell refuses to deploy unless PyonKernel resolves to https://www.wolframcloud.com/obj/ccn/ (the account guard).
+     3. Check: curl -s -X POST https://www.wolframcloud.com/obj/ccn/PyonKernel -d mode=ping
+        Try:   curl -s -X POST https://www.wolframcloud.com/obj/ccn/PyonKernel -d mode=read --data-urlencode 'text=×2 ⤴ 💬; 0 💤;' *)
+(* the key objects: names, never secrets (common/ccn-cloud-kernels.md, 2.4) *)
+chatKeyObject = "Pyon/apikey"; passKeyObject = "Pyon/passkey";
+(* the account guard: PyonKernel is called by a public page, so it lives only in ccn (common/cloud-accounts.md) *)
+pyonAccountBase = "https://www.wolframcloud.com/obj/ccn/";
+pyonAccountOf[] := Quiet[Check[First[CloudObject["PyonKernel"]], ""]];
+pyonWrongAccount[] := Failure["WrongAccount", <|"MessageTemplate" -> "Refused: PyonKernel is released only in the account ccn; here it would go to `1`. Sign in to ccn and evaluate the cell again. Nothing was written.", "MessageParameters" -> {pyonAccountOf[]}|>];
+If[! StringStartsQ[ToString[pyonAccountOf[]], pyonAccountBase], pyonWrongAccount[],
+With[{version = "PyonKernel 2026-12-02 02:40", release = "Pyon 1.0a1",
+  chatKeyObject = chatKeyObject, passKeyObject = passKeyObject,
+  publicOrigins = {"https://lossofgenerality.github.io"},
+  maxChars = 2000, maxLines = 12, maxTimes = 9, maxMoves = 12, maxSteps = 80,
+  (* the keys: name, code point, stand-in, the words that mean it (design, section 15.2) *)
+  keys = {
+    {"jump", 16^^E110, "⤴", {"jump", "hop", "leap", "bounce", "ジャンプ", "とぶ", "ぴょん"}},
+    {"run", 16^^E111, "🏃", {"run", "dash", "はしる"}},
+    {"flip", 16^^E112, "↻", {"flip", "spin", "くるん", "くるり"}},
+    {"nap", 16^^E113, "💤", {"nap", "sleep", "snooze", "rest", "ねる", "おひるね"}},
+    {"nya", 16^^E120, "💬", {"nya", "meow", "miaow", "にゃ", "にゃー"}},
+    {"note", 16^^E121, "♪", {"sing", "song", "tune", "note", "うた", "♫", "🎵"}},
+    {"heart", 16^^E122, "❤", {"heart", "love", "ハート", "❤️", "♥"}},
+    {"surprise", 16^^E123, "❗", {"surprise", "wow", "びっくり", "!"}},
+    {"up", 16^^E114, "↑", {"up", "うえ"}},
+    {"down", 16^^E115, "↓", {"down", "した"}},
+    {"left", 16^^E116, "←", {"left", "ひだり"}},
+    {"right", 16^^E117, "→", {"right", "みぎ"}},
+    {"wait", 16^^E130, "⏳", {"wait", "pause", "まって"}},
+    {"twice", 16^^E131, "×2", {"twice", "x2", "*2", "2回", "２回"}},
+    {"thrice", 16^^E132, "×3", {"thrice", "x3", "*3", "3回", "３回"}},
+    {"stop", 16^^E133, "🛑", {"stop"}}},
+  (* who acts (design, section 15.2) *)
+  whoKeys = {
+    {"mochi", 16^^E140, "Mochi", {"mochi", "もち", "モチ"}},
+    {"onigiri", 16^^E141, "Onigiri", {"onigiri", "おにぎり"}},
+    {"both", 16^^E142, "both", {"both", "ふたり"}}},
+  (* the lamps: name, code point, stand-in, words, lit (1) or dark (0) *)
+  lampKeys = {
+    {"near", 16^^E150, "💡near", {"near", "close", "となり"}, 1},
+    {"wall", 16^^E151, "💡wall", {"wall", "かべ"}, 1},
+    {"home", 16^^E152, "💡home", {"home", "おうち"}, 1},
+    {"near", 16^^E158, "🌑near", {"far", "とおい"}, 0},
+    {"wall", 16^^E159, "🌑wall", {"middle", "まんなか"}, 0},
+    {"home", 16^^E15A, "🌑home", {"away", "おでかけ"}, 0}},
+  arrows = <|"up" -> {0, 1}, "down" -> {0, -1}, "left" -> {-1, 0}, "right" -> {1, 0}|>,
+  numberWords = <|"one" -> 1, "once" -> 1, "two" -> 2, "three" -> 3|>,
+  diceWords = {"🎲", "dice", "sometimes", "ときどき", FromCharacterCode[16^^E153]},
+  againWords = {"🔁", "again", "while", "repeat", "もういちど", "また", FromCharacterCode[16^^E154]},
+  filler = {"please", "and", "then", "times", "time", "do", "the", "a", "um", "⚑", "👆"}},
+ CloudDeploy[
+  APIFunction[
+   {"mode" -> "String" -> "read", "text" -> "String" -> "", "text_b64" -> "String" -> "",
+    "grid" -> "Integer" -> 6, "mochi_at" -> "String" -> "1,1", "onigiri_at" -> "String" -> "4,1"},
+   Module[{word, who, lamp, multiple, tokens, startCode, latinQ, readLine, pyonRead, origin, text, square, place, lampValue, keyOf, clean},
+
+    (* every way of writing a key, in lower case, to its name; multiples to their number *)
+    word = Association@Flatten@Table[
+       (ToLowerCase[#] -> k[[1]]) & /@ Join[{k[[1]], k[[3]], FromCharacterCode[k[[2]]]}, k[[4]]], {k, keys}];
+    who = Association@Flatten@Table[
+       (ToLowerCase[#] -> k[[1]]) & /@ Join[{k[[1]], k[[3]], FromCharacterCode[k[[2]]]}, k[[4]]], {k, whoKeys}];
+    lamp = Association@Flatten@Table[
+       (ToLowerCase[#] -> {k[[1]], k[[5]]}) & /@ Join[{k[[3]], FromCharacterCode[k[[2]]]}, k[[4]]], {k, lampKeys}];
+    word = Join[word, who];
+    multiple = <|"twice" -> 2, "thrice" -> 3|>;
+    startCode = {FromCharacterCode[16^^E100], FromCharacterCode[16^^E101]};
+    tokens = ReverseSortBy[Join[Keys[word], Keys[lamp], ToLowerCase /@ diceWords, ToLowerCase /@ againWords], StringLength];
+    latinQ[s_String] := StringMatchQ[s, RegularExpression["^[a-z].*"]];
+
+    (* one line, up to its semicolon: its numbers, its moves in order, its dice and its unknown words *)
+    readLine[line_String] := Module[{rest = StringTrim[line], low, nums = {}, moves = {}, dice = 0, again = False, lamps = {}, unknown = {}, actor = Missing[], m, hit, w},
+      While[rest =!= "",
+       low = ToLowerCase[rest];
+       m = StringCases[rest, RegularExpression["^\\s+"], 1];
+       If[m =!= {}, rest = StringDrop[rest, StringLength[First[m]]]; Continue[]];
+       m = StringCases[rest, RegularExpression["^(?:[×xX*][ \\t]{0,9})?(\\d+)(?:[ \\t]{0,9}[×xX](?![a-zA-Z]))?(?![\\d回])"] -> {"$0", "$1"}, 1];
+       If[m =!= {}, AppendTo[nums, FromDigits[m[[1, 2]]]]; rest = StringDrop[rest, StringLength[m[[1, 1]]]]; Continue[]];
+       hit = SelectFirst[tokens,
+         StringStartsQ[low, #] && ! (latinQ[#] && latinQ[StringDrop[low, StringLength[#]]]) &, Missing[]];
+       If[! MissingQ[hit],
+        Which[
+         MemberQ[ToLowerCase /@ againWords, hit], again = True,
+         MemberQ[ToLowerCase /@ diceWords, hit], dice++,
+         KeyExistsQ[lamp, hit], AppendTo[lamps, lamp[hit]],
+         KeyExistsQ[multiple, word[hit]], AppendTo[nums, multiple[word[hit]]],
+         KeyExistsQ[who, hit], actor = who[hit],
+         word[hit] =!= "stop", AppendTo[moves, word[hit]]];
+        rest = StringDrop[rest, StringLength[hit]]; Continue[]];
+       w = First[StringCases[rest, RegularExpression["^\\S+"], 1]];
+       rest = StringDrop[rest, StringLength[w]];
+       Which[
+        KeyExistsQ[numberWords, StringTrim[ToLowerCase[w], RegularExpression["[.,!?]+$"]]],
+         AppendTo[nums, numberWords[StringTrim[ToLowerCase[w], RegularExpression["[.,!?]+$"]]]],
+        MemberQ[Join[filler, startCode], StringTrim[ToLowerCase[w], RegularExpression["[.,!?]+$"]]], Null,
+        True, AppendTo[unknown, w]]];
+      <|"nums" -> nums, "moves" -> moves, "dice" -> dice, "again" -> again, "lamps" -> lamps, "unknown" -> unknown, "who" -> actor|>];
+
+    (* the square stage: a square inside the grid, and where a creature lands after one arrow *)
+    square[s_String, g_Integer, d_List] := Module[{n = StringCases[s, DigitCharacter ..]},
+      If[Length[n] >= 2, Clip[FromDigits /@ Take[n, 2], {0, g - 1}], d]];
+    place[at_List, move_String, g_Integer] := Clip[at + arrows[move], {0, g - 1}];
+    (* a lamp, read where the creatures stand now: 1 when lit, 0 when dark; a dark lamp is 1 - c *)
+    lampValue[{name_String, lit_Integer}, at_Association, movers_List, g_Integer, start_Association] := Module[{c},
+      c = Boole@Switch[name,
+         "near", Total[Abs[at["mochi"] - at["onigiri"]]] <= 1,
+         "wall", AnyTrue[movers, MemberQ[at[#], 0] || MemberQ[at[#], g - 1] &],
+         "home", AllTrue[movers, at[#] === start[#] &],
+         _, False];
+      If[lit === 1, c, 1 - c]];
+
+    (* the whole text: numbers multiply their line; 🎲 is drawn now; the line c · x becomes x, c times *)
+    pyonRead[t_String, g_Integer, start_Association] := Module[{lines, read, notes = {}, out, steps = {}, at = start, actor = "mochi"},
+      lines = Select[StringTrim /@ StringSplit[StringTake[t, UpTo[maxChars]], ";"], # =!= "" &];
+      If[Length[lines] > maxLines, AppendTo[notes, "Only the first " <> ToString[maxLines] <> " lines are read."]];
+      read = readLine /@ Take[lines, UpTo[maxLines]];
+      out = MapIndexed[Function[{r, i}, Module[{drawn = RandomInteger[1, r["dice"]], times, n, moves = Take[r["moves"], UpTo[maxMoves]], movers, lit, doRound, cap, ceiling = False, d2, l2},
+          If[! MissingQ[r["who"]], actor = r["who"]];
+          movers = If[actor === "both", {"mochi", "onigiri"}, {actor}];
+          lit = lampValue[#, at, movers, g, start] & /@ r["lamps"];
+          times = Times @@ r["nums"];
+          If[r["unknown"] =!= {}, AppendTo[notes, "Line " <> ToString[i[[1]]] <> ": Mochi did not know " <>
+              StringRiffle[("“" <> # <> "”") & /@ r["unknown"], ", "] <> ", and left it out."]];
+          If[moves === {}, AppendTo[notes, "Line " <> ToString[i[[1]]] <> ": no move to do."]];
+          (* one round of the line: its moves in order, each step saying where both creatures stand *)
+          doRound[k_] := Do[If[Length[steps] < maxSteps, Module[{bump = {}, next},
+              If[KeyExistsQ[arrows, moves[[j]]],
+               Do[next = place[at[c], moves[[j]], g]; If[next === at[c], AppendTo[bump, c]]; at[c] = next, {c, movers}]];
+              AppendTo[steps, <|"line" -> i[[1]], "round" -> k, "tile" -> j, "move" -> moves[[j]], "who" -> actor,
+                "at" -> at, "bump" -> bump|>]]], {j, Length[moves]}];
+          If[TrueQ[r["again"]],
+           (* again: the lamps and the dice are read before every round; at most 9 rounds, or the line's number *)
+           cap = If[r["nums"] === {}, maxTimes, Min[maxTimes, times]];
+           n = 0; d2 = drawn; l2 = lit;
+           While[n < cap && Times @@ d2 * Times @@ l2 == 1 && moves =!= {} && Length[steps] < maxSteps,
+            n++; doRound[n]; d2 = RandomInteger[1, r["dice"]]; l2 = lampValue[#, at, movers, g, start] & /@ r["lamps"]];
+           ceiling = n === cap && r["nums"] === {} && Times @@ d2 * Times @@ l2 == 1;
+           If[ceiling, AppendTo[notes, "Line " <> ToString[i[[1]]] <> ": again stopped after " <> ToString[maxTimes] <>
+               " rounds, with the lamps still lit; " <> If[actor === "onigiri", "Onigiri", "Mochi"] <> " is dizzy."]],
+           n = Min[maxTimes, times * Times @@ drawn * Times @@ lit];
+           If[times * Times @@ drawn * Times @@ lit > maxTimes, AppendTo[notes, "Line " <> ToString[i[[1]]] <> ": more than " <>
+               ToString[maxTimes] <> " times; Mochi will do it " <> ToString[maxTimes] <> " times."]];
+           Do[doRound[k], {k, n}]];
+          <|"line" -> i[[1]], "text" -> lines[[i[[1]]]], "who" -> actor, "numbers" -> r["nums"], "dice" -> drawn,
+            "lamps" -> MapThread[<|"lamp" -> #1[[1]], "lit" -> (#1[[2]] === 1), "value" -> #2|> &, {r["lamps"], lit}], "times" -> n,
+            "moves" -> moves, "unknown" -> r["unknown"], "again" -> TrueQ[r["again"]], "ceiling" -> ceiling,
+            "pyon" -> StringRiffle[Join[{"⚑", Select[whoKeys, Function[k, k[[1]] === actor], 1][[1, 3]]}, If[TrueQ[r["again"]], {"🔁"}, {}],
+                (Select[lampKeys, Function[k, {k[[1]], k[[5]]} === #], 1][[1, 3]]) & /@ r["lamps"],
+                If[times =!= 1, {"×" <> ToString[times]}, {}],
+                (Select[keys, Function[k, k[[1]] === #], 1][[1, 3]]) & /@ moves], " "] <> ";"|>]], read];
+      If[Length[steps] >= maxSteps, AppendTo[notes, "Only the first " <> ToString[maxSteps] <> " steps are played."]];
+      <|"kernel" -> version, "grid" -> g, "start" -> start, "lines" -> out, "steps" -> steps, "notes" -> notes|>];
+
+    (* keys, as in every CCN Cloud kernel: every space and every quote mark dropped; a key object read whatever it holds *)
+    clean[k_String] := StringDelete[k, Whitespace | "\"" | "'" | "`" | "\[OpenCurlyQuote]" | "\[CloseCurlyQuote]" | "\[OpenCurlyDoubleQuote]" | "\[CloseCurlyDoubleQuote]" | "‚" | "‛" | "„" | "‟" | "′" | "″" | "«" | "»" | "‹" | "›" | "＂" | "＇"];
+    keyOf[path_String] := Module[{v = Quiet@Check[CloudGet[CloudObject[path]], ""]},
+      v = Replace[v, b_ByteArray :> ByteArrayToString[b]];
+      v = Which[StringQ[v], v,
+        AssociationQ[v], First[MaximalBy[Append[Cases[Values[v], _String], ""], StringLength]],
+        ListQ[v], First[MaximalBy[Append[Cases[v, _String, Infinity], ""], StringLength]],
+        True, ""];
+      clean[v]];
+
+    (* the Origin header the browser sent ("" when none) *)
+    origin[] := Quiet@Check[Lookup[KeyMap[ToLowerCase, Association[HTTPRequestData["Headers"]]], "origin", ""], ""];
+    text = If[#["text_b64"] =!= "", Quiet@Check[ByteArrayToString[BaseDecode[#["text_b64"]]], ""], #text];
+
+    Which[
+     #mode === "ping",
+      <|"kernel" -> version, "release" -> release, "grammar" -> "pyon", "public" -> True, "origins" -> publicOrigins,
+        "passkey_found" -> StringLength[keyOf[passKeyObject]] >= 20, "apikey_found" -> StringLength[keyOf[chatKeyObject]] > 0,
+        "grid" -> <|"default" -> 6, "smallest" -> 3, "largest" -> 12|>, "limits" -> <|"chars" -> maxChars, "lines" -> maxLines, "times" -> maxTimes, "moves" -> maxMoves, "steps" -> maxSteps|>|>,
+     #mode =!= "read",
+      Failure["BadMode", <|"Message" -> "mode is read or ping"|>],
+     ! MemberQ[Append[publicOrigins, ""], origin[]],
+      Failure["Forbidden", <|"Message" -> "Pyon is read only for its own pages"|>],
+     True,
+      Module[{g = Clip[#grid, {3, 12}]},
+       pyonRead[text, g, <|"mochi" -> square[#["mochi_at"], g, {1, 1}], "onigiri" -> square[#["onigiri_at"], g, {Min[4, g - 1], 1}]|>]]]] &,
+   "JSON"],
+  "PyonKernel", Permissions -> "Public"]]]
