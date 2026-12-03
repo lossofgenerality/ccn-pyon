@@ -101,5 +101,14 @@ _n = int(re.search(r"(\d+) manual pages", _mm.stdout).group(1)) if _mm.returncod
 check("manual: the pages are written (html, md, man3, pdf) and the whole manual's PDF", _n > 0 and all(len(list((ROOT / "docs" / "man" / d).glob("*"))) >= _n for d in ("md", "man3", "pdf")) and len(list(_mh.glob("*.3*.html"))) == _n and (ROOT / "docs" / "man" / "Pyon-Manual.pdf").exists())
 check("manual: no broken link among its pages", all((h.parent / x).resolve().exists() for h in _mh.glob("*.html") for x in re.findall(r'href="([^"#]+)', h.read_text(encoding="utf-8")) if "://" not in x))
 check("library: the way to the manual", 'href="docs/man/html/index.html"' in lib)
+# Mochi and Onigiri in 3D (3 December 2026)
+for _n in ("mochi", "onigiri"):
+    _b = (ROOT / "art" / "vrm" / f"{_n}.vrm").read_bytes() if (ROOT / "art" / "vrm" / f"{_n}.vrm").exists() else b""
+    _js = json.loads(_b[20:20 + int.from_bytes(_b[12:16], "little")]) if _b[:4] == b"glTF" else {}
+    check(f"vrm: {_n}.vrm is VRM 1.0 with its humanoid, expressions, springs and licence", _js.get("extensions", {}).get("VRMC_vrm", {}).get("specVersion") == "1.0"
+          and all(b in _js["extensions"]["VRMC_vrm"]["humanoid"]["humanBones"] for b in ("hips", "spine", "head", "leftFoot", "rightFoot", "leftHand", "rightHand"))
+          and "blink" in _js["extensions"]["VRMC_vrm"]["expressions"]["preset"] and "VRMC_springBone" in _js["extensions"]
+          and "CC BY-NC-SA 4.0" in _js["extensions"]["VRMC_vrm"]["meta"]["copyrightInformation"])
+check("library: the way to the 3D models", 'href="art/vrm/mochi.vrm"' in lib)
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)
