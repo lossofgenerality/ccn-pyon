@@ -13,7 +13,7 @@ AI System Programming Laboratory
 
 1.1. **Pyon** is a picture language in which Mochi and Onigiri, the two creatures of CCN's apps, are programmed with a keypad. A program is a story of lines; the creatures act it out on the stage.
 
-1.2. **Pyon 1.0a1 is a preview for grown-ups:** parents, teachers and developers trying the language and telling us what they find. It is not yet released for children to use on their own: that waits for the matters in `docs/regulatory.md`, section 7, which a solicitor and the owner settle first.
+1.2. **Pyon 1.0a1 is a preview for grown-ups:** parents, teachers and developers trying the language and telling us what they find. It is not yet released for children to use on their own: that waits for legal matters which a solicitor and the owner settle first.
 
 1.3. **What it asks and keeps:** no name, no account, no age. Nothing is stored on the device or in the CCN Cloud. Only the story is sent, to be read by PyonKernel (section 8). Details: [privacy-and-safety.md](privacy-and-safety.md).
 
@@ -126,7 +126,7 @@ AI System Programming Laboratory
 
 9.1. **Saving programs** (program spaces, and every program as a CCN Cloud object at *group/user/program_id*): waiting for the path scheme (design, sections 21 and 22).
 
-9.2. **The "again" marker** (lamps read at every round, a while loop), eggs and swarms, free form read by our own small nets: in `docs/plan.md`.
+9.2. **The "again" marker** (lamps read at every round, a while loop), eggs and swarms, free form read by our own small nets: in our plans for later releases.
 
 ---
 © Computational Classnotes · CC BY-NC-SA 4.0

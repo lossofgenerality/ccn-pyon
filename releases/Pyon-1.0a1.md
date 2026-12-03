@@ -11,7 +11,7 @@ AI System Programming Laboratory
 
 1.1. **Version string:** `Pyon 1.0a1`, shown with the build and its date in the grown-ups' corner and at the foot of the page.
 
-1.2. **Audience:** a preview for grown-ups (owner, 1 December 2026, 23:52): parents, teachers and developers. Not for children's own use until `docs/regulatory.md`, section 7, is settled.
+1.2. **Audience:** a preview for grown-ups (owner, 1 December 2026, 23:52): parents, teachers and developers. Not for children's own use until the regulatory paper's section 7 is settled (the operations papers, kept privately in GitHub cc-pyon-operations).
 
 1.3. **Address:** https://lossofgenerality.github.io/ccn-pyon/ · **kernel:** https://www.wolframcloud.com/obj/ccn/PyonKernel
 
@@ -41,7 +41,7 @@ AI System Programming Laboratory
 
 3.1. **Program spaces and saving:** their tab and settings are hidden (`SPACES_ON = false`), and PyonKernel has no saving modes, until the path scheme of design section 22 is settled.
 
-3.2. **Eggs, swarms, free form by small nets:** `docs/plan.md`.
+3.2. **Eggs, swarms, free form by small nets:** the plan (the operations papers, kept privately in GitHub cc-pyon-operations).
 
 ## 4. The owner's steps, in order
 
@@ -59,7 +59,7 @@ then: signed in to `ccn`, open `/Volumes/Seagate Portable Drive/noor/Pyon/ff_pyo
 
 4.4. **The old kernel in `ccn2`** (`ccn2/PyonKernel`, the build of 28 November, 04:17) is no longer called by the page. Keep or delete it: yours to decide (Claude deletes nothing).
 
-4.5. **Legal (for you and the solicitor):** the Pyon entry of the CCN legal register (GitHub ccn-IP-legals, register section 5) is drafted only when you give the word to push there; the trademark for Pyon, Mochi and Onigiri; the licence of the code (CC BY-NC-SA 4.0, which Creative Commons advises against for software); `regulatory.md`, section 7, before children.
+4.5. **Legal (for you and the solicitor):** the Pyon entry of the CCN legal register (GitHub ccn-IP-legals, register section 5) is drafted only when you give the word to push there; the trademark for Pyon, Mochi and Onigiri; the licence of the code (CC BY-NC-SA 4.0, which Creative Commons advises against for software); the regulatory paper's section 7 (kept privately in GitHub cc-pyon-operations), before children.
 
 4.6. **Done, 2 December 2026, 01:04 to 01:06:** the owner put both keys and released the kernel in `ccn`. Checked at 01:07 as a stranger: `ping` answers *PyonKernel 2026-12-01 23:50*, *Pyon 1.0a1*, both keys found; `read` of `×2 ⤴ 💬; 0 💤;` is right; `save` is refused; a browser from Pyon's site is answered and one from another site refused. The live site (the game, the welcome page, the service worker, the manifest, the poses, a screenshot) is byte for byte the repository.
 

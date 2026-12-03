@@ -2,7 +2,7 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 """Make the PDF beside a Markdown document of this repository, in the house style of its documents.
 
-    python3 tools/md2pdf.py docs/design-pyon.md      # writes docs/design-pyon.pdf
+    python3 tools/md2pdf.py docs/user-guide.md       # writes docs/user-guide.pdf
 
 Pandoc turns the Markdown into HTML; headless Chrome (through Playwright) prints it, so that
 Japanese and colour emoji are drawn with Noto Sans CJK JP and Noto Color Emoji.

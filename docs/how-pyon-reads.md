@@ -449,7 +449,7 @@ Which[
 - **A second finding, corrected.** Taking the phone screens for the paper showed that the grown-ups' corner and the game's footer read "build unbuilt": the version line was written before the build was known. It was corrected in the page on 2 December 2026 (`8b2b298`).
 - **The `lit` field.** In `lamps`, `lit` says which key was written (💡 `true`, 🌑 `false`), and `value` what it read; `docs/api.md`, §3.2, now says so.
 - **The page's own reader.** It follows the same rules and is used when the corner's setting is *this page*, or when the CCN Cloud does not answer (`docs/api.md`, §5).
-- **Further reading.** The paper, `paper/pyon-paper.pdf`, for the algebra, the phone screens and the safety design; `docs/user-guide.md` (the rules, for parents); `docs/design-pyon.md`, §23 (again as a guarded loop); `docs/patterns.md` (the patterns behind the product of factors); `docs/api.md` (every field of the kernel's answer); `docs/privacy-and-safety.md` (what Pyon never does: no messages, no data kept, nothing shown but Pyon).
+- **Further reading.** The paper, `paper/pyon-paper.pdf`, for the algebra, the phone screens and the safety design; `docs/user-guide.md` (the rules, for parents); `docs/api.md` (every field of the kernel's answer); `docs/privacy-and-safety.md` (what Pyon never does: no messages, no data kept, nothing shown but Pyon).
 
 ---
 

@@ -21,13 +21,13 @@ AI System Programming Laboratory
 
 1.4. **No advertising, no tracking, no analytics, no third parties:** the page reaches only its own site and the CCN Cloud.
 
-1.5. **A story is its maker's own work,** not personal data (`regulatory.md`, section 2.1).
+1.5. **A story is its maker's own work,** not personal data (our regulatory paper, section 2.1, kept privately).
 
 ## 2. Who it is for, in this release
 
 2.1. **Pyon 1.0a1 is a preview for grown-ups:** parents, teachers and developers. It is not yet released for children to use on their own.
 
-2.2. **Before children use it,** `regulatory.md`, section 7, is settled: the solicitor reads its sections 2 to 5; the owner decides each item of its section 2.3; and notices in plain words for children and for parents are written and shown to the owner.
+2.2. **Before children use it,** our regulatory paper's section 7 is settled: the solicitor reads its sections 2 to 5; the owner decides each item of its section 2.3; and notices in plain words for children and for parents are written and shown to the owner.
 
 2.3. A grown-up may of course show Pyon to a child, beside them, as with any page.
 
