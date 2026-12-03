@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\newfontfamily\jpfont{Noto Serif CJK JP}[Scale=0.92]\newfontfamily\symfont{DejaVu Sans}[Scale=0.9]
+\usepackage[margin=18mm]{geometry}\usepackage{graphicx}\usepackage[export]{adjustbox}\usepackage{xcolor}\usepackage[hidelinks]{hyperref}
+\definecolor{pyon}{HTML}{C2410C}
+\newcommand{\jp}[1]{{\jpfont #1}}\newcommand{\sym}[1]{{\symfont #1}}
+\newcommand{\E}[1]{\raisebox{-0.14em}{\includegraphics[height=0.95em]{keys/emo-#1.png}}}
+\setlength{\parindent}{0pt}
+\begin{document}
+\includegraphics[width=5cm]{ccn-brand-stacked.png}\par\vspace{8mm}
+{\LARGE\bfseries The images of the Pyon paper, with what each shows\par}\vspace{3mm}
+{\large \emph{Pyon: a picture language for children in which a line is a product}\par}\vspace{2mm}
+December 2026 \textperiodcentered{} DOI: \href{https://doi.org/10.13140/RG.2.2.22314.25287}{10.13140/RG.2.2.22314.25287}\par
+Dara O Shayda and Hikari Noor Hoshino (\jp{星野ヌール}) \textperiodcentered{} AI System Programming Laboratory, Computational Classnotes\par\vspace{6mm}
+Every image in the paper, each shown with its explanation underneath: its file name, what it shows, and where the paper uses it. The phone screens were taken on 2 December 2026 from the live game, playing the answers PyonKernel in the CCN Cloud had returned; the notebook pages are printed from \emph{Pyon Codexplained}. The screens show the old again key; \texttt{keys/again.png} is the new one.\par\vspace{4mm}
+{\small © Computational Classnotes \textperiodcentered{} CC BY-NC-SA 4.0}
+\clearpage
+\section*{1. The game's screens (\texttt{figures/u-…})}
+\begin{center}
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-home.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-home.jpg}\\ The first screen of the game. At the top is the stage with Mochi (left) and Onigiri (right). In the middle is the strip, the story being written: the start flag, six places for keys, Undo and Play. At the bottom are the three tabs and the tricks keypad.\\ \textcolor{pyon}{Paper: Figure 2a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-grid-mochi.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-grid-mochi.jpg}\\ The square tab: the four arrows, the three keys for who acts (Mochi, Onigiri, both), the new-line key and the counters.\\ \textcolor{pyon}{Paper: Figure 2b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-lamps.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-lamps.jpg}\\ The lamps tab: the three lit lamps (near, wall, home), the dice, the three dark lamps, \(\times\)0, again, \(\times\)2, \(\times\)3 and stop.\\ \textcolor{pyon}{Paper: Figure 2c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-grid-onigiri.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-grid-onigiri.jpg}\\ Onigiri chosen on the square tab: the line begins with Onigiri, and the first tab shows Onigiri's face.\\ \textcolor{pyon}{Paper: Figure 3a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-tricks-onigiri.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-tricks-onigiri.jpg}\\ The tricks keypad once Onigiri is chosen: every key shows Onigiri jumping, running, flipping and napping.\\ \textcolor{pyon}{Paper: Figure 3b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-tricks-both.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-tricks-both.jpg}\\ A second line that begins with \emph{both}: the keys and the tab show the two friends together.\\ \textcolor{pyon}{Paper: Figure 3c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-help.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-help.jpg}\\ The legend (the ? button): every key and what it does.\\ \textcolor{pyon}{Paper: Figure 4a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-corner.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-corner.jpg}\\ The grown-ups' corner, opened by holding \E{gear} for a second: the release notice and the two promises (no messages; nothing shown but Pyon).\\ \textcolor{pyon}{Paper: Figure 4b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-corner2.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-corner2.jpg}\\ Lower in the corner: the story as Pyon text, exactly what is sent to the CCN Cloud, a box for typed phrases, and the choice of reader.\\ \textcolor{pyon}{Paper: Figure 4c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/u-install.jpg}\\[3pt]{\footnotesize\raggedright\texttt{u-install.jpg}\\ Installing Pyon, on a browser that makes no offer of its own: the steps for the device.\\ \textcolor{pyon}{Paper: Figure 5f}\par}\end{minipage}\hfill
+\end{center}\clearpage
+\section*{2. The welcome page for children and parents (\texttt{figures/w-…})}
+\begin{center}
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-top.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-top.jpg}\\ The top of the welcome page: Play, Install and Update, and the two promises, which flash.\\ \textcolor{pyon}{Paper: Figure 5a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-children.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-children.jpg}\\ For children: tap a key, add more, press \E{play}.\\ \textcolor{pyon}{Paper: Figure 5b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-try.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-try.jpg}\\ Stories to try, each with a \emph{Try it} button that opens the game and plays it.\\ \textcolor{pyon}{Paper: Figure 5c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-again.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-again.jpg}\\ Again and again: four loop stories, among them the dizzy ceiling.\\ \textcolor{pyon}{Paper: Figure 5d}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-parents.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-parents.jpg}\\ For parents and teachers: sit beside your child; only Pyon; nothing kept.\\ \textcolor{pyon}{Paper: Figure 5e}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/w-friends.jpg}\\[3pt]{\footnotesize\raggedright\texttt{w-friends.jpg}\\ Meet the friends: Mochi and Onigiri in many poses.\\ \textcolor{pyon}{not used}\par}\end{minipage}\\[12pt]
+\end{center}\clearpage
+\section*{3. The five stories, played (\texttt{figures/ex…} and \texttt{figures/both-…})}
+\begin{center}
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex1-00900.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex1-00900.jpg}\\ \textit{\sym{⚑} \(\times\)2 jump \jp{にゃ} ; \(\times\)0 nap ;}\\ Round "one" begins.\\ \textcolor{pyon}{Paper: Figure 7a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex1-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex1-01800.jpg}\\ \textit{the same}\\ Mochi jumps: \jp{ぴょん}!\\ \textcolor{pyon}{Paper: Figure 7b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex1-02700.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex1-02700.jpg}\\ \textit{the same}\\ Round "two".\\ \textcolor{pyon}{Paper: Figure 7c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex1-09500.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex1-09500.jpg}\\ \textit{the same}\\ Done. Line 2, multiplied by zero, is faded in the strip.\\ \textcolor{pyon}{Paper: Figure 7d}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex2-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex2-01800.jpg}\\ \textit{\sym{⚑} Mochi \sym{→} \sym{→} ; Onigiri \sym{↑} \sym{↑} ;}\\ Mochi has walked two squares right.\\ \textcolor{pyon}{Paper: Figure 8a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex2-02700.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex2-02700.jpg}\\ \textit{the same}\\ Onigiri goes up.\\ \textcolor{pyon}{Paper: Figure 8b}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex2-05000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex2-05000.jpg}\\ \textit{the same}\\ Done; paw prints remain. The keypad shows Onigiri, who acts on the last line.\\ \textcolor{pyon}{Paper: Figure 8c}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/both-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{both-01800.jpg}\\ \textit{\sym{⚑} both \sym{↑} \sym{↑} ;}\\ The two friends move up together.\\ \textcolor{pyon}{Paper: Figure 8d}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/both-07000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{both-07000.jpg}\\ \textit{the same}\\ Both, after two steps up.\\ \textcolor{pyon}{Paper: Figure 11d}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3a-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3a-01800.jpg}\\ \textit{\sym{⚑} Mochi \sym{→} ; near \jp{にゃ} ; far nap ;}\\ One step right: the bubble shows \E{bulb} = 0, since Mochi is not beside Onigiri.\\ \textcolor{pyon}{Paper: Figure 9a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3a-02700.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3a-02700.jpg}\\ \textit{the same}\\ The dark lamp reads \E{moon} = 1.\\ \textcolor{pyon}{Paper: Figure 9b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3a-03600.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3a-03600.jpg}\\ \textit{the same}\\ So the nap happens.\\ \textcolor{pyon}{Paper: Figure 9c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3b-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3b-01800.jpg}\\ \textit{\sym{⚑} Mochi \sym{→} \sym{→} ; near \jp{にゃ} ; far nap ;}\\ Two steps right: \E{bulb} = 1, Mochi is beside Onigiri.\\ \textcolor{pyon}{Paper: Figure 9d}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3b-03600.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3b-03600.jpg}\\ \textit{the same}\\ The dark lamp reads \E{moon} = 0.\\ \textcolor{pyon}{Paper: Figure 9e}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex3b-05000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex3b-05000.jpg}\\ \textit{the same}\\ So \jp{にゃ} happens: \jp{わーい}!\\ \textcolor{pyon}{Paper: Figure 9f}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex4-00900.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex4-00900.jpg}\\ \textit{\sym{⚑} \E{dice} heart ;}\\ The dice came up 1.\\ \textcolor{pyon}{Paper: Figure 10a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex4-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex4-01800.jpg}\\ \textit{the same}\\ So Mochi shows the heart.\\ \textcolor{pyon}{Paper: Figure 10b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5a-01800.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5a-01800.jpg}\\ \textit{\sym{⚑} again middle \sym{→} ; (while not at a wall, walk right)}\\ The dark wall lamp reads \E{moon} = 1.\\ \textcolor{pyon}{Paper: Figure 10c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5a-03600.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5a-03600.jpg}\\ \textit{the same}\\ Round "two".\\ \textcolor{pyon}{Paper: Figure 10d}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5a-05000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5a-05000.jpg}\\ \textit{the same}\\ Round "four".\\ \textcolor{pyon}{Paper: Figure 10e}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5a-07000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5a-07000.jpg}\\ \textit{the same}\\ At the right wall: the loop stopped by itself after four rounds.\\ \textcolor{pyon}{Paper: Figure 10f}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5b-00900.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5b-00900.jpg}\\ \textit{\sym{⚑} again home \jp{にゃ} ; (while at home, say \jp{にゃ})}\\ \E{bulb} = 1: Mochi is at home.\\ \textcolor{pyon}{Paper: Figure 11a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5b-02700.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5b-02700.jpg}\\ \textit{the same}\\ Round "two": \jp{にゃ} does not move Mochi, so home stays lit.\\ \textcolor{pyon}{Paper: Figure 11b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/ex5b-15000.jpg}\\[3pt]{\footnotesize\raggedright\texttt{ex5b-15000.jpg}\\ \textit{the same}\\ The ceiling: after nine rounds the loop stops and Mochi is dizzy (\E{dizzy} 9!).\\ \textcolor{pyon}{Paper: Figure 11c}\par}\end{minipage}\\[12pt]
+\end{center}\clearpage
+\section*{3b. The notebook (\texttt{figures/nb-…})}
+These are pages printed from the notebook \emph{Pyon Codexplained} (\texttt{notebooks/Pyon-Codexplained.pdf}), added on 3 December 2026.
+
+\begin{center}
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/nb-01.jpg}\\[3pt]{\footnotesize\raggedright\texttt{nb-01.jpg}\\ The notebook's opening: the CCN logo, the title, and the line "codexplain: code explain, as in explain something by its construction code."\\ \textcolor{pyon}{Paper: Figure 12a}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/nb-08.jpg}\\[3pt]{\footnotesize\raggedright\texttt{nb-08.jpg}\\ \texttt{lampValue}, the kernel's own code, and the table of lamp readings it gives.\\ \textcolor{pyon}{Paper: Figure 12b}\par}\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/nb-15.jpg}\\[3pt]{\footnotesize\raggedright\texttt{nb-15.jpg}\\ Writing your own story and playing it step by step on the square.\\ \textcolor{pyon}{Paper: Figure 12c}\par}\end{minipage}\\[12pt]
+\begin{minipage}[t]{0.31\textwidth}\centering\includegraphics[width=\linewidth,frame]{figures/nb-18.jpg}\\[3pt]{\footnotesize\raggedright\texttt{nb-18.jpg}\\ The live kernel compared, read only: all six stories agree.\\ \textcolor{pyon}{Paper: Figure 12d}\par}\end{minipage}\hfill
+\end{center}\clearpage
+\section*{4. The keys (\texttt{keys/})}
+These are the game's keys, drawn from the page's own pictures, with stronger colour and a thin outline so that they read inside a sentence. They are used in the text, in the story lines and in Figure 1 and Table 1.
+
+\begin{center}
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/jump.png}\\[2pt]{\scriptsize\texttt{jump.png}\\ \textbf{jump}\\ moves on the spot (blue)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/run.png}\\[2pt]{\scriptsize\texttt{run.png}\\ \textbf{run}\\ moves on the spot (blue)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/flip.png}\\[2pt]{\scriptsize\texttt{flip.png}\\ \textbf{flip}\\ moves on the spot (blue)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/nap.png}\\[2pt]{\scriptsize\texttt{nap.png}\\ \textbf{nap}\\ moves on the spot (blue)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/nya.png}\\[2pt]{\scriptsize\texttt{nya.png}\\ \textbf{\jp{にゃ}}\\ speech and feeling (pink)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/note.png}\\[2pt]{\scriptsize\texttt{note.png}\\ \textbf{sing}\\ speech and feeling (pink)}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/heart.png}\\[2pt]{\scriptsize\texttt{heart.png}\\ \textbf{heart}\\ speech and feeling (pink)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/surprise.png}\\[2pt]{\scriptsize\texttt{surprise.png}\\ \textbf{wow}\\ speech and feeling (pink)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/wait.png}\\[2pt]{\scriptsize\texttt{wait.png}\\ \textbf{wait}\\ time and counting (orange); stop is the page's own button}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/twice.png}\\[2pt]{\scriptsize\texttt{twice.png}\\ \textbf{\(\times\)2}\\ time and counting (orange); stop is the page's own button}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/thrice.png}\\[2pt]{\scriptsize\texttt{thrice.png}\\ \textbf{\(\times\)3}\\ time and counting (orange); stop is the page's own button}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/stop.png}\\[2pt]{\scriptsize\texttt{stop.png}\\ \textbf{stop}\\ time and counting (orange); stop is the page's own button}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/up.png}\\[2pt]{\scriptsize\texttt{up.png}\\ \textbf{up}\\ move one square on the grid}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/down.png}\\[2pt]{\scriptsize\texttt{down.png}\\ \textbf{down}\\ move one square on the grid}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/left.png}\\[2pt]{\scriptsize\texttt{left.png}\\ \textbf{left}\\ move one square on the grid}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/right.png}\\[2pt]{\scriptsize\texttt{right.png}\\ \textbf{right}\\ move one square on the grid}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/mochi.png}\\[2pt]{\scriptsize\texttt{mochi.png}\\ \textbf{Mochi}\\ Mochi, Onigiri or both do this line and the lines after it (green)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/onigiri.png}\\[2pt]{\scriptsize\texttt{onigiri.png}\\ \textbf{Onigiri}\\ Mochi, Onigiri or both do this line and the lines after it (green)}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/both.png}\\[2pt]{\scriptsize\texttt{both.png}\\ \textbf{both}\\ Mochi, Onigiri or both do this line and the lines after it (green)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/newline.png}\\[2pt]{\scriptsize\texttt{newline.png}\\ \textbf{new line}\\ ends a line (the ;)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/lamp-near.png}\\[2pt]{\scriptsize\texttt{lamp-near.png}\\ \textbf{near}\\ lit lamps: 1 when true on the stage, 0 when not (yellow)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/lamp-wall.png}\\[2pt]{\scriptsize\texttt{lamp-wall.png}\\ \textbf{wall}\\ lit lamps: 1 when true on the stage, 0 when not (yellow)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/lamp-home.png}\\[2pt]{\scriptsize\texttt{lamp-home.png}\\ \textbf{home}\\ lit lamps: 1 when true on the stage, 0 when not (yellow)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/dark-near.png}\\[2pt]{\scriptsize\texttt{dark-near.png}\\ \textbf{far}\\ dark lamps: 1 \(-\) the lamp, the "otherwise" (grey)}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/dark-wall.png}\\[2pt]{\scriptsize\texttt{dark-wall.png}\\ \textbf{middle}\\ dark lamps: 1 \(-\) the lamp, the "otherwise" (grey)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/dark-home.png}\\[2pt]{\scriptsize\texttt{dark-home.png}\\ \textbf{away}\\ dark lamps: 1 \(-\) the lamp, the "otherwise" (grey)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/dice.png}\\[2pt]{\scriptsize\texttt{dice.png}\\ \textbf{dice}\\ 1 or 0 by chance}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/zero.png}\\[2pt]{\scriptsize\texttt{zero.png}\\ \textbf{\(\times\)0}\\ makes the line vanish}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/again.png}\\[2pt]{\scriptsize\texttt{again.png}\\ \textbf{again}\\ repeats the line while its lamps stay lit, at most nine rounds: a loop arrow around a lit bulb (green)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-flag.png}\\[2pt]{\scriptsize\texttt{emo-flag.png}\\ \textbf{\sym{⚑}}\\ the start of a story}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-play.png}\\[2pt]{\scriptsize\texttt{emo-play.png}\\ \textbf{\E{play}}\\ Play}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-jumpa.png}\\[2pt]{\scriptsize\texttt{emo-jumpa.png}\\ \textbf{\E{jumpa}}\\ the stand-in for jump in the kernel's answers}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-speech.png}\\[2pt]{\scriptsize\texttt{emo-speech.png}\\ \textbf{\E{speech}}\\ the stand-in for \jp{にゃ}}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-zzz.png}\\[2pt]{\scriptsize\texttt{emo-zzz.png}\\ \textbf{\E{zzz}}\\ the stand-in for nap}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-heart.png}\\[2pt]{\scriptsize\texttt{emo-heart.png}\\ \textbf{\E{heart}}\\ heart}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-bulb.png}\\[2pt]{\scriptsize\texttt{emo-bulb.png}\\ \textbf{\E{bulb}}\\ a lit lamp, in the play bubble and the answers}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-moon.png}\\[2pt]{\scriptsize\texttt{emo-moon.png}\\ \textbf{\E{moon}}\\ a dark lamp}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-dice.png}\\[2pt]{\scriptsize\texttt{emo-dice.png}\\ \textbf{\E{dice}}\\ the dice}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-again.png}\\[2pt]{\scriptsize\texttt{emo-again.png}\\ \textbf{\E{again}}\\ again, in the kernel's answers}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-dizzy.png}\\[2pt]{\scriptsize\texttt{emo-dizzy.png}\\ \textbf{\E{dizzy}}\\ dizzy, at the ceiling of nine rounds}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-phone.png}\\[2pt]{\scriptsize\texttt{emo-phone.png}\\ \textbf{\E{phone}}\\ the page read the story itself (offline)}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-help.png}\\[2pt]{\scriptsize\texttt{emo-help.png}\\ \textbf{\E{help}}\\ the legend}\end{minipage}\\[10pt]
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-wave.png}\\[2pt]{\scriptsize\texttt{emo-wave.png}\\ \textbf{\E{wave}}\\ the welcome page}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-down.png}\\[2pt]{\scriptsize\texttt{emo-down.png}\\ \textbf{\E{down}}\\ Install}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-update.png}\\[2pt]{\scriptsize\texttt{emo-update.png}\\ \textbf{\E{update}}\\ Update}\end{minipage}\hfill
+\begin{minipage}[t]{0.155\textwidth}\centering\includegraphics[width=0.62\linewidth]{keys/emo-gear.png}\\[2pt]{\scriptsize\texttt{emo-gear.png}\\ \textbf{\E{gear}}\\ the grown-ups' corner (hold for a second)}\end{minipage}\hfill
+\end{center}
+\section*{5. The logo}
+\texttt{ccn-brand-stacked.png}, the Computational Classnotes logo, on the paper's front page at 5.6 cm wide.
+
+\begin{center}
+\begin{minipage}[t]{0.6\textwidth}\centering\includegraphics[width=0.62\linewidth]{ccn-brand-stacked.png}\\[2pt]{\scriptsize\texttt{ccn-brand-stacked.png}\\ \textbf{the Computational Classnotes logo}\\ on the paper's front page, 5.6 cm wide}\end{minipage}\hfill
+\end{center}
+\vfill{\small © Computational Classnotes \textperiodcentered{} CC BY-NC-SA 4.0}
+\end{document}

@@ -9,6 +9,7 @@
 3. `figures/`: the phone screens. They were taken from the game at 390 × 844 while it played the kernel's recorded answers of 2 December 2026, 05:58 UTC.
 4. `keys/`: every key as drawn by the game, and the few emoji the text uses.
 5. `IMAGES.md` and `IMAGES.pdf`: a short description of every image, saying what it shows and where the paper uses it.
+6. `IMAGES-catalogue.pdf` (and `.tex`): every image shown with its explanation underneath, 18 pages. It is made from `IMAGES.md` by `tools/images_catalogue.py`.
 
 The shorter web version is `docs/how-pyon-reads.md`.
 

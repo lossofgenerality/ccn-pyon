@@ -12,6 +12,8 @@ This folder holds 91 images:
 2. **`keys/`**: 46 pictures, 29 of them the game's keys and 17 emoji.
 3. **`ccn-brand-stacked.png`**: the Computational Classnotes logo.
 
+**To see each image with its explanation underneath,** open `IMAGES-catalogue.pdf`.
+
 **How the screens were made.** Every phone screen was taken on 2 December 2026 from the live game, at a phone's size (390 × 844 points, at twice that in pixels). The game was playing the answers that PyonKernel in the CCN Cloud had returned for each story at 05:58 UTC. So each screen shows what the real kernel answered, not the game's offline reader.
 
 **File names.** In `exN-TTTTT.jpg`, `exN` is the story (paper, §5) and `TTTTT` is how many milliseconds after ▶ the screen was taken.
