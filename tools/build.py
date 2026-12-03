@@ -143,23 +143,8 @@ def static_page(src, out):
     return len(html)
 
 n3 = static_page(ROOT / "src" / "library.html", ROOT / "library.html")
-# 3c. The manga (owner, 3 December 2026): one page with its own script, the key pictures and the poses; it reaches nothing but its own site
-def manga_page(src, out):
-    html = src.read_text(encoding="utf-8")
-    if "<!--KEY-ART-->" not in html or "<!--POSES-->" not in html or "Content-Security-Policy" in html:
-        raise SystemExit(f"{src.name} must hold <!--KEY-ART--> and <!--POSES-->, and no CSP meta tag of its own")
-    html = html.replace("<!--KEY-ART-->", sprite, 1).replace("<!--POSES-->", POSES, 1)
-    scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-    styles = re.findall(r"<style>(.*?)</style>", html, re.S)
-    csp = ("default-src 'none'; "
-           f"script-src {' '.join(map(sha, scripts))}; "
-           f"style-src {' '.join(map(sha, styles))}; "
-           "img-src data: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
-    html = html.replace('<meta name="referrer"', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer"', 1)
-    out.write_text(html, encoding="utf-8")
-    return len(html)
-
-n4 = manga_page(ROOT / "src" / "manga.html", ROOT / "manga.html")
+# 3c. The manga (owner, 3 December 2026): built like the welcome page, with the key pictures, the poses, Install and Update
+n4 = page(ROOT / "src" / "manga.html", ROOT / "manga.html", "'self'")   # the manga: its own site only, with Install and Update
 (ROOT / "manga-img").mkdir(exist_ok=True)
 for f in sorted((ROOT / "src" / "manga-img").glob("*.jpg")): (ROOT / "manga-img" / f.name).write_bytes(f.read_bytes())
 # 4. The service worker, with the same build, so that the Update button sees a new release (common/app-delivery.md, 7)
