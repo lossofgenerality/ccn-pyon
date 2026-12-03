@@ -2,7 +2,7 @@
 
 # The images of the Pyon paper
 
-*For `paper/pyon-paper.pdf`, "Pyon: a picture language for children in which a line is a product" (draft of 2 December 2026). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.*
+*For `paper/pyon-paper.pdf`, "Pyon: a picture language for children in which a line is a product" (December 2026, DOI [10.13140/RG.2.2.22314.25287](https://doi.org/10.13140/RG.2.2.22314.25287)). By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.*
 
 **Pyon** (ぴょん) is a picture language for children. A child presses picture keys to write a story, and two friends play it: **Mochi** (もち), a soft round rice cake with cat ears, and **Onigiri** (おにぎり), a rice ball in a seaweed coat. The game is at https://lossofgenerality.github.io/ccn-pyon/.
 

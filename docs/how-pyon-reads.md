@@ -7,7 +7,7 @@
 By Dara O Shayda and Hikari Noor Hoshino (星野ヌール)  
 AI System Programming Laboratory, Computational Classnotes · 2 December 2026
 
-*The web companion of the paper **Pyon: a picture language for children in which a line is a product** ([`paper/pyon-paper.pdf`](../paper/pyon-paper.pdf), draft of 2 December 2026). The paper has the algebra, the phone screens, the safety design and the references; this page has the same stories and the same code, read key by key. The two agree.*
+*The web companion of the paper **Pyon: a picture language for children in which a line is a product** ([`paper/pyon-paper.pdf`](../paper/pyon-paper.pdf), December 2026, DOI [10.13140/RG.2.2.22314.25287](https://doi.org/10.13140/RG.2.2.22314.25287)). The paper has the algebra, the phone screens, the safety design and the references; this page has the same stories and the same code, read key by key. The two agree.*
 
 **Pyon** (ぴょん) is a picture language for children. A child writes a **story** by pressing keys. Each key is a picture: a jump, a nap, an arrow, a lamp, a number. The story is played by two friends, **Mochi** (もち), a soft round rice cake, and **Onigiri** (おにぎり), a rice ball in a seaweed coat, both with cat ears, on a stage or on a square grid. The language has no words to spell and no punctuation to learn beyond the end of a line. Yet it has the three ideas on which every programming language rests:
 
