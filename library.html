@@ -8,7 +8,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-audg6REzrZyQcohigUXQBqrj6VaBXO4hRUnSYhchbWQ='; img-src data: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-tfuUnv2jGtRV/GsWIo3xJ8WHiPWLJZUFBYPiB5e/454='; img-src data: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="description" content="The Pyon library: the paper, the notebook Pyon Codexplained, and the guides for grown-ups.">
@@ -58,6 +58,7 @@
   .item .size { font-size: 14px; color: #8a7a6a; }
   .feature { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
   .feature .pose { width: 170px; }
+  .item#kernel { margin-top: 14px; }
   .def { margin: 6px 0 0; padding: 8px 12px; border-left: 4px solid var(--orange); background: #fff4e6; border-radius: 0 12px 12px 0; font-style: italic; }
   footer { text-align: center; padding: 30px 16px calc(30px + env(safe-area-inset-bottom)); color: #7a6a5a; font-size: 16px; }
   footer .pose { display: inline-block; width: 90px; }
@@ -376,8 +377,8 @@
   </section>
 
   <section>
-    <h2>The notebook</h2>
-    <p class="sub">Pyon's ideas and its kernel's code, cell by cell, to run and change.</p>
+    <h2>The notebooks</h2>
+    <p class="sub">Pyon's ideas and its kernel's code, cell by cell, to run and change; and the kernel itself.</p>
     <div class="item nb feature">
       <svg class="pose" viewBox="0 0 240 240" role="img" aria-label="Onigiri thinking"><use href="#pose-onigiri-think"/></svg>
       <div>
@@ -391,6 +392,12 @@
         </div>
         <div class="size">notebook 292 KB · PDF 304 KB</div>
       </div>
+    </div>
+    <div class="item nb" id="kernel">
+      <div class="kind">Wolfram notebook · one cell</div>
+      <h3>PyonKernel, the kernel itself</h3>
+      <p>The one cell that is deployed in the CCN Cloud as PyonKernel, the reader that every Pyon story is sent to: the keys, the reader, the lamps, the loop and the two modes. Read it here; the paper and Pyon Codexplained explain it line by line. It deploys only for its owner: its account guard refuses any other account and writes nothing.</p>
+      <div class="links"><a class="main" href="kernel/ff_pyonkernel.nb">Download the kernel notebook (.nb)</a></div>
     </div>
   </section>
 

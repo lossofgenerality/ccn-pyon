@@ -72,5 +72,6 @@ check("library: no inline style attributes", 'style="' not in re.sub(r"<style>.*
 check("library: the CCN logo and the copyright line", 'src="art/ccn-brand-stacked.png"' in lib and "© Computational Classnotes · CC BY-NC-SA 4.0" in lib)
 check("library: every file it links to exists", all((ROOT / h).exists() for h in re.findall(r'href="([^":#]+)"', lib) if not h.startswith("http")))
 check("welcome: the way to the library", 'href="library.html"' in wel)
+check("library: the operations papers stay off every public page (owner, 3 December 2026)", not any(f"docs/{d}" in page for page in (lib, wel, html) for d in ("market-research", "regulatory", "plan.", "ideology", "patterns", "design-pyon")))
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)
