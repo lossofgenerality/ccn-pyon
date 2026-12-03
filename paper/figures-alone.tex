@@ -1,0 +1,208 @@
+% Pyon: a picture language in which a line is a product
+% © Computational Classnotes · CC BY-NC-SA 4.0
+% Build: xelatex pyon-paper.tex (twice), in this folder.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\newfontfamily\jpfont{Noto Serif CJK JP}[Scale=0.92]
+\newfontfamily\symfont{DejaVu Sans}[Scale=0.9]
+\usepackage[margin=12mm,paperwidth=186mm,paperheight=400mm]{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{booktabs,tabularx,array}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{needspace}
+
+\definecolor{pyon}{HTML}{FA8F2B}
+\definecolor{ink}{HTML}{1E3A5F}
+\definecolor{codebg}{HTML}{F6F7F9}
+
+\newcommand{\jp}[1]{{\jpfont #1}}
+\newcommand{\sym}[1]{{\symfont #1}}
+\newcommand{\K}[1]{\raisebox{-0.42em}{\includegraphics[height=1.75em]{keys/#1.png}}}
+\newcommand{\E}[1]{\raisebox{-0.14em}{\includegraphics[height=0.95em]{keys/emo-#1.png}}}
+\newcommand{\code}[1]{\texttt{#1}}
+% a key with its name under it, for the story lines
+\newcommand{\KL}[2]{\raisebox{-1.55em}{\shortstack{\includegraphics[height=2.5em]{keys/#1.png}\\[1pt]{\scriptsize #2}}}}
+\newcommand{\SEMI}{\,\code{;}\,}
+\newcommand{\FLAG}{\sym{⚑}}
+\newcommand{\phone}[2]{\includegraphics[width=#1\textwidth]{figures/#2.jpg}}
+
+% code: fancyvrb with ¦ « » as command characters, so that emoji and Japanese can be set as pictures and CJK
+\DefineVerbatimEnvironment{wl}{Verbatim}{commandchars=\¦\«\»,fontsize=\footnotesize,frame=leftline,framerule=1.6pt,rulecolor=\color{pyon},xleftmargin=6pt,framesep=6pt,baselinestretch=1.02}
+\DefineVerbatimEnvironment{json}{Verbatim}{commandchars=\¦\«\»,fontsize=\footnotesize,frame=leftline,framerule=1.6pt,rulecolor=\color{ink},xleftmargin=6pt,framesep=6pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{empty}
+\begin{document}
+\setcounter{figure}{0}
+\begin{figure}[h!]
+\centering
+\renewcommand{\K}[1]{\raisebox{-0.32em}{\includegraphics[height=3.0em]{keys/#1.png}}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccccccc}
+\K{jump}&\K{run}&\K{flip}&\K{nap}&\K{nya}&\K{note}&\K{heart}&\K{surprise}&\K{wait}&\K{stop}\\[-2pt]
+\scriptsize jump&\scriptsize run&\scriptsize flip&\scriptsize nap&\scriptsize \jp{にゃ}&\scriptsize sing&\scriptsize heart&\scriptsize wow&\scriptsize wait&\scriptsize stop\\[4pt]
+\K{up}&\K{down}&\K{left}&\K{right}&\K{mochi}&\K{onigiri}&\K{both}&\K{newline}&\K{twice}&\K{thrice}\\[-2pt]
+\scriptsize up&\scriptsize down&\scriptsize left&\scriptsize right&\scriptsize Mochi&\scriptsize Onigiri&\scriptsize both&\scriptsize new line&\scriptsize \(\times2\)&\scriptsize \(\times3\)\\[4pt]
+\K{lamp-near}&\K{lamp-wall}&\K{lamp-home}&\K{dark-near}&\K{dark-wall}&\K{dark-home}&\K{dice}&\K{again}&\K{zero}&\\[-2pt]
+\scriptsize near&\scriptsize wall&\scriptsize home&\scriptsize far&\scriptsize middle&\scriptsize away&\scriptsize dice&\scriptsize again&\scriptsize \(\times0\)&\\
+\end{tabular}
+\caption{Every key of Pyon~1.0a1, drawn as on the phone. Blue keys move, pink keys speak, orange keys time and count, green keys say who acts, yellow lamps are lit, grey lamps are dark. Keys that show a friend show the one who acts on the current line (Figure~3).}
+\label{fig:keys}
+\end{figure}
+\clearpage
+\setcounter{figure}{1}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-home}\caption{The first screen: the stage, the strip, the tricks keypad.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-grid-mochi}\caption{The square tab: arrows, who acts, a new line, the counters.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-lamps}\caption{The lamps tab: lit lamps, dice, dark lamps, \(\times0\), again.}\end{subfigure}
+\caption{The three keypads. A tab is a picture: Mochi's face for the tricks, a small grid for the square, a lit bulb for the lamps. Pressing a key puts its picture in the strip at once; when a story has arrows the stage becomes a \(6\times6\) square.}
+\label{fig:home}
+\end{figure}
+\clearpage
+\setcounter{figure}{2}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-grid-onigiri}\caption{Onigiri chosen: the line begins with Onigiri, and the first tab shows Onigiri.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-tricks-onigiri}\caption{The tricks keypad then shows Onigiri jumping, running, flipping and napping.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-tricks-both}\caption{On a second line, \emph{both}: the keys and the tab show the two friends together.}\end{subfigure}
+\caption{Keys that show who acts. The keypad follows the line being written, so the picture on a key is always the friend who will do it.}
+\label{fig:who}
+\end{figure}
+\clearpage
+\setcounter{figure}{3}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-help}\caption{The legend (?): every key, what it does, drawn from the page's own table of keys.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-corner}\caption{The grown-ups' corner, opened by holding \sym{⚙}: the release notice and the two promises.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-corner2}\caption{Lower in the corner: the story as text, what is sent to the CCN Cloud, phrases, and who reads them.}\end{subfigure}
+\caption{For grown-ups. Nothing in the corner is needed to play; a child is not expected to open it.}
+\label{fig:corner}
+\end{figure}
+\clearpage
+\setcounter{figure}{4}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-top}\caption{The welcome page: Play, Install, Update, and the two promises.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-children}\caption{For children: tap a key, add more, press \E{play}.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-try}\caption{Stories to try, each one tap from playing.}\end{subfigure}\\[8pt]
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-again}\caption{Again and again: four loops, among them the dizzy ceiling.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{w-parents}\caption{For parents and teachers: sit beside your child; only Pyon; nothing kept.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}\centering\phone{1}{u-install}\caption{Install, where the browser makes no offer: the steps for the device.}\end{subfigure}
+\caption{The welcome page, the way in for children and parents, and installing Pyon.}
+\label{fig:welcome}
+\end{figure}
+\clearpage
+\setcounter{figure}{5}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ink,rounded corners=3pt,fill=codebg,align=center,font=\small,inner sep=4pt,text width=3.05cm,minimum height=13mm},
+  page/.style={box,draw=pyon,fill=pyon!10},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=ink!80}]
+\node[page] (p) at (0,0) {phone page\\ \footnotesize the story as code points};
+\node[box]  (o) at (4.1,0) {the door\\ \footnotesize Pyon's own page, or no browser?};
+\node[box]  (s) at (8.2,0) {split at \texttt{;}\\ \footnotesize at most 12 lines};
+\node[box]  (r) at (12.3,0) {\texttt{readLine}\\ \footnotesize who, numbers, dice, lamps, again, moves};
+\node[box]  (l) at (12.3,-2.6) {\texttt{lampValue}\\ \footnotesize lamps read on the stage \emph{now}};
+\node[box]  (t) at (8.2,-2.6) {\(c\) = numbers \(\times\) dice \(\times\) lamps\\ \footnotesize again: \texttt{While}, cap 9};
+\node[box]  (d) at (4.1,-2.6) {\texttt{doRound}\\ \footnotesize each move, both friends' places};
+\node[page] (j) at (0,-2.6) {JSON answer\\ \footnotesize lines, steps, notes; the page plays};
+\draw[arr] (p) -- node[above,font=\scriptsize]{POST} (o);
+\draw[arr] (o) -- (s); \draw[arr] (s) -- (r);
+\draw[arr] (r) -- node[right,font=\scriptsize]{each line} (l);
+\draw[arr] (l) -- (t); \draw[arr] (t) -- (d); \draw[arr] (d) -- node[above,font=\scriptsize]{steps} (j);
+\draw[arr,dashed] (d.south) -- ++(0,-0.55) -| node[pos=0.25,below,font=\scriptsize]{again: next round, lamps read again} (l.south);
+\end{tikzpicture}
+\caption{PyonKernel. The page sends the story; the kernel reads each line into its factors and moves, reads the lamps on the stage as it then stands, multiplies, and plays the line into steps that record where both friends stand. Again loops back to the lamps before every round.}
+\label{fig:kernel}
+\end{figure}
+\clearpage
+\setcounter{figure}{6}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-00900}\caption{Round ``one''.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-01800}\caption{\jp{ぴょん}! (jump).}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-02700}\caption{Round ``two''.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex1-09500}\caption{Done: line 2 faded.}\end{subfigure}
+\caption{Twice, and never. The bubble counts the rounds; the line multiplied by zero is shown faded in the strip.}
+\label{fig:ex1}
+\end{figure}
+\clearpage
+\setcounter{figure}{7}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-01800}\caption{Mochi, two squares right.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-02700}\caption{Onigiri goes up.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex2-05000}\caption{Done; paw prints remain.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{both-01800}\caption{\emph{both} \K{up}\K{up}: together.}\end{subfigure}
+\caption{Who moves. In (c) the keypad shows Onigiri, the one acting on the last line.}
+\label{fig:ex2}
+\end{figure}
+\clearpage
+\setcounter{figure}{8}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-01800}\caption{\E{bulb}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-02700}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3a-03600}\caption{the nap}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-01800}\caption{\E{bulb}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-03600}\caption{\E{moon}\,=\,0}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex3b-05000}\caption{\jp{わーい}!}\end{subfigure}
+\caption{Near, or else. Left, one step: far, so the nap. Right, two steps: near, so \jp{にゃ}. The bubble shows each lamp's reading as it is taken.}
+\label{fig:ex3}
+\end{figure}
+\clearpage
+\setcounter{figure}{9}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-00900}\caption{\E{dice}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex4-01800}\caption{the heart}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-01800}\caption{\E{moon}\,=\,1}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-03600}\caption{``two''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-05000}\caption{``four''}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.155\textwidth}\centering\phone{1}{ex5a-07000}\caption{at the wall}\end{subfigure}
+\caption{Sometimes (a, b), and again to the wall (c--f): the dark wall lamp is read before each round, and the walk ends at the right wall after four rounds.}
+\label{fig:ex4}
+\end{figure}
+\clearpage
+\setcounter{figure}{10}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-00900}\caption{\E{bulb}\,=\,1: at home.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-02700}\caption{\jp{にゃ}!, round after round.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{ex5b-15000}\caption{\E{dizzy}\,9!: the ceiling.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\phone{1}{both-07000}\caption{Both, after \K{up}\K{up}.}\end{subfigure}
+\caption{The dizzy ceiling: a loop whose body cannot change its lamp stops at nine rounds, and the one acting is dizzy. (d) completes Figure~8d.}
+\label{fig:ex5}
+\end{figure}
+\clearpage
+\setcounter{figure}{11}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-01.jpg}\caption{The opening, with \emph{codexplain}.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-08.jpg}\caption{\code{lampValue} and its readings.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-15.jpg}\caption{Your own story, step by step.}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.235\textwidth}\centering\includegraphics[width=\textwidth,frame]{figures/nb-18.jpg}\caption{The live kernel compared.}\end{subfigure}
+\caption{Four pages of \emph{Pyon Codexplained}, printed from the notebook.}
+\label{fig:codexplained}
+\end{figure}
+\clearpage
+\end{document}

@@ -13,5 +13,7 @@
 
 The shorter web version is `docs/how-pyon-reads.md`.
 
+7. `figures-for-publishers/` and `pyon-paper-figures.zip`: Figures 1 to 12 as separate PNG files, each with its caption underneath, at 300 dpi, for publishers. They are made from `figures-alone.tex`.
+
 ---
 © Computational Classnotes · CC BY-NC-SA 4.0
