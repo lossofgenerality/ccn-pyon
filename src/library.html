@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     Pyon · ぴょん · the library: the paper, the notebook, the guides, in one place.
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     This is the source: tools/build.py puts the poses (art/poses.svg) in place of POSES, adds the security policy,
+     and writes library.html. Edit this file, not that one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Pyon library: the paper, the notebook Pyon Codexplained, and the guides for grown-ups.">
+<meta name="theme-color" content="#ffe3f1">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>The Pyon library · ぴょん</title>
+<style>
+  :root { --ink: #3b2f2f; --pink: #ff6fa5; --lav: #8b5cf6; --sky: #4aa8ff; --sun: #ffc93c; --mint: #34c38f; --cream: #fffaf3; --orange: #fa8f2b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--cream);
+         font: 19px/1.55 system-ui, -apple-system, "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  a { color: var(--lav); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .pose { display: block; width: 100%; height: auto; }
+  header.hero { background: linear-gradient(160deg, #ffe3f1 0%, #f1e6ff 45%, #dff1ff 100%); padding: calc(14px + env(safe-area-inset-top)) 0 28px;
+                border-radius: 0 0 36px 36px; overflow: hidden; }
+  .logo { display: block; width: 220px; max-width: 60vw; height: auto; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 10px; }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(40px, 9vw, 64px); line-height: 1.05; color: var(--pink);
+             text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(139, 92, 246, .25); }
+  .hero h1 small { display: block; font-size: .4em; color: var(--lav); text-shadow: none; margin-top: 6px; }
+  .hero p.lead { font-size: 21px; margin: 12px 0 0; font-weight: 600; }
+  .friends { max-width: 360px; margin: 0 auto; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { border-radius: 999px; padding: 12px 20px; font: 800 19px/1 system-ui, sans-serif; color: #fff; text-decoration: none;
+         display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 rgba(0,0,0,.15); }
+  .play { background: #22a34a; }
+  .hello { background: var(--sky); }
+  section { padding: 30px 0 4px; }
+  h2 { font-size: 32px; margin: 0 0 4px; }
+  .sub { margin: 0 0 16px; color: #7a6a5a; font-size: 19px; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .item { background: #fff; border-radius: 22px; padding: 14px 16px 16px; box-shadow: 0 4px 14px rgba(90, 60, 140, .10);
+          display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--orange); }
+  .item.paper { border-top-color: var(--pink); }
+  .item.nb { border-top-color: #dd1100; }
+  .item.guide { border-top-color: var(--sky); }
+  .item.data { border-top-color: var(--mint); }
+  .item .kind { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a7a6a; }
+  .item h3 { margin: 0; font-size: 23px; line-height: 1.2; }
+  .item p { margin: 0; font-size: 17px; flex: 1; }
+  .item .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .item .links a { font-weight: 800; font-size: 16px; text-decoration: none; background: #f3eefe; border-radius: 999px; padding: 7px 13px; }
+  .item .links a.main { background: var(--lav); color: #fff; }
+  .item .size { font-size: 14px; color: #8a7a6a; }
+  .feature { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
+  .feature .pose { width: 170px; }
+  .def { margin: 6px 0 0; padding: 8px 12px; border-left: 4px solid var(--orange); background: #fff4e6; border-radius: 0 12px 12px 0; font-style: italic; }
+  footer { text-align: center; padding: 30px 16px calc(30px + env(safe-area-inset-bottom)); color: #7a6a5a; font-size: 16px; }
+  footer .pose { display: inline-block; width: 90px; }
+  @media (max-width: 640px) { .hero-grid { grid-template-columns: 1fr; } .friends { max-width: 240px; } .feature { grid-template-columns: 1fr; } .feature .pose { width: 140px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<!--POSES-->
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="art/ccn-brand-stacked.png" alt="Computational Classnotes" width="440" height="157">
+    <div class="hero-grid">
+      <div>
+        <h1>The Pyon library<small>ぴょん · papers, a notebook and guides</small></h1>
+        <p class="lead">Everything written about Pyon, the picture language in which Mochi and Onigiri learn new tricks, in one place.</p>
+        <div class="buttons">
+          <a class="btn play" href="index.html">▶ Play Pyon</a>
+          <a class="btn hello" href="welcome.html">👋 Welcome page</a>
+        </div>
+      </div>
+      <svg class="pose friends" viewBox="0 0 240 240" role="img" aria-label="Mochi and Onigiri"><use href="#pose-both-friends"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>The paper</h2>
+    <p class="sub">How Pyon works, why, and how we checked it.</p>
+    <div class="item paper feature">
+      <svg class="pose" viewBox="0 0 240 240" role="img" aria-label="Mochi thinking"><use href="#pose-mochi-think"/></svg>
+      <div>
+        <div class="kind">Paper · 18 pages · draft of 2 December 2026</div>
+        <h3>Pyon: a picture language for children in which a line is a product</h3>
+        <p>Sequence, choice and repetition with keys, lamps and one multiplication, read by a kernel in the CCN Cloud. It covers the language and its algebra, Pyon on the phone (35 screens), PyonKernel's design and its Wolfram Language code, five stories played in the live kernel, safety and privacy by design, the checks, and references.</p>
+        <div class="links">
+          <a class="main" href="paper/pyon-paper.pdf">Read the paper (PDF)</a>
+          <a href="paper/pyon-paper.tex">LaTeX source</a>
+          <a href="paper/IMAGES.pdf">What each image shows</a>
+          <a href="paper/pyon-paper-images.zip">All its images (zip)</a>
+        </div>
+        <div class="size">PDF 5.6 MB · images 6 MB</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The notebook</h2>
+    <p class="sub">Pyon's ideas and its kernel's code, cell by cell, to run and change.</p>
+    <div class="item nb feature">
+      <svg class="pose" viewBox="0 0 240 240" role="img" aria-label="Onigiri thinking"><use href="#pose-onigiri-think"/></svg>
+      <div>
+        <div class="kind">Wolfram notebook · 135 cells</div>
+        <h3>Pyon Codexplained</h3>
+        <p class="def"><b>codexplain</b>: code explain, as in explain something by its construction code.</p>
+        <p>Its ten sections cover the one rule, the keys, reading a line, the stage and the lamps, reading a story, and watching a story, with a slider and a box for your own story. Then come the algebra, checked; the kernel around the reader; and the live kernel compared, read only. The code is PyonKernel's own, run on your computer; nothing in the notebook writes to the CCN Cloud.</p>
+        <div class="links">
+          <a class="main" href="notebooks/Pyon-Codexplained.nb">Download the notebook (.nb)</a>
+          <a href="notebooks/Pyon-Codexplained.pdf">Read it as a PDF</a>
+        </div>
+        <div class="size">notebook 292 KB · PDF 304 KB</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading and guides</h2>
+    <p class="sub">For parents, teachers and the curious.</p>
+    <div class="shelf">
+      <div class="item paper">
+        <div class="kind">Companion to the paper</div>
+        <h3>How Pyon reads a story</h3>
+        <p>The paper's five stories read key by key, with the CCN Cloud's answers and the kernel's code.</p>
+        <div class="links"><a class="main" href="docs/how-pyon-reads.html">Read online</a><a href="docs/how-pyon-reads.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">Guide for grown-ups</div>
+        <h3>User guide</h3>
+        <p>How to play, every key, the rules of a story, and how to help a child.</p>
+        <div class="links"><a class="main" href="docs/user-guide.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">Every key</div>
+        <h3>The legend</h3>
+        <p>Every picture key of Pyon, with its name and what it does.</p>
+        <div class="links"><a class="main" href="docs/legend.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">For parents</div>
+        <h3>Privacy and safety</h3>
+        <p>What Pyon never does: no messages, nothing shown but Pyon, nothing kept about your child.</p>
+        <div class="links"><a class="main" href="docs/privacy-and-safety.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">On a phone or tablet</div>
+        <h3>Pyon on your phone</h3>
+        <p>Installing Pyon, updating it, and playing offline.</p>
+        <div class="links"><a class="main" href="docs/mobile.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">For developers</div>
+        <h3>PyonKernel's API</h3>
+        <p>Every call to the kernel and every field of its answer.</p>
+        <div class="links"><a class="main" href="docs/api.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">The release</div>
+        <h3>Pyon 1.0a1</h3>
+        <p>The release notes of this preview for grown-ups: what it holds and how it was tested.</p>
+        <div class="links"><a class="main" href="releases/Pyon-1.0a1.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">Everything, open</div>
+        <h3>The source</h3>
+        <p>The page, the kernel notebook, the documents and this library, on GitHub.</p>
+        <div class="links"><a class="main" href="https://github.com/lossofgenerality/ccn-pyon">GitHub ccn-pyon</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-wave"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-wave"/></svg>
+  <div>Pyon 1.0a1 · a preview for grown-ups</div>
+  <div>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory</div>
+  <div>© Computational Classnotes · CC BY-NC-SA 4.0</div>
+</footer>
+</body>
+</html>

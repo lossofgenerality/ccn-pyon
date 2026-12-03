@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<!-- © Computational Classnotes · CC BY-NC-SA 4.0
+     Pyon · ぴょん · the library: the paper, the notebook, the guides, in one place.
+     By Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory.
+     This is the source: tools/build.py puts the poses (art/poses.svg) in place of POSES, adds the security policy,
+     and writes library.html. Edit this file, not that one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-audg6REzrZyQcohigUXQBqrj6VaBXO4hRUnSYhchbWQ='; img-src data: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Pyon library: the paper, the notebook Pyon Codexplained, and the guides for grown-ups.">
+<meta name="theme-color" content="#ffe3f1">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>The Pyon library · ぴょん</title>
+<style>
+  :root { --ink: #3b2f2f; --pink: #ff6fa5; --lav: #8b5cf6; --sky: #4aa8ff; --sun: #ffc93c; --mint: #34c38f; --cream: #fffaf3; --orange: #fa8f2b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--cream);
+         font: 19px/1.55 system-ui, -apple-system, "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  a { color: var(--lav); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .pose { display: block; width: 100%; height: auto; }
+  header.hero { background: linear-gradient(160deg, #ffe3f1 0%, #f1e6ff 45%, #dff1ff 100%); padding: calc(14px + env(safe-area-inset-top)) 0 28px;
+                border-radius: 0 0 36px 36px; overflow: hidden; }
+  .logo { display: block; width: 220px; max-width: 60vw; height: auto; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 10px; }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(40px, 9vw, 64px); line-height: 1.05; color: var(--pink);
+             text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(139, 92, 246, .25); }
+  .hero h1 small { display: block; font-size: .4em; color: var(--lav); text-shadow: none; margin-top: 6px; }
+  .hero p.lead { font-size: 21px; margin: 12px 0 0; font-weight: 600; }
+  .friends { max-width: 360px; margin: 0 auto; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { border-radius: 999px; padding: 12px 20px; font: 800 19px/1 system-ui, sans-serif; color: #fff; text-decoration: none;
+         display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 rgba(0,0,0,.15); }
+  .play { background: #22a34a; }
+  .hello { background: var(--sky); }
+  section { padding: 30px 0 4px; }
+  h2 { font-size: 32px; margin: 0 0 4px; }
+  .sub { margin: 0 0 16px; color: #7a6a5a; font-size: 19px; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .item { background: #fff; border-radius: 22px; padding: 14px 16px 16px; box-shadow: 0 4px 14px rgba(90, 60, 140, .10);
+          display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--orange); }
+  .item.paper { border-top-color: var(--pink); }
+  .item.nb { border-top-color: #dd1100; }
+  .item.guide { border-top-color: var(--sky); }
+  .item.data { border-top-color: var(--mint); }
+  .item .kind { font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8a7a6a; }
+  .item h3 { margin: 0; font-size: 23px; line-height: 1.2; }
+  .item p { margin: 0; font-size: 17px; flex: 1; }
+  .item .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .item .links a { font-weight: 800; font-size: 16px; text-decoration: none; background: #f3eefe; border-radius: 999px; padding: 7px 13px; }
+  .item .links a.main { background: var(--lav); color: #fff; }
+  .item .size { font-size: 14px; color: #8a7a6a; }
+  .feature { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
+  .feature .pose { width: 170px; }
+  .def { margin: 6px 0 0; padding: 8px 12px; border-left: 4px solid var(--orange); background: #fff4e6; border-radius: 0 12px 12px 0; font-style: italic; }
+  footer { text-align: center; padding: 30px 16px calc(30px + env(safe-area-inset-bottom)); color: #7a6a5a; font-size: 16px; }
+  footer .pose { display: inline-block; width: 90px; }
+  @media (max-width: 640px) { .hero-grid { grid-template-columns: 1fr; } .friends { max-width: 240px; } .feature { grid-template-columns: 1fr; } .feature .pose { width: 140px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+<!-- Pyon · Mochi and Onigiri in many poses, made by tools/poses.py from src/pyon.html. © Computational Classnotes · CC BY-NC-SA 4.0 -->
+<symbol id="pose-mochi-wave" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(196 120) rotate(35)"><ellipse cx="0" cy="0" rx="13" ry="20" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/></g><path transform="translate(214 70) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/><path transform="translate(30 60) scale(0.8)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ff9ab8"/></symbol>
+<symbol id="pose-mochi-jump" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="40" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 6)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g stroke="#f2b86a" stroke-width="5" stroke-linecap="round"><path d="M70 214 l-10 12"/><path d="M120 216 v14"/><path d="M170 214 l10 12"/></g><path transform="translate(36 30) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/><path transform="translate(204 40) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#9db8ff"/></symbol>
+<symbol id="pose-mochi-run" viewBox="0 0 240 240"><ellipse cx="130" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g stroke="#9db8ff" stroke-width="6" stroke-linecap="round"><path d="M40 120 h-34"/><path d="M46 142 h-44"/><path d="M40 164 h-30"/></g><g transform="translate(40 46) rotate(-8 100 120)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g></symbol>
+<symbol id="pose-mochi-flip" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 40) rotate(-35 100 110)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><path d="M70 100 l16 16 M86 100 l-16 16 M114 100 l16 16 M130 100 l-16 16" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><path d="M40 60 a90 90 0 0 1 160 0" fill="none" stroke="#9db8ff" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/><path transform="translate(214 96) scale(0.8)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/></symbol>
+<symbol id="pose-mochi-nap" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><path d="M66 108 q12 10 24 0 M110 108 q12 10 24 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g fill="#7c8cf2" font-family="system-ui, sans-serif" font-weight="800"><text x="170" y="70" font-size="22">z</text><text x="188" y="54" font-size="28">z</text><text x="210" y="34" font-size="34">Z</text></g></symbol>
+<symbol id="pose-mochi-nya" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(0 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(140 18)"><path d="M0 0 h70 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-44 l-12 12 l2 -12 h-16 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14z" transform="translate(0 0)" fill="#fff" stroke="#f2b86a" stroke-width="3"/><text x="35" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#e0456f" font-family="system-ui, sans-serif">にゃ!</text></g></symbol>
+<symbol id="pose-mochi-sing" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><path d="M66 108 q12 10 24 0 M110 108 q12 10 24 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(30 30)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g><g transform="translate(196 50)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g><g transform="translate(176 6)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g></symbol>
+<symbol id="pose-mochi-heart" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(120 10) scale(1.5)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g><g transform="translate(40 50) scale(0.8)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g><g transform="translate(204 60) scale(0.9)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g></symbol>
+<symbol id="pose-mochi-surprise" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(196 22)"><path d="M0 0 L8 42 L-8 42Z" fill="#ffc93c" stroke="#e0a400" stroke-width="3"/><circle cx="0" cy="54" r="6" fill="#ffc93c" stroke="#e0a400" stroke-width="3"/></g></symbol>
+<symbol id="pose-mochi-walk" viewBox="0 0 240 240"><circle cx="30" cy="220" r="7" fill="#ff9ab8" opacity=".7"/><circle cx="60" cy="208" r="7" fill="#ff9ab8" opacity=".7"/><circle cx="90" cy="220" r="7" fill="#ff9ab8" opacity=".7"/><g transform="translate(60 40) scale(.85)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g></symbol>
+<symbol id="pose-mochi-think" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g fill="#fff" stroke="#e6dcf7" stroke-width="3"><circle cx="190" cy="64" r="6"/><circle cx="204" cy="44" r="9"/><ellipse cx="200" cy="16" rx="26" ry="16"/></g><text x="200" y="23" text-anchor="middle" font-size="20" font-family="system-ui, sans-serif">💡</text></symbol>
+<symbol id="pose-onigiri-wave" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(196 120) rotate(35)"><ellipse cx="0" cy="0" rx="12" ry="18" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/></g><path transform="translate(214 70) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/><path transform="translate(30 60) scale(0.8)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ff9ab8"/></symbol>
+<symbol id="pose-onigiri-jump" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="40" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 6)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g stroke="#f2b86a" stroke-width="5" stroke-linecap="round"><path d="M70 214 l-10 12"/><path d="M120 216 v14"/><path d="M170 214 l10 12"/></g><path transform="translate(36 30) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/><path transform="translate(204 40) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#9db8ff"/></symbol>
+<symbol id="pose-onigiri-run" viewBox="0 0 240 240"><ellipse cx="130" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g stroke="#9db8ff" stroke-width="6" stroke-linecap="round"><path d="M40 120 h-34"/><path d="M46 142 h-44"/><path d="M40 164 h-30"/></g><g transform="translate(40 46) rotate(-8 100 120)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g></symbol>
+<symbol id="pose-onigiri-flip" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 40) rotate(-35 100 110)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 88 l14 14 M84 88 l-14 14 M116 88 l14 14 M130 88 l-14 14" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><path d="M40 60 a90 90 0 0 1 160 0" fill="none" stroke="#9db8ff" stroke-width="6" stroke-dasharray="10 10" stroke-linecap="round"/><path transform="translate(214 96) scale(0.8)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/></symbol>
+<symbol id="pose-onigiri-nap" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g fill="#7c8cf2" font-family="system-ui, sans-serif" font-weight="800"><text x="170" y="70" font-size="22">z</text><text x="188" y="54" font-size="28">z</text><text x="210" y="34" font-size="34">Z</text></g></symbol>
+<symbol id="pose-onigiri-nya" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(0 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(140 18)"><path d="M0 0 h70 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-44 l-12 12 l2 -12 h-16 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14z" transform="translate(0 0)" fill="#fff" stroke="#f2b86a" stroke-width="3"/><text x="35" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#e0456f" font-family="system-ui, sans-serif">にゃ!</text></g></symbol>
+<symbol id="pose-onigiri-sing" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(30 30)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g><g transform="translate(196 50)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g><g transform="translate(176 6)" fill="#7c3aed"><ellipse cx="0" cy="18" rx="7" ry="5"/><rect x="5" y="-6" width="3" height="24"/><path d="M8 -6 q10 4 10 12 q-4 -6 -10 -6z"/></g></symbol>
+<symbol id="pose-onigiri-heart" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(120 10) scale(1.5)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g><g transform="translate(40 50) scale(0.8)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g><g transform="translate(204 60) scale(0.9)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g></symbol>
+<symbol id="pose-onigiri-surprise" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><circle cx="78" cy="94" r="8" fill="#1b1b2e"/><circle cx="122" cy="94" r="8" fill="#1b1b2e"/><circle cx="81" cy="91" r="3" fill="#fff"/><circle cx="125" cy="91" r="3" fill="#fff"/></g><g transform="translate(196 22)"><path d="M0 0 L8 42 L-8 42Z" fill="#ffc93c" stroke="#e0a400" stroke-width="3"/><circle cx="0" cy="54" r="6" fill="#ffc93c" stroke="#e0a400" stroke-width="3"/></g></symbol>
+<symbol id="pose-onigiri-walk" viewBox="0 0 240 240"><circle cx="30" cy="220" r="7" fill="#6fcf97" opacity=".7"/><circle cx="60" cy="208" r="7" fill="#6fcf97" opacity=".7"/><circle cx="90" cy="220" r="7" fill="#6fcf97" opacity=".7"/><g transform="translate(60 40) scale(.85)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g></symbol>
+<symbol id="pose-onigiri-think" viewBox="0 0 240 240"><ellipse cx="120" cy="226" rx="56" ry="9" fill="#000" opacity=".08"/><g transform="translate(20 46)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g fill="#fff" stroke="#e6dcf7" stroke-width="3"><circle cx="190" cy="64" r="6"/><circle cx="204" cy="44" r="9"/><ellipse cx="200" cy="16" rx="26" ry="16"/></g><text x="200" y="23" text-anchor="middle" font-size="20" font-family="system-ui, sans-serif">💡</text></symbol>
+<symbol id="pose-both-friends" viewBox="0 0 440 260"><ellipse cx="220" cy="246" rx="190" ry="9" fill="#000" opacity=".08"/><g transform="translate(10 64)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(230 64)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(220 20) scale(1.6)"><path d="M0 6 C-10 -6 -26 4 -12 18 L0 28 L12 18 C26 4 10 -6 0 6Z" fill="#ff4f86"/></g><path transform="translate(40 40) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/><path transform="translate(400 50) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#9db8ff"/></symbol>
+<symbol id="pose-both-hop" viewBox="0 0 440 260"><ellipse cx="130" cy="246" rx="50" ry="9" fill="#000" opacity=".08"/><ellipse cx="320" cy="246" rx="50" ry="9" fill="#000" opacity=".08"/><g transform="translate(10 10)">
+      <path d="M150 140 q34 -6 24 -36 q-6 -16 -18 -8" fill="none" stroke="#f3e6d3" stroke-width="12" stroke-linecap="round"/>
+      <path d="M48 70 L58 30 L84 58 Z" fill="#f3e6d3"/><path d="M152 70 L142 30 L116 58 Z" fill="#f3e6d3"/>
+      <path d="M56 62 L61 42 L74 56 Z" fill="#ffb3c1"/><path d="M144 62 L139 42 L126 56 Z" fill="#ffb3c1"/>
+      <ellipse cx="100" cy="112" rx="62" ry="58" fill="#f3e6d3" stroke="#dcc7a8" stroke-width="4"/>
+      
+      
+      
+      <ellipse cx="62" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="128" rx="10" ry="6" fill="#ff9aa8" opacity=".7"/>
+      <path d="M94 124 q6 6 12 0" fill="none" stroke="#1b1b2e" stroke-width="2.6" stroke-linecap="round"/>
+      <g><ellipse cx="76" cy="166" rx="12" ry="7" fill="#e3d2bb"/><ellipse cx="124" cy="166" rx="12" ry="7" fill="#e3d2bb"/></g><ellipse cx="78" cy="108" rx="12" ry="15" fill="#1b1b2e"/><ellipse cx="122" cy="108" rx="12" ry="15" fill="#1b1b2e"/>
+        <circle cx="82" cy="102" r="5" fill="#fff"/><circle cx="126" cy="102" r="5" fill="#fff"/></g><g transform="translate(230 60)">
+      <path d="M44 58 L52 24 L74 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/><path d="M156 58 L148 24 L126 46 Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 30 C150 30 172 120 160 150 C150 172 50 172 40 150 C28 120 50 30 100 30Z" fill="#fafafa" stroke="#c9c9c9" stroke-width="4"/>
+      <rect x="52" y="128" width="96" height="40" rx="8" fill="#1f3b2d"/><circle cx="100" cy="148" r="6" fill="#ff8c1a"/>
+      
+      
+      <ellipse cx="66" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="134" cy="112" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>
+      <path d="M93 108 q3.5 5 7 0 q3.5 5 7 0" fill="none" stroke="#1b1b2e" stroke-width="2.4" stroke-linecap="round"/>
+      <g><ellipse cx="74" cy="168" rx="11" ry="6" fill="#e8e8e8"/><ellipse cx="126" cy="168" rx="11" ry="6" fill="#e8e8e8"/></g><path d="M70 96 q8 8 16 0 M114 96 q8 8 16 0" fill="none" stroke="#1b1b2e" stroke-width="5" stroke-linecap="round"/></g><path transform="translate(220 40) scale(1)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffc93c"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="art/ccn-brand-stacked.png" alt="Computational Classnotes" width="440" height="157">
+    <div class="hero-grid">
+      <div>
+        <h1>The Pyon library<small>ぴょん · papers, a notebook and guides</small></h1>
+        <p class="lead">Everything written about Pyon, the picture language in which Mochi and Onigiri learn new tricks, in one place.</p>
+        <div class="buttons">
+          <a class="btn play" href="index.html">▶ Play Pyon</a>
+          <a class="btn hello" href="welcome.html">👋 Welcome page</a>
+        </div>
+      </div>
+      <svg class="pose friends" viewBox="0 0 240 240" role="img" aria-label="Mochi and Onigiri"><use href="#pose-both-friends"/></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>The paper</h2>
+    <p class="sub">How Pyon works, why, and how we checked it.</p>
+    <div class="item paper feature">
+      <svg class="pose" viewBox="0 0 240 240" role="img" aria-label="Mochi thinking"><use href="#pose-mochi-think"/></svg>
+      <div>
+        <div class="kind">Paper · 18 pages · draft of 2 December 2026</div>
+        <h3>Pyon: a picture language for children in which a line is a product</h3>
+        <p>Sequence, choice and repetition with keys, lamps and one multiplication, read by a kernel in the CCN Cloud. It covers the language and its algebra, Pyon on the phone (35 screens), PyonKernel's design and its Wolfram Language code, five stories played in the live kernel, safety and privacy by design, the checks, and references.</p>
+        <div class="links">
+          <a class="main" href="paper/pyon-paper.pdf">Read the paper (PDF)</a>
+          <a href="paper/pyon-paper.tex">LaTeX source</a>
+          <a href="paper/IMAGES.pdf">What each image shows</a>
+          <a href="paper/pyon-paper-images.zip">All its images (zip)</a>
+        </div>
+        <div class="size">PDF 5.6 MB · images 6 MB</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The notebook</h2>
+    <p class="sub">Pyon's ideas and its kernel's code, cell by cell, to run and change.</p>
+    <div class="item nb feature">
+      <svg class="pose" viewBox="0 0 240 240" role="img" aria-label="Onigiri thinking"><use href="#pose-onigiri-think"/></svg>
+      <div>
+        <div class="kind">Wolfram notebook · 135 cells</div>
+        <h3>Pyon Codexplained</h3>
+        <p class="def"><b>codexplain</b>: code explain, as in explain something by its construction code.</p>
+        <p>Its ten sections cover the one rule, the keys, reading a line, the stage and the lamps, reading a story, and watching a story, with a slider and a box for your own story. Then come the algebra, checked; the kernel around the reader; and the live kernel compared, read only. The code is PyonKernel's own, run on your computer; nothing in the notebook writes to the CCN Cloud.</p>
+        <div class="links">
+          <a class="main" href="notebooks/Pyon-Codexplained.nb">Download the notebook (.nb)</a>
+          <a href="notebooks/Pyon-Codexplained.pdf">Read it as a PDF</a>
+        </div>
+        <div class="size">notebook 292 KB · PDF 304 KB</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Reading and guides</h2>
+    <p class="sub">For parents, teachers and the curious.</p>
+    <div class="shelf">
+      <div class="item paper">
+        <div class="kind">Companion to the paper</div>
+        <h3>How Pyon reads a story</h3>
+        <p>The paper's five stories read key by key, with the CCN Cloud's answers and the kernel's code.</p>
+        <div class="links"><a class="main" href="docs/how-pyon-reads.html">Read online</a><a href="docs/how-pyon-reads.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">Guide for grown-ups</div>
+        <h3>User guide</h3>
+        <p>How to play, every key, the rules of a story, and how to help a child.</p>
+        <div class="links"><a class="main" href="docs/user-guide.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">Every key</div>
+        <h3>The legend</h3>
+        <p>Every picture key of Pyon, with its name and what it does.</p>
+        <div class="links"><a class="main" href="docs/legend.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">For parents</div>
+        <h3>Privacy and safety</h3>
+        <p>What Pyon never does: no messages, nothing shown but Pyon, nothing kept about your child.</p>
+        <div class="links"><a class="main" href="docs/privacy-and-safety.pdf">PDF</a></div>
+      </div>
+      <div class="item guide">
+        <div class="kind">On a phone or tablet</div>
+        <h3>Pyon on your phone</h3>
+        <p>Installing Pyon, updating it, and playing offline.</p>
+        <div class="links"><a class="main" href="docs/mobile.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">For developers</div>
+        <h3>PyonKernel's API</h3>
+        <p>Every call to the kernel and every field of its answer.</p>
+        <div class="links"><a class="main" href="docs/api.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">The release</div>
+        <h3>Pyon 1.0a1</h3>
+        <p>The release notes of this preview for grown-ups: what it holds and how it was tested.</p>
+        <div class="links"><a class="main" href="releases/Pyon-1.0a1.pdf">PDF</a></div>
+      </div>
+      <div class="item data">
+        <div class="kind">Everything, open</div>
+        <h3>The source</h3>
+        <p>The page, the kernel notebook, the documents and this library, on GitHub.</p>
+        <div class="links"><a class="main" href="https://github.com/lossofgenerality/ccn-pyon">GitHub ccn-pyon</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="pose" viewBox="0 0 240 240"><use href="#pose-mochi-wave"/></svg><svg class="pose" viewBox="0 0 240 240"><use href="#pose-onigiri-wave"/></svg>
+  <div>Pyon 1.0a1 · a preview for grown-ups</div>
+  <div>By Dara O Shayda and Hikari Noor Hoshino (星野ヌール) · AI System Programming Laboratory</div>
+  <div>© Computational Classnotes · CC BY-NC-SA 4.0</div>
+</footer>
+</body>
+</html>

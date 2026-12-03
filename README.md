@@ -8,7 +8,7 @@
 
 ## 0. How Pyon is delivered
 
-1. **One installable web app,** at https://lossofgenerality.github.io/ccn-pyon/: it installs on iPhones, iPads, Android, Windows, macOS, Linux and ChromeOS with its own icon, opens and plays offline, and has an **Update** button in the grown-ups' corner. No store builds (`common/app-delivery.md` in GitHub ccn-hoshino-and-colleagues). How to install and update: **[docs/mobile.md](docs/mobile.md)**. **The welcome page,** simple steps for children and parents: https://lossofgenerality.github.io/ccn-pyon/welcome.html
+1. **One installable web app,** at https://lossofgenerality.github.io/ccn-pyon/: it installs on iPhones, iPads, Android, Windows, macOS, Linux and ChromeOS with its own icon, opens and plays offline, and has an **Update** button in the grown-ups' corner. No store builds (`common/app-delivery.md` in GitHub ccn-hoshino-and-colleagues). How to install and update: **[docs/mobile.md](docs/mobile.md)**. **The welcome page,** simple steps for children and parents: https://lossofgenerality.github.io/ccn-pyon/welcome.html. **The library,** the paper, the notebook Pyon Codexplained and every guide in one place: https://lossofgenerality.github.io/ccn-pyon/library.html
 2. **Release:** `Pyon 1.0a1`, **a preview for grown-ups** (parents, teachers, developers), not yet for children's own use (`docs/regulatory.md`, section 7). Release notes and the owner's steps: [releases/Pyon-1.0a1.md](releases/Pyon-1.0a1.md).
 3. **Its kernel:** PyonKernel in the CCN Cloud, account `ccn`: https://www.wolframcloud.com/obj/ccn/PyonKernel ([docs/api.md](docs/api.md)).
 
@@ -37,6 +37,7 @@
 | `docs/api.md` | **PyonKernel, every call:** `ping` and `read`, their parameters and answers, the refusals, the release |
 | `docs/privacy-and-safety.md` | **privacy and safety,** in plain words: nothing asked, nothing kept, only the story sent |
 | `releases/Pyon-1.0a1.md` | **the release:** what is in it, what is held back, the owner's steps, what was tested |
+| `library.html` | **the library:** the paper, the notebook Pyon Codexplained and every guide in one place; no script; built from `src/library.html` by `tools/build.py` |
 | `welcome.html` | **the welcome page:** for children and parents, with Mochi and Onigiri in many poses; built from `src/welcome.html` and `art/poses.svg` (made by `tools/poses.py`) |
 | `src/release.js` | the Install and Update code shared by the game and the welcome page |
 | `manifest.webmanifest`, `sw.js`, `icons/` | the web app: its manifest, its service worker (written from `src/sw.js` by `tools/build.py`), its icons (from `art/icon.svg`, `art/icon-maskable.svg`) |

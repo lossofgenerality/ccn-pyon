@@ -128,8 +128,23 @@ def page(src, out, connect):
 
 n1 = page(SRC, OUT, "'self' https://www.wolframcloud.com")          # the game: its own site and the CCN Cloud
 n2 = page(ROOT / "src" / "welcome.html", ROOT / "welcome.html", "'self'")   # the welcome page: its own site only
+# 3b. The library: a page with no script, only the poses and its own style (owner, 3 December 2026: the page with all the notebooks and PDFs)
+def static_page(src, out):
+    html = src.read_text(encoding="utf-8")
+    if "<!--POSES-->" not in html or "Content-Security-Policy" in html or "<script" in html:
+        raise SystemExit(f"{src.name} must hold <!--POSES-->, no script, and no CSP meta tag of its own")
+    html = html.replace("<!--POSES-->", POSES, 1)
+    styles = re.findall(r"<style>(.*?)</style>", html, re.S)
+    csp = ("default-src 'none'; script-src 'none'; "
+           f"style-src {' '.join(map(sha, styles))}; "
+           "img-src data: 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
+    html = html.replace('<meta name="referrer"', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="referrer"', 1)
+    out.write_text(html, encoding="utf-8")
+    return len(html)
+
+n3 = static_page(ROOT / "src" / "library.html", ROOT / "library.html")
 # 4. The service worker, with the same build, so that the Update button sees a new release (common/app-delivery.md, 7)
 sw = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 sw = re.sub(r"const BUILD = '[^']*';", f"const BUILD = '{build}';", sw, count=1)
 (ROOT / "sw.js").write_text(sw, encoding="utf-8")
-print(f"Wrote index.html ({n1:,} bytes), welcome.html ({n2:,} bytes) and sw.js, build {build}")
+print(f"Wrote index.html ({n1:,} bytes), welcome.html ({n2:,} bytes), library.html ({n3:,} bytes) and sw.js, build {build}")
