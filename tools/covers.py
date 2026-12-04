@@ -1,6 +1,6 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 # Draws the two Pyon covers (art/covers/) from the game's own pictures: run in a folder holding sprites.html (the sprite blocks of welcome.html) and ccn-brand-stacked.png.
-# The logo sits in its box with a see-through, frosted fill (owner, 4 December 2026, 01:27; the comic flash was tried and dropped).
+# The logo sits in its box with a transparent fill, not blurred (owner, 4 December 2026, 01:27 and 01:29; the comic flash and a frosted fill were tried and dropped).
 # Since 4 December 2026 the covers also show the islands of cubes of Kirakira Hop · Cubes (cubes.html), drawn as the game draws them, with Mochi and Onigiri on top.
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -20,7 +20,7 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;position:relative;font-family:
 .badge{display:inline-block;background:#2b1055;color:#fff;font-weight:900;border-radius:999px;padding:.25em .8em;
   box-shadow:0 0 0 %(ring)dpx #ffe600, 0 0 0 %(ring2)dpx #ff2fa0;transform:rotate(-2deg)}
 .formula{display:inline-block;background:#fff;color:#2b1055;font-weight:900;border-radius:.6em;padding:.2em .7em;border:%(ring)dpx solid #00c853;transform:rotate(2.5deg)}
-.logo{position:absolute;z-index:60;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(%(lp)dpx);backdrop-filter:blur(%(lp)dpx);border-radius:%(lr)dpx;padding:%(lp)dpx;box-shadow:0 0 0 %(ring)dpx #2b1055}
+.logo{position:absolute;z-index:60;background:transparent;border-radius:%(lr)dpx;padding:%(lp)dpx;box-shadow:0 0 0 %(ring)dpx #2b1055}
 .logo img{display:block;height:100%%}
 .foot{position:absolute;z-index:60;color:#2b1055;font-weight:800;background:rgba(255,255,255,.9);border-radius:999px;padding:.35em 1em}
 </style></head><body>%(SPR)s
@@ -95,6 +95,11 @@ def islands(W, H, land):
     else:
         spots = [((W*0.52, H*0.085, W*0.47, H*0.22), [[1,2,1,2],[2,3,1,3],[1,4,2,1]], [(1,2,"mochi-jump"),(3,1,"onigiri-sing")])]
     html, pre = "", []
+    u = min(W, H)   # keep the scattered pictures out of the logo's transparent box
+    lb = (u*0.02, u*0.02, u*0.39, u*0.16) if land else (u*0.04, u*0.03, u*0.52, u*0.21)
+    for i in range(6):
+        for j in range(2):
+            pre.append([round(lb[0] + i*lb[2]/6), round(lb[1] + j*lb[3]/2), round(lb[2]/6)])
     for (l, t, w, h), Hm, heroes in spots:
         html += f'<div class="it" style="left:{l:.0f}px;top:{t:.0f}px;width:{w:.0f}px;height:{h:.0f}px;z-index:40;filter:drop-shadow({w*0.012:.0f}px {w*0.016:.0f}px 0 rgba(43,16,85,.45))">{island(Hm, heroes)}</div>'
         n = 4; step = w / n
