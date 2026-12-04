@@ -1,5 +1,6 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 # Draws the two Pyon covers (art/covers/) from the game's own pictures: run in a folder holding sprites.html (the sprite blocks of welcome.html) and ccn-brand-stacked.png.
+# The logo sits in its box with a see-through, frosted fill (owner, 4 December 2026, 01:27; the comic flash was tried and dropped).
 # Since 4 December 2026 the covers also show the islands of cubes of Kirakira Hop · Cubes (cubes.html), drawn as the game draws them, with Mochi and Onigiri on top.
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -19,9 +20,8 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;position:relative;font-family:
 .badge{display:inline-block;background:#2b1055;color:#fff;font-weight:900;border-radius:999px;padding:.25em .8em;
   box-shadow:0 0 0 %(ring)dpx #ffe600, 0 0 0 %(ring2)dpx #ff2fa0;transform:rotate(-2deg)}
 .formula{display:inline-block;background:#fff;color:#2b1055;font-weight:900;border-radius:.6em;padding:.2em .7em;border:%(ring)dpx solid #00c853;transform:rotate(2.5deg)}
-.logo{position:absolute;z-index:60;padding:%(lp)dpx}
-.logo img{display:block;height:100%%;position:relative;z-index:2}
-.logo .flash{position:absolute;left:-26%%;top:-52%%;width:152%%;height:204%%;z-index:1;overflow:visible;filter:drop-shadow(0 %(ring)dpx 0 rgba(43,16,85,.55))}
+.logo{position:absolute;z-index:60;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(%(lp)dpx);backdrop-filter:blur(%(lp)dpx);border-radius:%(lr)dpx;padding:%(lp)dpx;box-shadow:0 0 0 %(ring)dpx #2b1055}
+.logo img{display:block;height:100%%}
 .foot{position:absolute;z-index:60;color:#2b1055;font-weight:800;background:rgba(255,255,255,.9);border-radius:999px;padding:.35em 1em}
 </style></head><body>%(SPR)s
 <canvas id="bg" width="%(W)d" height="%(H)d"></canvas>
@@ -102,21 +102,20 @@ def islands(W, H, land):
             for j in range(max(1, round(h / step))):
                 pre.append([round(l + i*step), round(t + j*step), round(step)])
     return html, pre
-FLASH = '<svg class="flash" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="50.0,9.0 54.8,16.5 64.9,-0.9 67.6,11.4 73.8,13.0 73.6,22.8 92.3,13.3 74.8,34.0 92.8,30.5 86.6,39.2 108.4,41.6 81.7,50.0 99.5,57.1 88.7,61.4 87.3,67.0 78.5,68.3 90.1,84.7 77.8,82.1 73.8,87.0 65.0,82.7 65.8,103.7 54.2,79.2 50.0,97.0 44.6,87.8 33.4,106.6 36.8,78.8 23.0,92.1 23.6,80.5 19.0,76.8 21.5,68.3 1.8,72.0 9.2,62.0 6.4,56.3 14.0,50.0 -5.4,42.0 21.7,41.7 7.2,30.5 17.9,29.4 5.4,11.4 29.3,26.1 23.0,7.9 33.3,13.3 38.4,10.7 45.2,16.5" fill="#ff2fa0" stroke="#2b1055" stroke-width="1.2" stroke-linejoin="round"/><polygon points="50.0,14.3 54.2,20.8 62.4,7.7 64.8,17.6 70.4,18.2 70.3,26.6 84.9,19.7 72.2,35.8 86.3,33.4 81.2,40.8 97.8,43.1 77.9,50.0 91.6,56.0 82.7,59.6 82.5,64.8 74.8,65.9 83.3,78.9 73.3,76.9 70.4,81.8 62.9,78.2 63.0,94.3 53.7,76.1 50.0,89.9 45.4,82.2 36.4,96.3 38.4,75.4 27.3,85.3 27.7,75.8 23.0,73.4 25.2,65.9 9.9,68.3 15.8,60.0 12.6,55.4 19.0,50.0 4.3,43.4 24.7,42.6 13.7,33.4 22.6,32.4 13.5,18.4 31.7,28.9 27.3,14.7 35.8,19.0 39.9,15.7 45.8,20.8" fill="#ffe600" stroke="#2b1055" stroke-width=".8" stroke-linejoin="round"/></svg>'   # the comic flash behind the logo (owner, 4 December 2026, 01:00)
 def content(W,H,land):
     u = min(W,H)
     if land:
         t = f'<div class="title" style="top:{H*0.26}px"><h1 style="font-size:{u*0.30}px">Pyon<span class="jp" style="font-size:{u*0.14}px">ぴょん</span></h1>'\
             f'<div style="margin-top:{u*0.03}px"><span class="badge" style="font-size:{u*0.05}px">A monoidal picture language</span></div>'\
             f'<div style="margin-top:{u*0.025}px"><span class="formula" style="font-size:{u*0.042}px">a line is a product · c · x</span></div></div>'
-        logo = f'<div class="logo" style="left:{u*0.10}px;top:{u*0.09}px;height:{u*0.11}px">{FLASH}<img src="ccn-brand-stacked.png"></div>'
+        logo = f'<div class="logo" style="left:{u*0.03}px;top:{u*0.03}px;height:{u*0.12}px"><img src="ccn-brand-stacked.png"></div>'
         foot = f'<div class="foot" style="right:{u*0.03}px;bottom:{u*0.03}px;font-size:{u*0.022}px">© Computational Classnotes · CC BY-NC-SA 4.0</div>'
         band = [H*0.24, H*0.80]
     else:
         t = f'<div class="title" style="top:{H*0.30}px"><h1 style="font-size:{u*0.36}px">Pyon<span class="jp" style="font-size:{u*0.17}px">ぴょん</span></h1>'\
             f'<div style="margin-top:{u*0.04}px"><span class="badge" style="font-size:{u*0.06}px">A monoidal<br>picture language</span></div>'\
             f'<div style="margin-top:{u*0.03}px"><span class="formula" style="font-size:{u*0.05}px">a line is a product · c · x</span></div></div>'
-        logo = f'<div class="logo" style="left:{u*0.10}px;top:{u*0.09}px;height:{u*0.12}px">{FLASH}<img src="ccn-brand-stacked.png"></div>'
+        logo = f'<div class="logo" style="left:{u*0.05}px;top:{u*0.04}px;height:{u*0.17}px"><img src="ccn-brand-stacked.png"></div>'
         foot = f'<div class="foot" style="left:50%;transform:translateX(-50%);bottom:{u*0.03}px;font-size:{u*0.028}px;white-space:nowrap">© Computational Classnotes · CC BY-NC-SA 4.0</div>'
         band = [H*0.28, H*0.70]
     return t+logo+foot, band
