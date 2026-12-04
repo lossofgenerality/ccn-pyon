@@ -1,6 +1,6 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 # Draws the two Pyon covers (art/covers/) from the game's own pictures: run in a folder holding sprites.html (the sprite blocks of welcome.html) and ccn-brand-stacked.png.
-# The logo sits in its box with a transparent fill, not blurred (owner, 4 December 2026, 01:27 and 01:29; the comic flash and a frosted fill were tried and dropped).
+# The logo sits in its box with no box at all, its letters and tile edged in white (owner, 4 December 2026, 01:31; a comic flash, a frosted box and a clear box were tried first).
 # Since 4 December 2026 the covers also show the islands of cubes of Kirakira Hop · Cubes (cubes.html), drawn as the game draws them, with Mochi and Onigiri on top.
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -20,8 +20,8 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;position:relative;font-family:
 .badge{display:inline-block;background:#2b1055;color:#fff;font-weight:900;border-radius:999px;padding:.25em .8em;
   box-shadow:0 0 0 %(ring)dpx #ffe600, 0 0 0 %(ring2)dpx #ff2fa0;transform:rotate(-2deg)}
 .formula{display:inline-block;background:#fff;color:#2b1055;font-weight:900;border-radius:.6em;padding:.2em .7em;border:%(ring)dpx solid #00c853;transform:rotate(2.5deg)}
-.logo{position:absolute;z-index:60;background:transparent;border-radius:%(lr)dpx;padding:%(lp)dpx;box-shadow:0 0 0 %(ring)dpx #2b1055}
-.logo img{display:block;height:100%%}
+.logo{position:absolute;z-index:60;padding:%(lp)dpx}
+.logo img{display:block;height:100%%;filter:drop-shadow(0 0 %(gl)dpx #fff) drop-shadow(0 0 %(gl)dpx #fff) drop-shadow(0 0 %(gl)dpx #fff) drop-shadow(%(gl)dpx %(gl)dpx 0 #fff)}
 .foot{position:absolute;z-index:60;color:#2b1055;font-weight:800;background:rgba(255,255,255,.9);border-radius:999px;padding:.35em 1em}
 </style></head><body>%(SPR)s
 <canvas id="bg" width="%(W)d" height="%(H)d"></canvas>
@@ -128,7 +128,7 @@ def render(name, W, H, land, seed, NP, NK):
     c, band = content(W,H,land); u=min(W,H)
     isl, pre = islands(W, H, land); c = isl + c
     html = PAGE % dict(W=W,H=H,SPR=SPR,CONTENT=c,PRE=pre,seed=seed,POSES=POSES,KEYS=KEYS,BAND=band,NP=NP,NK=NK,
-        stroke=u*0.018, stroke2=u*0.012, sh=u*0.012, sh2=u*0.022, sh3=u*0.032, ring=u*0.008, ring2=u*0.016, lr=u*0.02, lp=u*0.012)
+        stroke=u*0.018, stroke2=u*0.012, sh=u*0.012, sh2=u*0.022, sh3=u*0.032, ring=u*0.008, ring2=u*0.016, lr=u*0.02, lp=u*0.012, gl=max(2,u*0.003))
     pathlib.Path(name+".html").write_text(html)
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg=b.new_page(viewport={"width":W,"height":H},device_scale_factor=2)
