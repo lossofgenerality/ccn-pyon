@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ぴょん！ PYON! A manga in which Mochi and Onigiri learn Pyon, the picture language with no ifs and no loops, and hop home across the Kirakira Isles. © Computational Classnotes · CC BY-NC-SA 4.0">
 <meta name="theme-color" content="#111111">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f+cBafd/R6VQAHtwthyXV1dGrTZpBGQRZjWSZb07bFA='; style-src 'sha256-bi3mdUrOGwzM/F0S5gy4B7WQGuIdDKy70Q8Q8JflmlE='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QQAOm5351GLX9fWQbp10PGRIJuyNUgZ6HX5IOBYoPJ0='; style-src 'sha256-9gggScnlcYzQ4ieHvcdpv97atzh2IC1L97ruIys/Zmw='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ぴょん！ PYON! · The Manga · Computational Classnotes</title>
@@ -128,7 +128,8 @@ ruby rt{font-size:.32em;font-weight:700;letter-spacing:0}
 .obi{position:absolute;left:0;right:0;bottom:0;height:206px;background:var(--gold);border-top:6px solid var(--ink);z-index:10;padding:16px 22px}
 .obi .a{font:900 30px/1.15 var(--jp)}
 .obi .b{font:700 17px/1.3 var(--en);margin-top:6px;max-width:360px}
-.obi .c{position:absolute;right:18px;bottom:44px;background:var(--ink);color:#fff;font:900 14px var(--jp);padding:6px 10px;transform:rotate(3deg);border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.obi .c{position:absolute;right:18px;bottom:70px;background:var(--ink);color:#fff;font:900 14px var(--jp);padding:6px 10px;transform:rotate(3deg);border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.obi .d{position:absolute;right:26px;bottom:14px;background:#ff5fa0;color:#fff;font:900 13px var(--jp);padding:5px 10px;transform:rotate(3deg);border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
 .obi .lic{position:absolute;left:22px;bottom:12px;font:700 10px var(--jp)}
 .flykey{width:62px;height:63px;z-index:4;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.45))}
 .cast h3{margin:0;font:900 26px var(--jp)}
@@ -524,7 +525,7 @@ a{color:inherit}
  </div>
 </div>
 <script>
-const APP_BUILD = '2026.12.04-0108';
+const APP_BUILD = '2026.12.04-0111';
 // Pyon · the release: Install and Update, shared by the game (index.html) and the welcome page (welcome.html).
 // tools/build.py puts this file, unchanged, in place of the RELEASE-JS marker in both pages, so there is one copy of the code.
 // Install (common/app-delivery.md, 1): the browser's own install offer where there is one (Chrome, Edge, Android);
@@ -678,7 +679,7 @@ pages.push('<section class="page cover" data-label="Cover 表紙"><div class="bu
     '<svg class="flykey"' + st('left:' + [40, 150, 300, 30, 250, 128, 330, 20, 210, 360][i] + 'px;top:' + [312, 300, 290, 410, 370, 430, 400, 520, 470, 470][i] + 'px;transform:rotate(' + [-14, 9, -6, 18, -20, 12, 22, -9, 6, -16][i] + 'deg);position:absolute') + '><use href="#k-' + k + '" width="100%" height="100%"/></svg>').join('') +
   X('ぴょん', '', 'left:250px;top:600px;transform:rotate(14deg)', 'w l') +
   '<div class="obi"><div class="a">ifもloopもない、<br>絵だけのプログラミング！</div><div class="b">A programming language with no ifs and no loops: only pictures, numbers and lamps.</div>' +
-  '<div class="c">キラキラ島 特別編つき！<br><small>with the Kirakira Hop adventure</small></div><div class="lic">' + CR + '</div></div>' +
+  '<div class="c">キラキラ島 特別編つき！<br><small>with the Kirakira Hop adventure</small></div><div class="d">フリーフォーム・クリエイションズ<br><small>a Free Form Creations manga</small></div><div class="lic">' + CR + '</div></div>' +
   '<div class="foot"><span></span><b></b></div></section>');
 
 // 2. How to read a manga
