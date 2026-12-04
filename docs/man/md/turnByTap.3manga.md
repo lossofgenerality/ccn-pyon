@@ -20,7 +20,7 @@ show, turnBySwipe
 
 ## SOURCE
 
-src/manga.html, line 566
+src/manga.html, line 571
 
 ## AUTHOR
 

@@ -27,7 +27,7 @@ G, foot, show
 
 ## SOURCE
 
-src/manga.html, line 214
+src/manga.html, line 217
 
 ## AUTHOR
 

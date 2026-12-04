@@ -20,7 +20,7 @@ show, turnByTap
 
 ## SOURCE
 
-src/manga.html, line 572
+src/manga.html, line 577
 
 ## AUTHOR
 

@@ -25,6 +25,7 @@ UNITS = {   # unit: (source, the code the line numbers count in, title)
     "kernel": ("kernel/ff_pyonkernel.nb", "docs/man/src/pyonkernel-cell.txt", "PyonKernel in the CCN Cloud (Wolfram Language)"),
     "vrm": ("tools/make-vrm.py", None, "Mochi and Onigiri as VRM 1.0 avatars (tools/make-vrm.py, Python)"),
     "vrmfig": ("tools/vrm-figures.py", None, "the pictures of the VRM write-up (tools/vrm-figures.py, Python)"),
+    "mangapdf": ("tools/manga-pdf.py", None, "the manga as a PDF (tools/manga-pdf.py, Python)"),
     "vrmwl": ("tools/ff_makevrm.nb", "docs/man/src/ff_makevrm-cells.txt", "Mochi and Onigiri as VRM 1.0 avatars, in the Wolfram Language (tools/ff_makevrm.nb)"),
 }
 ORDER = ["SUMMARY", "SYNOPSIS", "DESCRIPTION", "PARAMETERS", "RETURN VALUE", "ERRORS AND MESSAGES", "NOTES", "EXAMPLE", "SEE ALSO"]

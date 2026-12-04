@@ -28,7 +28,7 @@ hideFar, turnByTap, turnBySwipe, turnByKey
 
 ## SOURCE
 
-src/manga.html, line 544
+src/manga.html, line 549
 
 ## AUTHOR
 

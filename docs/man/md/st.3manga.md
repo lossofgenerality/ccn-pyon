@@ -28,7 +28,7 @@ P, B, letter
 
 ## SOURCE
 
-src/manga.html, line 193
+src/manga.html, line 196
 
 ## AUTHOR
 

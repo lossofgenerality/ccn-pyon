@@ -16,7 +16,7 @@ show
 
 ## SOURCE
 
-src/manga.html, line 564
+src/manga.html, line 569
 
 ## AUTHOR
 

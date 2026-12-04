@@ -20,7 +20,7 @@ start(3release), hasNewer(3release)
 
 ## SOURCE
 
-src/manga.html, line 595
+src/manga.html, line 600
 
 ## AUTHOR
 

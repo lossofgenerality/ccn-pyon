@@ -31,7 +31,7 @@ For programmers
 1. No if, no brackets, no nesting. Repetition is multiplication: a line prefixed ×2 runs twice, ×2 ×3 six times. Choice is multiplication by a lamp, a Boolean that reads the stage and is 1 when lit and 0 when dark; "otherwise" is the dark lamp, 1 − c; chance is a die that is 1 or 0. Zero erases a line: that is the if.
 2. The algebra is the language. Lines form an ordered monoid on which the numbers act as powers. A single further key, again, turns a line into a guarded loop: the Kleene star of the line, cut to one term by its lamps and to at most nine rounds by a ceiling, so every program terminates.
 3. A stateless, read-only kernel. Stories are read by PyonKernel, about two hundred lines of Wolfram Language in the CCN Cloud, which returns the lines it understood and every step to play. The phone page carries a second reader with the same rules, so the game plays offline and the two can be checked against each other.
-4. Documented like a system, not a toy. A citable paper with a DOI; a companion notebook that runs the kernel's own code cell by cell beside the ideas; and a manual in the style of Unix man pages, one page for every function, 245 pages.
+4. Documented like a system, not a toy. A citable paper with a DOI; a companion notebook that runs the kernel's own code cell by cell beside the ideas; and a manual in the style of Unix man pages, one page for every function, 248 pages.
 5. One language, many worlds. Pyon has no notion of dimension, just as C# has none: the world decides what a key means. The same keys that move Mochi across a flat square now hop her across islands of cubes in a 2.5D game, Kirakira Hop · Cubes.
 6. Characters built from code, twice. Mochi and Onigiri are now VRM 1.0 avatars for VTubing apps, Unity, Blender and the web, built from formulas, with no modelling program: in Python, and again in the Wolfram Language. The two builds were checked against each other: the same file, apart from rounding in the last digit of some numbers, and pixel-identical in a VRM viewer. Each build is described step by step, with figures.
 
@@ -83,7 +83,7 @@ For programmers
 • ×2 ×3 repeats a line six times; a lamp (1 or 0) is the choice; 0 erases a line
 • Lines form an ordered monoid; "again" is a guarded loop capped at nine rounds, so every program ends
 • A stateless kernel of about 200 lines of Wolfram Language, mirrored by an offline reader with the same rules
-• A paper with a DOI, a notebook that runs the kernel cell by cell, and a 245-page manual, one page per function
+• A paper with a DOI, a notebook that runs the kernel cell by cell, and a 248-page manual, one page per function
 • The same keys now hop across 2.5D islands of cubes, and Mochi and Onigiri are VRM avatars built from code, in Python and again in Wolfram Language, pixel-identical
 
 Play: https://lossofgenerality.github.io/ccn-pyon/

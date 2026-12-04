@@ -1,0 +1,19 @@
+.TH "SHOOT" "3mangapdf" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+shoot — photograph every page of the manga
+.SH SYNOPSIS
+.nf
+await shoot(port=8794)
+.fi
+.SH DESCRIPTION
+Opens manga.html afresh at each page (manga.html?page=n#pn, so that the page opens flat, not mid-turn), waits for its fonts and lettering, and photographs that page alone at 2.5 times its size: 1600 × 2400 pixels for the 640 × 960 page.
+.SH RETURN VALUE
+The pages, in order from the cover, as Pillow images.
+.SH SEE ALSO
+main
+.SH SOURCE
+tools/manga-pdf.py, line 30
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

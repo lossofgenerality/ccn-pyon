@@ -118,6 +118,7 @@ check("vrm in Wolfram: md, html, pdf, notebook and its printout, 7 figures, both
       and len(list((ROOT / "docs" / "img" / "vrm-wl").glob("*.png"))) == 7 and 'href="docs/how-mochi-and-onigiri-became-3d-wolfram.html"' in lib)
 check("vrm in Wolfram: the manual's cells listing is the write-up's 17 cells", len(_cells) == 17 and (ROOT / "docs" / "man" / "src" / "ff_makevrm-cells.txt").read_text(encoding="utf-8") == "\n\n".join(_cells) + "\n")
 check("library: the VRoid Hub pictures page, its zips, and the Wolfram avatars", 'href="art/vrm/vroid-hub/index.html"' in lib and 'href="art/vrm/wolfram/mochi.vrm"' in lib and all((ROOT / "art" / "vrm" / "vroid-hub" / f).exists() for f in ("index.html", "mochi-vroid-hub-pictures.zip", "onigiri-vroid-hub-pictures.zip")))
+check("the manga as a PDF, in the library", (ROOT / "manga.pdf").exists() and 'href="manga.pdf"' in lib)
 check("no .wl or .m files anywhere", not [p for p in ROOT.rglob("*") if p.suffix in (".wl", ".m") and ".git" not in p.parts and "node_modules" not in p.parts])
 print("audit passed" if not fails else f"audit FAILED ({len(fails)})")
 sys.exit(1 if fails else 0)

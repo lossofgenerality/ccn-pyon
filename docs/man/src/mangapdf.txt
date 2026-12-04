@@ -1,0 +1,30 @@
+# The Pyon manual, section 3mangapdf: the manga as a PDF (tools/manga-pdf.py, Python).
+# © Computational Classnotes · CC BY-NC-SA 4.0
+
+@@ serve
+SUMMARY: serve the repository on localhost
+DESCRIPTION:
+Starts a small web server over the repository's folder in a background thread, so that manga.html loads its pictures and scripts exactly as it does on the site.
+PARAMETERS:
+port: 8794 by default.
+RETURN VALUE:
+The server; shut it down when done.
+SEE ALSO: shoot, main
+
+@@ shoot
+SUMMARY: photograph every page of the manga
+SYNOPSIS: await shoot(port=8794)
+DESCRIPTION:
+Opens manga.html afresh at each page (manga.html?page=n#pn, so that the page opens flat, not mid-turn), waits for its fonts and lettering, and photographs that page alone at 2.5 times its size: 1600 × 2400 pixels for the 640 × 960 page.
+RETURN VALUE:
+The pages, in order from the cover, as Pillow images.
+SEE ALSO: main
+
+@@ main
+SUMMARY: write manga.pdf
+SYNOPSIS: python3 tools/manga-pdf.py
+DESCRIPTION:
+Photographs every page, joins them into manga.pdf (640 × 960 points a page, the cover first), marks it to be read right to left with two pages side by side in the Japanese order (ViewerPreferences Direction R2L, PageLayout TwoPageRight), and gives it its title, its authors and the licence line. Run it after tools/build.py.
+EXAMPLE:
+python3 tools/build.py && python3 tools/manga-pdf.py
+SEE ALSO: serve, shoot

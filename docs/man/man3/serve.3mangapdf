@@ -1,0 +1,21 @@
+.TH "SERVE" "3mangapdf" "3 December 2026" "Pyon 1.0a1" "Pyon manual"
+.SH NAME
+serve — serve the repository on localhost
+.SH SYNOPSIS
+.nf
+serve(port=8794)
+.fi
+.SH DESCRIPTION
+Starts a small web server over the repository's folder in a background thread, so that manga.html loads its pictures and scripts exactly as it does on the site.
+.SH PARAMETERS
+port: 8794 by default.
+.SH RETURN VALUE
+The server; shut it down when done.
+.SH SEE ALSO
+shoot, main
+.SH SOURCE
+tools/manga-pdf.py, line 21
+.SH AUTHOR
+Dara O Shayda and Hikari Noor Hoshino (星野ヌール), AI System Programming Laboratory, Computational Classnotes.
+.SH COPYRIGHT
+© Computational Classnotes · CC BY-NC-SA 4.0

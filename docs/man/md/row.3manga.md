@@ -25,7 +25,7 @@ K
 
 ## SOURCE
 
-src/manga.html, line 468
+src/manga.html, line 473
 
 ## AUTHOR
 

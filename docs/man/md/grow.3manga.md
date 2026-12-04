@@ -28,7 +28,7 @@ B, TH
 
 ## SOURCE
 
-src/manga.html, line 196
+src/manga.html, line 199
 
 ## AUTHOR
 

@@ -26,7 +26,7 @@ TH, SH, grow, letter
 
 ## SOURCE
 
-src/manga.html, line 197
+src/manga.html, line 200
 
 ## AUTHOR
 
