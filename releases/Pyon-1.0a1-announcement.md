@@ -1,6 +1,6 @@
 <img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180">
 
-# Pyon 1.0a1: a picture language in which a child programs by pressing keys
+# Pyon 1.0a1: a picture programming language for children
 
 *Product release · Computational Classnotes · Dublin, 4 December 2026*
 
@@ -68,7 +68,7 @@ Computational Classnotes publishes research-based educational and reference work
 The text below is ready to paste (about 1,600 characters, well under LinkedIn's 3,000), with the landscape cover attached as its picture.
 
 ```
-Pyon 1.0a1 is out: a picture language in which a child programs by pressing keys.
+Pyon 1.0a1 is out: a picture programming language for children.
 
 Children of five or six can say what they want a character to do long before they can spell it. Pyon asks for no reading and no typing. A child presses big picture keys (hop, run, a song, a heart, wait), sees each one act at once, and Mochi and Onigiri play the story.
 
