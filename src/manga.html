@@ -122,6 +122,8 @@ ruby rt{font-size:.32em;font-weight:700;letter-spacing:0}
 .cover .sub{position:absolute;left:26px;top:112px;width:360px;background:#fff;border:3px solid var(--ink);padding:6px 10px;font:700 16px/1.25 var(--en);z-index:5;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
 .cover .vol{position:absolute;left:26px;top:200px;width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 13px var(--jp);z-index:5;border:4px solid #fff}
 .cover .vol b{font-size:38px;line-height:1}
+.cover .isl{position:absolute;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.35))}
+.cover .isl svg{width:100%;height:100%;display:block;overflow:visible}
 .obi{position:absolute;left:0;right:0;bottom:0;height:206px;background:var(--gold);border-top:6px solid var(--ink);z-index:10;padding:16px 22px}
 .obi .a{font:900 30px/1.15 var(--jp)}
 .obi .b{font:700 17px/1.3 var(--en);margin-top:6px;max-width:360px}
@@ -240,6 +242,8 @@ pages.push('<section class="page cover" data-label="Cover 表紙"><div class="bu
   '<div class="title">ぴょん！</div><div class="entitle">PYON!</div>' +
   '<div class="sub">Mochi &amp; Onigiri’s picture-code adventures<br><span class="jp">もちとおにぎりの ぴょんコード大冒険</span></div>' +
   '<div class="vol">第<b>1</b>巻</div>' +
+  '<div class="isl"' + st('left:112px;top:150px;width:320px;height:250px;z-index:3') + '>' + CUBES(['1223', '2341'], [2, 1, 'onigiri-jump', .2]) + '</div>' +   // the islands of cubes (owner, 4 December 2026, 01:05)
+  '<div class="isl"' + st('left:-30px;bottom:186px;width:700px;height:130px;z-index:5') + '>' + CUBES(['2112.2112', '1221.1221'], null) + '</div>' +
   C('both-hop', 470, 'left:-6px;bottom:200px;z-index:6') +
   ['jump', 'right', 'lamp-near', 'dice', 'again', 'twice', 'heart', 'dark-wall', 'nya', 'up'].map((k, i) =>
     '<svg class="flykey"' + st('left:' + [40, 150, 300, 30, 250, 128, 330, 20, 210, 360][i] + 'px;top:' + [312, 300, 290, 410, 370, 430, 400, 520, 470, 470][i] + 'px;transform:rotate(' + [-14, 9, -6, 18, -20, 12, 22, -9, 6, -16][i] + 'deg);position:absolute') + '><use href="#k-' + k + '" width="100%" height="100%"/></svg>').join('') +
