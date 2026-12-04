@@ -1,5 +1,6 @@
 # © Computational Classnotes · CC BY-NC-SA 4.0
 # Draws the two Pyon covers (art/covers/) from the game's own pictures: run in a folder holding sprites.html (the sprite blocks of welcome.html) and ccn-brand-stacked.png.
+# Since 4 December 2026 the covers also show the islands of cubes of Kirakira Hop · Cubes (cubes.html), drawn as the game draws them, with Mochi and Onigiri on top.
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 SPR = pathlib.Path("sprites.html").read_text()
@@ -46,7 +47,7 @@ function star(x,y,r,col){ c.fillStyle=col; c.beginPath(); for(let k=0;k<10;k++){
 c.globalAlpha=1; for(let i=0;i<55;i++) star(R()*W,R()*H,(.008+.02*R())*Math.min(W,H),COLS[Math.floor(R()*COLS.length)]);
 // things: poses and keys, scattered, avoiding the title band
 const poses=%(POSES)s, keys=%(KEYS)s, band=%(BAND)s;
-const box=document.getElementById('things'); const placed=[];
+const box=document.getElementById('things'); const placed=%(PRE)s;
 function put(id, size, vb, tries){ for(let t=0;t<tries;t++){ const x=R()*(W-size), y=R()*(H-size);
   if (y+size>band[0] && y<band[1]) continue;
   let ok=true; for(const p of placed){ if (Math.abs(p[0]-x)<(p[2]+size)*0.42 && Math.abs(p[1]-y)<(p[2]+size)*0.42){ok=false;break;} } if(!ok) continue;
@@ -59,6 +60,47 @@ for(let i=0;i<%(NK)d;i++) put(keys[Math.floor(R()*keys.length)], big*(.07+.06*R(
 </script></body></html>"""
 POSES = ["pose-mochi-jump","pose-onigiri-jump","pose-mochi-heart","pose-onigiri-sing","pose-mochi-flip","pose-onigiri-run","pose-both-friends","pose-mochi-surprise","pose-onigiri-heart","pose-mochi-sing","pose-onigiri-wave","pose-mochi-run","pose-onigiri-flip","pose-mochi-nya","pose-onigiri-surprise","pose-mochi-wave","pose-onigiri-nya","pose-mochi-walk"]
 KEYS = ["k-jump","k-run","k-flip","k-nap","k-nya","k-note","k-heart","k-surprise","k-wait","k-twice","k-thrice","k-up","k-down","k-left","k-right","k-mochi","k-onigiri","k-both","k-lamp-near","k-dark-near","k-lamp-wall","k-lamp-home","k-dice","k-again","k-zero","k-jump-onigiri","k-run-both"]
+# ---------- the islands of cubes, drawn as cubes.html draws them (an oblique view; the same colours) ----------
+CW, SK, D, HY = 56, 20, 32, 26
+TOPS = ['#9be58f', '#8fdcc0', '#ffd36e', '#ff9ec2']; FRONT = ['#e8743b', '#f2a541', '#d9603a', '#f7b955']; RIGHT = ['#b9542a', '#c98330', '#a84528', '#cf9440']
+def _P(x, y, z): return (x * CW + z * SK, -z * D - y * HY)
+def _pts(a): return " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in a)
+def island(Hm, heroes):
+    """An island of cubes as an SVG: Hm[z][x] is the height of each stack (z = 0 the nearest row); heroes are (x, z, pose)."""
+    Z, Wd = len(Hm), len(Hm[0]); top = max(max(r) for r in Hm)
+    x0, x1, y0, y1 = -40, Wd * CW + Z * SK + 40, -(Z * D + top * HY) - 150, 50
+    s = [f'<svg viewBox="{x0} {y0} {x1-x0} {y1-y0}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible">',
+         f'<ellipse cx="{(Wd*CW+Z*SK)/2:.0f}" cy="22" rx="{(Wd*CW+Z*SK)/2-10:.0f}" ry="20" fill="#2b1055" opacity=".28"/>']
+    hz = {(x, z): pose for x, z, pose in heroes}
+    for z in range(Z - 1, -1, -1):
+        for x in range(Wd):
+            h = Hm[z][x]
+            for y in range(h):
+                b = (y + x + z) % 2
+                s.append(f'<polygon points="{_pts([_P(x,y,z),_P(x+1,y,z),_P(x+1,y+1,z),_P(x,y+1,z)])}" fill="{FRONT[(y+b)%4]}" stroke="#7a3a1c" stroke-width="1.6" stroke-linejoin="round"/>')
+                s.append(f'<polygon points="{_pts([_P(x+1,y,z),_P(x+1,y,z+1),_P(x+1,y+1,z+1),_P(x+1,y+1,z)])}" fill="{RIGHT[(y+b)%4]}" stroke="#7a3a1c" stroke-width="1.6" stroke-linejoin="round"/>')
+            if h:
+                s.append(f'<polygon points="{_pts([_P(x,h,z),_P(x+1,h,z),_P(x+1,h,z+1),_P(x,h,z+1)])}" fill="{TOPS[(h-1)%4]}" stroke="#3c6b2c" stroke-width="1.8" stroke-linejoin="round"/>')
+                if (x, z) in hz:
+                    cx, cy = _P(x + .5, h, z + .5)
+                    s.append(f'<use href="#pose-{hz[(x, z)]}" x="{cx-78:.1f}" y="{cy-136:.1f}" width="156" height="156"/>')
+    s.append('</svg>')
+    return "".join(s)
+def islands(W, H, land):
+    """Where the islands go on each cover (left, top, width, height in pixels), and the squares the scattered pictures must avoid."""
+    if land:
+        spots = [((W*0.015, H*0.36, W*0.25, H*0.40), [[2,3,2,1],[1,2,4,2],[1,1,2,3]], [(2,1,"mochi-jump"),(3,2,"onigiri-wave")]),
+                 ((W*0.735, H*0.38, W*0.25, H*0.40), [[1,2,1,2],[3,2,1,1],[2,4,3,1]], [(1,2,"onigiri-jump"),(0,1,"mochi-heart")])]
+    else:
+        spots = [((W*0.52, H*0.085, W*0.47, H*0.22), [[1,2,1,2],[2,3,1,3],[1,4,2,1]], [(1,2,"mochi-jump"),(3,1,"onigiri-sing")])]
+    html, pre = "", []
+    for (l, t, w, h), Hm, heroes in spots:
+        html += f'<div class="it" style="left:{l:.0f}px;top:{t:.0f}px;width:{w:.0f}px;height:{h:.0f}px;z-index:40;filter:drop-shadow({w*0.012:.0f}px {w*0.016:.0f}px 0 rgba(43,16,85,.45))">{island(Hm, heroes)}</div>'
+        n = 4; step = w / n
+        for i in range(n):
+            for j in range(max(1, round(h / step))):
+                pre.append([round(l + i*step), round(t + j*step), round(step)])
+    return html, pre
 def content(W,H,land):
     u = min(W,H)
     if land:
@@ -78,7 +120,8 @@ def content(W,H,land):
     return t+logo+foot, band
 def render(name, W, H, land, seed, NP, NK):
     c, band = content(W,H,land); u=min(W,H)
-    html = PAGE % dict(W=W,H=H,SPR=SPR,CONTENT=c,seed=seed,POSES=POSES,KEYS=KEYS,BAND=band,NP=NP,NK=NK,
+    isl, pre = islands(W, H, land); c = isl + c
+    html = PAGE % dict(W=W,H=H,SPR=SPR,CONTENT=c,PRE=pre,seed=seed,POSES=POSES,KEYS=KEYS,BAND=band,NP=NP,NK=NK,
         stroke=u*0.018, stroke2=u*0.012, sh=u*0.012, sh2=u*0.022, sh3=u*0.032, ring=u*0.008, ring2=u*0.016, lr=u*0.02, lp=u*0.012)
     pathlib.Path(name+".html").write_text(html)
     with sync_playwright() as p:

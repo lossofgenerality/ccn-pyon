@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pyon 1.0a1: a picture language in which a child programs by pressing keys · Pyon</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#fffaf3;--ink:#1f2937;--muted:#64748b;--rule:#f1dcc4;--accent:#fa8f2b;--accent-ink:#c2410c;--head:#1e3a5f;--code:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--ink:#ece6df;--muted:#a8a29e;--rule:#3b3026;--accent:#ffb35e;--accent-ink:#ffb35e;--head:#9cc3ef;--code:#1e1914}}
+html{background:var(--bg);color:var(--ink)}
+body{max-width:52rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans CJK JP",sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.top nav{font-size:.92rem}
+main img[alt="Computational Classnotes"]{display:none}
+main img{max-width:100%;height:auto}
+.logo img{display:block;width:150px;height:auto;background:#fff;border-radius:10px;padding:4px}
+h1{font:800 2.2rem/1.15 system-ui,sans-serif;margin:.4rem 0 .2rem;border-bottom:4px solid var(--accent);padding-bottom:.4rem;color:var(--accent-ink)}
+h1 + p em{color:var(--muted);font-style:normal}
+h2{font:700 1.32rem/1.25 system-ui,sans-serif;margin-top:2.4rem;color:var(--head)}
+h3{font:650 1.05rem system-ui,sans-serif;margin-top:1.6rem;color:var(--accent-ink)}
+code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;line-height:1.5}
+pre code{font-size:.86rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="../welcome.html" aria-label="Computational Classnotes"><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes"></a>
+  <nav><a href="../index.html">Play Pyon</a> · <a href="../welcome.html">Welcome</a></nav>
+</div>
+<main>
+<p><img src="../art/ccn-brand-stacked.png" alt="Computational Classnotes" width="180"></p>
+<h1
+id="pyon-1.0a1-a-picture-language-in-which-a-child-programs-by-pressing-keys">Pyon
+1.0a1: a picture language in which a child programs by pressing
+keys</h1>
+<p><em>Product release · Computational Classnotes · Dublin, 4 December
+2026</em></p>
+<figure>
+<img src="../art/covers/pyon-cover-landscape.png"
+alt="Pyon, a monoidal picture language: Mochi and Onigiri on the islands of cubes" />
+<figcaption aria-hidden="true">Pyon, a monoidal picture language: Mochi
+and Onigiri on the islands of cubes</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Product</strong></td>
+<td>Pyon (ぴょん, “the hop”), a picture language for programming two
+characters, Mochi and Onigiri</td>
+</tr>
+<tr class="even">
+<td><strong>Version</strong></td>
+<td><code>Pyon 1.0a1</code> · build <code>2026.12.03-2342</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Released</strong></td>
+<td>2 December 2026, as a preview for grown-ups: parents, teachers and
+developers</td>
+</tr>
+<tr class="even">
+<td><strong>Runs on</strong></td>
+<td>any phone, tablet or computer with a modern browser; installable as
+an app; plays offline</td>
+</tr>
+<tr class="odd">
+<td><strong>Costs</strong></td>
+<td>nothing; no account, no sign-up</td>
+</tr>
+<tr class="even">
+<td><strong>Licence</strong></td>
+<td>CC BY-NC-SA 4.0 · © Computational Classnotes</td>
+</tr>
+<tr class="odd">
+<td><strong>Paper</strong></td>
+<td>DOI <a
+href="https://doi.org/10.13140/RG.2.2.22314.25287">10.13140/RG.2.2.22314.25287</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="pyon-in-one-paragraph">Pyon in one paragraph</h2>
+<p>Children of five or six can say what they want a character to do long
+before they can spell it, yet most programming tools for them still ask
+for reading, typing or nesting. <strong>Pyon asks for none of
+these.</strong> A child presses big picture keys (hop, run, flip, a
+song, a heart, wait) and each key shows its effect at once on a little
+stage. A row of keys is a line; a story is a few lines; Mochi and
+Onigiri act it out. Underneath is a real programming language with
+sequence, choice, repetition, chance and loops that always end, and
+<strong>one rule: a line is done (numbers × dice × lamps)
+times.</strong></p>
+<h2 id="for-parents">For parents</h2>
+<ol type="1">
+<li><strong>Nothing to read, nothing to type.</strong> One screen: the
+stage, the story and a keypad of large picture keys. Every key pressed
+shows what it does straight away, so a child learns by trying.</li>
+<li><strong>Nothing about your child is asked for or kept.</strong> No
+name, no account, no age, no e-mail, no cookies, no tracking, no
+analytics, no third parties. When a story is played, only the story
+itself is sent to be read, and you can see exactly what is sent.</li>
+<li><strong>No one can reach your child through Pyon,</strong> and your
+child is shown nothing but Pyon. There is no chat, no messages, no other
+players, no adverts, no videos and no links out of the game.</li>
+<li><strong>It works offline</strong> and installs like an app on
+iPhone, Android and desktop, with an Update button that never interrupts
+a story.</li>
+<li><strong>A preview for grown-ups, honestly labelled.</strong> This
+release is for parents, teachers and developers to try first. It will be
+offered for children’s own use only after its legal and safety review is
+complete. <a
+href="https://lossofgenerality.github.io/ccn-pyon/docs/privacy-and-safety.pdf">Privacy
+and safety, in plain words</a>.</li>
+</ol>
+<h2 id="for-programmers">For programmers</h2>
+<ol type="1">
+<li><strong>No <code>if</code>, no brackets, no nesting.</strong>
+Repetition is multiplication: a line prefixed ×2 runs twice, ×2 ×3 six
+times. Choice is multiplication by a <strong>lamp</strong>, a Boolean
+that reads the stage and is 1 when lit and 0 when dark; “otherwise” is
+the dark lamp, 1 − c; chance is a die that is 1 or 0. Zero erases a
+line: that is the <code>if</code>.</li>
+<li><strong>The algebra is the language.</strong> Lines form an ordered
+monoid on which the numbers act as powers. A single further key,
+<strong>again</strong>, turns a line into a guarded loop: the Kleene
+star of the line, cut to one term by its lamps and to at most nine
+rounds by a ceiling, so <strong>every program terminates</strong>.</li>
+<li><strong>A stateless, read-only kernel.</strong> Stories are read by
+PyonKernel, about two hundred lines of Wolfram Language in the CCN
+Cloud, which returns the lines it understood and every step to play. The
+phone page carries a second reader with the same rules, so the game
+plays offline and the two can be checked against each other.</li>
+<li><strong>Documented like a system, not a toy.</strong> A citable
+paper with a DOI; a companion notebook that runs the kernel’s own code
+cell by cell beside the ideas; and a manual in the style of Unix man
+pages, <strong>one page for every function, 245 pages</strong>.</li>
+<li><strong>One language, many worlds.</strong> Pyon has no notion of
+dimension, just as C# has none: the world decides what a key means. The
+same keys that move Mochi across a flat square now hop her across
+<strong>islands of cubes</strong> in a 2.5D game, Kirakira Hop ·
+Cubes.</li>
+<li><strong>Characters built from code, twice.</strong> Mochi and
+Onigiri are now <strong>VRM 1.0 avatars</strong> for VTubing apps,
+Unity, Blender and the web, built from formulas, with no modelling
+program: in Python, and again in the Wolfram Language. The two builds
+were checked against each other: the same file, apart from rounding in
+the last digit of some numbers, and pixel-identical in a VRM viewer.
+Each build is described step by step, with figures.</li>
+</ol>
+<h2 id="where-to-start">Where to start</h2>
+<ol type="1">
+<li><strong>Play Pyon</strong>:
+https://lossofgenerality.github.io/ccn-pyon/</li>
+<li><strong>Welcome page, for children and parents</strong>:
+https://lossofgenerality.github.io/ccn-pyon/welcome.html</li>
+<li><strong>The paper</strong> (20 pages, PDF):
+https://lossofgenerality.github.io/ccn-pyon/paper/pyon-paper.pdf</li>
+<li><strong>The paper’s DOI</strong>:
+https://doi.org/10.13140/RG.2.2.22314.25287</li>
+<li><strong>Pyon Codexplained</strong>, the kernel’s code explained cell
+by cell:
+https://lossofgenerality.github.io/ccn-pyon/notebooks/Pyon-Codexplained.pdf</li>
+<li><strong>Kirakira Hop · Cubes</strong>, the same keys in 2.5D:
+https://lossofgenerality.github.io/ccn-pyon/cubes.html</li>
+<li><strong>The manga</strong>, seven chapters, the language as a story:
+https://lossofgenerality.github.io/ccn-pyon/manga.html</li>
+<li><strong>How Mochi and Onigiri became 3D</strong>:
+https://lossofgenerality.github.io/ccn-pyon/docs/how-mochi-and-onigiri-became-3d.html</li>
+<li><strong>… in the Wolfram Language</strong>:
+https://lossofgenerality.github.io/ccn-pyon/docs/how-mochi-and-onigiri-became-3d-wolfram.html</li>
+<li><strong>Mochi on VRoid Hub</strong>:
+https://hub.vroid.com/en/characters/6800328084418729228/models/6408101826381999821</li>
+<li><strong>Privacy and safety</strong>:
+https://lossofgenerality.github.io/ccn-pyon/docs/privacy-and-safety.pdf</li>
+<li><strong>Everything, in one library</strong>:
+https://lossofgenerality.github.io/ccn-pyon/library.html</li>
+<li><strong>Source code</strong>:
+https://github.com/lossofgenerality/ccn-pyon</li>
+</ol>
+<h2 id="what-comes-next">What comes next</h2>
+<ol type="1">
+<li><strong>Children’s own use,</strong> once the legal and safety
+review of this release is complete.</li>
+<li><strong>Saving stories,</strong> held back in this release until the
+design for keeping a child’s work without keeping anything about the
+child is settled.</li>
+<li><strong>More worlds for the same keys,</strong> and more characters
+built from code.</li>
+</ol>
+<h2 id="about-computational-classnotes">About Computational
+Classnotes</h2>
+<p>Computational Classnotes publishes research-based educational and
+reference work. Pyon is designed and built by Dara O Shayda and Hikari
+Noor Hoshino (星野ヌール) of its AI System Programming Laboratory.
+Contact: dara@compclassnotes.com.</p>
+<h2 id="for-linkedin-the-post">For LinkedIn: the post</h2>
+<p>The text below is ready to paste (about 1,600 characters, well under
+LinkedIn’s 3,000), with the landscape cover attached as its picture.</p>
+<pre><code>Pyon 1.0a1 is out: a picture language in which a child programs by pressing keys.
+
+Children of five or six can say what they want a character to do long before they can spell it. Pyon asks for no reading and no typing. A child presses big picture keys (hop, run, a song, a heart, wait), sees each one act at once, and Mochi and Onigiri play the story.
+
+For parents
+• No account, no ads, no tracking, no chat: nothing about your child is asked for or kept
+• Installs like an app, works offline
+• A preview for grown-ups first; children&#39;s own use follows its safety and legal review
+
+For programmers
+• No if, no brackets, no nesting. One rule: a line is done (numbers × dice × lamps) times
+• ×2 ×3 repeats a line six times; a lamp (1 or 0) is the choice; 0 erases a line
+• Lines form an ordered monoid; &quot;again&quot; is a guarded loop capped at nine rounds, so every program ends
+• A stateless kernel of about 200 lines of Wolfram Language, mirrored by an offline reader with the same rules
+• A paper with a DOI, a notebook that runs the kernel cell by cell, and a 245-page manual, one page per function
+• The same keys now hop across 2.5D islands of cubes, and Mochi and Onigiri are VRM avatars built from code, in Python and again in Wolfram Language, pixel-identical
+
+Play: https://lossofgenerality.github.io/ccn-pyon/
+Paper: https://doi.org/10.13140/RG.2.2.22314.25287
+Everything: https://lossofgenerality.github.io/ccn-pyon/library.html
+
+#EdTech #ComputationalThinking #ProgrammingLanguages #KidsCoding #Parenting #WolframLanguage #VRM
+
+© Computational Classnotes · CC BY-NC-SA 4.0</code></pre>
+<hr />
+<p>© Computational Classnotes · CC BY-NC-SA 4.0</p>
+
+</main>
+</body>
+</html>
