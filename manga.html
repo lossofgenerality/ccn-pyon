@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ぴょん！ PYON! A manga in which Mochi and Onigiri learn Pyon, the picture language with no ifs and no loops, and hop home across the Kirakira Isles. © Computational Classnotes · CC BY-NC-SA 4.0">
 <meta name="theme-color" content="#111111">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-an/C6MRSB5PDcf7ofpuO0Zo2YgfVzHWMUhibiRWGKs4='; style-src 'sha256-9gggScnlcYzQ4ieHvcdpv97atzh2IC1L97ruIys/Zmw='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4tHewsESE0mcU2BOKejIQwbPkQkpNIGZavhIk6OKotk='; style-src 'sha256-9gggScnlcYzQ4ieHvcdpv97atzh2IC1L97ruIys/Zmw='; connect-src 'self'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <title>ぴょん！ PYON! · The Manga · Computational Classnotes</title>
@@ -525,7 +525,7 @@ a{color:inherit}
  </div>
 </div>
 <script>
-const APP_BUILD = '2026.12.04-0118';
+const APP_BUILD = '2026.12.04-0120';
 // Pyon · the release: Install and Update, shared by the game (index.html) and the welcome page (welcome.html).
 // tools/build.py puts this file, unchanged, in place of the RELEASE-JS marker in both pages, so there is one copy of the code.
 // Install (common/app-delivery.md, 1): the browser's own install offer where there is one (Chrome, Edge, Android);
@@ -677,7 +677,7 @@ pages.push('<section class="page cover" data-label="Cover 表紙"><div class="bu
   C('both-hop', 470, 'left:-6px;bottom:200px;z-index:6') +
   ['jump', 'right', 'lamp-near', 'dice', 'again', 'twice', 'heart', 'dark-wall', 'nya', 'up'].map((k, i) =>
     '<svg class="flykey"' + st('left:' + [40, 150, 300, 30, 250, 128, 330, 20, 210, 360][i] + 'px;top:' + [312, 300, 290, 410, 370, 430, 400, 520, 470, 470][i] + 'px;transform:rotate(' + [-14, 9, -6, 18, -20, 12, 22, -9, 6, -16][i] + 'deg);position:absolute') + '><use href="#k-' + k + '" width="100%" height="100%"/></svg>').join('') +
-  X('ぴょん', '', 'left:250px;top:600px;transform:rotate(14deg)', 'w l') +
+  X('ぴょん', '', 'left:168px;top:664px;transform:rotate(-8deg)', 'w l') +
   '<div class="obi"><div class="a">ifもloopもない、<br>絵だけのプログラミング！</div><div class="b">A programming language with no ifs and no loops: only pictures, numbers and lamps.</div>' +
   '<div class="c">キラキラ島 特別編つき！<br><small>with the Kirakira Hop adventure</small></div><div class="d">フリーフォーム・クリエイションズ<br><small>a Free Form Creations manga</small></div><div class="lic">' + CR + '</div></div>' +
   '<div class="foot"><span></span><b></b></div></section>');
