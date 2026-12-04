@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Product** | Pyon (ぴょん, "the hop"), a picture language for programming two characters, Mochi and Onigiri |
-| **Version** | `Pyon 1.0a1` · build `2026.12.03-2342` |
+| **Version** | `Pyon 1.0a1` · build `2026.12.04-0048` |
 | **Released** | 2 December 2026, as a preview for grown-ups: parents, teachers and developers |
 | **Runs on** | any phone, tablet or computer with a modern browser; installable as an app; plays offline |
 | **Costs** | nothing; no account, no sign-up |
